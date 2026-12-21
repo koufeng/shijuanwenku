@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剪灯新话 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">传奇小说 / 世情小说</div><h1>剪灯新话</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#volume-00">卷首 · 四序 · 4 篇</a></li><li><a href="#volume-01">卷一 · 5 篇</a></li><li><a href="#volume-02">卷二 · 5 篇</a></li><li><a href="#volume-03">卷三 · 5 篇</a></li><li><a href="#volume-04">卷四 · 5 篇</a></li><li><a href="#volume-05">卷五 · 附录 · 2 篇</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>瞿佑把听来的近世奇闻写成可以独立阅读的传奇。卷一《水宫庆会录》里，龙王连新殿的工料都备好了，却缺上梁时要念的文章，只得请人间书生来写。卷三《翠翠传》换到战乱后的人家，一对失散的夫妻被迫在人前以兄妹相称，只有拆开旧布裘的衣领，才能读到对方的心里话。第一次读可从卷二《牡丹灯记》开始，认准丫鬟手里那盏双头牡丹灯，看它在街头、寺中和结案时怎样出现。各篇多穿插人物自作的诗、书信或祝辞，读原译对照能看到，有些真心话只肯说在诗里。以上导读据卷首自序及各篇正文。</p><p class="edition">瞿佑（明，字宗吉） · 依中文维基文库《剪燈新話》总目所连 /0 至 /5 六页。首列四序，卷一至四各有五篇，第五卷题作附录，收《秋香亭记》《寄梅记》。维基文库未注明这套录文所据的纸本。</p><p class="meta">正文 20 篇、附录 2 篇、卷首序文 4 篇，共 26 条。逐篇保存简介、本地原文和逐段白话，合计 569 段。原文保留所据卷页的用字，字形可疑或本页残缺之处在篇内说明。卷首按本总目的落款顺序编排，同站另一个《序》页次序不同。</p><div class="links"><a href="https://zh.wikisource.org/wiki/%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1&amp;oldid=2609615" target="_blank" rel="noopener noreferrer">核对原书目录</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/%E5%BA%8F&amp;oldid=840637" target="_blank" rel="noopener noreferrer">对照另排的四篇序</a> <a href="https://commons.wikimedia.org/wiki/File:NLC892-412000001758-155043_%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1_%E7%AC%AC1%E5%86%8A.pdf?page=20" target="_blank" rel="noopener noreferrer">核卷一异文（国图藏本书影）</a> <a href="https://shuge.7rs.net/PDF/%E6%88%8F%E6%9B%B2%E5%B0%8F%E8%AF%B4/%E5%89%AA%E7%81%AF%E7%B3%BB%E5%88%97/%E5%89%AA%E7%81%AF%E6%96%B0%E8%AF%9D.%E5%9B%9B%E5%8D%B7.%E6%98%8E%E7%9E%BF%E4%BD%91%E8%91%97.%E6%98%8E%E4%B8%87%E5%8E%86%E6%97%B6%E6%9C%9F%E9%BB%84%E6%AD%A3%E4%BD%8D%E5%88%8A%E6%9C%AC.pdf#page=107" target="_blank" rel="noopener noreferrer">对照明万历黄正位刊本卷四</a> <a href="https://www.shidianguji.com/zh/book/NGJ89241199901942150017/chapter/1ln0xqqj0gfu6" target="_blank" rel="noopener noreferrer">核《鉴湖夜泛记》篇末异文（国图本转录）</a> <a href="../../index.html#book?book=b-575ad8d4fb8852">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代</h2><h3>作者介绍</h3><p>瞿佑（1341—1427），字宗吉，经历元末明初。他说自己先编过一部四十卷的《剪灯录》，后来不断有朋友来讲近事，又另写成《剪灯新话》。他还担心写鬼怪和男女情事会招来非议，一度把稿子收在书箱里。</p><h3>时代背景</h3><p>自序作于明洪武十一年（1378）。瞿佑说，取材远不过百年，近的就是几年前的事。卷三《翠翠传》里，战乱拆散夫妻，丈夫找到妻子却只敢自称兄长，两人得把诗藏进衣领才能诉说；对明初读者，乱离仍是身边人的记忆。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1&amp;oldid=2609615" target="_blank" rel="noopener noreferrer">《剪灯新话》维基文库固定修订</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/0&amp;oldid=2416407" target="_blank" rel="noopener noreferrer">《剪灯新话》卷首自序及诸序</a> <a href="https://zh.wikisource.org/w/index.php?title=Author:%E7%9E%BF%E4%BD%91&amp;oldid=1343180" target="_blank" rel="noopener noreferrer">维基文库·作者小传</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/3&amp;oldid=820547#%E7%BF%A0%E7%BF%A0%E5%82%B3" target="_blank" rel="noopener noreferrer">卷三《翠翠传》</a></div></section><section class="panel" id="volume-00"><div class="section-head"><h2>卷首 · 四序</h2><a href="%E5%8D%B700.html">进入卷首 · 四序阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-jd-v00-01"><h3><small>01</small><a href="%E5%8D%B700.html#jd-v00-01">序一（瞿佑）</a></h3><details><summary aria-label="序一（瞿佑）简介">简介</summary><p>瞿佑说，四十卷《剪灯录》编好之后，朋友们还不断送来近百年的怪事，他便又写成此编。原想藏在书箱里，经不住客人求阅，这才引经书中的奇闻和乱事为例，说明自己写这些故事，是为劝善惩恶，也为困苦受屈的人说话。</p></details></article><article class="summary-entry" id="summary-jd-v00-02"><h3><small>02</small><a href="%E5%8D%B700.html#jd-v00-02">序二（凌云翰）</a></h3><details><summary aria-label="序二（凌云翰）简介">简介</summary><p>凌云翰把同乡瞿佑的书和唐宋传奇放在一起读，既称道其构思、措辞和感人的力量，也看重故事中劝善惩恶的意思。结尾读出《秋香亭记》和元稹《莺莺传》的相似之处，把这份疑问留给作者本人。</p></details></article><article class="summary-entry" id="summary-jd-v00-03"><h3><small>03</small><a href="%E5%8D%B700.html#jd-v00-03">序三（吴植）</a></h3><details><summary aria-label="序三（吴植）简介">简介</summary><p>吴植曾听瞿佑论学，读过他的各种著述，认为读《剪灯新话》既可赏传奇的文辞，也能体会诸子寓言般的寄意。瞿佑为照料老母未应荐出仕，这部书只是他广博学问中的一件珍品。</p></details></article><article class="summary-entry" id="summary-jd-v00-04"><h3><small>04</small><a href="%E5%8D%B700.html#jd-v00-04">序四（桂衡）</a></h3><details><summary aria-label="序四（桂衡）简介">简介</summary><p>有人讥评瞿佑写怪异与男女情事，桂衡便以韩愈、柳宗元的作品作比，记述朋友从教书余暇的见闻中择取可感、可戒的故事。应瞿佑之请，他又作长诗：从窗前剪灯写到莺莺、燕燕，最后还书、举杯，在醉梦里乘车游南柯。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-01"><div class="section-head"><h2>卷一</h2><a href="%E5%8D%B701.html">进入卷一阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-jd-v01-01"><h3><small>01</small><a href="%E5%8D%B701.html#jd-v01-01">水宫庆会录</a></h3><details><summary aria-label="水宫庆会录简介">简介</summary><p>潮州书生余善文被两条黄龙载入南海水府。广利王要重建灵德殿，延请他撰写上梁文。他挥笔写就六方祝辞，于是获邀同席，亲见四海之王的冠服仪仗以及凌波、采莲两班歌舞。</p><p>东海随臣质问一介布衣凭什么列席，东海王当场喝退了他。三位客王又共同举杯请余善文作诗纪念。他凭一首二十韵的诗赢得满座欢心，带着夜明珠和通天犀角回乡致富，后来却舍家修道，游遍名山，不知所终。</p></details></article><article class="summary-entry" id="summary-jd-v01-02"><h3><small>02</small><a href="%E5%8D%B701.html#jd-v01-02">三山福地志</a></h3><details><summary aria-label="三山福地志简介">简介</summary><p>山东人元自实曾不立借据，借二百两给同乡缪某赴任。战乱使元家破产，他带妻儿去福州投靠已得势的缪某。缪某一再推托，连答应除夕送来的米和银子也没有兑现。元自实想杀他泄愤，到了门前想到他的妻儿老母无辜，又转身回家。路旁念经的轩辕翁见他去时有恶鬼相随，回时却有福神相送。</p><p>元自实仍因困苦投井，井下竟通往三山福地。道士让他吃仙果，记起前世做翰林时仗势轻人、不肯提携后学，才有今生漂泊的遭遇。元自实听从指点，携全家到福宁耕作，掘银得以安居。三年之内，作威作福的官员相继遭祸，缪某也被王将军杀死，家产尽归将军。</p></details></article><article class="summary-entry" id="summary-jd-v01-03"><h3><small>03</small><a href="%E5%8D%B701.html#jd-v01-03">华亭逢故人记</a></h3><details><summary aria-label="华亭逢故人记简介">简介</summary><p>全、贾两个松江书生向来自负有安定天下之才，元末投奔钱鹤皋，为张士诚一方出谋，兵败后双双投水。几年后，故友石若虚在华亭郊野偶遇二人，竟忘了他们已经去世，同坐草地，纵论前代起兵者的功过与进退。</p><p>全生拿绿皮袍押酒。二人受邀作诗，一改当年的豪言，全生叹身后无人，贾生恨壮志落空。告别后两人只走十来步就消失了。若虚到酒家追看那件皮袍，皮毛一触即碎。从此他再不敢路过那里。</p></details></article><article class="summary-entry" id="summary-jd-v01-04"><h3><small>04</small><a href="%E5%8D%B701.html#jd-v01-04">金凤钗记</a></h3><details><summary aria-label="金凤钗记简介">简介</summary><p>扬州吴家女儿兴娘与崔家兴哥幼年定亲，以一支金凤钗为信。崔家远赴任所，十五年没有消息，兴娘因思念成疾而死，凤钗随葬。崔生守丧归来，清明那天在轿边捡到金钗。夜里有女子自称是妹妹庆娘，与他相会，又怕父母责罚，同他投奔崔家旧仆金荣。</p><p>一年后两人回吴家，崔生才知道庆娘整年卧床。病榻上的庆娘忽然起身，以兴娘的口吻说，她从冥司告假一年，特来尽与崔郎的缘分，并求父亲准妹妹续婚。父亲答应，兴娘辞别，庆娘病愈成婚。崔生变卖凤钗为兴娘设醮，她最后一次托梦道谢，嘱咐他善待妹妹。</p></details></article><article class="summary-entry" id="summary-jd-v01-05"><h3><small>05</small><a href="%E5%8D%B701.html#jd-v01-05">联芳楼记</a></h3><details><summary aria-label="联芳楼记简介">简介</summary><p>吴郡米商薛家的两个女儿兰英、蕙英同住联芳楼，写诗唱和。她们见人争写西湖竹枝词，便写姑苏十章，咏本地风物，受到杨铁崖题诗赞许。世交之子郑生来做买卖，泊舟楼下。姐妹先投两颗荔枝示意，夜里又垂下竹篮，接他登楼相会。</p><p>三人以诗互赠。郑生担心事情泄露会被迫分离，姐妹却表示认定了他，甘愿承担后果。后来薛父从箱中发现郑生的题诗，考虑两家门当户对，写信给郑父，请媒人补行婚礼，招郑生入赘。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-02"><div class="section-head"><h2>卷二</h2><a href="%E5%8D%B702.html">进入卷二阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-jd-v02-01"><h3><small>01</small><a href="%E5%8D%B702.html#jd-v02-01">令狐生冥梦录</a></h3><details><summary aria-label="令狐生冥梦录简介">简介</summary><p>凶恶的富户乌老头死后三日还魂，自称靠家人广做佛事、烧纸钱取悦了冥官。素不信鬼神的令狐譔不服，作诗讥刺阴间也有钱通关。两名鬼差将他押到殿前，他在供状上反问，若专罚无钱的穷人、放过有钱的恶人，还谈得上什么报应？</p><p>冥王准他回去，反命人将乌老头重新入狱。令狐譔请求参观地狱，见到受刑的医生与妇人、破戒僧尼和秦桧等误国之臣。鬼差临别只求他别再作诗连累自己。他笑着醒来，隔天问得乌老头果于夜半死去。</p></details></article><article class="summary-entry" id="summary-jd-v02-02"><h3><small>02</small><a href="%E5%8D%B702.html#jd-v02-02">天台访隐录</a></h3><details><summary aria-label="天台访隐录简介">简介</summary><p>端午进天台山采药，徐逸跟着涧水里漂来的大瓢找到一座隐村。陶上舍告诉他，村民都是南宋末年的逃难者，近百年不与外界往来，只看花开叶落辨四季。徐逸告诉老人，如今已是明朝，老人落泪，唱词敬酒，追忆自己所见所闻的南宋朝臣和亡国往事。</p><p>次日陶上舍作长诗相送，嘱他回去告诉人们，遇到太平应安心生活。徐逸沿路插竹作记号，备了酒菜再访，山间已无路可寻。他推算陶上舍该有一百四十岁，想起老人尚如五六十岁的人，疑他得道。</p></details></article><article class="summary-entry" id="summary-jd-v02-03"><h3><small>03</small><a href="%E5%8D%B702.html#jd-v02-03">滕穆醉游聚景园记</a></h3><details><summary aria-label="滕穆醉游聚景园记简介">简介</summary><p>永嘉书生滕穆赴临安应试，七月望夜醉游荒废的南宋御园，遇见理宗朝宫女卫芳华的亡魂。两人因吟诗相知，在西轩赏月成伴。芳华随落榜的滕穆回乡，孝敬长辈，体恤仆从，人人以为他娶了贤妻。</p><p>三年后滕穆再赴乡试，芳华请他同回聚景园。侍女翘翘已在园门迎候，芳华告诉他前世缘分已尽，久留阳间会祸及两人，留下一只玉指环，天明时依依远去。滕穆写文祭她，弃考而归，此后终身不娶，入雁荡山采药不返。</p></details></article><article class="summary-entry" id="summary-jd-v02-04"><h3><small>04</small><a href="%E5%8D%B702.html#jd-v02-04">牡丹灯记</a></h3><details><summary aria-label="牡丹灯记简介">简介</summary><p>明州元宵张灯，刚刚丧偶的乔生结识了由丫鬟金莲提牡丹灯引路的符丽卿。邻翁却看见他身边坐着一副粉骷髅。乔生循访湖心寺，发现棺木、牡丹灯和写着金莲名字的陪葬人偶，求魏法师画符，得以与女鬼隔绝。</p><p>一次醉后，乔生忘了嘱咐，又经湖心寺，被丽卿拥入棺中而死。从此三人的鬼影提灯出行，遇见的人往往病倒。居民请来隐居六十年的铁冠道人，他审问三人，令其各自供认，判烧灯下狱。众人次日想道谢，只见空庵，魏法师也已病哑。</p></details></article><article class="summary-entry" id="summary-jd-v02-05"><h3><small>05</small><a href="%E5%8D%B702.html#jd-v02-05">渭塘奇遇记</a></h3><details><summary aria-label="渭塘奇遇记简介">简介</summary><p>金陵王生外出收租，回程在渭塘酒馆与店主的女儿隔帘相看。分别后他夜夜梦入她的闺房，同她看诗、吹箫、绣鞋，甚至在梦里拿水晶双鱼扇坠换得一枚指环。醒来，指环真的在手，扇坠却找不到了，他仿元稹写下三十韵纪念奇遇。</p><p>次年重到渭塘，店主来迎，说女儿已梦里预知他的来期。王生发现闺房的陈设样样见过，两人说起梦中的曲调、绣鞋，分毫不差。姑娘取出扇坠，他也取出指环，彼此认定这是奇缘，结为夫妇，白头偕老。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-03"><div class="section-head"><h2>卷三</h2><a href="%E5%8D%B703.html">进入卷三阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-jd-v03-01"><h3><small>01</small><a href="%E5%8D%B703.html#jd-v03-01">富贵发迹司志</a></h3><details><summary aria-label="富贵发迹司志简介">简介</summary><p>泰州书生何友仁穷得无法糊口，躲进城隍庙的案帷下，听众判官谈赈荒者、孝妇、贪官和恶地主各自的报应，还听到江淮将有大乱。掌管富贵的判官给了他十六字预言。</p><p>友仁先后遇见名字中有“日”“月”“云”的三个人，做了塾师，升为御史，又因谗言贬往雷州。签公文时，“雷”字被一阵风带出一笔，恰成了预言中的“電”字，他当晚便病死。篇末用此后的江淮战乱回看那一夜的预言。</p></details></article><article class="summary-entry" id="summary-jd-v03-02"><h3><small>02</small><a href="%E5%8D%B703.html#jd-v03-02">永州野庙记</a></h3><details><summary aria-label="永州野庙记简介">简介</summary><p>穷书生毕应祥经过永州野庙，因无力献牲而遭鬼兵追赶。他逃到衡州，向南岳神投状，梦中才知道庙神也受妖蟒欺压。神将率兵除妖，他回程时果见庙已烧毁，林下留着无头的巨蛇。</p><p>蛇妖死后又向地府诬告书生。冥王分别向衡山府和永州城隍核查，将蛇妖判入酆都，给应祥增寿十二年。</p></details></article><article class="summary-entry" id="summary-jd-v03-03"><h3><small>03</small><a href="%E5%8D%B703.html#jd-v03-03">申阳洞记</a></h3><details><summary aria-label="申阳洞记简介">简介</summary><p>陇西猎手李德逢投亲不遇，在桂州山中打猎。他夜宿古庙，射伤一只装扮成贵人的怪物，循血迹误落申阳洞。洞中妖猴以为等来了神医，争相求药，反被李生除掉。他救出三个被掳的女子，其中一个正是钱翁悬赏寻找的独生女。</p><p>被妖猴赶走的虚宿精灵前来致谢，李生只求出路。白鼠打洞送四人回到地面，李生娶了三个女子。后来再进山，他已找不见旧洞口。</p></details></article><article class="summary-entry" id="summary-jd-v03-04"><h3><small>04</small><a href="%E5%8D%B703.html#jd-v03-04">爱卿传</a></h3><details><summary aria-label="爱卿传简介">简介</summary><p>嘉兴名妓罗爱爱嫁进赵家，劝丈夫赴大都求官，自己照顾老母。丈夫所投的尚书病免，客居难归，婆婆病逝后，爱卿亲自营葬。苗军占了赵宅，刘万户要强占她，她以死抗拒。</p><p>赵生在荒宅与妻魂重逢。爱卿说冥司已安排她去无锡宋家投胎，只因想当面告别才迟迟未走。赵生赶到无锡，宋家的新生儿果然见他一笑止哭，两家从此当作亲戚往来。</p></details></article><article class="summary-entry" id="summary-jd-v03-05"><h3><small>05</small><a href="%E5%8D%B703.html#jd-v03-05">翠翠传</a></h3><details><summary aria-label="翠翠传简介">简介</summary><p>淮安的刘翠翠和金定同窗长大，说动两家结为夫妻。兵乱中，翠翠被李将军掳走。金定辗转多年寻到她，只敢自称是她哥哥，虽被将军留下做文书，两人仍难以见面。他们把诗缝在衣领里相寄，金定病死，翠翠随后也死了，按遗愿葬在他身旁。</p><p>战后，旧仆替两人带回家书。翠翠父亲循信赶来，只见两座荒坟，信也成了一张白纸。当夜，女儿女婿入梦，翠翠说出在将军府中的真相，并请父亲让自己留下，与丈夫长眠一处。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-04"><div class="section-head"><h2>卷四</h2><a href="%E5%8D%B704.html">进入卷四阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-jd-v04-01"><h3><small>01</small><a href="%E5%8D%B704.html#jd-v04-01">龙堂灵会录</a></h3><details><summary aria-label="龙堂灵会录简介">简介</summary><p>闻子述经过吴江龙王堂，看见一条白龙在乌云中翻转，便在庙廊题诗。龙王读后请他入水府赴宴，礼遇范蠡、张翰、陆龟蒙三位名士。迟到的伍子胥偏偏不肯坐下。这个地方属吴，他怎肯看灭吴的越相范蠡坐在自己上首？</p><p>两人从一席座次争到吴越兴亡。伍子胥数范蠡的三桩过失，又为自己生前的忠孝辩白，范蠡终于让座。众人各自吟咏，直到人间鸡啼钟响。龙王送了明珠和分水的角，闻子述回到原船，向庙堂叩头而去。</p></details></article><article class="summary-entry" id="summary-jd-v04-02"><h3><small>02</small><a href="%E5%8D%B704.html#jd-v04-02">太虚司法传</a></h3><details><summary aria-label="太虚司法传简介">简介</summary><p>冯奇不信鬼神，遇见吓人的神像还会当面毁辱。一次赶路，他在战后的空村投宿无门，接连遇上会走的尸体、吃尸的夜叉和想吃他的泥佛，逃到最后跌进鬼谷。鬼王拿他的身躯取乐，一会儿搓成三丈，一会儿压成一尺。</p><p>老鬼虽替他恢复身形，群鬼送的角、铁嘴、红发、碧眼却带回了人间，连妻儿都不敢认他。他临死要家人把纸笔放进棺里，好向天庭告状。三天后，鬼谷化为赤水大泽，棺中传来他的报喜声，说群鬼受罚，他自己做了太虚殿的司法。</p></details></article><article class="summary-entry" id="summary-jd-v04-03"><h3><small>03</small><a href="%E5%8D%B704.html#jd-v04-03">修文舍人传</a></h3><details><summary aria-label="修文舍人传简介">简介</summary><p>夏颜博学而贫，在异乡去世。好友在路上遇见他，却见他坐高车、带随从。两人在多景楼饮酒时，夏颜才说起阴司如何选官，也道出自己真正在意的事：生前积下的著述，如今已被盗贼、虫鼠毁去大半。</p><p>朋友访到夏家，找回数百篇文章和几部书，请工匠刻印流传。三年后，朋友病中，任期已满的夏颜登门，说自己可以举荐继任者，愿以此报答刊书之恩。朋友欣然接受，安排好家事，几天后离世。</p></details></article><article class="summary-entry" id="summary-jd-v04-04"><h3><small>04</small><a href="%E5%8D%B704.html#jd-v04-04">鉴湖夜泛记</a></h3><details><summary aria-label="鉴湖夜泛记简介">简介</summary><p>成令言秋夜卧舟鉴湖，敲着船舷唱《明河篇》。小舟自己驶入天河，织女把他请上高阁，请他办一件事：回人间替她澄清那些说她七夕会牛郎的诗文。令言追问其他仙女的传闻，织女一一辨说，又送他两段锦作为临别赠礼。</p><p>回到鉴湖，他起初也看不出锦与凡品有何差别。后来西域商人从它朝日生瑞气、蒙尘能自洁认出是织女手作，他却将得锦的来历藏在心里，驾舟长游。二十年后有人在玉笥峰遇见他，他已能乘凤飞走。</p></details></article><article class="summary-entry" id="summary-jd-v04-05"><h3><small>05</small><a href="%E5%8D%B704.html#jd-v04-05">绿衣人传</a></h3><details><summary aria-label="绿衣人传简介">简介</summary><p>赵源寄居西湖葛岭，每晚都见邻家绿衣女子前来。他拿《诗经》里的绿衣黄裳打趣，她几夜不至，再来才说出缘故：前世她是贾似道府里的棋童，他是煎茶仆人，两人互赠信物，被告发后同死于断桥下。今生他已投胎，她还在鬼籍，终于又找到了他。</p><p>她留下教他下棋，并讲起亲眼见过的贾府往事。她早说只能相伴三年。期满一病不起，向赵源道别，临葬开棺，只剩衣被钗环。赵源将空棺葬在北山脚下，从此不再娶，入灵隐寺为僧。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-05"><div class="section-head"><h2>卷五 · 附录</h2><a href="%E5%8D%B705.html">进入卷五 · 附录阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-jd-v05-01"><h3><small>01</small><a href="%E5%8D%B705.html#jd-v05-01">秋香亭记</a></h3><details><summary aria-label="秋香亭记简介">简介</summary><p>商生与表妹杨采采自幼得到长辈许婚，在苏州秋香亭的两株桂树下互诉心意，长大后靠侍女秀香传诗。高邮起兵，两家分向南北逃难，一断音信便是十年。</p><p>道路再通时，采采已在金陵嫁人生子。商生送花和胭脂，却恼她负约，不肯附信。采采亲笔诉说丧亲逃难、无处存身的苦衷，只盼来世续缘。商生把信和自己的和诗一同珍藏，友人瞿佑劝解他，又为两人填词记事。</p></details></article><article class="summary-entry" id="summary-jd-v05-02"><h3><small>02</small><a href="%E5%8D%B705.html#jd-v05-02">寄梅记</a></h3><details><summary aria-label="寄梅记简介">简介</summary><p>马琼琼以积蓄供太学生朱端朝求学。端朝考中得官，应她的恳求说服妻子，帮她脱离妓籍，纳入西阁。端朝独赴南昌，两阁原约好同寄家信，琼琼却连他的回信也看不到，只得托人偷送一把画有梅雪的扇子，在扇背题词，请他为受压的梅花作主。</p><p>端朝不愿忘掉琼琼当年的恩情，托病弃官回家。在妻妾面前，他以雪胜在白、梅胜在香作答。两阁重归和睦，他从此也不再出仕。</p></details></article></div><a href="#contents">回到本书目录</a></section></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

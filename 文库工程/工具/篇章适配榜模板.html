@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{书名}} · AIGC 篇章适配榜 · 拾卷文库</title>
+<style>
+:root{color-scheme:light;--ink:#19343b;--light:#536761;--rust:#a43f27;--pine:#296052;--line:#d6dcd2;--paper:#fffefa;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif;--cols:4.3% 16% 12% 1fr;--space:clamp(12px,1.4vw,22px)}
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:#225760;text-underline-offset:4px}a:hover,summary:hover{color:var(--rust)}summary,button,select{cursor:pointer}a,summary,button,select,input{outline-offset:3px}a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #367483}h1,h2,h3,p,blockquote{margin:0}[hidden]{display:none!important}
+header{background:#163440;color:white;border-bottom:3px solid #ae5036}nav,main{max-width:1420px;padding-inline:clamp(20px,4.1vw,62px);margin:auto}
+nav{display:flex;align-items:center;gap:8px 22px;min-height:57px;flex-wrap:wrap;padding-block:10px}nav b{font:700 22px var(--serif);margin-right:auto}nav a{font-size:14px;color:inherit;text-decoration:none}nav a:hover{color:#ffd6a6;text-decoration:underline}
+main{padding-block:26px 74px}.headline{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}h1{font:700 clamp(33px,4vw,50px)/1.35 var(--serif);letter-spacing:.035em}h1 span{font:600 clamp(18px,2.1vw,28px)/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.01em;margin-left:.6em;padding-left:.74em;border-left:1px solid #adbaae;color:var(--pine)}
+.meta,.note{color:var(--light);font-size:14px}.intro{margin:8px 0 16px}.intro>p{display:inline}.method{display:inline-block;margin-left:12px;font-size:14px;color:var(--pine)}.method[open]{display:block;margin:12px 0 0;background:var(--paper);padding:12px 18px 16px;border:1px solid var(--line)}.method p{color:var(--ink);max-width:75em;margin-top:6px}.method p.meta{color:var(--light)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #c7d1c6;background:linear-gradient(105deg,#e1e9df,#f2f1e6);margin-bottom:22px}
+.picks a{padding:14px clamp(16px,2vw,29px) 16px;text-decoration:none;position:relative;color:var(--ink)}.picks a+a{border-left:1px solid #c7d1c6}.picks a:hover{background:#fdf8e9}.picks a:after{content:"↘";position:absolute;top:13px;right:19px;color:var(--pine);font-size:20px}
+.picks i{font-style:normal}.picks span{color:var(--pine);font-weight:600;font-size:13px;display:block}.picks b{display:block;font:700 25px/1.5 var(--serif);letter-spacing:.06em;margin:1px 0 2px}.picks small{display:block;font-size:14px;color:#394f4a}
+form{display:grid;grid-template-columns:minmax(180px,1.7fr) repeat(3,minmax(116px,1fr)) minmax(124px,1fr) auto;gap:12px;align-items:end}label{font-size:13px;font-weight:600;color:var(--light);min-width:0}input,select,button{font:inherit;font-size:15px;line-height:1.4;font-weight:400;color:var(--ink)}select,input[type=search],button{display:block;padding:7px 9px;min-height:40px;width:100%;background:var(--paper);border:1px solid #abbab2;border-radius:4px;margin-top:4px}button{color:var(--pine);padding-inline:15px}button:hover{background:#e5ebe4}
+.status{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;color:var(--light);font-size:14px;flex-wrap:wrap}.status label{display:flex;align-items:center;gap:.4em;font-size:14px;cursor:pointer;color:var(--pine)}input[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--pine)}
+.legend,.entry,.columns{display:grid;grid-template-columns:var(--cols);column-gap:var(--space);align-items:start}.columns{grid-template-columns:repeat(2,minmax(0,1fr))}.legend,.entry{padding-inline:clamp(13px,1.5vw,23px)}.legend{position:sticky;top:0;z-index:1;padding-block:9px;background:#264b4b;color:#fff;font-size:13px;font-weight:600}
+.entry{scroll-margin-top:48px;padding-block:20px 18px;background:var(--paper);border-bottom:1px solid var(--line)}.entry:target{background:#fff4dc;box-shadow:inset 3px 0 var(--rust)}.rank{font:400 27px/1.2 Georgia,serif;color:#677770;text-decoration:none}.rank.top-rank{color:var(--rust)}h2{font:700 23px/1.45 var(--serif);overflow-wrap:anywhere}h2 a{color:inherit;text-decoration:none}h2 a:hover,.rank:hover{text-decoration:underline}.loc,.theme{font-size:13px;color:var(--light);margin-top:3px}.theme{font-size:12px}
+.grade{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.grade strong{color:var(--rust);font:700 25px/1.3 Georgia,serif}.grade>span{color:var(--pine);font-weight:600;font-size:13px}.parts{display:grid;grid-template-columns:1fr 1fr;gap:0 5px;flex-basis:100%;max-width:118px;margin-top:5px;font-size:12px;color:var(--light);white-space:nowrap}.parts b{font-weight:600}
+.argument{min-width:0}.advice{color:#39534e}.links{float:right;display:flex;gap:6px 15px;font-size:13px;margin-top:10px}.expand{margin-top:10px}.expand summary{width:fit-content;font-size:14px;color:var(--pine);font-weight:600}.expand[open]>div{clear:both;margin-top:11px;padding:15px 18px;font-size:15px;border-left:2px solid #aabcae;background:#f3f5ee}.expand[open] .trial{border-color:#bb795a;background:#f9f3e8}.trial h3{color:#873820}h3{font-size:14px;margin-bottom:4px;color:var(--pine)}.synopsis p+p{margin-top:6px}blockquote{color:#524a42;margin-top:7px;line-height:1.65;font:17px/1.7 var(--serif)}blockquote a{font:13px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin-right:12px;white-space:nowrap}
+#empty{text-align:center;padding:36px 0;background:var(--paper)}.compact{display:none}.up{position:absolute;right:18px;top:0;padding:9px 0;text-decoration:none;font-size:13px;color:white}.up:hover{color:#ffe2be;text-decoration:underline}footer{padding-top:16px;font-size:13px;color:var(--light)}
+@media(max-width:1060px){:root{--cols:5% 15% 14% 1fr}nav,main{padding-inline:22px}.entry,.legend{padding-inline:14px}.picks a{padding-inline:16px}form{grid-template-columns:1.7fr 1fr 1fr;gap:8px 12px}.columns{font-size:15px}.identity h2{font-size:21px}}
+@media(max-width:800px){.legend{display:block}.legend .compact{display:inline}.legend>span:not(.compact),.legend .columns{display:none}.entry{grid-template-columns:2.65em 1fr auto;gap:12px 8px;scroll-margin-top:48px}.argument{grid-column:1/-1}.columns{grid-template-columns:1fr;gap:7px}.reason:before,.advice:before{font-size:13px;font-weight:600;color:var(--pine);margin-right:8px}.reason:before{content:"理由"}.advice:before{content:"建议"}.parts{margin-top:2px;text-align:left}.grade{width:111px;justify-content:flex-end}.loc{margin-top:0}.picks a:after{display:none}.picks b{font-size:22px}.entry{border-top:1px solid var(--line);border-bottom:0}.status{font-size:13px;gap:6px}.links{gap:12px}.up{right:12px}.rank{font-size:23px}.theme{margin-top:1px}}
+@media(max-width:620px){nav,main{padding-inline:15px}nav{gap:4px 13px}nav b{font-size:19px}nav a{font-size:13px}nav a:nth-of-type(2){display:none}main{padding-top:16px}h1{font-size:30px}h1 span{font-size:17px;padding-left:.55em;margin-left:.45em}.intro{font-size:14px;margin-bottom:10px}.method{margin:4px 0 0}.meta{font-size:13px}.picks{margin-bottom:13px}.picks a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 3px 7px}.picks span{font-size:12px}.picks b{font-size:19px;order:-1}.picks small,.picks i{display:none}form{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}form .search{grid-column:1/-1;grid-row:1}label{font-size:12px}input[type=search],button,select{font-size:16px;margin-top:2px;padding:6px;min-height:37px}button{grid-column:2;grid-row:1;width:fit-content;justify-self:end;align-self:center;margin-top:20px;background:transparent;font-size:14px;min-height:30px;border:0;margin-right:5px}input[type=search]{padding-right:4em}.links{float:none;margin-top:8px}.expand{margin-top:6px}.entry{padding:14px 12px;grid-template-columns:2em minmax(0,1fr) 106px}.rank{padding-top:3px}.grade{width:106px}.grade strong{font-size:23px}.theme{font-size:11px}.identity h2{font-size:21px}.status label{font-size:13px}}
+@media print{header,form,.picks,.up,.links,.status label,.method{display:none}.entry{break-inside:avoid;padding:8px 0}.legend{position:static;color:black;background:white}main{padding:0}.columns{font-size:12px}.entry h2{font-size:16px}}
+</style>
+{{主题设置}}</head><body id="top">
+<header><nav aria-label="书库导航"><b>拾卷文库</b><a href="index.html">本书目录</a><a href="../../index.html#rank">全库总榜</a>{{短片榜}}<a href="../../index.html#shelf">我的书架</a>{{主题菜单}}</nav></header>
+<main>
+<div class="headline"><h1>{{书名}}<span>AIGC 篇章适配榜</span></h1><p class="meta">{{作者}} · {{范围}}</p></div>
+<div class="intro"><p>小团队先做哪一篇？按故事、视听、独立改编和制作可行性打分。评语含结局。</p>
+<details class="method"><summary>评分方法与底本</summary>
+<p>按小团队独立制作一篇故事的条件评分，优先考虑 AIGC 短片。跨越多年、需要对照细节的故事可以分格画成条漫。靠对白、音色和声响推进的故事可优先做有声叙事。</p>
+<p><b>故事吸引力</b>看人物动机、冲突和结局。<b>视听表现力</b>看能否用可辨认的画面或声音讲出转折。<b>独立改编空间</b>看选段能否自成起讫、要补多少前情。<b>制作可行性</b>按首选形式评估人物与场景数、造型一致性、动作衔接和声音辨识度。越好做，分数越高。</p>
+<p>四项各 1–25 分，直接相加。24–25 分表示特别突出，21–23 分较强，18–20 分需要取舍，17 分及以下有明显短板。同分先看独立改编，再看制作、视听，四项相同按底本先后排。切换排序只改变显示顺序。相邻名次宜结合制作条件比较。</p>
+<p>依据本地篇章简介逐篇初评，重点篇目复核原文及白话。试作的时长、格数和镜头均为改编建议，标的是一个样段。评分不计知名度或收藏数量，与全库书目分分开使用。</p>
+<p class="meta">{{版本}} {{核对}}。</p></details></div>
+<section class="picks" aria-label="按试作目标选篇">{{精选}}</section>
+<form role="search" id="filters" hidden>
+<label class="search">搜索篇名、人物或场面<input id="q" type="search" placeholder="如 金爵、聂小倩、变形" autocomplete="off"></label>
+<label>首选形式<select id="medium"><option value="">全部形式</option>{{形式}}</select></label>
+<label>篇章题材<select id="theme"><option value="">全部题材</option>{{题材}}</select></label>
+<label>所在卷<select id="vol"><option value="">全部卷次</option>{{卷次}}</select></label>
+<label>排序<select id="sort"><option value="rank">综合名次</option><option value="3">制作可行性优先</option><option value="1">视听优先</option><option value="0">故事优先</option><option value="2">独立改编优先</option><option value="order">底本顺序</option></select></label>
+<button type="reset">重置</button>
+</form>
+<div class="status"><p id="count" role="status">共 {{篇数}} 篇，满分 100 分。</p><label id="trialFilter" hidden><input type="checkbox" id="tests" form="filters">只看有试作样段的 {{样段数}} 篇</label></div>
+<div class="legend"><span class="compact">全书排名 · 满分 100 分</span><span>名次</span><span>篇名与题材</span><span>得分 / 形式</span><div class="columns"><span>适配理由</span><span>制作建议</span></div><a class="up" href="#top">↑ 回到筛选</a></div>
+<section id="list" aria-label="全书适配排名">{{榜单}}</section>
+<p id="empty" hidden>没有匹配的篇目，请减少筛选条件或重置。</p>
+<footer>《{{书名}}》 · {{作者}}　<a href="index.html">按本书原序阅读</a>　<a href="../../index.html#shelf">查看收藏与深读清单</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const form=el('filters'), list=el('list');
+const normalize=s=>s.normalize('NFKC').toLowerCase();
+const all=Array.from(list.children,(row,rank)=>({
+  row,rank,order:Number(row.dataset.order),medium:row.dataset.medium,vol:row.dataset.vol,
+  scores:row.dataset.scores.split(' ').map(Number),themes:row.dataset.themes.split('|'),
+  test:!!row.querySelector('.trial'),
+  text:normalize([row.dataset.alias,row.dataset.medium,...Array.from(row.querySelectorAll('.identity,.reason,.advice,.synopsis,.trial'),n=>n.textContent)].join(' '))
+}));
+let lastSort='rank';
+function refresh(){
+  const order=el('sort').value;
+  if(lastSort!==order){
+    const sorted=all.slice().sort((a,b)=>order==='rank'?a.rank-b.rank:order==='order'?a.order-b.order:b.scores[order]-a.scores[order]||a.rank-b.rank);
+    list.replaceChildren(...sorted.map(x=>x.row));
+    lastSort=order;
+  }
+  const terms=normalize(el('q').value).trim().split(/\s+/).filter(Boolean);
+  const medium=el('medium').value, theme=el('theme').value, vol=el('vol').value;
+  const tests=el('tests').checked;
+  let count=0;
+  for(const x of all){
+    const match=(!medium||x.medium===medium)&&(!vol||x.vol===vol)&&(!theme||x.themes.includes(theme))&&(!tests||x.test)&&terms.every(t=>x.text.includes(t));
+    x.row.hidden=!match;
+    if(match)count++;
+  }
+  el('count').textContent='显示 '+count+' / '+all.length+' 篇 · 名次为全书排名';
+  el('empty').hidden=count>0;
+}
+function reveal(){
+  const target=el(location.hash.slice(1));
+  if(!target?.matches('.entry'))return;
+  if(target.hidden){form.reset();refresh()}
+  target.scrollIntoView({block:'start'});
+}
+form.hidden=el('trialFilter').hidden=false;
+form.addEventListener('input',refresh);
+el('tests').addEventListener('change',refresh);
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('reset',()=>requestAnimationFrame(refresh));
+document.querySelectorAll('.picks a').forEach(a=>a.addEventListener('click',()=>{
+  const target=el(a.hash.slice(1));
+  if(target.hidden){form.reset();refresh()}
+  target.querySelector('.expand').open=true;
+  if(location.hash===a.hash)reveal();
+}));
+window.addEventListener('hashchange',reveal);
+window.addEventListener('pageshow',e=>{refresh();if(!e.persisted)reveal()});
+refresh();
+</script>
+</body></html>

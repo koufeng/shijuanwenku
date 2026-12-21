@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>枕中记 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">传奇小说</div><h1>枕中记</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#zhenzhongji-quanpian">枕中记</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>这是一个庄稼人借枕做梦的单篇传奇。卢生觉得，能带兵、能做宰相、能让一家人富贵，人生才算称心。一位道士让他在客店里躺下，在一顿饭的工夫里，亲身过完他向往的一辈子。</p><p class="edition">沈既济（唐） · 维基文库《枕中記》独立作品页，固定修订号 2263419，页面署名沈既济，未标纸本底本。保留该页用字、括注及官名“左襄”，长段按情节拆开对读。</p><p class="meta">独立单篇，全书共 1 篇。已收全篇原文，按叙事转折分成 14 个对读段，含临终奏表和答诏。</p><div class="links"><a href="https://zh.wikisource.org/wiki/枕中記" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=枕中記&amp;oldid=2263419" target="_blank" rel="noopener noreferrer">核对原书目录</a> <a href="../../index.html#book?book=b-253029a05ed5b2">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代</h2><h3>作者介绍</h3><p>沈既济是中唐文人，曾任史馆修撰，负责编写朝廷史事，也曾随政治上的失势而遭贬。他写卢生梦中拜相和受谗，把两种在官场里随时可能互换的处境都写进了一生。</p><h3>时代背景</h3><p>故事特意从唐玄宗开元七年（719）写起。卢生先娶清河崔氏女子，家境才转好；次年中进士，后来开河、守边、做宰相。这场梦让读者看到，唐人想象中的功业既靠考试和才干，也牵着门第与朝廷用人。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E6%9E%95%E4%B8%AD%E8%A8%98&amp;oldid=2263419" target="_blank" rel="noopener noreferrer">《枕中记》维基文库固定修订</a> <a href="https://zh.wikisource.org/w/index.php?title=Author:%E6%B2%88%E6%97%A2%E6%BF%9F&amp;oldid=312554" target="_blank" rel="noopener noreferrer">维基文库·作者小传</a></div></section><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="zhenzhongji-quanpian" tabindex="-1"><p class="kicker">枕中记 · 全篇 · 邯郸客店相遇至卢生拜别</p><h2>枕中记</h2><div class="links"><a href="../../index.html#read?book=b-253029a05ed5b2&amp;chapter=zhenzhongji-quanpian">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=枕中記&amp;oldid=2263419" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="#contents">回篇目目录</a></div><section class="summary"><h3>篇章简介</h3><p>卢生穿着粗布衣裳，骑马去田里干活，途中遇到道士吕翁。两人本来谈得投机，卢生一看见自己身上的破衣服，心情就变了。他觉得读书人应该出将入相，自己壮年还要种地，实在算不得有出息。吕翁递给他一只青瓷枕时，店主人刚把黍米蒸上。</p><p>卢生看见枕上的孔越来越大，钻进去，竟回到了自己家。他娶妻、考中进士，开河让百姓得了好处，又守住边关，当上宰相。可同僚诬告他谋反，官差上门时，他突然想起老家的五顷田，宁愿重新骑着小青马出门种地。这一次妻子救下他，后来他又蒙赦、封公，儿孙满堂，直到八十多岁才在皇帝的慰问中去世。</p><p>卢生伸个懒腰醒来，吕翁还坐在身边，锅里的黍米甚至没熟。他曾以为一身粗衣就足以证明自己过得不好，如今连富贵之后的惶恐和临死时的滋味都尝过了。他向吕翁叩头道谢，起身离开。</p></section><h3>推荐理由</h3><p>适合剪成一支从客店出发、又回到同一张席子的奇幻短片。青瓷枕孔逐渐变大，让入梦有一个能拍出来的动作。官差上门时卢生只想重新骑那匹小青马，让片头不起眼的坐骑成了他最惦记的东西。片尾再回到那锅没熟的黍米，观众就能看见梦里五十多年在现实中到底有多短。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="zhenzhongji-quanpian-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>開元七年，道士有呂翁者，得神仙術，行邯鄲道中，息邸舍，攝帽弛帶隱（憑倚）囊而坐，俄見旅中少年，乃盧生也。衣短褐，乘青駒，將適於田，亦止於邸中，與翁共席而坐，言笑殊暢。</p></div><div class="modern"><h4>白话 · 1</h4><p>唐开元七年，有位叫吕翁的道士，学得了神仙法术。这天他走在邯郸路上，到客店歇脚，整了整帽子，松开腰带，靠着行囊坐下。不一会儿，店里来了个年轻人，就是卢生。他穿着粗布短衣，骑一匹青色小马，正要到田里去，也在这家客店停了下来。他和吕翁同坐一张席子，谈笑得十分投机。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>久之，盧生顧其衣裝敝褻，乃長歎息曰：“大丈夫生世不諧，困如是也！”翁曰：“觀子形體，無苦無恙，談諧方適，而歎其困者，何也？”生曰：“吾此苟生耳，何適之謂？”翁曰：“此不謂適，而何謂適？”</p></div><div class="modern"><h4>白话 · 2</h4><p>过了一会儿，卢生看看自己这身破旧寒酸的衣服，长叹道：“男子汉生不逢时，竟穷困到这个地步！”吕翁问：“我看你身子好好的，无病无痛，方才说说笑笑也很自在，怎么叹起穷困来了？”卢生说：“我这只是勉强过活，哪里谈得上称心？”吕翁问：“这样还不称心，那究竟怎样才算称心？”</p></div></div><div class="pair" id="zhenzhongji-quanpian-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>答曰：“士之生世，當建功樹名，出將入相，列鼎而食，選聲而聽，使族益昌而家益肥，然後可以言適乎。吾嘗志於學，富於遊藝，自惟當年青紫可拾。今已適壯，猶勤畎畝，非困而何？”言訖，而目昏思寐。時主人方蒸黍。翁乃探囊中枕以授之，曰：“子枕吾枕，當令子榮適如志。”</p></div><div class="modern"><h4>白话 · 3</h4><p>卢生答道：“读书人活在世上，应当立功扬名，在外能当大将，回朝能做宰相。吃饭时摆开一排食鼎，听音乐能挑最好的，还要让宗族越来越兴旺，家业越来越丰厚，这才谈得上称心吧。我从前用心读书，也学了许多才艺，总觉得年纪轻轻就能做上穿青袍紫袍的高官。如今我已是壮年，还在田埂间辛苦劳作，这还不算困顿吗？”说罢，他眼皮发沉，想睡一会儿。这时店主人刚在蒸黍米。吕翁从行囊里摸出一只枕头递给他，说：“你枕枕我的枕头，保管让你如愿，尝到富贵称心的滋味。”</p></div></div><div class="pair" id="zhenzhongji-quanpian-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>其枕青甆，而竅其兩端，生俛首就之，見其竅漸大，明朗。乃舉身而入，遂至其家。數月，娶清河崔氏女，女容甚麗，生資愈厚。生大悅，由是衣裝服馭，日益鮮盛。</p></div><div class="modern"><h4>白话 · 4</h4><p>那是一只青瓷枕，两端各有一个孔。卢生低下头去枕，只见枕孔渐渐变大，里面亮堂起来。他整个人钻了进去，一下子就到了自己家。过了几个月，他娶了清河崔家的女儿。她容貌十分美丽，他的家底也越发丰厚了。卢生心中大喜，衣裳和车马一天比一天鲜亮气派。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>明年，舉進士，登第釋褐，秘校，應制，轉渭南尉，俄遷監察御史，轉起居舍人知制誥，三載，出典同州，遷陝牧，生性好土功，自陝西鑿河八十里，以濟不通，邦人利之，刻石紀德，移節卞州，領河南道采訪使，征為京兆尹。</p></div><div class="modern"><h4>白话 · 5</h4><p>第二年，卢生考中进士，脱下布衣，进秘书省做了校书的官。后来他应皇帝的考试，转任渭南县尉，不久又升为监察御史，接着做起居舍人，负责起草诏令。三年后，他到同州当地方长官，又调任陕州长官。卢生本来就喜欢兴建工程，从陕州向西开凿了八十里河道，打通了原来阻隔的水路。当地百姓得了便利，立碑记下他的功绩。他又调往卞州，兼任河南道采访使，后来被召回去做京兆尹，主管京城一带的政务。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>是歲，神武皇帝方事戎狄，恢宏土宇，會吐蕃悉抹邏及燭龍莽布支攻陷瓜沙，而節度使王君㚟新被殺，河湟震動。帝思將帥之才，遂除生御史中丞、河西節度使。大破戎虜，斬首七千級，開地九百里，築三大城以遮要害，邊人立石於居延山以頌之。</p></div><div class="modern"><h4>白话 · 6</h4><p>这一年，皇帝正在边境用兵，想扩展疆土。恰逢吐蕃将领悉抹逻、烛龙莽布支攻陷瓜州和沙州，节度使王君㚟也刚遇害，河湟一带人心震动。皇帝急需能带兵的人，就任命卢生为御史中丞、河西节度使。卢生大败敌军，斩敌七千，开拓疆土九百里，筑起三座大城扼守要地。边地百姓在居延山立碑颂扬他。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>歸朝冊勳，恩禮極盛，轉吏部侍郎，遷戶部尚書兼御史大夫，時望清重，群情翕習。大為時宰所忌，以飛語中之，貶為端州刺史。三年，征為常侍，未幾，同中書門下平章事。與蕭中令嵩、裴侍中光 庭同執大政十餘年，嘉謨密令，一日三接，獻替啟沃，號為賢相。</p></div><div class="modern"><h4>白话 · 7</h4><p>卢生回到朝廷，受封记功，皇帝待他极为优厚。他先转任吏部侍郎，又升户部尚书，兼御史大夫。当时他声望很高，众人都拥戴他。当朝宰相十分忌惮他，散布流言中伤他，他就被贬去做端州刺史。三年后，他被召回当常侍，不久又获授“同中书门下平章事”，也当上了宰相。他和中书令萧嵩、侍中裴光庭共同执掌朝政十多年。商议良策、承办机密诏令时，皇帝一天之中能接见他好几次。他向皇帝进言，赞成妥善的决策，劝止不妥的做法，人称贤相。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>同列害之，複誣與邊將交結，所圖不軌。制下獄。府吏引從至其門而急收之。生惶駭不測，謂妻子曰：“吾家山東，有良田五頃，足以禦寒餒，何苦求祿？而今及此，思短褐、乘青駒，行邯鄲道中，不可得也！”引刃自刎。其妻救之， 獲免。</p></div><div class="modern"><h4>白话 · 8</h4><p>同僚嫉恨他，又诬告他勾结边将、图谋不轨。皇帝下令把他关进监狱。官吏带着随从赶到家门，立刻要抓走他。卢生吓坏了，不知自己会有什么下场，对妻儿说：“我家在山东，有五顷好田，足够一家人穿暖吃饱。我何苦要出来求官？如今落到这个地步，就想穿着粗布短衣，骑着那匹青马，重新走在邯郸路上，也办不到了！”他拔刀想要自尽，妻子救下了他。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>其罹者皆死，獨生為中官保之，減罪死，投驩州。數年，帝知冤，複追為中書令，封燕國公，恩旨殊異。生子：曰儉、曰傳、曰位，曰倜、曰倚，皆有才器。 儉進士登第，為考功員，傳為侍御史，位為太常丞，倜為萬年尉，倚最賢，年二十八，為左襄，其姻媾皆天下望族。有孫十餘人。</p></div><div class="modern"><h4>白话 · 9</h4><p>同案受牵连的人都死了，只有卢生得到宫中宦官担保，免了死罪，流放到驩州。又过几年，皇帝得知他受了冤枉，把他召回，任命为中书令，封燕国公，给他的恩遇格外优厚。他有五个儿子，叫俭、传、位、倜、倚，个个有才干。卢俭中了进士，做考功员，卢传做侍御史，卢位做太常丞，卢倜做万年县尉。卢倚最有才德，二十八岁已任“左襄”。和他们结亲的都是天下有声望的家族。卢生还有十多个孙子。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>兩竄荒徼，再登臺鉉，出入中外，徊翔臺閣，五十餘年，崇盛赫奕。性頗奢蕩，甚好佚樂，後庭聲色，皆第一綺麗，前後賜良田、甲第、佳人、名馬，不可勝數。</p></div><div class="modern"><h4>白话 · 10</h4><p>卢生两次被贬到偏远地方，两次登上宰辅高位，在京城和各地做官，出入朝堂，历时五十多年，声势显赫。他性情颇为奢侈放纵，热衷享乐，内宅的歌舞美人都华美无比。皇帝前后赏给他的良田、豪宅、美人和名马，多得数不过来。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>後年漸衰邁，屢乞骸骨，不許。病，中人候問，相踵於道，名醫上藥，無不至焉。</p></div><div class="modern"><h4>白话 · 11</h4><p>后来卢生一天天衰老，多次请求辞官归乡，皇帝始终没有答应。他病倒后，宫里派来探望的人在路上一个接一个，名医和好药也都送到了。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>將歿，上疏曰：“臣本山東諸生，以田圃為娛。偶逢聖運，得列官敘。過蒙殊獎，特秩鴻私，出擁節旌，入升臺輔，周旋內外，錦歷歲時。有忝天恩，無裨聖化。負乘貽寇，履薄增憂，日懼一日，不知老至。今年逾八十，位極三事，鐘漏並歇，筋骸俱耄，彌留沈頓，待時益盡，顧無成效，上答休明，空負深恩，永辭聖代。無任感戀之至。謹奉表陳謝。”</p></div><div class="modern"><h4>白话 · 12</h4><p>临终前，他上奏道：“我原是山东一个读书人，平日种田理园，以此为乐。有幸赶上陛下的好时代，才得以入朝做官。我承受了格外优厚的奖赏和恩宠，出京能持节领兵，回朝能担任宰辅，在京内外任职，一年又一年。我有愧于陛下的恩惠，没能给朝廷的教化带来什么益处。才能配不上地位，反招来祸患。我就像走在薄冰上一样，忧虑日增，一天比一天惶恐，连衰老都没察觉。如今我已年过八十，官至三公，生命的钟声、更漏都将停歇，筋骨衰朽，病重难起，只能等着剩下的日子一点点过去。回头看，竟拿不出什么政绩报答陛下的清明治理。我空负深恩，就要永别这个时代了，心里万分感念、不舍。谨呈此表，向陛下致谢。”</p></div></div><div class="pair" id="zhenzhongji-quanpian-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>詔曰：“卿以俊德，作朕元輔，出擁藩翰，入贊雍熙。升平二紀，實卿所賴，比嬰疾疹，日謂痊平。豈斯沈痼，良用憫惻。今令驃騎大將軍高力士就第候省，其勉加針石，為予自愛，猶冀無妄，期於有瘳。”是夕薨。</p></div><div class="modern"><h4>白话 · 13</h4><p>皇帝下诏答复：“你才德出众，做朕的首席辅臣，在外镇守地方，在朝辅佐朕使天下和乐兴盛。这二十四年的太平，实在多亏了你。近来你染病，我天天盼着你康复，哪里料到会病得这样沉重，实在让我难过。现在我命骠骑大将军高力士到你家探望。你要好好延医用药，为我保重自己。我还盼着这病能过去，等你恢复健康。”当天晚上，卢生去世了。</p></div></div><div class="pair" id="zhenzhongji-quanpian-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>盧生欠伸而悟，見其身方偃於邸舍，呂翁坐其傍，主人蒸黍未熟，觸類如故。生蹶然而興，曰：“豈其夢寐也？”翁謂生曰：“人生之適，亦如是矣。”生憮然良久，謝曰：“夫寵辱之道，窮達之運，得喪之理，死生之情，盡知之矣。 此先生所以窒吾欲也。敢不受教！”稽首再拜而去。</p></div><div class="modern"><h4>白话 · 14</h4><p>卢生打着呵欠，伸了个懒腰，醒了过来。他发现自己正仰躺在客店里，吕翁坐在身旁，店主人蒸的黍米还没熟，眼前的一切都和先前一样。他猛地起身：“难道刚才是做梦吗？”吕翁对他说：“人生里那些称心如意的事，也就像这样啊。”卢生怅然了好久，才道谢说：“受宠和受辱是怎么回事，人怎样走入困境又怎样发达，为什么会有得有失，生死究竟是什么滋味，我如今全明白了。先生用这个办法，是要止住我那份贪求。您的教诲，我一定领受！”他俯身叩头，拜了两拜，然后离去。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

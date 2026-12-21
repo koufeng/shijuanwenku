@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杜骗新书 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>杜骗新书</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#volume-01">第一类 · 脱剥骗 · 8 篇</a></li><li><a href="#volume-02">第二类 · 丢包骗 · 1 篇</a></li><li><a href="#volume-03">第三类 · 换银骗 · 2 篇</a></li><li><a href="#volume-04">第四类 · 诈哄骗 · 4 篇</a></li><li><a href="#volume-05">第五类 · 伪交骗 · 4 篇</a></li><li><a href="#volume-06">第六类 · 牙行骗 · 2 篇</a></li><li><a href="#volume-07">第七类 · 引赌骗 · 2 篇</a></li><li><a href="#volume-08">第八类 · 露财骗 · 2 篇</a></li><li><a href="#volume-09">第九类 · 谋财骗 · 4 篇</a></li><li><a href="#volume-10">第十类 · 盗劫骗 · 3 篇</a></li><li><a href="#volume-11">第十一类 · 强抢骗 · 4 篇</a></li><li><a href="#volume-12">第十二类 · 在船骗 · 6 篇</a></li><li><a href="#volume-13">第十三类 · 诗词骗 · 2 篇</a></li><li><a href="#volume-14">第十四类 · 假银骗 · 2 篇</a></li><li><a href="#volume-15">第十五类 · 衙役骗 · 3 篇</a></li><li><a href="#volume-16">第十六类 · 婚娶骗 · 4 篇</a></li><li><a href="#volume-17">第十七类 · 奸情骗 · 5 篇</a></li><li><a href="#volume-18">第十八类 · 妇人骗 · 5 篇</a></li><li><a href="#volume-19">第十九类 · 拐带骗 · 2 篇</a></li><li><a href="#volume-20">第二十类 · 买学骗 · 6 篇</a></li><li><a href="#volume-21">第二十一类 · 僧道骗 · 5 篇</a></li><li><a href="#volume-22">第二十二类 · 炼丹骗 · 3 篇</a></li><li><a href="#volume-23">第二十三类 · 法术骗 · 3 篇</a></li><li><a href="#volume-24">第二十四类 · 引嫖骗 · 1 篇</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>马贩陈庆停在街边替买主看一把伞。缎铺里的人往外看，马还在，伙计还在，便放心让买主拿走了缎子。等到两人对簿公堂，才发现彼此连姓名也不知道。张应俞把商路、客店、考场和乡里传闻按骗术分成二十四类，常在篇末追问当事人信错了哪一句话。可从《假马脱缎》读起，再读《诈称偷鹅脱青布》，看一句答应在门里门外怎样生出两种意思。</p><p class="edition">张应俞（明） · 据中文维基文库《杜騙新書》总目及分门页面。依总目二十四类编排，每类独立成页，篇名和段落依各类固定修订。总目另指向简体版《骗经》，两本未混录。</p><p class="meta">按总目收齐24类、83个篇题，共521段。每篇均有简介、原文和逐段简体疏读，共158条随文释义。第一类8篇共35段已另配现代汉语白话，含篇末评语。第二至二十四类共75篇待译。题下附记不另计篇数。5篇含底本缺字方框，疑字照录，未据刻本逐叶校勘。</p><div class="links"><a href="https://zh.wikisource.org/wiki/杜騙新書" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=杜騙新書&amp;oldid=870843" target="_blank" rel="noopener noreferrer">核对原书目录</a> <a href="../../index.html#book?book=b-0c846be3f142e6">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代</h2><h3>作者介绍</h3><p>张应俞，明代作者，刊本题“浙江夔东张应俞著”。他留心商旅之间如何认人、托货、借宿，将各种受骗见闻按门类写给出门办事的人读。</p><h3>时代背景</h3><p>书前有明万历四十五年（1617）的序。商路上陌生人凭引荐、信用和路途信息打交道，这也给冒名、错信提供了机会，构成故事发生的共同背景。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E6%9D%9C%E9%A8%99%E6%96%B0%E6%9B%B8&amp;oldid=870843" target="_blank" rel="noopener noreferrer">《杜骗新书》作品页（固定修订）</a> <a href="https://www.diancangwang.cn/wenxueyishu/d56083bdcf24/" target="_blank" rel="noopener noreferrer">卷端题署</a> <a href="https://wuguo.org/zh-tw/novels/du-pian-xin-shu" target="_blank" rel="noopener noreferrer">万历序与刊本</a></div></section><section class="panel"><h2>隔着一道门，谁替谁作证？</h2><p>《乘闹明窃店中布》第2至3段，先从对街看客人拱手辞行，再回到内堂，才知道店主一直忙着算账。《诈称偷鹅脱青布》第2至3段，可以只听柜台上的问答和迟迟不停的鹅叫。前一篇靠看错，后一篇靠听错。</p><div class="links"><a href="卷01.html#dp-01-05">乘闹明窃店中布</a> <a href="卷01.html#dp-01-06">诈称偷鹅脱青布</a></div></section><section class="panel"><h2>同船遇险，两只箱子里装了什么？</h2><p>《买铜物被稍谋死》里，沉甸甸的箱子让船工起了贪念，后来铜器又成了追查人命案的线索。《带镜船中引谋害》里，满起赶在夜里把箱子打开。对读两篇，留意掌船人什么时候知道箱中究竟有多少钱。</p><div class="links"><a href="卷12.html#dp-12-03">买铜物被稍谋死</a> <a href="卷12.html#dp-12-04">带镜船中引谋害</a></div></section><section class="panel" id="volume-01"><div class="section-head"><h2>第一类 · 脱剥骗</h2><a href="%E5%8D%B701.html">进入第一类 · 脱剥骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-01-01"><h3><small>01</small><a href="%E5%8D%B701.html#dp-01-01">假马脱缎</a></h3><details><summary aria-label="假马脱缎简介">简介</summary><p>陈庆陪买主回家取马钱，半路替他照看马和伞。买主拿了缎子一去不回，缎商便扭住陈庆。应天府尹问过客店主人，又问伞还在不在，断定陈庆也被人当了抵押，放两人回去。</p></details></article><article class="summary-entry" id="summary-dp-01-02"><h3><small>02</small><a href="%E5%8D%B701.html#dp-01-02">先寄银而后拐逃</a></h3><details><summary aria-label="先寄银而后拐逃简介">简介</summary><p>纪胜托同乡苏广保管银子，夜里却偷走了整箱财物。苏广早已把两人的银子藏到身边。纪胜走出近百里才发现挑的是砖石旧衣，折回客店又挨了一顿打，连自己的本钱也没追回。</p></details></article><article class="summary-entry" id="summary-dp-01-03"><h3><small>03</small><a href="%E5%8D%B701.html#dp-01-03">明骗贩猪</a></h3><details><summary aria-label="明骗贩猪简介">简介</summary><p class="meta">底本有阙文</p><p>邓招宝挑着四头小猪过岭，停下给人看货。一头猪跑远了，买主看似帮忙追赶，却转身抱走另一头，踢翻猪笼。邓招宝顾着收拢三头散猪，只能眼看那人逃走。</p></details></article><article class="summary-entry" id="summary-dp-01-04"><h3><small>04</small><a href="%E5%8D%B701.html#dp-01-04">遇里长及脱茶壶</a></h3><details><summary aria-label="遇里长及脱茶壶简介">简介</summary><p>里长赵通路遇欠缴钱粮的林钱一，以为终于能追回垫款。林钱一领他进店喝酒，借了店主的壶和秤就溜了。店主认定两人同行才肯出借，赵通没讨回旧账，反倒赔了壶秤。</p></details></article><article class="summary-entry" id="summary-dp-01-05"><h3><small>05</small><a href="%E5%8D%B701.html#dp-01-05">乘闹明窃店中布</a></h3><details><summary aria-label="乘闹明窃店中布简介">简介</summary><p>吴胜理忙着在内堂收银，让新客在外铺喝茶等候。那人朝里拱手道别，扛走一捆布。对门邻居全都看见了，却以为买卖已经谈妥，等吴胜理出来问布，才知道谁也没收钱。</p></details></article><article class="summary-entry" id="summary-dp-01-06"><h3><small>06</small><a href="%E5%8D%B701.html#dp-01-06">诈称偷鹅脱青布</a></h3><details><summary aria-label="诈称偷鹅脱青布简介">简介</summary><p>布店主人嫌对门的鹅吵，躲进屋里答应帮小偷打掩护，连声喊他只管拿去。等了许久鹅还在叫，柜上的青布却没了。街坊都听见他亲口答应，他又羞于讲出缘故。</p></details></article><article class="summary-entry" id="summary-dp-01-07"><h3><small>07</small><a href="%E5%8D%B701.html#dp-01-07">借他人屋以脱布</a></h3><details><summary aria-label="借他人屋以脱布简介">简介</summary><p>陌生人借裁缝聂道应家的厅堂请布商喝茶，自称是裁缝的父亲，留下四匹布。布商上门讨钱才知裁缝的父亲早已去世。官府令邻里追查无果，两家各担一半损失。</p></details></article><article class="summary-entry" id="summary-dp-01-08"><h3><small>08</small><a href="%E5%8D%B701.html#dp-01-08">诈匠修换钱桌厨</a></h3><details><summary aria-label="诈匠修换钱桌厨简介">简介</summary><p>换钱人回家吃饭时，一个带斧头的“木匠”当街量了破桌柜，抱怨主人舍不得换新，随即把柜子背走。路人都以为他受雇来修。换钱人追到僻静处，只找到劈空的柜子。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-02"><div class="section-head"><h2>第二类 · 丢包骗</h2><a href="%E5%8D%B702.html">进入第二类 · 丢包骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-02-01"><h3><small>01</small><a href="%E5%8D%B702.html#dp-02-01">路途丢包行脱换</a></h3><details><summary aria-label="路途丢包行脱换简介">简介</summary><p>江贤做了一季鞋，回乡路上捡到银包。有人要分，有人哭着来认，他开箱让失主自己拿，还得了两钱酬谢。晚上把余钱并进积蓄时，他才发现自己辛苦挣来的十多两银子已成了铜铁。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-03"><div class="section-head"><h2>第三类 · 换银骗</h2><a href="%E5%8D%B703.html">进入第三类 · 换银骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-03-01"><h3><small>01</small><a href="%E5%8D%B703.html#dp-03-01">成锭假银换真银</a></h3><details><summary aria-label="成锭假银换真银简介">简介</summary><p class="meta">底本有阙文</p><p>孙滔搭船去南京买布，同船的汪廷兰拿足色银锭换散银，折价又格外优厚。两人分包时汪说拿错了，孙滔看还回来的纸包印字相同便锁进箱中。到了南京，包里只剩锡锭。</p></details></article><article class="summary-entry" id="summary-dp-03-02"><h3><small>02</small><a href="%E5%8D%B703.html#dp-03-02">道士船中换转金</a></h3><details><summary aria-label="道士船中换转金简介">简介</summary><p>贲监生在京买金，朋友和同船人都看过那枚十二两的大锭。回家请匠人打首饰，才认出它是铜的。他想起最后经手的是个道士，怀疑道士与卖金人串通，却已无从查证。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-04"><div class="section-head"><h2>第四类 · 诈哄骗</h2><a href="%E5%8D%B704.html">进入第四类 · 诈哄骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-04-01"><h3><small>01</small><a href="%E5%8D%B704.html#dp-04-01">诈学道书报好梦</a></h3><details><summary aria-label="诈学道书报好梦简介">简介</summary><p>举人上京后，各家陆续收到沈学道的密信，说梦见自家儿子要高中，纷纷重赏来人。次年众人落第，相聚时一对照，才知有人请擅长书法的秀才替他们各写了一场好梦。</p></details></article><article class="summary-entry" id="summary-dp-04-02"><h3><small>02</small><a href="%E5%8D%B704.html#dp-04-02">诈无常烧牒捕人</a></h3><details><summary aria-label="诈无常烧牒捕人简介">简介</summary><p>道士向算命人讨来病死预测，又添上富户子女的名字，留下一张烧剩的“阴司”文书。名单上恰死了两人，乡民纷纷出钱求他通融。后来多数人平安无事，反成了他有本事的证据。</p></details></article><article class="summary-entry" id="summary-dp-04-03"><h3><small>03</small><a href="%E5%8D%B704.html#dp-04-03">诈以帚柄耍轿夫</a></h3><details><summary aria-label="诈以帚柄耍轿夫简介">简介</summary><p>提控屡受轿夫刁难，这次约好到家再付钱，半路借口寄信走了。轿夫抢着瓜分他留在轿上的两匹“缎子”，拆出两根旧扫帚柄和嘲诗。邻人把诗和帚柄挂出来，轿夫也没敢再讨钱。</p></details></article><article class="summary-entry" id="summary-dp-04-04"><h3><small>04</small><a href="%E5%8D%B704.html#dp-04-04">巷门口诈买脱布</a></h3><details><summary aria-label="巷门口诈买脱布简介">简介</summary><p>外地布商见巷口有亭有凳，误当成大户门厅。买主说拿六匹布进屋挑三匹，他便坐等。跟着路人转过墙角，眼前竟是另一条大街，问遍两旁也没人记得谁拿走了布。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-05"><div class="section-head"><h2>第五类 · 伪交骗</h2><a href="%E5%8D%B705.html">进入第五类 · 伪交骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-05-01"><h3><small>01</small><a href="%E5%8D%B705.html#dp-05-01">哄饮嫖害其身名</a></h3><details><summary aria-label="哄饮嫖害其身名简介">简介</summary><p>石涓为争田宅记恨族兄，趁侄儿石孝丧父，频频带他饮酒寻欢，连他躲进寺里读书也追去。石孝被黜，家业凋零。石涓拿侄子的下场教训儿子，转眼自家儿子也被人引去嫖赌。</p></details></article><article class="summary-entry" id="summary-dp-05-02"><h3><small>02</small><a href="%E5%8D%B705.html#dp-05-02">哄友犯奸谋其田</a></h3><details><summary aria-label="哄友犯奸谋其田简介">简介</summary><p>毕和图谋族弟毕松的邻田，先引他结识罗氏，又向她丈夫林远告密。毕松被捉，请毕和出钱解围，低价立下田契。毕和拒绝赎田，又赖掉给林远的尾款，林远这才说出内情。</p></details></article><article class="summary-entry" id="summary-dp-05-03"><h3><small>03</small><a href="%E5%8D%B705.html#dp-05-03">垒算友财倾其家</a></h3><details><summary aria-label="垒算友财倾其家简介">简介</summary><p>金从宇天天约同行洪起予喝酒，自己有弟弟守店，洪家的客人却都转到金家。洪起予靠借款度日，最终拿田宅抵了本息。金从宇又去结交杨家儿子，旁人拿洪家的遭遇提醒他，他才渐渐疏远。</p></details></article><article class="summary-entry" id="summary-dp-05-04"><h3><small>04</small><a href="%E5%8D%B705.html#dp-05-04">激友讼奸以败家</a></h3><details><summary aria-label="激友讼奸以败家简介">简介</summary><p>马自鸣嘴上劝阻，暗中一再激族弟马应璘与人争讼。应璘又借收税之机侵犯佃户儿媳，被告到官府。虽托人改判保住性命，田宅却全卖给了自鸣，最后肯接济他的只有曾被他告过的亲兄。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-06"><div class="section-head"><h2>第六类 · 牙行骗</h2><a href="%E5%8D%B706.html">进入第六类 · 牙行骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-06-01"><h3><small>01</small><a href="%E5%8D%B706.html#dp-06-01">狡牙脱纸以女偿</a></h3><details><summary aria-label="狡牙脱纸以女偿简介">简介</summary><p>牙人翁滨二用施守训的纸抵旧债，后来让女儿云英给施守训做妾抵账。施死后服丧未满，翁家又收聘礼把她嫁出。施子告到刑部，翁滨二挨板并赔银，连年官司耗尽了家产。</p></details></article><article class="summary-entry" id="summary-dp-06-02"><h3><small>02</small><a href="%E5%8D%B706.html#dp-06-02">贫牙脱蜡还旧债</a></h3><details><summary aria-label="贫牙脱蜡还旧债简介">简介</summary><p>张霸在各铺都见到自己的蜡，店名却与牙人的账簿对不上。他逼牙人重开货账，把抵债和售出的蜡都说成赊借。店家辩称已经付款，官府仍限三日赔清，张霸如数领银。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-07"><div class="section-head"><h2>第七类 · 引赌骗</h2><a href="%E5%8D%B707.html">进入第七类 · 引赌骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-07-01"><h3><small>01</small><a href="%E5%8D%B707.html#dp-07-01">危言激人引再赌</a></h3><details><summary aria-label="危言激人引再赌简介">简介</summary><p>张士升听荣一细说父亲创业的辛苦，发誓戒赌。柴昆却说，立刻收手会让人笑他听命于人。张士升为证明自己做得了主，决定只再赌一个月。柴昆领走赌徒凑的赏银，张家却输光了家业。</p></details></article><article class="summary-entry" id="summary-dp-07-02"><h3><small>02</small><a href="%E5%8D%B707.html#dp-07-02">装公子套妓脱赌</a></h3><details><summary aria-label="装公子套妓脱赌简介">简介</summary><p>王荻溪输到只剩三百两，听细卿说黄公子曾在这里输过千两，便留下陪客。谁知细卿早与赌友约好分账。王荻溪先赢后输，假公子卷款离去，他还嘴硬说三百两算不了什么。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-08"><div class="section-head"><h2>第八类 · 露财骗</h2><a href="%E5%8D%B708.html">进入第八类 · 露财骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-08-01"><h3><small>01</small><a href="%E5%8D%B708.html#dp-08-01">诈称公子盗商银</a></h3><details><summary aria-label="诈称公子盗商银简介">简介</summary><p>布商陈栋一直提防同行的“公子”，见蔡县丞亲来回拜送礼，才放了心。临别宴后千余两银子被盗，他告县丞误了自己。县丞承认从没见过真公子，上官判他赔一百两作路费。</p></details></article><article class="summary-entry" id="summary-dp-08-02"><h3><small>02</small><a href="%E5%8D%B708.html#dp-08-02">炫耀衣妆启盗心</a></h3><details><summary aria-label="炫耀衣妆启盗心简介">简介</summary><p>游天生开箱换衣，引得船主李雅起了贪心。主仆被推入水中，只有徐丁游上岸。他报官抓住李雅，又凭昏沉中听到的一番劝阻，替被攀咬的水手翁迓洗清了罪名。李雅次年被处决。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-09"><div class="section-head"><h2>第九类 · 谋财骗</h2><a href="%E5%8D%B709.html">进入第九类 · 谋财骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-09-01"><h3><small>01</small><a href="%E5%8D%B709.html#dp-09-01">盗商伙财反丧财</a></h3><details><summary aria-label="盗商伙财反丧财简介">简介</summary><p class="meta">底本有阙文</p><p>刘兴偷走同乡张沛五百多两银子，躲进山寺。牙人陈四一路问船工、牧童，带人堵住寺门。张沛追回货款，刘兴自己的七十多两积蓄却被众人拿去，最后靠张沛给的五两银子上路。</p></details></article><article class="summary-entry" id="summary-dp-09-02"><h3><small>02</small><a href="%E5%8D%B709.html#dp-09-02">傲气致讼伤财命</a></h3><details><summary aria-label="傲气致讼伤财命简介">简介</summary><p>魏邦材纵仆欺人，夸口能买下一船货。汪逢七联合船客殴打他，暗中搬走半数生丝。上堂时众人只认打架，无人肯证失丝。官司拖了一年多，魏邦材耗尽货本，回乡数月后病死。</p></details></article><article class="summary-entry" id="summary-dp-09-03"><h3><small>03</small><a href="%E5%8D%B709.html#dp-09-03">轿抬童生入僻路</a></h3><details><summary aria-label="轿抬童生入僻路简介">简介</summary><p>童生赵世材落考独自坐轿回家，见轿夫越走越偏，索性点破两人的意图，交出三两银子。脱身后他找到熟悉自家的店主，得人另雇轿子送回。家人庆幸他平安，专程向店主致谢。</p></details></article><article class="summary-entry" id="summary-dp-09-04"><h3><small>04</small><a href="%E5%8D%B709.html#dp-09-04">高抬重价反失利</a></h3><details><summary aria-label="高抬重价反失利简介">简介</summary><p>于定志贩药到樟树，嫌牙人开的当归价每担十两太低。别人的货一批批运来，七两、四两都有人卖。他又等了一个多月，转运福建只卖到三两七钱，还多贴了一程运费。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-10"><div class="section-head"><h2>第十类 · 盗劫骗</h2><a href="%E5%8D%B710.html">进入第十类 · 盗劫骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-10-01"><h3><small>01</small><a href="%E5%8D%B710.html#dp-10-01">公子租屋劫寡妇</a></h3><details><summary aria-label="公子租屋劫寡妇简介">简介</summary><p>科考时举子争相租房，王寡妇家也住进一位带着仆人的“公子”。一场酒后，全家昏迷被缚。清晨众人挑走五六担财物，邻居直到中午见大门敞着才进屋救人，租客已无踪影。</p></details></article><article class="summary-entry" id="summary-dp-10-02"><h3><small>02</small><a href="%E5%8D%B710.html#dp-10-02">诈脱货物劫当铺</a></h3><details><summary aria-label="诈脱货物劫当铺简介">简介</summary><p class="meta">底本有阙文</p><p>一名客人自称手中有来路不正的珍宝，找当铺收货。抬进来的大箱里却藏着持刀同伙，一家人被捆，货物让人抬出城。等有人挣脱绳索追到城门，只能等到五更，江边的船早已开走。</p></details></article><article class="summary-entry" id="summary-dp-10-03"><h3><small>03</small><a href="%E5%8D%B710.html#dp-10-03">京城店中响马贼</a></h3><details><summary aria-label="京城店中响马贼简介">简介</summary><p>董荣和绸铺为银子成色争执，骑白马的人出面评理，接过钱便纵马而去。董荣疑心店家串通，两人拦街告状。御史听过邻居证词，认定店家无辜，判双方各担二两二钱损失。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-11"><div class="section-head"><h2>第十一类 · 强抢骗</h2><a href="%E5%8D%B711.html">进入第十一类 · 强抢骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-11-01"><h3><small>01</small><a href="%E5%8D%B711.html#dp-11-01">私打忧占铺陈</a></h3><details><summary aria-label="私打忧占铺陈简介">简介</summary><p>丘姓后生在船上痛骂尤五，不知道本人就在旁边。尤五偷偷给他的毡子盖印，上岸便抢铺盖。官府验印判给尤五，还打了丘生十板。出了衙门，尤五才自报姓名，说要教他见识什么叫刁。</p></details></article><article class="summary-entry" id="summary-dp-11-02"><h3><small>02</small><a href="%E5%8D%B711.html#dp-11-02">膏药贴眼抢元宝</a></h3><details><summary aria-label="膏药贴眼抢元宝简介">简介</summary><p>银匠连夜洗炼元宝，听见有人求借炉火烘膏药，便开门让他进来。来人突然用膏药蒙住银匠的脸，抢走炉边一锭银子。银匠忍痛追到街上，已看不出人往哪边去了。</p></details></article><article class="summary-entry" id="summary-dp-11-03"><h3><small>03</small><a href="%E5%8D%B711.html#dp-11-03">石灰撒眼以抢银</a></h3><details><summary aria-label="石灰撒眼以抢银简介">简介</summary><p>孙滔夜里在王六店中核对银子，两人突然被石灰迷了眼。孙滔追得快，抢匪扔下一包，他捡起就回了银铺。等打开一看，包里全是铁，贼也无从追查了。</p></details></article><article class="summary-entry" id="summary-dp-11-04"><h3><small>04</small><a href="%E5%8D%B711.html#dp-11-04">大解被棍白日抢</a></h3><details><summary aria-label="大解被棍白日抢简介">简介</summary><p>典吏王亨借了十多两银子进京办事，刚到京城，两个陌生人趁他如厕反诬他偷衣，连钱带衣一并抢走。他长途跋涉后无力追赶，只能去会同馆借路费回乡。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-12"><div class="section-head"><h2>第十二类 · 在船骗</h2><a href="%E5%8D%B712.html">进入第十二类 · 在船骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-12-01"><h3><small>01</small><a href="%E5%8D%B712.html#dp-12-01">船载家人行李逃</a></h3><details><summary aria-label="船载家人行李逃简介">简介</summary><p>倪典史赴任前先派人把六担行李装船，留一名仆人看守。次日赶到江边，人、船、货都不见了。连掌船人的姓名也没人知道，赴任又有期限，他只得重买必需品赶路。</p></details></article><article class="summary-entry" id="summary-dp-12-02"><h3><small>02</small><a href="%E5%8D%B712.html#dp-12-02">娶妾在船夜被拐</a></h3><details><summary aria-label="娶妾在船夜被拐简介">简介</summary><p>贾知县赴任途中纳危氏为妾，没想到她早已招赘。危氏夜里从船上消失，娘家反告他逼人投水。三年后仆人见危家有个抱孩子的少妇酷似危氏，贾知县亲去查问，又赔了十两才脱身。</p></details></article><article class="summary-entry" id="summary-dp-12-03"><h3><small>03</small><a href="%E5%8D%B712.html#dp-12-03">买铜物被稍谋死</a></h3><details><summary aria-label="买铜物被稍谋死简介">简介</summary><p>船家误把沉重的铜器当成金银，杀死罗四维主仆后沿途卖货。三个月后，林达得知四维还没到家，与罗家人从芜湖店里的铜器追查到当初雇船的牙人，终于找到三名凶手，追回赃款。</p></details></article><article class="summary-entry" id="summary-dp-12-04"><h3><small>04</small><a href="%E5%8D%B712.html#dp-12-04">带镜船中引谋害</a></h3><details><summary aria-label="带镜船中引谋害简介">简介</summary><p class="meta">底本有阙文</p><p>熊镐章曾打死猛虎，出游花光大半本钱，却在船上冒称官家子弟。船主见箱重，临别又殷勤劝酒。老仆满起趁主人醉倒，开箱让船主看清笔镜，还送出两面镜子。直到回家，主人方知老仆为何一夜没睡。</p></details></article><article class="summary-entry" id="summary-dp-12-05"><h3><small>05</small><a href="%E5%8D%B712.html#dp-12-05">行李误挑往别船</a></h3><details><summary aria-label="行李误挑往别船简介">简介</summary><p>陆梦麟忙着和同乡说话，仆人詹兴独自挑行李上船，放下又折回听差。等主仆一起登船，行李已不见了。詹兴怕担责，直到受审才承认认错了船，官员责打他，也指出陆梦麟自己疏忽。</p></details></article><article class="summary-entry" id="summary-dp-12-06"><h3><small>06</small><a href="%E5%8D%B712.html#dp-12-06">脚夫挑走起船货</a></h3><details><summary aria-label="脚夫挑走起船货简介">简介</summary><p>田秀才下船后跟丢了挑行李的脚夫，一年教书的钱也没了。吕巡捕让他换上白长衫重新登岸，差人跟住另一个挑货逃走的黄三。黄三为脱罪查出前班的柳五，田秀才领回了失物。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-13"><div class="section-head"><h2>第十三类 · 诗词骗</h2><a href="%E5%8D%B713.html">进入第十三类 · 诗词骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-13-01"><h3><small>01</small><a href="%E5%8D%B713.html#dp-13-01">伪装道士骗盐使</a></h3><details><summary aria-label="伪装道士骗盐使简介">简介</summary><p>书中说唐伯虎与祝希哲在扬州花光盘缠，便扮成道士，求盐使拨款修女贞观。二人领了五百两，转眼花在宴饮上。盐使后来亲见道观依然破败，问清原委，却因爱才没有追究。</p></details></article><article class="summary-entry" id="summary-dp-13-02"><h3><small>02</small><a href="%E5%8D%B713.html#dp-13-02">陈全遗计嫖名妓</a></h3><details><summary aria-label="陈全遗计嫖名妓简介">简介</summary><p>善作即兴诗的陈全化名浪子遂，带几只皮箱去见杭州名妓花不如，许诺船到便送她明珠。临走他借去一头驴，让随从捎回一首诗。花不如读诗后开箱，只见砖石，陈全早已登船。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-14"><div class="section-head"><h2>第十四类 · 假银骗</h2><a href="%E5%8D%B714.html">进入第十四类 · 假银骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-14-01"><h3><small>01</small><a href="%E5%8D%B714.html#dp-14-01">设假元宝骗乡农</a></h3><details><summary aria-label="设假元宝骗乡农简介">简介</summary><p>农夫以为田里挖出了宝，为掩人耳目，主动教陌生人冒充失散的妻弟。假亲戚花了他的真银，又把他带到山庵，农夫被绑到次日才获救。篇末另记一户人家的妻子当场验出锡锭，截住了骗子。</p></details></article><article class="summary-entry" id="summary-dp-14-02"><h3><small>02</small><a href="%E5%8D%B714.html#dp-14-02">冒州接着漂白鏪</a></h3><details><summary aria-label="冒州接着漂白鏪简介">简介</summary><p>钱天广在药王会上卖布，连验十多锭都是真银，便叫买主不必再凿。到临清进货才发现，六百多两里真银只占一百多两。他没有大闹，反说幸亏这场损失落在自己身上。篇后另列辨银杂说。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-15"><div class="section-head"><h2>第十五类 · 衙役骗</h2><a href="%E5%8D%B715.html">进入第十五类 · 衙役骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-15-01"><h3><small>01</small><a href="%E5%8D%B715.html#dp-15-01">入闻官言而出骗</a></h3><details><summary aria-label="入闻官言而出骗简介">简介</summary><p>甘澍不肯出借银谷，被路五夫妇诬告。涂山听见审案官独自叹息判错了，连夜向甘澍兜售说情的门路。复审时胡氏吐实，甘澍获释，还以为是请托奏效，接连付给涂山谢银。</p></details></article><article class="summary-entry" id="summary-dp-15-02"><h3><small>02</small><a href="%E5%8D%B715.html#dp-15-02">故拟重罪释犯人</a></h3><details><summary aria-label="故拟重罪释犯人简介">简介</summary><p>权贵罗织罪名，叶推官想把元植发配充军。凌书手收了元植一百两，却两次拟判绞刑，又说其余罪名只够判徒刑。叶推官不愿轻判人死，改定三年徒刑，元植得以出钱赎罪。</p></details></article><article class="summary-entry" id="summary-dp-15-03"><h3><small>03</small><a href="%E5%8D%B715.html#dp-15-03">吏呵罪囚以分责</a></h3><details><summary aria-label="吏呵罪囚以分责简介">简介</summary><p>富家子知道包公不会徇情，便私下请教老吏。堂上刚判四十板，老吏就越权喝令他受刑。包公为压住吏威，分了二十板给老吏，恰好让富家子少挨一半。老吏事后收了厚礼。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-16"><div class="section-head"><h2>第十六类 · 婚娶骗</h2><a href="%E5%8D%B716.html">进入第十六类 · 婚娶骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-16-01"><h3><small>01</small><a href="%E5%8D%B716.html#dp-16-01">妇嫁淘街而害命</a></h3><details><summary aria-label="妇嫁淘街而害命简介">简介</summary><p>一名借宿女子嫁给房八，暗中剪短买来的布，催他回店理论。房八被打成重伤，妻子夜里又害死他，劝婆婆接受布商赔银、免去验尸。她携款逃走，房母只得再向布商讨生活费。</p></details></article><article class="summary-entry" id="summary-dp-16-02"><h3><small>02</small><a href="%E5%8D%B716.html#dp-16-02">媒赚春元娶命妇</a></h3><details><summary aria-label="媒赚春元娶命妇简介">简介</summary><p>洪子巽想在京城纳妾，媒人领他到寺里相看，又找来一位“大伯”议聘写婚书。等管家上门迎亲，才知对方是受朝廷诰封的崔夫人，根本没议过婚。崔家告他强娶，洪子巽连忙逃离京城。</p></details></article><article class="summary-entry" id="summary-dp-16-03"><h3><small>03</small><a href="%E5%8D%B716.html#dp-16-03">异省娶妾惹讼祸</a></h3><details><summary aria-label="异省娶妾惹讼祸简介">简介</summary><p>蔡天寿在苏州经牙人介绍纳妾。邓氏借口回娘家取首饰，向哥哥揭发儿子背着自己把她嫁出。蔡天寿被关押数月，辗转找到逃走的儿子。官府惩办涉案人，判邓氏由哥哥接回，婚事自己作主。</p></details></article><article class="summary-entry" id="summary-dp-16-04"><h3><small>04</small><a href="%E5%8D%B716.html#dp-16-04">因蛙露出谋娶情</a></h3><details><summary aria-label="因蛙露出谋娶情简介">简介</summary><p>陈彩害死同去经商的潘璘，娶了他的妻子游氏。二十多年后，他在雨中用竹子把青蛙拨回水里，竟说当年潘璘也是这样死的。游氏同潘家儿子告官，陈彩被判死罪。她交清家产，空手回到潘家。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-17"><div class="section-head"><h2>第十七类 · 奸情骗</h2><a href="%E5%8D%B717.html">进入第十七类 · 奸情骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-17-01"><h3><small>01</small><a href="%E5%8D%B717.html#dp-17-01">用银反买焙纸妇</a></h3><details><summary aria-label="用银反买焙纸妇简介">简介</summary><p>羽崇常趁男子下田时登门收账，有人问他如何接近素不相识的女子。他讲起两妯娌隔着纸焙做工，自己假托给一人传话，转而纠缠另一人。结尾仍是羽崇自夸，隔壁的妯娌始终没有察觉。</p></details></article><article class="summary-entry" id="summary-dp-17-02"><h3><small>02</small><a href="%E5%8D%B717.html#dp-17-02">和尚剪绢调佃妇</a></h3><details><summary aria-label="和尚剪绢调佃妇简介">简介</summary><p>寿山寺的僧人收租时屡遭佃妇斥骂，后来把绢寄在她手里，隔几日便来剪取。佃妇想留两尺，他一会儿许送整匹，一会儿又拿回。后来他凑齐一身衣料再来，两人从此私下来往。</p></details></article><article class="summary-entry" id="summary-dp-17-03"><h3><small>03</small><a href="%E5%8D%B717.html#dp-17-03">地理寄妇脱好种</a></h3><details><summary aria-label="地理寄妇脱好种简介">简介</summary><p>鲁地理替杨家选墓地，又把妻子托付杨家兄弟，后来两个儿子都登科。篇中还连写三则传闻，富家子说了四声“不可”，儿子上任时在堂柱上看见这两个字；另两家依地理先生之言附葬遗骨，孩子先后应试得名。</p></details></article><article class="summary-entry" id="summary-dp-17-04"><h3><small>04</small><a href="%E5%8D%B717.html#dp-17-04">奸人婢致盗去银</a></h3><details><summary aria-label="奸人婢致盗去银简介">简介</summary><p>李英与邻家婢女京季私通，京季受主人指使，趁他外出偷走百余两。审案官明知银子是她拿的，却采信了她主人的诉词，把失银说成李英脱罪的借口，连替他作证的牙人也一同判罚。</p></details></article><article class="summary-entry" id="summary-dp-17-05"><h3><small>05</small><a href="%E5%8D%B717.html#dp-17-05">奸牙人女被脱骗</a></h3><details><summary aria-label="奸牙人女被脱骗简介">简介</summary><p>张鲁寄售竹笋时与牙人之女淑姬私通，廖三捉住两人，扣下全部货款。张鲁告官又谎称丧妻，官府索性把银子判作聘礼。张鲁连返乡路费都没有，竟又将淑姬转嫁，得三十两回乡。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-18"><div class="section-head"><h2>第十八类 · 妇人骗</h2><a href="%E5%8D%B718.html">进入第十八类 · 妇人骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-18-01"><h3><small>01</small><a href="%E5%8D%B718.html#dp-18-01">哄婶成奸骗油客</a></h3><details><summary aria-label="哄婶成奸骗油客简介">简介</summary><p>石氏赊油无钱还，听嫂子左氏的话，把油商引进屋。左氏趁机换走油，还吓得油商另送谢礼。后来又有肉贩上门，石氏以为事情败露，左氏却搬走了整担肉。两人关门吃喝，拿这事取笑。</p></details></article><article class="summary-entry" id="summary-dp-18-02"><h3><small>02</small><a href="%E5%8D%B718.html#dp-18-02">爬灰复骗奸姻母</a></h3><details><summary aria-label="爬灰复骗奸姻母简介">简介</summary><p>村老侵犯儿媳，儿媳请娘家母亲来做主。婆婆早有安排，来客也遭村老侵犯。席间两家表面和气，女儿追问时，母亲只说自己也做不了主，叮嘱她别离开婆婆身边，便辞去。</p></details></article><article class="summary-entry" id="summary-dp-18-03"><h3><small>03</small><a href="%E5%8D%B718.html#dp-18-03">佃妇卖奸脱主田</a></h3><details><summary aria-label="佃妇卖奸脱主田简介">简介</summary><p>佃户欠了三年田租，怕失去耕地，全家商量把来收租的田主引进圈套。佃户撞破妻子与田主私会，逼田主免租又写下田契。田主起疑要告官，婆媳一番哭诉挽留，他终于作罢。</p></details></article><article class="summary-entry" id="summary-dp-18-04"><h3><small>04</small><a href="%E5%8D%B718.html#dp-18-04">三妇骑走三匹马</a></h3><details><summary aria-label="三妇骑走三匹马简介">简介</summary><p>三名女子各租一匹马，先说骑术有高下，走着走着便拉开了距离。马夫忙着扶人下马，又赶去照看坠马的另一人。转眼三匹马分两路远去，马夫往返追到天黑，一匹也没寻回。</p></details></article><article class="summary-entry" id="summary-dp-18-05"><h3><small>05</small><a href="%E5%8D%B718.html#dp-18-05">尼姑撒珠以诱奸</a></h3><details><summary aria-label="尼姑撒珠以诱奸简介">简介</summary><p>白鉴进京后，宁朝贤看上了守店的向氏，请尼姑妙真牵线。妙真借捡散落的念珠结识向氏，又设宴请她到庵里。向氏醉后，宁朝贤趁机进房侵犯她。书中接写两人此后常有来往。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-19"><div class="section-head"><h2>第十九类 · 拐带骗</h2><a href="%E5%8D%B719.html">进入第十九类 · 拐带骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-19-01"><h3><small>01</small><a href="%E5%8D%B719.html#dp-19-01">刺眼刖脚陷残疾</a></h3><details><summary aria-label="刺眼刖脚陷残疾简介">简介</summary><p>李丐婆在船上挨打，呼救声惊动岸边的向乡官。乡官把她带到一旁单独询问，才知道有人长期拐走、残害孩童，逼他们乞讨。四名主犯被押到府前，死于众人殴打。受害者有的由家人接回，其余送往养济院。</p></details></article><article class="summary-entry" id="summary-dp-19-02"><h3><small>02</small><a href="%E5%8D%B719.html#dp-19-02">太监烹人服精髓</a></h3><details><summary aria-label="太监烹人服精髓简介">简介</summary><p>书中记一则骇人的传闻。太监府买入的孩子再无音信，一名男孩趁乡官来访逃出，诉说府内害人之事。厨子已死，乡官无从核证，也不敢收留他。后来家长在路旁等候太监离去，仍没等回孩子。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-20"><div class="section-head"><h2>第二十类 · 买学骗</h2><a href="%E5%8D%B720.html">进入第二十类 · 买学骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-20-01"><h3><small>01</small><a href="%E5%8D%B720.html#dp-20-01">诈面进银于学道</a></h3><details><summary aria-label="诈面进银于学道简介">简介</summary><p>富户想花钱让孩子入学，隔着二门亲眼看见“学道”在大堂收银。放榜时孩子榜上无名，经手人也失踪了。他才明白衙中有人配合演了这场戏，自己最信得过的一眼恰好看错了。</p></details></article><article class="summary-entry" id="summary-dp-20-02"><h3><small>02</small><a href="%E5%8D%B720.html#dp-20-02">乡官房中押封条</a></h3><details><summary aria-label="乡官房中押封条简介">简介</summary><p>钱一托店主孙丙替儿子求取功名，银子装箱，在乡官房中上封。事败后他把箱子带走，半路请人开锁，里面全是石头。孙丙反问为何不当面开箱，钱一无凭无据，只能空手回家。</p></details></article><article class="summary-entry" id="summary-dp-20-03"><h3><small>03</small><a href="%E5%8D%B720.html#dp-20-03">诈封银以砖换去</a></h3><details><summary aria-label="诈封银以砖换去简介">简介</summary><p>郝天广运米去省城，途中有人许诺替他办成进学的事，等放榜后再收钱。银子由他亲手装箱上锁，箱子也归他保管。等了几夜不见来人，他开箱只见砖石。文中没有交代银子究竟怎样被换走。</p></details></article><article class="summary-entry" id="summary-dp-20-04"><h3><small>04</small><a href="%E5%8D%B720.html#dp-20-04">空屋封银套人抢</a></h3><details><summary aria-label="空屋封银套人抢简介">简介</summary><p>富家子带管家去空屋封存买功名的银子，忽有人闯进来要告发，抢走银钱。管家拉住引路的仆人报官，宁肯自己受罚也要追出同伙。冒牌乡官已逃，仆人只赔了一半，被判徒刑，管家也挨了板子。</p></details></article><article class="summary-entry" id="summary-dp-20-05"><h3><small>05</small><a href="%E5%8D%B720.html#dp-20-05">诈秋风客以揽骗</a></h3><details><summary aria-label="诈秋风客以揽骗简介">简介</summary><p>简学宪去寺中回拜乡亲，考生却把另一个排场更大的人认作贵客。真客离去后，冒名者与书吏、差役收下请托银。事情败露，送银者怕被追查，纷纷逃回原籍，冒名者带钱脱身。</p></details></article><article class="summary-entry" id="summary-dp-20-06"><h3><small>06</small><a href="%E5%8D%B720.html#dp-20-06">银寄店主被窃逃</a></h3><details><summary aria-label="银寄店主被窃逃简介">简介</summary><p>三个同伙开店安家，让买功名的人放心把银子寄存店中。逃走时他们带着六箱银子，在另一家客店惹人怀疑，仓促间留下两箱。官府从合同查到一名生员，他又花四百两脱身，篇末连审案官也一并讽刺。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-21"><div class="section-head"><h2>第二十一类 · 僧道骗</h2><a href="%E5%8D%B721.html">进入第二十一类 · 僧道骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-21-01"><h3><small>01</small><a href="%E5%8D%B721.html#dp-21-01">和尚认牝牛为母</a></h3><details><summary aria-label="和尚认牝牛为母简介">简介</summary><p>行脚僧见母牛爱舔牧童脚上的汗，便让索长者相信母牛是自己亡母投生，求他舍牛。后来他又假称不吃五谷，劝富户捐五百两修庵，暗中同住持平分。篇末点破他一直偷吃干粮。</p></details></article><article class="summary-entry" id="summary-dp-21-02"><h3><small>02</small><a href="%E5%8D%B721.html#dp-21-02">服孩儿丹诈辟谷（外一则）</a></h3><details><summary aria-label="服孩儿丹诈辟谷（外一则）简介">简介</summary><p>僧人号称辟谷，褚县令发现他常把念珠调水喝，收走珠子后他便饿倒。县令断为害命制丹，处死了他。附记另一个久不吃米的山民，受邀吃了一碗饭后饥饿难忍，终于恢复一日三餐。</p></details></article><article class="summary-entry" id="summary-dp-21-03"><h3><small>03</small><a href="%E5%8D%B721.html#dp-21-03">信僧哄惑几染祸</a></h3><details><summary aria-label="信僧哄惑几染祸简介">简介</summary><p>丁达不听同行林泽劝阻，把经商本钱全捐给寺院，拜无二为师。两年后无二意图侵犯香客董氏，将她杀害。董家追获凶手，官府焚寺。丁达逃出后羞于回家，亲人找回他，他等头发长了才敢露面。</p></details></article><article class="summary-entry" id="summary-dp-21-04"><h3><small>04</small><a href="%E5%8D%B721.html#dp-21-04">僧似伽蓝诈化疏</a></h3><details><summary aria-label="僧似伽蓝诈化疏简介">简介</summary><p>天元寺缺钱修缮，住持完朗发现投宿的若冰长得酷似寺中护法像，便请他去找大施主。柴商进寺见像，信了神灵显现，先后捐资修寺、置田。若冰暗分二百两离开。</p></details></article><article class="summary-entry" id="summary-dp-21-05"><h3><small>05</small><a href="%E5%8D%B721.html#dp-21-05">诈称先知骗绢服</a></h3><details><summary aria-label="诈称先知骗绢服简介">简介</summary><p>江达涧的小仆闲聊时，说起主人有件过长的新青绢衫，收在箱里第三层。旁听的和尚上门化缘，连衣服在箱中的次序都说对了。江达涧当他能预知祸福，送出衣服，还追问能否免灾。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-22"><div class="section-head"><h2>第二十二类 · 炼丹骗</h2><a href="%E5%8D%B722.html">进入第二十二类 · 炼丹骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-22-01"><h3><small>01</small><a href="%E5%8D%B722.html#dp-22-01">深地炼丹置长符</a></h3><details><summary aria-label="深地炼丹置长符简介">简介</summary><p>富人让道士在深坑炼银，每天从坑口查看，见木符渐渐打下去，以为快成功了。一天清早送饭却无人接应。下坑才看出，道士已借木符攀出，连银子也一并带走。</p></details></article><article class="summary-entry" id="summary-dp-22-02"><h3><small>02</small><a href="%E5%8D%B722.html#dp-22-02">信炼丹贻害一家</a></h3><details><summary aria-label="信炼丹贻害一家简介">简介</summary><p>邴道士以炼丹术取信尧鲁一家，只有辛氏始终怀疑。她察觉自己举止有异，预先嘱咐婢女紧跟着她，夜里果然靠婢女唤醒才得脱身。道士被捕后逃走，尧家接连有人病故，辛氏独力抚养幼孙。</p></details></article><article class="summary-entry" id="summary-dp-22-03"><h3><small>03</small><a href="%E5%8D%B722.html#dp-22-03">炼丹难脱投毒药</a></h3><details><summary aria-label="炼丹难脱投毒药简介">简介</summary><p>丁宇弘认定方士炼丹是假，反想从他手里骗钱，一度占了上风。不料自己在客店中毒，方士拿走全部银子，只留下一份药。丁宇弘求医三日才痊愈，一路乞讨回家。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-23"><div class="section-head"><h2>第二十三类 · 法术骗</h2><a href="%E5%8D%B723.html">进入第二十三类 · 法术骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-23-01"><h3><small>01</small><a href="%E5%8D%B723.html#dp-23-01">法水照形唆谋反</a></h3><details><summary aria-label="法水照形唆谋反简介">简介</summary><p>米举人照见水中自己头戴天冠，幼子也一样，便把幻象当成天命，与僧人等密谋起事。伏兵处灯火异常，守军提前察觉，城外船队等不到号炮便逃散。多人被杀，为首者被判流放，死在路上。</p></details></article><article class="summary-entry" id="summary-dp-23-02"><h3><small>02</small><a href="%E5%8D%B723.html#dp-23-02">妖术托梦劫其家</a></h3><details><summary aria-label="妖术托梦劫其家简介">简介</summary><p>羊老梦见群鬼，挥刀追杀，直到旁人叫醒才发现妻儿三人已死。另两名妇人被缚在房里，说僧人侵犯了她们，又卷走财物。家里分头追了两日，始终没找到人。</p></details></article><article class="summary-entry" id="summary-dp-23-03"><h3><small>03</small><a href="%E5%8D%B723.html#dp-23-03">摩脸贼拐带幼童</a></h3><details><summary aria-label="摩脸贼拐带幼童简介">简介</summary><p>京城接连丢失孩子，宓家悬赏寻子仍无音信。班八偶入晦真庵，在后房认出被锁的孩子，赶回报信。宓家带人救出十多名儿童，官府审出还有孩子遇害。僧人小山死于群殴，庵也被焚毁。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-24"><div class="section-head"><h2>第二十四类 · 引嫖骗</h2><a href="%E5%8D%B724.html">进入第二十四类 · 引嫖骗阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-dp-24-01"><h3><small>01</small><a href="%E5%8D%B724.html#dp-24-01">父寻子而自落嫖</a></h3><details><summary aria-label="父寻子而自落嫖简介">简介</summary><p>左东溪赴南京催独子少山回家。少山怕被带走，请人设局留下父亲。一盆水淋湿衣冠，荀庆云请东溪换衣、喝酒赔礼。等东溪想走，三百多两花得连路费都没剩下，只能向儿子借钱，父子相对无言地回了家。</p></details></article></div><a href="#contents">回到本书目录</a></section></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

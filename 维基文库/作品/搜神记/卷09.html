@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜神记 · 卷九 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>搜神记 · 卷九</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ssj-09-001">应枢见社中神光</a></li><li><a href="#ssj-09-002">冯绲绶笥双赤蛇</a></li><li><a href="#ssj-09-003">张颢得印</a></li><li><a href="#ssj-09-004">张氏传金钩</a></li><li><a href="#ssj-09-005">何比干梦客得算</a></li><li><a href="#ssj-09-006">魏舒闻神言及己</a></li><li><a href="#ssj-09-007">贾谊遇鵩鸟</a></li><li><a href="#ssj-09-008">翟宣讲堂中的怪狗</a></li><li><a href="#ssj-09-009">公孙渊家亡国之兆</a></li><li><a href="#ssj-09-010">诸葛恪遇害前的异兆</a></li><li><a href="#ssj-09-011">邓喜祭神遇人头</a></li><li><a href="#ssj-09-012">周勤梦见贾氏受审</a></li><li><a href="#ssj-09-013">庾亮祈福未还愿</a></li><li><a href="#ssj-09-014">刘宠庭血与锅中虫</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-09">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">干宝（东晋） · 中文维基文库所据为明万历年间胡震亨编刻《秘册汇函》二十卷本。晋人原书旧载三十卷；传本有后人辑入、改动之处，卷次依此阅读本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ssj-09-001" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第1则</p><h2>应枢见社中神光</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-001">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E5%BE%8C%E6%BC%A2%E4%B8%AD%E8%88%88%E5%88%9D%EF%BC%8C%E6%B1%9D%E5%8D%97%E6%9C%89%E6%87%89%E6%A8%9E%E8%80%85%EF%BC%8C%E7%94%9F%E5%9B%9B%E5%AD%90" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-001">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>应枢见异光照在社坛，向占卜的人询问，被告知子孙将会兴盛。后来又得到黄金，从此家中几代人仕宦、治学都有名声。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“後漢中興初，汝南有應樞者，生四子，而盡見神光照社”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-001-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>後漢中興初，汝南有應樞者，生四子，而盡見神光照社。樞見光，以問卜人。卜人曰：「此天祥也。子孫其興乎！」乃探得黃金。自是子孫宦學，並有才名。至瑒，七世通顯。</p></div><div class="modern"><h4>白话 · 1</h4><p>东汉中兴之初，汝南有个人叫应枢。他生有四个儿子，书中说都见到神光照着社坛。应枢看见这光，去问占卜的人，那人说：“这是上天给的祥瑞。你的子孙怕是要兴旺了！”随后又寻得黄金。从此应家子孙无论出仕还是治学，都以才干闻名。到了应玚，前后七代都有人显达。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B708.html#ssj-08-010">上一篇 · 戴洋梦闻晋室南渡</a> <a href="#ssj-09-002">下一篇 · 冯绲绶笥双赤蛇</a></nav></article><article class="panel chapter" id="ssj-09-002" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第2则</p><h2>冯绲绶笥双赤蛇</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-002">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E8%BB%8A%E9%A8%8E%E5%B0%87%E8%BB%8D%E5%B7%B4%E9%83%A1%E9%A6%AE%E7%B7%84%EF%BC%8C%E5%AD%97%E9%B4%BB%E5%8D%BF%EF%BC%8C%E5%88%9D%E7%82%BA%E8%AD%B0" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-002">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>冯绲年轻做议郎时，从放印绶的箱子里看见两条赤蛇，吓得去占卜。许宪把这解释为日后出任边将、官名中有个“东”字的吉兆。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“車騎將軍巴郡馮緄，字鴻卿，初為議郎，發綬笥，有二赤蛇，可長二尺，分南北走”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-002-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>車騎將軍巴郡馮緄，字鴻卿，初為議郎，發綬笥，有二赤蛇，可長二尺，分南北走。大用憂怖。許季山孫憲，字寧方，得其先人秘要，緄請使卜。云：「此吉祥也。君後三歲，當為邊將，東北四五里，官以東為名。」後五年，從大將軍南征，居無何，拜尚書郎，遼東太守，南征將軍。</p></div><div class="modern"><h4>白话 · 1</h4><p>车骑将军冯绲，字鸿卿，巴郡人。当初他还任议郎时，打开存放印绶的箱子，里面竟有两条约两尺长的赤蛇，一条朝南、一条朝北爬走，使他十分忧惧。许季山的孙子许宪，字宁方，学到过祖传的秘诀，冯绲请他占卜。许宪说：“这是吉兆。再过三年，你应当会到边境当将领，任地在东北方向，官名中有个‘东’字。”底本在“东北”下写“四五里”，照录的距离和后文辽东之地不相称。书中接着说，五年后冯绲随大将军南征，不久先后任尚书郎、辽东太守、南征将军。占辞说三年，叙事记五年，两处时间原就不同。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-001">上一篇 · 应枢见社中神光</a> <a href="#ssj-09-003">下一篇 · 张颢得印</a></nav></article><article class="panel chapter" id="ssj-09-003" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第3则</p><h2>张颢得印</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-003">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E5%B8%B8%E5%B1%B1%E5%BC%B5%E9%A1%A5%E7%82%BA%E6%A2%81%E5%B7%9E%E7%89%A7%EF%BC%8C%E5%A4%A9%E6%96%B0%E9%9B%A8%E5%BE%8C%EF%BC%8C%E6%9C%89%E9%B3%A5" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-003">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>张颢任梁州牧时，有鸟飞入集市化为圆石，石中藏一枚“忠孝侯印”。他把印交给朝廷，有人因而主张恢复传说中尧舜时的官职。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“常山張顥為梁州牧，天新雨後，有鳥如山鵲，飛翔入市，忽然墜地”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-003-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>常山張顥為梁州牧，天新雨後，有鳥如山鵲，飛翔入市，忽然墜地。人爭取之，化為圓石。顥椎破之，得一金印，文曰：「忠孝侯印。」顥以上聞，藏之秘府。後議郎汝南樊衡夷上言：「堯舜時舊有此官。今天降印，宜可復置。」顥後官至太尉。</p></div><div class="modern"><h4>白话 · 1</h4><p>常山人张颢任梁州牧。刚下过雨，有一只像山鹊的鸟飞进集市，忽然落到地上。众人争着去捉，鸟却变成一块圆石。张颢敲破石头，得到一枚金印，上面刻着“忠孝侯印”。他把此事上报，印被收藏进宫中秘府。后来，汝南人、议郎樊衡夷上言：“尧舜时本来有这个官，如今天上降下官印，应当可以重新设置。”张颢后来的官职做到太尉。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-002">上一篇 · 冯绲绶笥双赤蛇</a> <a href="#ssj-09-004">下一篇 · 张氏传金钩</a></nav></article><article class="panel chapter" id="ssj-09-004" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第4则</p><h2>张氏传金钩</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8F%98%E5%8C%96%E5%A5%87%E7%89%A9">变化奇物</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-004">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E4%BA%AC%E5%85%86%E9%95%B7%E5%AE%89%E6%9C%89%E5%BC%B5%E6%B0%8F%EF%BC%8C%E7%8D%A8%E8%99%95%E4%B8%80%E5%AE%A4%EF%BC%8C%E6%9C%89%E9%B3%A9%E8%87%AA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-004">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>一只斑鸠飞进张氏怀里化成金钩，张家因此富庶。蜀地商人收买婢女把钩窃走，自己却连逢厄运；金钩还给原主后，张家才又兴旺。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“京兆長安有張氏，獨處一室，有鳩自外入，止於牀”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-004-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>京兆長安有張氏，獨處一室，有鳩自外入，止於牀。張氏祝曰：「鳩來，為我禍也，飛上承塵；為我福也，即入我懷。」鳩飛入懷。以手探之，則不知鳩之所在，而得一金鉤。遂寶之。自是子孫漸富，資財萬倍。蜀賈至長安，聞之，乃厚賂婢，婢竊鉤與賈。張氏既失鉤，漸漸衰耗！而蜀賈亦數罹窮厄，不為己利。或告之曰：「天命也。不可力求。」於是賚鉤以反張氏，張氏復昌。故關西稱張氏傳鉤云。</p></div><div class="modern"><h4>白话 · 1</h4><p>京兆长安有位张氏，独自坐在屋里，一只斑鸠从外面飞进来，停在床上。张氏祷告说：“鸟儿来，若是给我带来祸事，就飞到天花板上；若是给我带来福气，就飞进我的怀里。”鸟儿真的入了怀，张氏伸手一摸，鸟已不见了，只摸出一只金钩，便把它当作宝贝收藏。从此张家子孙渐渐富有，财产比先前多了万倍。一名蜀商来到长安听说这件事，花重金买通张家婢女，婢女偷走金钩给他。张家一失金钩，果然逐渐衰落；可蜀商自己也屡次遭遇穷困厄运，没从它得到好处。有人告诉他：“这是天命，不能勉强求取。”他才把金钩带去归还张氏，张家又兴旺起来。因此关西流传着张家世代传钩的故事。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-003">上一篇 · 张颢得印</a> <a href="#ssj-09-005">下一篇 · 何比干梦客得算</a></nav></article><article class="panel chapter" id="ssj-09-005" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第5则</p><h2>何比干梦客得算</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-005">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E6%BC%A2%E5%BE%81%E5%92%8C%E4%B8%89%E5%B9%B4%E4%B8%89%E6%9C%88%EF%BC%8C%E5%A4%A9%E5%A4%A7%E9%9B%A8%EF%BC%8C%E4%BD%95%E6%AF%94%E5%B9%B2%E5%9C%A8" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-005">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>何比干刚梦见贵客，又遇见一个冒雨而衣不湿的老妇。她拿出九百九十枚像竹简的符策，说这是上天奖赏他暗中行善，预告其后代佩印做官者的数目。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢征和三年三月，天大雨，何比干在家，日中，夢貴客車騎滿門”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-005-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢征和三年三月，天大雨，何比干在家，日中，夢貴客車騎滿門。覺，以語妻。語未巳，而門有老嫗，可八十餘，頭白，求寄避雨，雨甚，而衣不沾漬。雨止，送至門，乃謂比干曰：「公有陰德，今天錫君策，以廣公之子孫。」因出懷中符策，狀如簡，長九寸，凡九百九十枚，以授比干，曰：「子孫佩印綬者，當如此算。」</p></div><div class="modern"><h4>白话 · 1</h4><p>汉武帝征和三年三月，天下大雨。何比干在家，正午梦见贵客们的车马挤满门口。醒来后和妻子说起，话还没说完，门口来了位八十多岁的白发老妇，请求借地方躲雨。雨虽下得很大，她的衣服却一点也没淋湿。雨停后，何比干送她到门口，她对他说：“您暗地里积有德行。如今上天赐您符策，让您的子孙蕃盛。”便从怀里拿出一批像竹简的符策，每枚长九寸，一共九百九十枚，交给比干说：“你子孙中将来佩戴印绶、出仕做官的人，该有这个数目。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-004">上一篇 · 张氏传金钩</a> <a href="#ssj-09-006">下一篇 · 魏舒闻神言及己</a></nav></article><article class="panel chapter" id="ssj-09-006" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第6则</p><h2>魏舒闻神言及己</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-006">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E9%AD%8F%E8%88%92%EF%BC%8C%E5%AD%97%E9%99%BD%E5%85%83%EF%BC%8C%E4%BB%BB%E5%9F%8E%E6%A8%8A%E4%BA%BA%E4%B9%9F%E3%80%82%E5%B0%91%E5%AD%A4%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-006">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>魏舒借宿时听见神秘的来客给初生男孩定下死期，又称自己为“魏公”。十五年后，男孩果然死于斧伤，魏舒由此相信自己将来也会位至公卿。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“魏舒，字陽元，任城樊人也”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-006-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>魏舒，字陽元，任城樊人也。少孤，嘗詣野王，主人妻夜產，俄而聞車馬之聲，相問曰：「男也？女也？」曰：「男。」書之。「十五，以兵死。」復問：「寢者為誰？」曰：「魏公舒。」後十五載，詣主人，問所生童何在？曰：「因條桑，為斧傷而死。」舒自知當為公矣。</p></div><div class="modern"><h4>白话 · 1</h4><p>魏舒，字阳元，任城樊县人，小时候就失去了父亲。他有一次到野王去，所住人家的主妇夜里生产。忽然听见车马声，来者互相问：“是男孩还是女孩？”回答：“男孩。”有人记录下来，说：“十五岁时，将死于兵刃。”又问：“睡在这里的人是谁？”答：“是魏舒魏公。”十五年后，魏舒再访这家人，问当年出生的孩子在哪里。主人说：“修剪桑枝时被斧头弄伤，死了。”魏舒从此知道自己将来也会位至三公。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-005">上一篇 · 何比干梦客得算</a> <a href="#ssj-09-007">下一篇 · 贾谊遇鵩鸟</a></nav></article><article class="panel chapter" id="ssj-09-007" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第7则</p><h2>贾谊遇鵩鸟</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-007">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E8%B3%88%E8%AA%BC%E7%82%BA%E9%95%B7%E6%B2%99%E7%8E%8B%E5%A4%AA%E5%82%85%EF%BC%8C%E5%9B%9B%E6%9C%88%E5%BA%9A%E5%AD%90%E6%97%A5%EF%BC%8C%E6%9C%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-007">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>贾谊在长沙见到一只鵩鸟飞进屋，翻书占得“主人将去”，心中不安。他没有再问吉凶，转而写《鵩鸟赋》，以同看生死祸福的办法安顿自己的心志。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“賈誼為長沙王太傅，四月庚子日，有鵩鳥飛入其舍，止於坐隅，良久，乃去”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-007-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>賈誼為長沙王太傅，四月庚子日，有鵩鳥飛入其舍，止於坐隅，良久，乃去。誼發書占之，曰：「野鳥入室，主人將去。」誼忌之，故作鵩鳥賦，齊死生而等禍福，以致命定志焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>贾谊担任长沙王的太傅时，四月庚子日，有只鵩鸟飞进他的住所，停在座位的一角，过了很久才离开。贾谊翻开书占问，书上说：“野鸟进了房间，主人将要离去。”他对此很忌惮，于是写下《鵩鸟赋》，把生与死、祸与福都放在一起平等看待，借此面对命运，安定自己的心志。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-006">上一篇 · 魏舒闻神言及己</a> <a href="#ssj-09-008">下一篇 · 翟宣讲堂中的怪狗</a></nav></article><article class="panel chapter" id="ssj-09-008" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第8则</p><h2>翟宣讲堂中的怪狗</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-008">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E7%8E%8B%E8%8E%BD%E5%B1%85%E6%94%9D%EF%BC%8C%E6%9D%B1%E9%83%A1%E5%A4%AA%E5%AE%88%E7%BF%9F%E7%BE%A9%EF%BC%8C%E7%9F%A5%E5%85%B6%E5%B0%87%E7%AF%A1" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-008">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>翟义准备起兵反对王莽时，哥哥翟宣亲眼见到院中雁鹅被一条突然出现的狗尽数咬死，狗随后不知所终。数日后，王莽诛灭翟家三族。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“王莽居攝，東郡太守翟義，知其將篡漢，謀舉義兵”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-008-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>王莽居攝，東郡太守翟義，知其將篡漢，謀舉義兵。兄宣，教授諸生，滿堂。群鵝雁數十在中庭，有狗從外入，齧之，皆死。驚救之，皆斷頭。狗走出門，求，不知處。宣大惡之。數日，莽夷其三族。</p></div><div class="modern"><h4>白话 · 1</h4><p>王莽摄政期间，东郡太守翟义料到他即将篡汉，筹划起兵反抗。翟义的哥哥翟宣给学生讲课，堂上坐得满满的，庭院中央有几十只鹅和雁。忽然有条狗从外面跑进来咬它们，竟把它们全都咬死。众人惊慌地赶去救，看见鹅雁的头已经全断了。那条狗跑出门，任凭人寻找，也不知去了哪里。翟宣觉得这是极不好的征兆。只过了几天，王莽就诛灭了翟家三族。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-007">上一篇 · 贾谊遇鵩鸟</a> <a href="#ssj-09-009">下一篇 · 公孙渊家亡国之兆</a></nav></article><article class="panel chapter" id="ssj-09-009" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第9则</p><h2>公孙渊家亡国之兆</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-009">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E9%AD%8F%E5%8F%B8%E9%A6%AC%E5%A4%AA%E5%82%85%E6%87%BF%E5%B9%B3%E5%85%AC%E5%AD%AB%E6%B7%B5%EF%BC%8C%E6%96%AC%E6%B7%B5%E7%88%B6%E5%AD%90%E3%80%82" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-009">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>公孙渊父子被杀以前，家中和襄平市上已传出戴冠的狗、甑里死去的孩子和长着面目却无手足的怪肉。篇中保留占者解释怪象的原话，将其看成政权覆亡之兆。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“魏司馬太傅懿平公孫淵，斬淵父子”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-009-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>魏司馬太傅懿平公孫淵，斬淵父子。先時，淵家數有怪：一犬著冠幘，絳衣，上屋。欻有一兒，蒸死甑中。襄平北市，生肉，長圍各數尺，有頭、目、口、喙，無手、足，而動搖。占者曰：「有形不成，有體無聲，其國滅亡。」</p></div><div class="modern"><h4>白话 · 1</h4><p>魏太傅司马懿平定公孙渊，把公孙渊父子斩杀。早在那之前，公孙渊家便屡出怪事：有只狗戴着冠帻，穿着绛红衣服，蹿上屋顶；又有个孩子竟被蒸死在蒸食物的甑里。襄平北市还生出一团肉，长和围都有几尺，上面有头、有眼、有嘴、有喙，却没有手脚，仍然摇动不止。占卜的人说：“有形状而长不完整，有身体却发不出声音，这个国家将要灭亡。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-008">上一篇 · 翟宣讲堂中的怪狗</a> <a href="#ssj-09-010">下一篇 · 诸葛恪遇害前的异兆</a></nav></article><article class="panel chapter" id="ssj-09-010" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第10则</p><h2>诸葛恪遇害前的异兆</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-010">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E5%90%B3%E8%AB%B8%E8%91%9B%E6%81%AA%E5%BE%81%E6%B7%AE%E5%8D%97%EF%BC%8C%E6%AD%B8%EF%BC%8C%E5%B0%87%E6%9C%9D%E6%9C%83%E4%B9%8B%E5%A4%9C%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-010">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>诸葛恪入朝前，家犬两次衔衣相阻，他仍赶往朝会，被孙峻杀害。他的妻子先闻到血腥味，后见婢女突发异状、喊出凶信，官兵随即赶到家中。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳諸葛恪征淮南，歸，將朝會之夜，精爽擾動，通夕不寐”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-010-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳諸葛恪征淮南，歸，將朝會之夜，精爽擾動，通夕不寐。嚴畢趨出，犬銜引其衣。恪曰：「犬不欲我行耶？」出，仍入坐，少頃，復起，犬又銜衣。恪令從者逐之。及入，果被殺。其妻在室，語使婢曰：「爾何故血臭？」婢曰：「不也。」有頃，愈劇。又問婢曰：「汝眼目瞻視，何以不常？」婢蹷然起躍，頭至於棟，攘臂切齒而言曰：「諸葛公乃為孫峻所殺。」於是大小知恪死矣。而吏兵尋至。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴国诸葛恪征淮南回来。要赴朝会的前一夜，他心神不宁，整夜不能入睡。穿戴停当、正赶着出门，家犬咬住他的衣服往回拉。他问：“狗也不愿我去吗？”出门后他又回屋坐下，过了一会儿再次起身，狗又衔住他的衣服。他叫随从把狗赶开，后来到了朝中，果然被杀。此时他的妻子正在屋里，问使唤的婢女：“你身上怎么有血腥气？”婢女说：“没有啊。”过了一会儿，气味更重了，妻子又问：“你的眼神怎么也和平日不同？”婢女突然纵身跳起，头一直碰到房梁，挥动手臂，咬着牙说：“诸葛公被孙峻杀了！”家里大大小小这才都知道诸葛恪已死。官吏和兵士很快也到了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-009">上一篇 · 公孙渊家亡国之兆</a> <a href="#ssj-09-011">下一篇 · 邓喜祭神遇人头</a></nav></article><article class="panel chapter" id="ssj-09-011" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第11则</p><h2>邓喜祭神遇人头</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-011">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E5%90%B3%E6%88%8D%E5%B0%87%E9%84%A7%E5%96%9C%E6%AE%BA%E8%B1%AC%E7%A5%A0%E7%A5%9E%EF%BC%8C%E6%B2%BB%E7%95%A2%EF%BC%8C%E6%87%B8%E4%B9%8B%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-011">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>邓喜杀猪祭神，一颗人头突然飞来吃肉，被射中后绕屋出声三日。后来他被告发谋反，全家遭诛。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳戍將鄧喜殺豬祠神，治畢，懸之，忽見一人頭，往食肉”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-011-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳戍將鄧喜殺豬祠神，治畢，懸之，忽見一人頭，往食肉。喜引弓射中之，咋咋作聲，繞屋三日。後人白喜謀叛，合門被誅。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴国戍将邓喜杀了猪祭神，收拾好猪肉挂起来，忽然看见一颗人头前去吃肉。邓喜开弓射中了它，那颗人头发出咋咋声，绕着房子盘旋了三天。后来有人告发邓喜谋反，他全家都遭到诛杀。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-010">上一篇 · 诸葛恪遇害前的异兆</a> <a href="#ssj-09-012">下一篇 · 周勤梦见贾氏受审</a></nav></article><article class="panel chapter" id="ssj-09-012" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第12则</p><h2>周勤梦见贾氏受审</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-012">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E8%B3%88%E5%85%85%E4%BC%90%E5%90%B3%E6%99%82%EF%BC%8C%E5%98%97%E5%B1%AF%E9%A0%85%E5%9F%8E%EF%BC%8C%E8%BB%8D%E4%B8%AD%E5%BF%BD%E5%A4%B1%E5%85%85" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-012">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>周勤先梦见贾充被拘去，继而沿梦中道路找到一座官府，亲耳听见府主斥责贾充误国并预告其家人的死法。贾充虽能回营，后来贾谧、贾皇后和贾午的结局却被一一联系到预言。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“賈充伐吳時，嘗屯項城，軍中忽失充所在”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-012-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>賈充伐吳時，嘗屯項城，軍中忽失充所在。充帳下都督周勤時晝寢，夢見百餘人，錄充引入一逕。勤驚覺，聞失充，乃出尋索。忽睹所夢之道，遂往求之。果見充行至一府舍，侍衛甚盛，府公南面坐，聲色甚厲，謂充曰：「將亂吾家事者，必爾與荀勗。既惑吾子，又亂吾孫，間使任愷黜汝而不去，又使庾純詈汝而不改。今吳寇當平，汝方表斬張華。汝之暗戇，皆此類也。若不悛慎，當旦夕加誅。」充叩頭流血。府公曰：「汝所以延日月而名器若此者，是衛府之勛耳。終當使係嗣死於鍾虞之間，大子斃於金酒之中，小子困於枯木之下。荀勗亦宜同然。其先德小濃，故在汝後。數世之外，國嗣亦替。」言畢命去。充忽然得還營，顏色憔悴，性理昏錯，經日乃復。至後，謐死於鍾下，賈後服金酒而死，賈午考竟用大杖終。皆如所言。</p></div><div class="modern"><h4>白话 · 1</h4><p>贾充率军伐吴时一度驻在项城。一天，军中忽然找不到他了。贾充帐下的都督周勤正睡午觉，梦见一百多个人拘了贾充，领着他走上一条小路。周勤惊醒，听说贾充失踪，便外出寻找，忽然看到了梦中那条路，当即沿路追去。果然看见贾充走到一座官府前，那里侍卫森严，府主朝南坐着，神色语气都十分严厉，对贾充说道：“将来扰乱我家事务的，一定是你和荀勖。你们既迷惑了我的儿子，又搅乱我的孙辈。</p><p>我先前叫任恺排斥你，你不肯走，又叫庾纯骂你，你也不肯改。如今吴国眼看就要平定，你竟上表要杀张华。你总是这样糊涂执拗。再不警醒改过，很快就会杀了你。”贾充磕头磕出血来。府主又说：“你能活到今天，获得这么高的名位，全是因为从前护卫本府有功。但到头来，我会使继承你家的人死在钟旁，让你的大女儿死于含金之酒，小女儿死在枯木之下。荀勖也会如此，只是他祖上积德稍厚，所以在你之后；再过几代，他家继承封爵的一支也会衰落。”</p><p>说完，命贾充退下。贾充忽然回到营中，面色憔悴，神志错乱，过了些日子才恢复。后来贾谧死在钟下，贾皇后喝金酒而死，贾午在审讯中受大杖而死。篇中说，这几人的结局都像府主所说的那样。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-011">上一篇 · 邓喜祭神遇人头</a> <a href="#ssj-09-013">下一篇 · 庾亮祈福未还愿</a></nav></article><article class="panel chapter" id="ssj-09-013" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第13则</p><h2>庾亮祈福未还愿</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%96%BE%E7%97%85%E5%8C%BB%E8%8D%AF">疾病医药</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-013">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E5%BA%BE%E4%BA%AE%EF%BC%8C%E5%AD%97%E6%96%87%E5%BA%B7%EF%BC%8C%E9%84%A2%E9%99%B5%E4%BA%BA%EF%BC%8C%E9%8E%AE%E8%8D%8A%E5%B7%9E%EF%BC%8C%E7%99%BB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-013">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>庾亮镇守荆州时，看见厕中地下冒出赤眼发光的怪物，挥拳打退它后便病倒。戴洋说这是他在苏峻之乱中许愿未还所致。次年庾亮去世。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“庾亮，字文康，鄢陵人，鎮荊州，登廁，忽見廁中一物，如「方相」，兩眼盡赤，身有光耀，漸漸從土中出”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-013-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>庾亮，字文康，鄢陵人，鎮荊州，登廁，忽見廁中一物，如「方相」，兩眼盡赤，身有光耀，漸漸從土中出。乃攘臂，以拳擊之。應手有聲，縮入地。因而寢疾。術士戴洋曰：「昔蘇峻事公，於白石祠中祈福，許賽其牛。從來未解。故為此鬼所考，不可救也。」明年，亮果亡。</p></div><div class="modern"><h4>白话 · 1</h4><p>鄢陵人庾亮，底本称“字文康”。他镇守荆州时，有一天上厕所，忽然看见里面有个东西，像驱疫的方相，两只眼通红，全身发亮，正从土里慢慢钻出来。他扬起手臂，挥拳打去，应手有声，那东西便缩回地下。庾亮从此卧病。术士戴洋对他说：“从前苏峻生事时，您在白石祠祈福，曾许诺拿一头牛来酬神，至今一直没有还愿。因此才受这鬼物责罚，已经没法挽回了。”底本点作“昔苏峻事公”，此处参照《晋书》中戴洋直接向庾亮追问当年许愿的文字理解。第二年，庾亮果然去世。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-012">上一篇 · 周勤梦见贾氏受审</a> <a href="#ssj-09-014">下一篇 · 刘宠庭血与锅中虫</a></nav></article><article class="panel chapter" id="ssj-09-014" tabindex="-1"><p class="kicker">搜神记 · 卷九 · 第14则</p><h2>刘宠庭血与锅中虫</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-09-014">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC09%E5%8D%B7&amp;oldid=2411942#:~:text=%E6%9D%B1%E9%99%BD%E5%8A%89%E5%AF%B5%E5%AD%97%E9%81%93%E5%BC%98%EF%BC%8C%E5%B1%85%E6%96%BC%E6%B9%96%E7%86%9F%EF%BC%8C%E6%AF%8F%E5%A4%9C%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-09-014">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>刘宠家院中接连几夜出现来历不明的血，出征前煮的饭又尽数化虫，家人怎么加火都无用。刘宠仍然带兵北行，后来在坛丘兵败，被徐龛杀死。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“東陽劉寵字道弘，居於湖熟，每夜，門庭自有血數升，不知所從來”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-09-014-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>東陽劉寵字道弘，居於湖熟，每夜，門庭自有血數升，不知所從來。如此三四。後寵為折衝將軍，見遣北征，將行，而炊飰盡變為蟲。其家人蒸炒，亦變為蟲。其火愈猛，其蟲愈壯。寵遂北征，軍敗於壇邱，為徐龕所殺。</p></div><div class="modern"><h4>白话 · 1</h4><p>东阳人刘宠，字道弘，住在湖熟。每到夜间，他家门前庭院里便平白出现好几升血，谁也不知道是哪里来的。一连发生了三四次。后来刘宠当上折冲将军，受命北征。即将动身时，煮好的饭竟全变成虫；家人把饭蒸过、炒过，照样变成虫，而且火越猛，虫越健壮。刘宠仍旧北上出征，后来在坛丘兵败，被徐龛杀死。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-09-013">上一篇 · 庾亮祈福未还愿</a> <a href="%E5%8D%B710.html#ssj-10-001">下一篇 · 邓皇后梦登梯扪天</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

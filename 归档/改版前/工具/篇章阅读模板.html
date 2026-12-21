@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>篇章阅读 · 文库选题室</title>
+<style>
+:root{--ink:#182e37;--muted:#526667;--green:#365849;--rust:#923d2d;--paper:#fff;--page:#f5f6f3;--wash:#eef2ec;--rule:#cbd6cf;--navy:#142f3c;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#275361;text-underline-offset:.22em}
+button,input,select{color:inherit;font:inherit}
+:focus-visible{outline:3px solid #4580a2;outline-offset:3px}
+[hidden]{display:none!important}
+header{color:white;background:var(--navy);border-bottom:4px solid #ad533c}
+.top,main{width:min(1360px,100%);margin:auto;padding-inline:clamp(16px,4.2vw,64px)}
+.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top b{font:700 23px var(--serif)}
+.top a{font-size:14px;color:white}
+main{padding-block:22px 46px}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.35}
+h1{font-size:clamp(32px,4vw,48px)}
+h2{font-size:24px}
+h3{font-size:21px}
+#totals,.meta,#matches,footer{color:var(--muted);font-size:14px}
+form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px 14px;padding:16px 0;margin:5px 0 20px;border-block-end:1px solid var(--rule)}
+form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);min-width:0}
+.searchLabel{flex:1 1 220px}
+input,select,button{background:white;border:1px solid #aabbb2;border-radius:5px}
+input,select{min-height:39px;width:100%;padding:5px 9px;color:var(--ink);font-size:15px}
+button{padding:5px 12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.layout{display:grid;grid-template-columns:minmax(235px,.85fr) minmax(0,2fr);gap:clamp(20px,3vw,46px);align-items:start}
+aside{position:sticky;top:12px;max-height:90vh;overflow:auto}
+aside h2{margin-bottom:10px}
+.bookPanel{background:var(--paper);border:1px solid var(--rule);padding:14px;margin-bottom:9px;border-radius:6px}
+.bookPanel summary{color:var(--green);cursor:pointer;font-size:14px;margin-top:6px}
+.bookPanel details>p{font-size:15px;margin-block:7px;overflow-wrap:anywhere}
+.readingLinks{display:flex;flex-wrap:wrap;gap:5px 9px}
+.readingLinks a{font-size:14px}
+#matches{margin:4px 0 12px}
+#directory h3{background:var(--wash);padding:7px 12px}
+#directory section{margin-bottom:12px}
+ol{list-style:none;padding:0}
+.result{background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 14px}
+.entry{display:inline-block;font:700 19px var(--serif)}
+.result .meta{margin-inline-start:8px;font-size:13px}
+.intro,.snippet{margin-top:5px;overflow-wrap:anywhere}
+.snippet{color:var(--green);border-inline-start:2px solid var(--rule);padding-inline-start:8px;font-size:14px}
+.pager{display:flex;align-items:center;gap:12px;margin-top:12px}
+#statusNote{background:var(--wash);padding:8px 12px;margin:0 0 12px}
+footer{border-top:1px solid var(--rule);padding:16px clamp(16px,4.2vw,64px)}
+@media(max-width:760px){
+  .layout{display:block}aside{position:static;max-height:38vh;margin-bottom:20px}
+  form label{flex:1 1 115px}form .searchLabel{flex:1 1 100%}
+  .top{min-height:52px}
+}
+</style>
+</head>
+<body>
+<header><div class="top"><b>文库选题室</b><a href="小说选题审核.html">返回小说选题审核</a></div></header>
+<main>
+<h1>篇章阅读</h1>
+<p id="totals"></p>
+<form id="filters" role="search">
+<label class="searchLabel">搜索篇章<input id="query" type="search" placeholder="书名、篇名、人物或题材" autocomplete="off"></label>
+<label>检索范围<select id="mode"><option value="meta">篇名与简介</option><option value="full">含原文和白话</option></select></label>
+<label>门户分类<select id="category"></select></label>
+<label>作品<select id="book"></select></label>
+<label id="volumeField" hidden>卷次<select id="volume"></select></label>
+<label id="themeField" hidden>篇章题材<select id="theme"></select></label>
+<label id="progressField" hidden>白话进度<select id="translated"></select></label>
+</form>
+<div class="layout">
+<aside aria-label="作品与卷目录"><h2>作品目录</h2><div id="detail"></div></aside>
+<section aria-label="符合条件的篇目">
+<h2 id="indexTitle" tabindex="-1">篇目目录</h2>
+<p id="matches" role="status" aria-busy="false"></p>
+<p id="statusNote" hidden><span></span> <button type="button" id="retrySearch" hidden>重新读取</button></p>
+<div id="directory"></div>
+<nav class="pager" id="pager" aria-label="篇目翻页" hidden>
+<button type="button" id="prevPage">上一页</button><span id="pageNumber"></span><button type="button" id="nextPage">下一页</button>
+</nav>
+</section>
+</div>
+</main>
+<footer>古籍原文主要据中文维基文库，另据书影补录处附影像出处。各书所据版本见作品目录，篇章简介和白话译文由本项目整理。<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script id="chapterData" type="application/json"><!--插入篇章数据--></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const books = JSON.parse($('chapterData').textContent);
+const byBook = new Map(books.map(book => [book.bookId,book]));
+const categories = [...new Set(books.flatMap(b => b.categories))];
+const metadata = new Map();
+const fold = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = (href,label,cls='') => '<a class="'+cls+'" href="'+esc(href)+'">'+esc(label)+'</a>';
+const option = (value,label) => '<option value="'+esc(value)+'">'+esc(label)+'</option>';
+for (const b of books) for (const c of b.chapters) {
+  metadata.set(c,fold([b.bookTitle,...(b.aliases || []),b.author,...b.categories,c.title,c.originalTitle,...(c.indexTitles || []),
+    ...(c.searchTitles || []),...(c.themes || []),c.location,...(c.summary || []),c.reason].join(' ')));
+}
+$('totals').textContent=books.length+' 部作品 · '+metadata.size+' 篇本地目录';
+$('category').innerHTML=option('','全部分类')+categories.map(x=>option(x,x)).join('');
+const progressFilters = new Map([
+  ['', ['全部进度', () => true]],
+  ['1', ['已有逐段白话', c => c.hasTranslation]],
+  ['reviewed', ['逐篇对照整理', c => c.hasTranslation && (!c.translationKind || c.translationKind==='reviewed')]],
+  ['abridged', ['含局部节译', c => c.translationKind==='abridged']],
+  ['draft', ['机器初译待校', c => c.translationKind==='machine-draft' || c.translationDraft]],
+  ['annotated', ['旧白话疏读', c => c.translationKind==='annotated']],
+  ['pending', ['待补白话', c => !c.hasTranslation && c.translationKind!=='annotated' && !['missing','relocated'].includes(c.sourceStatus)]],
+  ['missing', ['底本仅存篇名', c => c.sourceStatus==='missing']],
+  ['fragment', ['底本残文', c => c.sourceStatus==='fragment']],
+  ['lacuna', ['底本有阙文', c => c.sourceStatus==='lacuna']],
+  ['relocated', ['正文移录他处', c => c.sourceStatus==='relocated']]
+]);
+
+function readState() {
+  const p=new URLSearchParams(location.hash.slice(1));
+  const cat=categories.includes(p.get('cat')) ? p.get('cat') : '';
+  const b=byBook.get(p.get('book'));
+  const book=b && (!cat || b.categories.includes(cat)) ? b.bookId : '';
+  const volume=book && b.volumes?.some(v=>String(v.volume)===p.get('volume')) ? p.get('volume') : '';
+  const q=p.get('q') || '';
+  const legacyQuery=q && !p.has('view') && !p.has('mode');
+  return {cat,book,volume,theme:p.get('theme')||'',q,mode:p.get('mode')==='full'||legacyQuery?'full':'meta',
+    translated:progressFilters.has(p.get('translated'))?p.get('translated'):'',page:Math.max(1,Number.parseInt(p.get('page'),10)||1)};
+}
+function setAddress(state,replace) {
+  const p=new URLSearchParams();
+  // Keep a catalogue filtered to one book distinct from a legacy book bookmark.
+  if (state.book) p.set('view','index');
+  for(const k of ['cat','book','volume','theme','q','translated']) if(state[k])p.set(k,state[k]);
+  if(state.mode==='full')p.set('mode','full');
+  else if(state.q)p.set('mode','meta');
+  if(state.page>1)p.set('page',state.page);
+  const hash=p.size?'#'+p.toString():'';
+  if(hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',hash || location.href.split('#')[0]);
+}
+function legacyTarget() {
+  const p=new URLSearchParams(location.hash.slice(1)), b=byBook.get(p.get('book'));
+  if(!b)return '';
+  if(p.has('chapter'))return b.chapters.find(c=>c.id===p.get('chapter'))?.readerHref || '';
+  if([...p.keys()].some(k=>k!=='book' && k!=='volume'))return '';
+  if(p.get('volume'))return b.volumes?.find(v=>String(v.volume)===p.get('volume'))?.readerHref || '';
+  return b.readerHref;
+}
+function renderControls(s){
+  const eligible=books.filter(b=>!s.cat || b.categories.includes(s.cat));
+  $('category').value=s.cat;
+  $('book').innerHTML=option('','全部作品')+eligible.map(b=>option(b.bookId,b.bookTitle)).join('');
+  $('book').value=s.book;
+  const volumes=byBook.get(s.book)?.volumes || [];
+  $('volumeField').hidden=!volumes.length;
+  $('volume').innerHTML=option('','全部卷次')+volumes.map(v=>option(v.volume,v.label)).join('');
+  $('volume').value=s.volume;
+  const scoped=eligible.filter(b=>!s.book || b.bookId===s.book);
+  const chapters=scoped.flatMap(b=>b.chapters).filter(c=>!s.volume || String(c.volume)===s.volume);
+  const themes=[...new Set(chapters.flatMap(c=>c.themes || []))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  $('themeField').hidden=!themes.length;
+  $('theme').innerHTML=option('','全部题材')+themes.map(t=>option(t,t)).join('');
+  if(!themes.includes(s.theme))s.theme='';
+  $('theme').value=s.theme;
+  const choices=[...progressFilters].filter(([key,[label,test]])=>{
+    if(!key || key===s.translated)return true;
+    const count=chapters.filter(test).length;
+    return count>0 && count<chapters.length;
+  });
+  $('progressField').hidden=choices.length===1;
+  $('translated').innerHTML=choices.map(([key,[label]])=>option(key,label)).join('');
+  $('translated').value=s.translated;
+  $('mode').value=s.mode;
+  $('query').placeholder=s.mode==='full'?'篇名、人物、原文或白话句子':'书名、篇名、人物或题材';
+  if($('query').value!==s.q)$('query').value=s.q;
+  return scoped;
+}
+function renderBooks(scoped,s) {
+  $('detail').innerHTML=scoped.map(b=>{
+    const vols=(b.volumes || []).filter(v=>!s.volume || String(v.volume)===s.volume);
+    const volumeLinks=vols.map(v=>link(v.readerHref,v.label)).join('');
+    return '<article class="bookPanel"><h3>'+link(b.readerHref,b.bookTitle,'work-link')+'</h3>'+
+      '<p class="meta">'+esc(b.author)+' · '+b.chapters.length+' 篇'+(b.background?' · '+link(b.readerHref+'#background','作者与时代'):'')+'</p><details'+(scoped.length<=2?' open':'')+'><summary>全书导读'+(vols.length?'与卷次':'')+'</summary>'+
+      '<p>'+esc(b.intro)+'</p>'+(vols.length?'<div class="readingLinks">'+volumeLinks+'</div>':'')+'</details></article>';
+  }).join('');
+}
+function showNote(message,retry=false) {
+  $('statusNote').hidden=!message;
+  $('statusNote').firstElementChild.textContent=message;
+  $('retrySearch').hidden=!retry;
+}
+
+// Each local classic script registers only its own volume. Bound cached volume data
+// separately from in-flight requests so changing query or book can reuse a pending read.
+const cached=new Map(), loading=new Map();
+window.registerReaderSearch=payload=>{ document.currentScript.readerSearchData=payload; };
+function loadPart(book,part) {
+  const key=part.href;
+  if(cached.has(key)){
+    const data=cached.get(key);
+    cached.delete(key); cached.set(key,data);
+    return Promise.resolve(data);
+  }
+  if(loading.has(key))return loading.get(key);
+  const script=document.createElement('script');
+  const promise=new Promise((resolve,reject)=>{
+    script.onload=()=>{
+      const data=script.readerSearchData;
+      if(!data || data.bookId!==book.bookId || data.volume!==part.volume || !data.chapters){
+        reject(new Error('索引与目录不一致')); return;
+      }
+      cached.set(key,data.chapters);
+      if(cached.size>12)cached.delete(cached.keys().next().value);
+      resolve(data.chapters);
+    };
+    script.onerror=()=>reject(new Error('索引读取失败'));
+    script.src=part.href;
+    document.head.append(script);
+  }).finally(()=>{loading.delete(key); script.remove();});
+  loading.set(key,promise);
+  return promise;
+}
+function paragraphMatch(chapter,paragraphs,words) {
+  const missing=words.filter(w=>!metadata.get(chapter).includes(w));
+  const found=new Set();
+  let first;
+  for(const [i,pair] of paragraphs.entries()){
+    for(const line of pair){
+      const normalized=fold(line);
+      const hits=words.filter(w=>normalized.includes(w));
+      if(!hits.length)continue;
+      hits.forEach(w=>found.add(w));
+      const start=normalized.indexOf(hits[0]);
+      const head=Math.max(0,start-20);
+      const sample=(head?'…':'')+line.slice(head,head+92)+(line.length>head+92?'…':'');
+      const hit={n:i+1,sample};
+      if(hits.length===words.length)return hit;
+      if(!first || missing.some(w=>hits.includes(w)))first=hit;
+    }
+  }
+  return missing.every(w=>found.has(w)) ? (first || {n:0}) : null;
+}
+const pageSize=30;
+function showResults(rows,s) {
+  const pages=Math.max(1,Math.ceil(rows.length/pageSize));
+  const page=Math.min(s.page,pages), slice=rows.slice((page-1)*pageSize,page*pageSize);
+  $('matches').textContent=rows.length+' 条符合条件的篇目'+(pages>1?' · 第 '+page+' / '+pages+' 页':'');
+  $('matches').setAttribute('aria-busy','false');
+  $('directory').innerHTML='';
+  const byGroup=new Map();
+  for(const row of slice){
+    if(!byGroup.has(row.b))byGroup.set(row.b,[]);
+    byGroup.get(row.b).push(row);
+  }
+  for(const [b,group] of byGroup){
+    const items=group.map(({c,hit})=>{
+      const href=c.readerHref+(hit?.n?'-p'+hit.n:'');
+      const progress=c.sourceStatus==='missing'?'底本仅存篇名':c.sourceStatus==='relocated'?'正文移录他处':!c.hasOriginal?'待补原文':c.translationKind==='annotated'?'旧白话疏读':!c.hasTranslation?'待补白话':c.translationKind==='machine-draft'?'初译待校':c.translationKind==='abridged'?'含局部节译':c.showTranslationStatus?'白话已逐篇对照':'';
+      const sourceLabel=({fragment:'底本残文',lacuna:'底本有阙文'})[c.sourceStatus];
+      const place=[c.location,...(c.themes || []),sourceLabel,c.sourceExcerpt?'本地原文局部节录':'',progress,c.translationDraft?'初译待校':'',c.summaryKind==='machine-draft'?'简介待校':''].filter(Boolean).join(' · ');
+      const blurb=hit?.n ? '<p class="snippet">第 '+hit.n+' 段　'+esc(hit.sample)+'</p>' :
+        (c.summary?.length?'<p class="intro">'+esc(c.summary.join(' '))+'</p>':'');
+      return '<li class="result">'+link(href,c.title,'entry')+'<span class="meta">'+esc(place)+'</span>'+blurb+'</li>';
+    }).join('');
+    $('directory').insertAdjacentHTML('beforeend','<section><h3>'+link(b.readerHref,b.bookTitle)+'</h3><ol>'+items+'</ol></section>');
+  }
+  if(!rows.length)$('directory').textContent='没有符合条件的篇目。';
+  $('pager').hidden=pages<=1;
+  $('pageNumber').textContent=page+' / '+pages;
+  $('prevPage').disabled=page===1;
+  $('nextPage').disabled=page===pages;
+  $('pager').dataset.page=String(page);
+}
+let revision=0,timer,lastFullSearch;
+async function searchFull(groups,s,words,requestId,searchKey) {
+  const matches=new Map(),failed=[];
+  for(const {b,chapters} of groups){
+    for(const c of chapters)if(words.every(w=>metadata.get(c).includes(w)))matches.set(c,{n:0});
+    for(const part of b.searchParts){
+      const candidates=chapters.filter(c=>c.hasOriginal && (part.volume==null || c.volume===part.volume));
+      if(!candidates.length)continue;
+      if(requestId!==revision)return;
+      try{
+        const data=await loadPart(b,part);
+        if(requestId!==revision)return;
+        for(const c of candidates){
+          if(!Array.isArray(data[c.id]) || !data[c.id].length)throw new Error('缺少篇章索引');
+          const hit=paragraphMatch(c,data[c.id],words);
+          if(hit)matches.set(c,hit);
+        }
+      }catch{
+        cached.delete(part.href);
+        failed.push(b.bookTitle+(b.volumes?.find(v=>v.volume===part.volume)?.label || ''));
+      }
+    }
+  }
+  if(requestId!==revision)return;
+  const rows=groups.flatMap(({b,chapters})=>chapters.filter(c=>matches.has(c)).map(c=>({b,c,hit:matches.get(c)})));
+  if(!failed.length)lastFullSearch={searchKey,rows};
+  showResults(rows,s);
+  if(failed.length)showNote('以下范围的全文索引未能读取，当前只显示已查到的结果：'+failed.join('、')+'。',true);
+}
+function render() {
+  const requestId=++revision;
+  clearTimeout(timer);
+  const target=legacyTarget();
+  if(target){location.replace(target);return}
+  const s=readState(),scoped=renderControls(s);
+  renderBooks(scoped,s);
+  const raw=new URLSearchParams(location.hash.slice(1));
+  showNote(raw.has('chapter')?'这个旧书签中的篇章编号未在本地目录中找到，可按篇名重新查找。':'');
+  const words=s.q.trim().split(/\s+/).filter(Boolean).map(fold);
+  const test=progressFilters.get(s.translated)[1];
+  const groups=scoped.map(b=>({b,chapters:b.chapters.filter(c=>
+    (!s.volume || String(c.volume)===s.volume) && (!s.theme || c.themes?.includes(s.theme)) && test(c))}));
+  if(s.mode==='full' && words.length){
+    const searchKey=JSON.stringify([s.cat,s.book,s.volume,s.theme,s.translated,words]);
+    if(lastFullSearch?.searchKey===searchKey){showResults(lastFullSearch.rows,s);return}
+    $('directory').textContent='';
+    $('pager').hidden=true;
+    $('matches').textContent='正在检索本地原文和白话…';
+    $('matches').setAttribute('aria-busy','true');
+    timer=setTimeout(()=>searchFull(groups,s,words,requestId,searchKey),120);
+    return;
+  }
+  const rows=groups.flatMap(({b,chapters})=>chapters.filter(c=>words.every(w=>metadata.get(c).includes(w))).map(c=>({b,c})));
+  showResults(rows,s);
+}
+function applyFilters(event) {
+  const prior=readState();
+  const state={cat:$('category').value,book:$('book').value,volume:$('volume').value,theme:$('theme').value,
+    q:$('query').value,mode:$('mode').value,translated:$('translated').value,page:1};
+  if(state.book && state.cat && !byBook.get(state.book).categories.includes(state.cat))state.book='';
+  if(state.book!==prior.book)state.volume='';
+  setAddress(state,event.target===$('query'));
+  render();
+}
+$('filters').onsubmit=e=>e.preventDefault();
+$('filters').onchange=e=>{if(e.target!==$('query'))applyFilters(e)};
+$('query').oninput=applyFilters;
+$('retrySearch').onclick=render;
+$('pager').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  const s=readState();
+  s.page=Number($('pager').dataset.page)+(e.target.id==='nextPage'?1:-1);
+  setAddress(s,false);render();
+  $('indexTitle').focus();$('indexTitle').scrollIntoView({block:'start'});
+};
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

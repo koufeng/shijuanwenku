@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夷坚志 · 夷坚三志辛卷六 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>夷坚志 · 夷坚三志辛卷六</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#yjz-san-xin-06-cff473ebca">玉山陈和尚</a></li><li><a href="#yjz-san-xin-06-554e339800">王一妻</a></li><li><a href="#yjz-san-xin-06-d2db430907">五色鸡卵</a></li><li><a href="#yjz-san-xin-06-f9e3ecbaf3">胡婆现梦</a></li><li><a href="#yjz-san-xin-06-e52ce0411c">蒋山长老师</a></li><li><a href="#yjz-san-xin-06-1eeed92ead">胡廿四父子</a></li><li><a href="#yjz-san-xin-06-366d504da9">张时鸭洪胜鸡</a></li><li><a href="#yjz-san-xin-06-c76ca9dcfd">程法师</a></li><li><a href="#yjz-san-xin-06-776627a899">王发猪</a></li><li><a href="#yjz-san-xin-06-8809d1a872">牛头王</a></li><li><a href="#yjz-san-xin-06-5bd5c283d2">宋毅见亡父</a></li><li><a href="#yjz-san-xin-06-3b24d9d0d6">张士僴</a></li><li><a href="#yjz-san-xin-06-25222aa87e">操执中</a></li><li><a href="#yjz-san-xin-06-23e46a94ee">朱聋三八</a></li><li><a href="#yjz-san-xin-06-06b4a10226">金客隔织</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-1206">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">洪迈（南宋） · 宋代书目录有420卷。今天这个阅读本按初志80卷、支志70卷、三志30卷及后人辑补27卷编排，合计207卷。其中有残叶、缺篇，也有同一件事在不同卷出现的情形。《四库全书》所收50卷是支志的一部分。</p><p class="meta" lang="zh-Hant">底本卷题　夷堅三志辛卷第六(十五事)</p></div><div class="chapters"><article class="panel chapter" id="yjz-san-xin-06-cff473ebca" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 玉山陈和尚</p><h2>玉山陈和尚</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-cff473ebca">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E7%8E%89%E5%B1%B1%E9%99%B3%E5%92%8C%E5%B0%9A" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-cff473ebca">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-cff473ebca-p1"><p>信州玉山縣務林鄉下巖寺童行陳生，年十三四時，因出縣市，還至中途小橋少憩。先有道人坐其上，雖風骨軒昂，而身負瘡垢。陳雖庸下無所知，然一見心異之，卽加禮。道人若素相識者，笑謂曰：「汝行路多少？」曰：「三四十里矣。」曰：「如是當饑餒，已儲一物相待。」探懷取油糍兩枚與之，陳接食其一，頗喜，至其次，粘二炙靨其腥，陳不以為嫌，略加洗滌，亦食之。俄便別去，便覺步趨輕捷，心神頓清，自是遂能言未來事。</p><p>遠近有請，無不敬信，共買牒為削髮，稱為陳和尚。凡境內水旱疾疫，命之禱，輒應。鄉人當三伏問雨期，曰某日某時，不差晷刻，至有陳佛之稱。乾道九年七月間，縣大旱，士民投詞於丁邑宰，乞招之祈雨，丁迫於民情，勉從之，而終不信也。齋場既辦，請之曰：「師能知何日有雨？」曰：「明日申時，但須至誠齋潔，方獲感應。」已而不然。丁咄其惑眾，將置於理，陳笑曰：「闔縣之人盡知齋戒，仰望膏澤以蘇苗稼，長官獨茹葷自若，為民父母如此，顧歸咎於我哉！」</p><p>丁曰：「何以知我葷饌？」曰：「今已食鹹鴨卵，尚餘其半，庖僕亦不敢喫，見在廚內罩子裏。吾言(「言」字疑衍。)不妄言。」丁悵然自悔：「願容洗心懺謝，重建三日道場，不知可致雨否？」陳曰：「試看三日外如何。」及會散僧退，暑氣正炎，忽片雲起西北，雷震一聲，登時傾注，週一晝夜方晴。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B71205.html#yjz-san-xin-05-7888674ba3">上一篇 · 程山人女</a> <a href="#yjz-san-xin-06-554e339800">下一篇 · 王一妻</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-554e339800" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 王一妻</p><h2>王一妻</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-554e339800">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E7%8E%8B%E4%B8%80%E5%A6%BB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-554e339800">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-554e339800-p1"><p>建康農民王一，以慶元三年四月往近郊種禾，其妻持午飯饁之。去田所不遠，忽為大雷雨迫逐，不可逃避，飲食器用一時漂散。少焉開霽，王望見，就視之，妻自腰以下陷於土窖中，牢不可起，急呼在田者並力鉏掘，而四旁浮土隨卽擁合，無計可施。或教使用蘆席草縛一合蔽其上，又為旋風卷去。妻面黑如漆，扣之不能言，與之膳飯不能進，但嗷嗷呼痛而已。後一月，樂平商人過彼，正見之。後不知所終。辛志載地陷不孝子，王一妻之惡，從可知云。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-cff473ebca">上一篇 · 玉山陈和尚</a> <a href="#yjz-san-xin-06-d2db430907">下一篇 · 五色鸡卵</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-d2db430907" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 五色鸡卵</p><h2>五色鸡卵</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-d2db430907">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E4%BA%94%E8%89%B2%E9%9B%9E%E5%8D%B5" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-d2db430907">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-d2db430907-p1"><p>信州五通樓前王氏，專售荷包煿肉，調芼勝於它鋪。乾道六年正旦日，報曉鷄忽誕青卵五枚如彈，舉家驚異，以五色線為袋盛貯，置所事神像前，益嚴香火之奉，自此家業小康。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-554e339800">上一篇 · 王一妻</a> <a href="#yjz-san-xin-06-f9e3ecbaf3">下一篇 · 胡婆现梦</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-f9e3ecbaf3" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 胡婆现梦</p><h2>胡婆现梦</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-f9e3ecbaf3">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E8%83%A1%E5%A9%86%E7%8F%BE%E5%A4%A2" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-f9e3ecbaf3">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-f9e3ecbaf3-p1"><p>樂平市民胡百一，夢亡祖母在堂上如生時，呼與言曰：「我前面有幾人在生積善，到地府不受苦辛，自有持香花接引，送好處安歇者。逐日根問，並無分毫公案。若積惡者，到便打縛送獄，與縣道不異，那裏大段怕人。你爺煞有説話，如何了得，我次第恰有去著，只是要錢使，可分明説向爺道。」語畢騰空而去。百一之父仲仁，以接攬輸納為生，無善譽，百一不敢談所夢，時慶元三年十月初十日夜也。後五日，仲仁無疾而死。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-d2db430907">上一篇 · 五色鸡卵</a> <a href="#yjz-san-xin-06-e52ce0411c">下一篇 · 蒋山长老师</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-e52ce0411c" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 蒋山长老师</p><h2>蒋山长老师</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-e52ce0411c">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E8%94%A3%E5%B1%B1%E9%95%B7%E8%80%81%E5%B8%AB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-e52ce0411c">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-e52ce0411c-p1"><p>建康犀皮塘杜屠妻，以淳熙五年懷孕數月，於左脇下生一癤，積日漸大，不痒不痛。杜生屠沽小輩，亦不求醫，凡十月而潰，生一男，皮肉卽合，腹孕卽消。兒晝夕啻叫不止。蔣山長老夢其本師來云：「我已在犀皮塘杜殺猪家出世，汝何不來看我？」長老次日率眾往，乃聞脇生之異，知非常兒也，令抱出觀之。一見便笑，不復作啼聲。長老云：「如果是吾師，當受我拜，不然，便拜殺你。」遂展仲具，對之稽首作禮而退。兒笑睨而已。後半歲，其母與夫訣，攜此兒入山家乳養。今二十歲，復為僧，形相全類布袋和尚，不暇問其法名也。(右五事樂平游士孫千里説。)</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-f9e3ecbaf3">上一篇 · 胡婆现梦</a> <a href="#yjz-san-xin-06-1eeed92ead">下一篇 · 胡廿四父子</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-1eeed92ead" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 胡廿四父子</p><h2>胡廿四父子</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-1eeed92ead">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E8%83%A1%E5%BB%BF%E5%9B%9B%E7%88%B6%E5%AD%90" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-1eeed92ead">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-1eeed92ead-p1"><p>樂平永豐鄉民胡廿四，開旅店於大梅嶺。乾道元年冬，弋陽某客子獨攜包複來宿，至夜，買酒邀胡同飲，詢問麻價，胡亦添酒報之。客既醉，出白金兩小瓜授之云：「明日煩主人分付糴麻打油，歸鄉轉售。」胡甚喜曰：「此甚易，一朝可辦，且飲酒。」起語其長子曾一曰：「好個經紀，汝便殺一隻雞，討好酒來，更吃兩三盃，我佯醉先退，汝且陪伴他，直候他爛醉了卻做計較。」客雖怪其數起，又父子昵昵耳語無期度，極用為疑，慮有見謀之意，然無由可竄免。</p><p>未幾，客酣醉不能支持。胡先於後圃傍樹根掘深窖，續入房，以巾縛客口，倒曳置窖中，生埋之，築土平其上，略無知者。自是來宿者多驚魘不安。至七年春，胡全家染疫，里巫拯救不效。胡父子疾勢轉篤，夜與鬼語。巫覺其有寃對，俟曾一小間，請扣之曰：「汝父子必是曾做昧心事，既到此，如何諱得！但隨實説向我，當為汝作一道理消禳。」胡始備列曩愆，且言：「惡事實不可做。方未病前，夢鄉人迎神過門，此客哀哭出訴，仍引土地為證，神大怒，命收下我父子魂魄，候申奏施行，今萬無可脱之理。願法師勸世人以我為戒，縱使人不知，虛空豈無神道！」遂不復語，才三日，相繼亡。(鄒元明説。)</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-e52ce0411c">上一篇 · 蒋山长老师</a> <a href="#yjz-san-xin-06-366d504da9">下一篇 · 张时鸭洪胜鸡</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-366d504da9" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 张时鸭洪胜鸡</p><h2>张时鸭洪胜鸡</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-366d504da9">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E5%BC%B5%E6%99%82%E9%B4%A8%E6%B4%AA%E5%8B%9D%E9%9B%9E" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-366d504da9">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-366d504da9-p1"><p>婺源張村民張時，所居臨溪，育雌鴨數十頭，日放溪中，自棹小舟看守，歲收卵四五千顆。慶元三年春，忽得哽噎之疾，不可復出，命其子代之。數日間，一鴨羽毛聲音旋改，俄變為雄，家眾以為不祥，擊殺之。刳其腹，所儲卵猶有細者，累累不絕。張時亦亡。同村人洪勝，是年春，牝鷄誕十一雛，內一黑者稍大，仍生三足，旬日間能鳴，自啄不隨羣隊。外人來求者紛紛，其家不與，月餘，碩大過母，一日，翔空而去。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-1eeed92ead">上一篇 · 胡廿四父子</a> <a href="#yjz-san-xin-06-c76ca9dcfd">下一篇 · 程法师</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-c76ca9dcfd" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 程法师</p><h2>程法师</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-c76ca9dcfd">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E7%A8%8B%E6%B3%95%E5%B8%AB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-c76ca9dcfd">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-c76ca9dcfd-p1"><p>張村程法師，行茅少正法，治病驅邪。附近民俗，多詣壇叩請，無不致効。旁村新定人詹聰，暴感疾，招使拯之，隨卽平復。時已昏暮，程欲歸，聰父子力挽留待旦，不從而行。一更盡，到孫家嶺，月色微明，值黑物如鐘，從林間直出正前，圓轉有聲，若與為敵，急誦呪步罡。略無所憚，漸漸逼身，程知為石精，遂持那吒火毬咒結印叱喝云：「神將輒容罔兩敢當吾前，可速疾打退。」俄而見火毬自身後出，與黑塊相擊，久之，鏗然響迸而滅。火毬繞身數匝，亦不見。時山下住人項通，舉家聞山上金鼓喧轟，如千百人戰聲，與其子姪遥望，唯見程兀立持誦，寂無燈燭。就呼之，乃覺，即拉之歸宿，心志方定，自是不敢夜行。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-366d504da9">上一篇 · 张时鸭洪胜鸡</a> <a href="#yjz-san-xin-06-776627a899">下一篇 · 王发猪</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-776627a899" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 王发猪</p><h2>王发猪</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-776627a899">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E7%8E%8B%E7%99%BC%E7%8C%AA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-776627a899">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-776627a899-p1"><p>石黃坑吴漆匠義子王發家，猪生十二子，身皆虎斑文，或三足，或兩足，或一足，或無足，略無全體。其家惡之，縛而沉諸深淵而貨其母。猶憂災禍忽作，後亦無他事。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-c76ca9dcfd">上一篇 · 程法师</a> <a href="#yjz-san-xin-06-8809d1a872">下一篇 · 牛头王</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-8809d1a872" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 牛头王</p><h2>牛头王</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-8809d1a872">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E7%89%9B%E9%A0%AD%E7%8E%8B" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-8809d1a872">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-8809d1a872-p1"><p>婺源畢村皆一姓所居，有畢應者，專意屠牛，每與人夸説，所殺至千頭矣，死後須得做牛頭王。漸老，不能操刃，而聞他處宰剥，必往觀之，喜見顏色，蓋其天性嗜殺致然。一日，歸自廬嶺，為羣牛所逐，登木轉避，牛争奮角抵觸，木幾斷折，哀呼乞救。眾牧童奔趨鞭退，方得解厄。到家卽臥病，覺寒不可支，命其子生火起炙。繼又發渴，索酒，子自提瓶出沽，傍無陪侍，疫困已甚，倒身火際，誤伸左手置焰中，元不自知。子從外來，連聲撼叫始醒，初不言痛，至夜乃云：「有金甲神人來與我説曰：『欠一斤，還一斤；欠一兩，還一兩。殺物命，成業障。當初擬做牛頭王，而今果報自身上。』」自是不復語，但時時拈瘡上肉虛空與人，肉盡見骨，又月餘方死。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-776627a899">上一篇 · 王发猪</a> <a href="#yjz-san-xin-06-5bd5c283d2">下一篇 · 宋毅见亡父</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-5bd5c283d2" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 宋毅见亡父</p><h2>宋毅见亡父</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-5bd5c283d2">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E5%AE%8B%E6%AF%85%E8%A6%8B%E4%BA%A1%E7%88%B6" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-5bd5c283d2">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-5bd5c283d2-p1"><p>婺源宋毅之父，没已數年。一日，往曹溪視田，還抵從安橋，有親戚邀飲酒，出時夜半，行次梨木嶺，忽睹父從嶺下至，與之言云：「項十在前面帶一鬼來同打汝，可自著便宜，急將所拄杖去做準備，我卻尋討棒手項超共救汝。」父隨語而隱。洎嶺後見兩鬼持棒來，心其畏之，遂輪柱杖，彼此相擊。未覺勝負間，父領項超到，併力痛打，良久奔去。父與超送毅歸，及門乃不見。毅病六七日方愈。(右五事皆張行父説。)</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-8809d1a872">上一篇 · 牛头王</a> <a href="#yjz-san-xin-06-3b24d9d0d6">下一篇 · 张士僴</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-3b24d9d0d6" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 张士僴</p><h2>张士僴</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-3b24d9d0d6">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E5%BC%B5%E5%A3%AB%E5%83%B4" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-3b24d9d0d6">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-3b24d9d0d6-p1"><p>延平張維左司前妻羅氏，生二子，曰士佺、士僴。繼室宗氏亦二子，曰士儼、士信，更迭幹蠱。宗氏有憎愛之心，歲終鈎校，必於佺、僴推索毫毛。淳熙三年冬，僴補官，宗愈不平，會得其虧折數十緡事，大怒杖之，并及婦曹氏。二人恚憤，左司被召命，挈家行，僴一房獨留。遂與曹詣岳祠禱訴。後赴婺州此較務，八年春，招宴同僚，會散，坐書院中，命僕熾炭，累至五十斤，猶不愜意。家人疑其異常。俄若有所睹，發狂大呼父姓名云：「士僴本心孝義。」連聲弗已，又泣拜其僕求救，將自投于火。妻子驚駭控持，走出報，同官畢集，解釋弗省。憑高則擬自墜，逢器刃則擬自刎，百計守護，窮日之力，不敢暫捨。同官扣其妻，乃知禱詛二親之事，使白于左司，貽書婺守蕭侍郎，俾尋醫去。未達家數里，聞左司病卒，曹氏同一男一女相繼而亡。僴一切如常人，服除，調常州庫官，到任而卒。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-5bd5c283d2">上一篇 · 宋毅见亡父</a> <a href="#yjz-san-xin-06-25222aa87e">下一篇 · 操执中</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-25222aa87e" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 操执中</p><h2>操执中</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-25222aa87e">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E6%93%8D%E5%9F%B7%E4%B8%AD" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-25222aa87e">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-25222aa87e-p1"><p>建康城外二十里，鄉豪民操執中，貲業本不豐，而善諧結府縣胥徒，以為嚚訟地，里人望而畏之。所居近處有田百畝，皆已為己有，唯甲氏一丘介其間，頗為妨礙，屢欲得之而未獲。一日，告家人曰：「我有計矣。俟栽禾苗之際，先命數健僕掘開田塍，盡插挾(按「挾」字似誤。)稻，合而為一。甲氏必來責問，但加打逐，須它經官理訴可也。」既成訟，縣委官驗視，吏納賂，甲受其曲。甲曰：「我亦不復争，只願天開眼。」經數日後，操往瞻顧，有德色。俄烈日中黑雲四集，震霆大作，僕一切驚仆，移時方甦。操既死於田坎，遍體焦灼，急報其子來。見所掘塍盡用物標誌，皆操所執涼傘骨也。或試拔摇，極力不能動。子卽時運土增築，以還甲氏，然後仰空哭請，乞賜父尸歸葬。此徐允恭所説。樂平梅浦胡氏，侵兄田遭震，亦以傘骨分界。見於三乙。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-3b24d9d0d6">上一篇 · 张士僴</a> <a href="#yjz-san-xin-06-23e46a94ee">下一篇 · 朱聋三八</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-23e46a94ee" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 朱聋三八</p><h2>朱聋三八</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-23e46a94ee">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E6%9C%B1%E8%81%BE%E4%B8%89%E5%85%AB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-23e46a94ee">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-23e46a94ee-p1"><p>嚴前嶺上民朱聾三八者，本姓名曰洪亨時，專宰牛。慶元四年春，病頭痛死。半月後，僕張廿三自田間困歸，夢與鄰民吴廿一到洪季韶門，見鬼卒用麻索縛朱過，渾身生毛成牛，止留面目可認，口鼻流涎，據地汗喘，猶顧張吴相揖曰：「亨時緣生前造業，今日果報，當受屠割，已有去募人買肉矣。」(此句疑有脱誤。)方交語，見一長人從嶺頭來，朱指示二人曰：「此便是分肉者。」雖當時不見其臠斫之狀，然攜肉去者紛紛。一媪言是白石人，亦買一斤許，三嗅之，擲於案，高聲叫云：「既是人肉，又且臭穢，如何喫得！」張遂驚寤。季韶云：「吾今所居，乃亨時舊屋，元有大桑木一株，亨父四十翁存日，殺牛千頭，皆繫之木上，久已枯倒矣。」</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-25222aa87e">上一篇 · 操执中</a> <a href="#yjz-san-xin-06-06b4a10226">下一篇 · 金客隔织</a></nav></article><article class="panel chapter" id="yjz-san-xin-06-06b4a10226" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志辛卷六 · 金客隔织</p><h2>金客隔织</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-xin-06-06b4a10226">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E8%BE%9B06&amp;oldid=2259850#%E9%87%91%E5%AE%A2%E9%9A%94%E7%B9%94" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-xin-06-06b4a10226">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-san-xin-06-06b4a10226-p1"><p>樂平人白承節，淳熙初監蘄州蘄口鎮。市客金生抱販束帛，每出入鎮宅甚熟。一日，酬量既畢，束縛物貨頓几上，閒談市井中事，問答頗久，出酒炙飲食之。所坐處静僻，白竊取其邵陽隔織兩匹，藏篋中。胡妹壻自外至，適見之，謂與為戲耳。客饌罷，徑肩所齎行，次日點閲，不見，亦但疑它人故相惱，不深介意。至暮，乃以為請，乞為詢究。白怒曰：「我固早貧，正是本鎮官，如何擅誣做賊？我只有一子，實惜如命，若果取汝匹帛，須是與他裝死。」客翻遜謝，收淚去，還家。數年後，其子夭逝，母石氏痛之極，空篋中以為殮，兩隔在焉。胡妹婿來弔，見而歎息。未幾，白亦卒。(此卷皆彝之傳。)</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-xin-06-23e46a94ee">上一篇 · 朱聋三八</a> <a href="%E5%8D%B71207.html#yjz-san-xin-07-7b311d9484">下一篇 · 舒榷货妾</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

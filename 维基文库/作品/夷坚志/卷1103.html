@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夷坚志 · 夷坚三志己卷三 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>夷坚志 · 夷坚三志己卷三</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#yjz-san-ji-03-1ded8ea766">睢佑卿妻</a></li><li><a href="#yjz-san-ji-03-3d6e8ac100">大伊山神</a></li><li><a href="#yjz-san-ji-03-c5ed220cfd">倪彦忠马</a></li><li><a href="#yjz-san-ji-03-0ae7aa1de0">刘师道医</a></li><li><a href="#yjz-san-ji-03-35416604cb">钟离丞</a></li><li><a href="#yjz-san-ji-03-74d42ee6ef">宗立本小儿</a></li><li><a href="#yjz-san-ji-03-2449a53246">支友璋鬼狂</a></li><li><a href="#yjz-san-ji-03-614e68795c">解忠报应</a></li><li><a href="#yjz-san-ji-03-475a4c6a5f">海州虎豕</a></li><li><a href="#yjz-san-ji-03-887be78df0">颍昌赵参政店</a></li><li><a href="#yjz-san-ji-03-022ea189ea">张充家怪</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-1103">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">洪迈（南宋） · 宋代书目录有420卷。今天这个阅读本按初志80卷、支志70卷、三志30卷及后人辑补27卷编排，合计207卷。其中有残叶、缺篇，也有同一件事在不同卷出现的情形。《四库全书》所收50卷是支志的一部分。</p><p class="meta" lang="zh-Hant">底本卷题　夷堅三志己卷第三(十一事)</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="yjz-san-ji-03-1ded8ea766" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 睢佑卿妻</p><h2>睢佑卿妻</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-1ded8ea766">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E7%9D%A2%E4%BD%91%E5%8D%BF%E5%A6%BB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-1ded8ea766">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>睢佑卿丧妻后外出省亲，投宿时遇见亡妻，和她过了十日如生前的夫妻生活。听她说自己已经另嫁，他才记起她早已死去。一觉醒来，主人和屋舍都消失了，他与仆人躺在山岩树下。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-1ded8ea766-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>睢佑卿，海州鉅平人，父祖以農桑為業。至佑卿獨親於學，作文賦詩，為鄉里稱道。年甫二十，娶同里房秀才女，甚美而慧。紹興辛未，染時役而卒，葬鬱州東山之阿。睢素所憐愛，殊不能堪，月夕花朝，未嘗不興念。是歲冬，與一僕往蒼山省親。逼暮疲困，到道傍莊舍，遣僕僦宿，卽解鞍而入。門扉半掩，寂無人聲，進抵中堂，不聞烟火氣，惟小童汲水於井。坐久餒甚，無由可辦食，從童求之。童入報。</p><p>俄酒殽畢集，一少婦裝飾華美，斂容前拜，與對席。睢愕然，細視之，乃故妻也，然不敢發問。酒數行，婦曰：「與吾夫相別累月，痛念不曾忘。」睢方棲遑客間，喜於延納，恍如醉夢中，弗記其死，歡媟如平生。飲訖就寢，繾綣情通，當晝亦迷戀，遂一住十日不言去。婦忽然慘顏言：「我已別嫁良人了，君不宜處此。」睢始大悟。猶與之惓惓共被熟睡。既覺，則身與僕皆卧於嵌巖之中，槲樕之下。嗟惋還鄉，為之修設水陸齋以資冥路，竟悒怏成疾以死。</p></div><div class="modern"><h4>白话 · 1</h4><p>睢佑卿是海州钜平人，父亲祖父都种田养蚕。只有他爱读书，文章和诗写得好，乡里人都称赞。他才满二十岁，娶了同乡房秀才的女儿，她非常美丽聪慧。绍兴辛未年，她染上时疫去世，葬在郁州东山的山坡。睢素来怜爱她，实在受不住这番打击，见到月夜或清晨的花，都要思念她。这年冬天，睢带一个仆人去苍山看亲戚。天快黑，走得疲乏，看见路旁一座庄屋，便派仆人借宿，下马解鞍走了进去。大门半掩，一点人声也没有，来到中堂也觉不出烟火气，只有一个小童在井边打水。</p><p>坐久了，他饥饿难忍，又找不到吃的，就跟童子求饭。童子进去通报，一会儿酒菜全摆好了。一个打扮华美的少妇端庄地上前行礼，坐到对面。睢愣住了，仔细端详，竟是亡妻，又不敢开口问。过了几巡酒，她说：“跟你分别几个月，我痛切地想念你，从来没有忘过。”睢正在旅途中仓皇无依，喜她殷勤接待，恍如醉梦，竟不记得她已经死了，两人亲密欢爱，一如生前。喝完酒便同房安歇，恩爱难舍，白天也迷恋不已，就这样住了十天，再没提要走。</p><p>少妇忽然神色凄然，说：“我已经另嫁丈夫了，你不该留在这里。”睢这才猛醒，却仍舍不得她，两人一床被子里相拥熟睡。等他醒来，自己和仆人竟都躺在凹进的山岩间、栎树丛底下。他叹息惋惜，回到家乡，替妻子办水陆斋，希望能对她阴间的行程有所帮助。自己终于因忧郁而病死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B71102.html#yjz-san-ji-02-0d6904de3a">上一篇 · 天庆黄箓</a> <a href="#yjz-san-ji-03-3d6e8ac100">下一篇 · 大伊山神</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-3d6e8ac100" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 大伊山神</p><h2>大伊山神</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E6%A2%A6%E5%85%86%E9%A2%84%E8%A8%80">梦兆预言</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-3d6e8ac100">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E5%A4%A7%E4%BC%8A%E5%B1%B1%E7%A5%9E" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-3d6e8ac100">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>义军头领葛万奉命与魏胜交涉，谈不拢，遭到悬赏追捕。一个青袍骑者领他逃出，供他吃喝，自称大伊山神，预言他三年后有功于国。后来葛万擒获萧荣，受官巡查淮河一带。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-3d6e8ac100-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>葛萬者，淮陽宿預人，後徙楚州。紹興辛已歲，胡塵不靖，倡率鄉人子弟，立忠義軍，自稱統領。時魏勝據海州，楚守遣萬往游説，語言不相投，遂為怨偶，欲致之死地。萬窘而南竄，獨行於野，遇一大人騎馬來，皂鞾青袍，從者且十輩。魏已移檄遠近，稱萬謀叛，揭賞求之。萬疑為捕己，匍匐草莽不敢喘。青袍呼曰：「葛萬可出。」萬雖甚恐，不得已出應，拜於道左。青袍曰：「魏勝捕汝急乎？」曰：「然。」</p><p>曰：「然則從吾行。」乃徒步隨數十里，賴馬行不騁，容其追逐，但飢渴交攻。其人指地，則飯茹陳列，食之至飽，乃告之曰：「吾為大伊山神，汝三年之後，當建功于國家矣。」使閉目勿開。葛如所教，覺若有人扶掖登舟，耳畔風水之聲洶洶。移時足履地，方敢開目，已達淮北岸久矣。(呂本作「之」。)復南歸。又三年，因獲反者蕭榮，補閣門祗候，充沿淮都巡檢，死於官。妻子今猶居山陽之高師。</p></div><div class="modern"><h4>白话 · 1</h4><p>葛万是淮阳宿预人，后来搬到楚州。绍兴辛巳年，战乱不息，他带头招集乡里的年轻人，成立忠义军，自称统领。当时魏胜占据海州，楚州守将派葛万前去游说。两人谈不投机，反而结下仇怨，魏胜想置他于死地。葛万处境窘迫，向南逃走。他独自在郊野行走时，看见一个身材高大的人骑马而来，穿黑靴、青袍，近十个随从跟着。魏胜已经发文书通知远近，指葛万谋反，揭榜悬赏捉他。葛万疑心来人是抓自己的，趴在草丛里，连大气也不敢出。</p><p>青袍人喊：“葛万，可以出来了！”葛万虽怕，不得已出来答应，拜倒在路边。青袍人问：“魏胜追捕你很急吗？”答：“是。”青袍人说：“那么跟我走。”葛万步行跟了几十里，幸亏马走得不快，他还跟得上，只是又饿又渴。那人向地上一指，饭菜就摆好了。等葛万吃饱，那人告诉他：“我是大伊山的山神。三年之后，你会为国家立功。”又叫他闭紧眼睛。葛万照做，感觉有人搀着自己登船，耳边尽是汹涌的风声水声。</p><p>过了一阵，脚踏实地，他才敢睁眼，早已到了淮河北岸（原句末有一字吕本写作“之”）。随后又向南回去了。过了三年，他因擒获反叛的萧荣，补授阁门祗候，充任沿淮都巡检，最后死在任上。洪迈写下这件事时，他的妻儿还住在山阳高师。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-1ded8ea766">上一篇 · 睢佑卿妻</a> <a href="#yjz-san-ji-03-c5ed220cfd">下一篇 · 倪彦忠马</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-c5ed220cfd" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 倪彦忠马</p><h2>倪彦忠马</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%9B%A0%E6%9E%9C%E6%8A%A5%E5%BA%94">因果报应</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-c5ed220cfd">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E5%80%AA%E5%BD%A6%E5%BF%A0%E9%A6%AC" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-c5ed220cfd">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>商人倪彦忠酒后滑进深池。自家马跑到水边垂下缰绳，把他拉了出来。马随后开口，说自己前世是倪家不孝的儿子，今日救父已偿宿债，说完就倒地死了。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-c5ed220cfd-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>池州青陽賈人倪彥忠，性好飲。紹熙五年六月，與數客痛飲於所居三里間酒壚，遂大醉。客皆先去，倪以天時急熱，覺心膈煩躁，見水輒喜。其外有池甚清泚，走向池畔，欲取水漱口。因岸滑失脚，墜於深處，昏醉不能上。旁又無人，所畜一馬在廄中，奔馳而至，徑赴水濱，垂韁而下。倪挽之自救，馬盡力拽出之，倪得不溺死。歸告其妻曰：「我今日乃得馬活性命。」妻未及問，馬亦還向前，吐一骨，作人語云：「倪廿二郎是我前世之父，我頑狠不孝，多毀罵父母，作畜生，故受罰為異類，且只在爾家。恰因垂韁救父，已償宿債。用此一善，當復居人間矣。」言終，立仆地而死。倪為掩葬，而修齋供以報之。</p></div><div class="modern"><h4>白话 · 1</h4><p>池州青阳的商人倪彦忠爱喝酒。绍熙五年六月，他和几位客人在离住处三里左右的酒店痛饮，喝得大醉。客人先走了。天热得厉害，他觉得胸口烦躁，一见水就高兴。外头有个水很清的池塘，他跑去池边想舀水漱口，不料岸滑失足，跌进深水，醉得迷迷糊糊，怎么也上不来，旁边又没人。他养的一匹马从马厩跑来，直奔水边，把缰绳垂下去。倪一把抓住，马用尽全力把他拉了出来，他才没有淹死。回家后，他告诉妻子：“我今天是靠马救回一条命的。”妻子还没来得及问，那马跟了回来，走到跟前，吐出一块骨头，说起人话：“倪二十二郎是我前世的父亲。我顽劣狠心，不孝顺，经常辱骂父母，做的是畜生的事，所以罚我变成异类，就待在你家。刚才我垂下缰绳救了父亲，已经还清旧债。凭这一件善事，我又可以回人间做人了。”刚说完，马当场倒地死去。倪把它埋葬，又办斋供酬谢它。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-3d6e8ac100">上一篇 · 大伊山神</a> <a href="#yjz-san-ji-03-0ae7aa1de0">下一篇 · 刘师道医</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-0ae7aa1de0" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 刘师道医</p><h2>刘师道医</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8F%98%E5%8C%96%E5%A5%87%E7%89%A9">变化奇物</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%96%BE%E7%97%85%E5%8C%BB%E8%8D%AF">疾病医药</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-0ae7aa1de0">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E5%8A%89%E5%B8%AB%E9%81%93%E9%86%AB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-0ae7aa1de0">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>刘师道途中被一名自称姻亲的女子请去为丈夫看病。病人关节僵冷，针药无效；女子拍手变回狐狸，屋舍随即消失，医生才发现自己正在给古墓中的枯骨扎针。狐狸竟还赶到他家门口取笑他。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-0ae7aa1de0-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漣水軍醫者劉師道，家在金城，徙居邑市。再世業醫，至其身聲價始振，起為軍助教，醇謹修飭。紹興十八年冬，(呂本多一「大」字。)非浦人王彦禮病，遣僕馬邀迎，回次中途逢婦人跨驢，一僕從後。婦先舉鞭招揖，呼其字曰：「顯道，別來安樂。」劉思向來不曾與接識，駐馬問之。答曰：「我是魏師誠之妻，相與為姻戚。緣丈夫久伏枕，遣我詣君，欲扳屈至敝廬診視。適爾值遇，真非偶然也。」劉意不願行，婦強之甚力，不得已而隨往。</p><p>並馳三十里，膂力疲倦，而婦無怠色。渡獨木橋，經烟村院落，到一宅。請下馬升堂，啜茗會食。遂入宅，見魏元無半面之雅。伸手求脈，覺骨節硬如木石，全無暖氣，心怪之。投以湯劑，且施鍼。婦在傍，忽鼓掌笑曰：「劉郎中細審此病，不可醫也。」劉曰：「娘子拉我來，何得却如此？」婦曰：「郎中試看。」轉盼間，俄化為狐狸，奔而出。劉與僕怖叫，室宇俱不見，正坐古塚上，所鍼者一朽骸耳。卽疾驅而歸。</p><p>及家，則婦已在門內，曰：「説道醫不得，郎中不信，奈何？」劉大怒取長矛將刺之，復化為狐，躍出户，登屋鳴噑。劉唤集弓矢，叢射之，遽失所向。劉由是得心疾，累歲始愈。</p></div><div class="modern"><h4>白话 · 1</h4><p>涟水军的医生刘师道，家在金城，后来迁到县城集市。家中行医两代，到了他才声名大振，被起用为军助教。他为人朴厚谨慎，很注意自己的操守。绍兴十八年冬天（吕本多一个“大”字），非浦人王彦礼病了，派仆人牵马来请。刘在回程半路遇到一个骑驴的妇人，身后跟着一个仆人。妇人先举鞭招呼，叫着他的字说：“显道，别后可安好？”刘想不起以前认识她，停马询问。她答：“我是魏师诚的妻子，跟您是姻亲。</p><p>我丈夫卧床很久，他派我去找您，想请您屈尊到寒舍诊治。恰好在这里碰见，真是不巧不遇。”刘本来不愿意去，禁不住她极力相请，只得跟着。并行三十里，他已筋疲力尽，那妇人却毫无倦色。过了独木桥，经过烟雾中的村落院舍，来到一座宅子。她请他下马上堂，喝茶用饭，又引他进内。眼前的魏师诚，他本来连半面之交都没有。魏伸手请他诊脉，他摸到病人的骨节硬得像木头石块，没有一丝暖气，心里纳闷。</p><p>他用汤药，又为他扎针。妇人在旁忽然拍手笑起来：“刘郎中，你仔细看看，这病是治不了的。”刘说：“娘子拉我来，怎么又这样说？”妇人说：“郎中请看。”转眼间她变成一只狐狸跑了出去。刘和仆人吓得大叫，只见所有房屋都消失了，自己正坐在一座古墓上，扎针的不过是一具朽坏的骸骨。两人立刻策马回家。刚到家，那妇人却早站在门里，说：“早说医不得，郎中不信，这可怎么办？”刘大怒，拿起长矛要刺她。</p><p>她又变成狐狸，跳出门，爬上屋顶叫唤。刘唤人带弓箭来，一同向它射去，它忽然就不知去向。刘从此得了心神方面的病，过了好几年才痊愈。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-c5ed220cfd">上一篇 · 倪彦忠马</a> <a href="#yjz-san-ji-03-35416604cb">下一篇 · 钟离丞</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-35416604cb" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 钟离丞</p><h2>钟离丞</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E6%A2%A6%E5%85%86%E9%A2%84%E8%A8%80">梦兆预言</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-35416604cb">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E9%90%98%E9%9B%A2%E4%B8%9E" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-35416604cb">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>在莱芜任职的钟离修梦见父亲报出死期，自己也病倒了。故乡亲族却看见他奔丧、扶灵，妻子还同他说过话。家人与任所核对，发现他一直病卧异地，痊愈后却能把葬礼细节一一说出。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-35416604cb-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>東平府東阿關山鐘離修，仕偽齊，為萊蕪丞，單車到官。歲餘，聞父在鄉里病篤，欲歸未遂。一夕，夢父告之曰：「我於某日亡。」及寤而痛切泣下。時家人報訃猶未至，因憂念成疾，昏不知人。伏枕冥冥，殆類已死者。其家卜日將菆厝父柩，修忽奔馳而來，哭踊哀極。妻問之曰：「爾作一邑宰，何得無僕馬，及一吏卒使令？」曰：「吾告假不得，又不許奔喪，不免託疾潛歸，縣人皆不知也。」及葬日，披麻徒跣至窆所。事畢，迎魂輿還舍。修行於前，步武輕駛，他人莫能追躡。迨到家，倏失所在。舉族罔測，急走健僕，兼程審訊，正困卧綿劣，久乃漸愈。蓋向者愁思之劇，離魂會喪，孝心精誠純至所格耳。後歸家持服，方敍前事，一一無所遺忘，與其身親至無異也。</p></div><div class="modern"><h4>白话 · 1</h4><p>东平府东阿关山人钟离修，出仕当时所谓的“伪齐”政权，任莱芜县丞，独自乘车去到任。过了一年多，他听说老父在乡里病得很重，想回去却没成。一天夜里，梦见父亲来告诉自己：“我某日死了。”醒来，悲痛落泪。当时家里报丧的消息还没送到，他忧思成病，昏沉得不省人事，躺在枕上迷迷糊糊，几乎就像死去了一样。家里选好日子，准备暂厝父亲的灵柩，钟离修忽然飞奔而来，捶胸顿足地痛哭。妻子问：“你在县里当官，怎么连仆人和马都没有，一个衙役差人也没跟来？”</p><p>他说：“我请不到假，他们也不准我奔丧，只好托病偷偷回来，县里人都不知道。”到安葬那天，他披麻赤脚，走到下葬的地方。仪式结束，众人迎着载灵位的车回家。他走在前头，步子快而轻，别人都跟不上。等到了家，忽然不见了。一族人不知怎么回事，急派一个壮实仆人加紧赶路，去任所打听。钟离修当时还虚弱地卧病不起，很久才慢慢好转。叙事者认为，这是思父太切，魂魄离身前去赴丧，是他一片至诚的孝心所感。后来他回乡守丧，才说起先前的事情，样样都记得，和自己真的去过毫无区别。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-0ae7aa1de0">上一篇 · 刘师道医</a> <a href="#yjz-san-ji-03-74d42ee6ef">下一篇 · 宗立本小儿</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-74d42ee6ef" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 宗立本小儿</p><h2>宗立本小儿</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-74d42ee6ef">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E5%AE%97%E7%AB%8B%E6%9C%AC%E5%B0%8F%E5%85%92" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="卷02.html#yjz-jia-02-74d42ee6ef">关联卷篇 · 夷坚甲志卷二《宗立本小儿》</a> <a href="index.html#summary-yjz-san-ji-03-74d42ee6ef">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>宗立本收养路上被遗弃的孩子，取名神授。孩子善书，和养父出外卖艺，遇见前来寻他的胡僧。僧人把他变回一条小红蛇，用净瓶带走；养父母一直记挂着孩子。甲志卷二也保留了这篇故事。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-74d42ee6ef-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>宗立本，登州黃縣人，世世為行商。年長，未有子。紹興戊寅盛夏，與妻販縑帛抵濰州，將往昌樂。遇夜，駕車於外，就宿一古廟，數僕擊柝持仗守衞。明旦，蓐食訖，登途，值小兒，可六七歲，遮拜上(呂本作「于」。)前語言獧利可喜。問其誰家人，自那處來，對曰：「我昌邑縣公吏之子也。亡父姓名是王忠彦，與母氏俱化去。鞠養於它人，將帶到此，潛舍我而去，兹無所歸，必死於虎狼魑魅矣。」立本拊之曰：「肯從我乎？」</p><p>又再拜感泣。遂收而育之。命名曰：「神授」。兒性質警敏，每覽讀文書，一過輒憶。又能把巨筆作一丈闊字，篆隸草不學而成。見名賢書帖墨蹟，稍加摹臨，必曲盡其妙。立本蓋市井之小民耳，遽棄舊業，而攜此兒行游，使習路歧賤態，藉以自給。後二年之春，至濟南章丘，逢一胡僧，神貌偉傑，指兒謂立本曰：「爾在何處拾得來？」立本乃曰：「吾妻實生之，奚乃輕妄發問？」僧笑曰：「是吾五臺山五百小龍之一也，失之三歲矣。</p><p>方尋訪見之，爾久留他，定招大禍。吾已密施法禁，彼亦無所復肆其虐。」於是索水噴噀，立化為小朱蛇，盤旋於地。僧執淨瓶呼神授名，蛇卽躍入其中，僧頂笠不告而去。立本夫婦思念久而不忘。淮東鈐轄王易之親睹厥異。</p></div><div class="modern"><h4>白话 · 1</h4><p>宗立本是登州黄县人，世代外出经商，自己年纪大了还没有孩子。绍兴戊寅年的盛夏，他和妻子贩运绢帛到了潍州，正要前往昌乐，碰上天黑，便把车停在外面，到一座古庙过夜，让几个仆人拿着棍棒敲更守夜。第二天一早，吃过早饭上路，遇见一个六七岁的小孩走到车前拦路拜倒（原文这一处吕本作“于前”），说话伶俐，很讨人喜欢。他们问是谁家的孩子，从哪里来。孩子答：“我是昌邑县一个衙门差吏的儿子，亡父叫王忠彦，父母都已经去世了。</p><p>我由别人养大，那人带我来到这里，却偷偷丢下我走了。我如今无处可去，只怕要死在虎狼鬼怪手里。”立本抚着他说：“肯跟我走吗？”孩子又拜了两拜，感动得直哭。立本收养了他，取名神授。孩子天生机敏，文书看过一遍便能记住，还能提起大笔写一丈宽的大字。篆书、隶书、草书无师自通。见到名家的书帖墨迹，略一临摹，就能把精妙处都写出来。立本本是个市井商人，索性丢下旧业，带着孩子四处走，让他学沿街卖艺的做派，靠他谋生。</p><p>两年后的春天，他们到了济南章丘，遇见一个相貌气度非凡的胡僧。僧人指着孩子问：“你在哪里捡到他的？”立本便说：“这明明是我妻子生的。你怎么随意乱问？”僧人笑说：“他是我五台山上五百条小龙中的一条，已经走失三年，我刚刚才找到。你若长久留他，一定会惹来大祸。我已经暗中施法约束他，他也没机会再放肆为害了。”僧人讨水一喷，孩子立刻变作一条小红蛇，在地上盘旋。僧人拿起净瓶，叫了一声神授，蛇就跃进瓶里。僧人戴上笠子，不曾告辞便走了。立本夫妇思念这个孩子，很久都没有忘记。淮东钤辖王易之亲眼见过这桩异事。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-35416604cb">上一篇 · 钟离丞</a> <a href="#yjz-san-ji-03-2449a53246">下一篇 · 支友璋鬼狂</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-2449a53246" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 支友璋鬼狂</p><h2>支友璋鬼狂</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-2449a53246">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E6%94%AF%E5%8F%8B%E7%92%8B%E9%AC%BC%E7%8B%82" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-2449a53246">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>替商人撮合买卖的支友璋忽然能道出旁人的秘密。人们送钱给他，他全用来修东岳行宫，求他治病的人也愈来愈多。一年多后，他倒地昏迷，醒来竟把这段经历忘得干干净净。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-2449a53246-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漣水民支氏，啓客邸於沙家堰側，夫婦自主之。遇商賈持貨物來，則使其子友璋作牙儈。璋性慧口辯，詭譎百出，左彌右縫，人多墮其狡計。且好尚怪奇，乾道八年春，士人共議建立東嶽行宮，未有任責者，求索頗久。璋忽發語狂易，全如喪心，每逢人則直指姓名，道心腹秘隱，及其意間所營畫，無纖微不呈露。眾畏之如鬼。或賫錢帛密貽(呂本作「路」。)之，輒受不卻，而悉以付祠下。收市木石瓦甓，募倩工匠，一邑無不如敬，尊為翁。人有疾病久弗愈者，詣之請聖藥，或掬灰一二盈撮，或傾瀉瓶水，俾服之，一切效驗。至於牛馬不食水草，羣立道上，人往禱祈，璋到其處一叱，隨即復常。已而數十處同日同時皆見之者。郡縣知為怪神，亦不能禁。經歲餘，欻然若有所失。搏膺大笑，隕仆於野，越夕乃蘇。向之恍惚冥冥，略不記省，殆如鬼孽附麗以然。</p></div><div class="modern"><h4>白话 · 1</h4><p>涟水有户支姓人家，在沙家堰边开旅店，夫妻两人自己经营。每逢商人带货物来，就让儿子支友璋做撮合买卖的经纪。友璋机灵能说，诡计百出，哪边有破绽都能遮掩，许多人落入过他的圈套。他又爱好怪异的事。乾道八年春，当地读书人商议建造东岳行宫，找了很久，还没人肯负责。友璋忽然说话狂乱，简直像失了心智，碰见人就直呼对方姓名，说出那人隐藏最深的秘密，连心里正打算做什么也毫无遗漏。</p><p>大家怕他像怕鬼。有人带钱帛私下送他（底本的“贻”字吕本作“路”），他也来者不拒，却一概交给祠庙，买木石砖瓦，募集工匠。全县无人不敬他，尊称他为“翁”。有人久病不愈，求他的圣药，他有时给一两撮灰，有时从瓶里倒些水叫人服下，据说次次都灵验。甚至牛马不肯吃草喝水，成群站在路上，有人去求，他到场一声呵斥，牲口立刻恢复正常。后来几十处地方竟有人在同一天同一时刻看见他。</p><p>州县官知道是怪异神灵作祟，也没法禁止。过了一年多，他忽然若有所失，捶着胸大笑，倒在野外，过了一夜才苏醒。先前恍惚中做了什么，全都不记得。叙事者猜测，大概是鬼魅附在他身上才会这样。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-74d42ee6ef">上一篇 · 宗立本小儿</a> <a href="#yjz-san-ji-03-614e68795c">下一篇 · 解忠报应</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-614e68795c" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 解忠报应</p><h2>解忠报应</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%9B%A0%E6%9E%9C%E6%8A%A5%E5%BA%94">因果报应</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-614e68795c">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E8%A7%A3%E5%BF%A0%E5%A0%B1%E6%87%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-614e68795c">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>解忠以归顺和告发他人换取官职。他诱杀助他越狱的狱吏，又让参与抢劫的军士全被处死，靠构陷他人继续升官。晚年，被害人的鬼魂到他家追问，家人听见索命，他被打死，葬后尸骨也未得到安顿。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-614e68795c-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>解忠者，沂州人，本名沂。上世耕農為業，忠獨好武事。紹興辛巳，從山東開趙歸化得一官，馴致殿前司副將。天資貪狠，暴戾不仁。因登御舟盜物，事發當誅，朝廷念其效順，但編置湖湘。後竄身淮上，與不逞子陳二劫臨澤布商，捕送高郵獄，祈(按：「祈」字疑誤。)獄吏言：「我積金五百兩，埋於州西之土山，若能出我，當取而中分之。」吏不虞其誘，道之越獄。仍踰城至土山，掘地三尺為坎，陽若訪金者，卽殺吏，投尸於中。</p><p>成閏鎮京口，往謁。使隸麾下，始改今名，而居察邏之職，糾説兵籍八健卒，行劫八角樓居民害(按：「害」字疑誤。)貨，推他人為首，分其物而密告官，八人皆受戮。又約結王展世、宋國寶、司澤、曲端，皆蜀將者之徒，起忠義軍。以書尺往復，裒集不根之語，告于都帥李川，川悉加鍛鍊，誣伏流諸嶺外。遂以功補右列，歷婺、蘇兩州指揮使。慶元元年，每日暮之時，輒見諸寃魂環繞左右，出沒憧憧。</p><p>二年之春，正晝在寢，為鬼祟鞭撻，痛苦無量。正(按：「正」字疑誤。)年夏，有壯士十輩，類行伍中人，直詣其舍，詰之曰：「汝殘酷好利過豺狼，我曹並以無辜死於汝手。使我厄滯泉下，而汝服衣冠，享爵禄於心安乎？今已上訴九天，下訴九地，必要汝去，不得稽留。汝之子孫，後日將無噍類。」一家盡睢(按：「睢」字疑誤。)其言。遂同施箠楚，七竅流血，聲如牛吼，累日乃亡。及葬之中野，喪柩破裂，暴體不掩。猪狗齧食肉盡，銜骨棄之。雖三子尚存，當不得永遠承祭祀也。</p></div><div class="modern"><h4>白话 · 1</h4><p>解忠是沂州人，本名解沂，祖上以种地为生，只有他喜欢武事。绍兴辛巳年，他随山东的开赵来归顺，得了官职，逐渐做到殿前司副将。他生性贪婪凶狠，残暴不仁，曾上御舟偷东西，事发本该处死，朝廷念他曾效顺，只把他编管到湖湘。后来他逃到淮河一带，和无赖陈二抢劫临泽的布商，被捕送进高邮监狱。他对狱吏说（这里“祈”字原注疑误）：“我积下了五百两黄金，埋在州城西的土山。你要能放我出去，我们就取来平分。”</p><p>狱吏不知是诱骗，带他越狱出城。到了土山，解装作找金子，把地挖成三尺深的坑，却杀了狱吏，把尸体丢在里面。成闰镇守京口时，他去拜见，被收在部下，才改名解忠，任巡察职务。他拉拢八个健壮士卒去抢八角楼住户的财物（原文这里的“害”字校者疑误），推别人作首领，自己分得赃物又偷偷告官，那八人全被处死。他又和王展世、宋国宝、司泽、曲端等蜀将一类的人相约兴办忠义军，通过书信往还，收集没有根据的话，到都帅李川那里告发。</p><p>李川把这些话罗织成罪，逼人承认，那个案子里的人都给流放岭外。解忠反倒凭功补入武官行列，历任婺州、苏州指挥使。庆元元年起，每到傍晚，他总看见许多冤魂围着他，来来往往，人影幢幢。第二年春天，大白天他躺在房里，被鬼鞭打，受苦难当。夏季某年（原文作“正年”，校者疑有误），约十个像军人的壮汉径直到他屋里，质问他说：“你残忍贪利，超过豺狼。我们都是无辜死在你手上，困在地下，你却穿官服、享俸禄，自己心安吗？</p><p>我们已向九天九地申诉，一定要你走，不许耽搁。以后你的子孙也将一个活口都留不下来。”全家都觉察了这番话（此处原字“睢”，校者疑误）。众人一起鞭打他，解忠七窍流血，叫得像牛吼，过了几天才死。等到在旷野下葬，棺材破裂，尸体无遮无盖，肉被猪狗啃尽，骨头也被叼走扔了。叙事者最后说，他虽还有三个儿子在世，只怕不能把祭祀长久传下去。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-2449a53246">上一篇 · 支友璋鬼狂</a> <a href="#yjz-san-ji-03-475a4c6a5f">下一篇 · 海州虎豕</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-475a4c6a5f" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 海州虎豕</p><h2>海州虎豕</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E6%A2%A6%E5%85%86%E9%A2%84%E8%A8%80">梦兆预言</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-475a4c6a5f">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E6%B5%B7%E5%B7%9E%E8%99%8E%E8%B1%95" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-475a4c6a5f">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>海州先有野猪入城，后来又有大虎躲在市民家后。城中射死一虎，城外一名女真官员仍被另一虎抓碎左足。叙事者把野兽进城和随后发生的易手迁民连在一起，视为凶兆。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-475a4c6a5f-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>紹興十年春，有野豕入海州，居人共刺殺之。是時州陷虜地。其夏，鎮江軍帥魏勝攻取之。明年，南北講和，以地與虜，悉空其民渡江。三十年，一巨虎晝入城，伏於西市紀三家後稻囷之側。紀妻呼其女曰：「誰家黃牛在此？速將棒打去。」女曰：「恐是知州拽車者，不可打。」乃止。俄聞路人大叫曰：「爾舍內有虎！」妻急挈兒女走出。郡守王添章驃騎率兵圍捕，虎奔至市，登人屋，眾射之而斃。添章因與僚佐出郊蒐獵有捺合主簿者，女真人。先夕夢為白兔齧足損心，疑有他事，獨託故不赴。日將暮，或言師姑寺前有虎。捺合素膽勇，頓忘昨夢，遽馳騎赴之，射中其額，虎怒，舉爪搦其鞍，攀搏左足，骨肉皆碎。明年，魏勝舉州歸國，竟亦徙民如曩時。乃知野獸輒入郛，非吉利也。</p></div><div class="modern"><h4>白话 · 1</h4><p>篇中说，绍兴十年春天，有野猪跑进海州，居民一起把它刺死。当时海州已落在金人手里。这年夏天，镇江军帅魏胜攻取海州。第二年，南北议和，把这地方让给金国，把居民全部迁空，渡江而去。这些是本文所叙的纪年。到绍兴三十年，一只大虎白天跑进城，伏在西市纪三家后面的稻谷仓旁。纪妻喊女儿：“谁家的黄牛跑到这里了？赶紧拿棍子打走。”女儿说：“恐怕是给知州拉车的，不能打。”这才作罢。</p><p>一会儿，路上人大喊：“你家里有虎！”纪妻急忙带孩子们跑出来。州守王添章带骑兵和士卒包围捕捉。虎跑到市上，爬上人家的屋顶，被众人射死。王添章随后跟僚属出城打猎。有个姓捺合的主簿，是女真人，前一晚梦见一只白兔咬他的脚，伤及心口，怕另有灾祸，唯独他托故没去。快到黄昏时，有人说师姑寺前有虎。捺合素来胆大勇敢，竟忘了昨夜的梦，立刻骑马赶去，一箭射中虎的额头。虎被激怒，伸爪攫住马鞍，抓住他的左脚，骨肉都碎了。第二年，魏胜举州归宋，结果也像先前那回一样迁走居民。讲述者由此认为，野兽贸然闯进城郭，实在不是吉兆。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-614e68795c">上一篇 · 解忠报应</a> <a href="#yjz-san-ji-03-887be78df0">下一篇 · 颍昌赵参政店</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-887be78df0" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 颍昌赵参政店</p><h2>颍昌赵参政店</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%9B%A0%E6%9E%9C%E6%8A%A5%E5%BA%94">因果报应</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-887be78df0">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E6%BD%81%E6%98%8C%E8%B6%99%E5%8F%83%E6%94%BF%E5%BA%97" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-887be78df0">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>放债致富的焦务本投宿一家据称为赵参政新开的客店，受了款待，才认出店里数十名仆婢都是受他逼迫而死的人。他们说还要等一年才能押他去阴司，当夜先将他打伤。旅店消失，他只得靠路人的牛车回家。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-887be78df0-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>焦務本，陳州人(原無「人」字，據周本補。)名田足穀，而於閭里間，放博取利，積之滋多，漁奪人子女，或遭苦脅至死，皆怨之刻骨。乾道初，帥僕隸貨金帛於潁昌，道由萬壽。日將暮，欲訪佳邸店寓止，得一新旅舍，問其人曰：「我屢經，未有此店，今是誰家產業？」曰：「潁昌趙參政府所建，方月餘爾。」焦喜而就宿，主人置饌，又置酒，為禮勤篤。至秉燭，復出男女婢僕數十人，列於前。焦舉目顧盼，大抵相識。俄合詞譟罵曰：「汝尋常在鄉里賒貸，以米粟麻麥，重紐價錢。用勢淩逼，使我輩擠陷死地，寃痛莫伸，投訴泉下，聚集於斯以伺汝。緣汝壽限尚有一年，直俟命終，追赴陰府，今日聊紓憤懷。」於是羣行毆擊，手足傷折不能起。諸僕亦遭箠打，所載之物，蕩無孑遺。向之屋室俱不見，但丘墟莽莽而已。呻吟徹曉，路人為雇牛車載以歸，明歲果卒。</p></div><div class="modern"><h4>白话 · 1</h4><p>焦务本是陈州人（“人”字原缺，据周本补）。他拥有田产，粮食充足，还在乡里放债取利，钱财越积越多。他侵夺别人的儿女，有人受不住他的威逼而死，人人恨他入骨。乾道初年，他带仆人和金帛到颍昌做买卖，路过万寿。眼看天将黑，想找一家好旅店住，碰见一所新客栈，便问：“我多次从这里经过，以前没有这家店。如今是谁的产业？”那人说：“颍昌赵参政府上开的，才一个多月。”焦喜滋滋投宿。</p><p>主人备了饭菜，还摆上酒，招待殷勤。到了点蜡烛时，店里又叫出几十个男仆女婢，排列在他面前。焦抬头看去，大多是熟面孔。忽然间，众人齐声骂道：“你平时在乡里赊借，把米粟麻麦折算成钱时，把价钱抬了又抬，仗势逼人，把我们逼到死地。我们有冤无处申诉，到地下告了状，聚在这里等你。只是你阳寿还有一年，要等你命终，才能把你押到阴司。今天姑且先出口怨气。”于是大家拥上去痛打，把他手脚打伤打折，爬不起来，仆人也都挨了打，他带的东西被洗劫一空。先前的房屋全部消失，眼前是莽莽荒丘废墟。焦呻吟到天亮，路人替他雇了牛车送回家。第二年他果然死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-475a4c6a5f">上一篇 · 海州虎豕</a> <a href="#yjz-san-ji-03-022ea189ea">下一篇 · 张充家怪</a></nav></article><article class="panel chapter" id="yjz-san-ji-03-022ea189ea" tabindex="-1"><p class="kicker">夷坚志 · 夷坚三志己卷三 · 张充家怪</p><h2>张充家怪</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8F%98%E5%8C%96%E5%A5%87%E7%89%A9">变化奇物</a> / <a href="../../index.html#chapters?book=b-c72f9d343d03b1&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-san-ji-03-022ea189ea">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E4%B8%89%E5%BF%97%E5%B7%B103&amp;oldid=2259456#%E5%BC%B5%E5%85%85%E5%AE%B6%E6%80%AA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-san-ji-03-022ea189ea">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>张充家闹鬼，儿子病重，请来做法的人都没有用。一位高人说可以斩断妖患，果然当众处斩了许多变作禽兽的小妖。张家正庆幸，作法者自己却变成一头白狼跑了。怪事直到病儿死后才平息。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yjz-san-ji-03-022ea189ea-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>張充者，宿豫角城人。徙居山陽北神堰，大啓酒肆，家亦贍足。而其為人輕率，不知拘忌。或談鬼神之事，必詆為無有而蔑視之。紹興辛已之秋，淮海受兵，人情物態，所在俶擾。充只一子曰詢，得病危殆。白晝鬼游其室，器皿几案，悉憑虛而行，互相值遇，則鏗然作聲。猫犬雞豕，舉皆是怪。屢招天心術士據正法以治之，愈甚無益。充始知悔咎。方議訪邀山林高道，悉力敺禳，未睹其效。忽一偉人自外至，掀解簡倨，乃謂充曰：「令郎病不可，(按：此下似有脱誤。</p><p>)蓋為眾妖扇黨，將肆其虐。今沴氣蟠結，充塞不解。吾與君雖無雅素，但區區寸心，每欲代天行化，為人致祥。足下其廣備科儀，無靳資費，當相為止絕。」充喜不自勝，清肅庭除，鋪陳汎埽。及初，(按：此句似有脱誤。)其人按劍禹步，斥羣鬼之名，卽有使者擁一鬼來，立命斬之，則鼠也。如是者源源不已。或雞、或鵝、或鳥、或梟，其類不一。充家竊以為賀。其人遽擲劍奮怒，化為白狼，突户而出，內外觀者駭散。稍定複桀，(按：「桀」字似「集」字之誤。)殊無所睹，變怪儼如前時。訖于詢死，乃息。(此卷皆得之朱從龍。)</p></div><div class="modern"><h4>白话 · 1</h4><p>张充是宿豫角城人，搬到山阳北神堰，开了一家大酒店，家境富足。他为人轻率，不知道避忌。别人谈起鬼神，他一定驳斥说全无此事，很看不起这些说法。绍兴辛巳年秋天，淮海遭遇兵乱，到处人心物情都动荡不安。张充只有一个儿子名询，得病垂危。大白天鬼就在屋里走动，器皿桌案凭空移动，相撞就铿然作响，猫狗鸡猪也都出了怪像。他多次请天心派术士按道法治鬼，毫无用处，反而越来越严重。张充这才后悔先前的过失，正打算去山林访请高道，尽力驱除作祟者，事情尚无效果。</p><p>忽然有个身材魁伟的人从外面来，举止洒脱傲岸，对张充说：“令郎的病不可……（校注说此处似有脱误。）都是一群妖物相互煽动，要大肆为害。现在邪气盘结，四处充塞，散不掉。我跟你虽是素不相识，但这一点心意，总想替天行事，给人带来吉祥。你只管好好备办仪式，别舍不得花费，我会替你断绝灾害。”张充喜不自胜，把庭院扫洒干净，铺设一切。到举行仪式时（原句“及初”也疑有脱误），那人按剑踏着禹步，喝点群鬼的名字。</p><p>随即有使者押来一个鬼，他当场命令斩首，现出老鼠原形。接下来一个接一个，有的原来是鸡，有的是鹅、是鸟、是枭，什么样的都有。张家人正暗自庆幸，那人忽然掷剑发怒，变成一头白狼，撞出门去。里外看热闹的人都吓散了。稍稍安定下来，人们再聚拢（底本的“桀”疑是“集”之误），却什么也看不见，怪异照旧，直到张询死了才停。洪迈注明，这一卷的故事全都得自朱从龙。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-san-ji-03-887be78df0">上一篇 · 颍昌赵参政店</a> <a href="%E5%8D%B71104.html#yjz-san-ji-04-bf97e83958">下一篇 · 张马姐</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

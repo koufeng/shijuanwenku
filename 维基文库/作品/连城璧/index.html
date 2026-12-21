@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连城璧 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>连城璧</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#volume-01">第一卷 · 谭楚玉戏里传情　刘藐姑曲终死节</a></li><li><a href="#volume-02">第二卷 · 老星家戏改八字　穷皂隶陡发万金</a></li><li><a href="#volume-03">第三卷 · 乞儿行好事　皇帝做媒人</a></li><li><a href="#volume-04">第四卷 · 清官不受扒灰谤　义士难伸窃妇冤</a></li><li><a href="#volume-05">第五卷 · 美女同遭花烛冤　村郎偏享温柔福</a></li><li><a href="#volume-06">第六卷 · 遭风遇盗致奇赢　让本还财成巨富</a></li><li><a href="#volume-07">第七卷 · 妒妻守有夫之寡　懦夫还不死之魂</a></li><li><a href="#volume-08">第八卷 · 妻妾败纲常　梅香完节操</a></li><li><a href="#volume-09">第九卷 · 寡妇设计赘新郎　众美齐心夺才子</a></li><li><a href="#volume-10">第十卷 · 吃新醋正室蒙冤　续旧欢家堂和事</a></li><li><a href="#volume-11">第十一卷 · 重义奔丧奴仆好　贪财殒命子孙愚</a></li><li><a href="#volume-12">第十二卷 · 贞女守贞来异谤　朋侪相谑致奇冤</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>李渔写这十二卷，人物从戏台、衙门和商船上走来。各卷可单独读，说书人常先拿一个例子和听众辩几句，再讲一件初看支持他的说法、细看却另有缘故的事。想看一句话怎样同时说给两种人听，可从卷一入手。戏班不许谭楚玉和刘藐姑私下交谈，两人只好在观众面前演夫妻。想看一件物品怎样带动整场戏，可读卷四。扇坠让蒋瑜蒙冤，知府家里出现一只绣鞋，才逼他回头重审。卷十一把同一个难题换成父子之情。老商人说出埋银的地方，留在他床边的会是谁？导读据本编总目及各卷正文。</p><p class="edition">李渔（清） · 据中文维基文库《連城璧》总目及十二个分卷固定修订。本编每卷一篇，总目从第一卷起。《連城璧外編》和《無聲戲》均有各自的版本入口。</p><p class="meta">本编12卷12篇，共1440段，全部有现代汉语简介、本地原文和逐段旧白话疏读。疏读栏将原段转为简体，保留对白、诗词和篇末议论，附243条词义、典故及上下文说明。8卷共14段有局部节述，见各卷整理说明。电子录文的缺字方框和疑似讹字随文保留。本次未逐叶校勘刻本。</p><div class="links"><a href="https://zh.wikisource.org/wiki/連城璧" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=連城璧&amp;oldid=2568632" target="_blank" rel="noopener noreferrer">核对原书目录</a> <a href="https://zh.wikisource.org/w/index.php?title=連城璧外編&amp;oldid=833362" target="_blank" rel="noopener noreferrer">另立书目的《连城璧外编》六卷总目</a> <a href="https://zh.wikisource.org/w/index.php?title=無聲戲&amp;oldid=818823" target="_blank" rel="noopener noreferrer">相关版本《无声戏》总目</a> <a href="../../index.html#book?book=b-cf67a926ace4ad">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代</h2><h3>作者介绍</h3><p>李渔，号笠翁，同时写小说和戏曲，也熟悉演员怎样在台上配合。卷一让两位演员借戏词说出私话，台上对白和人物心事因此有了两层意思。</p><h3>时代背景</h3><p>清初通俗短篇从明末话本的基础上发展而来。《连城璧》与李渔较早的《无声戏》有承接关系，本地目录单列本编十二卷，外编六卷有自己的入口。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E9%80%A3%E5%9F%8E%E7%92%A7&amp;oldid=2568632" target="_blank" rel="noopener noreferrer">《连城璧》作品页（固定修订）</a> <a href="https://nhuir.nhu.edu.tw/retrieve/21306/100NHU05076004-001.pdf#page=68" target="_blank" rel="noopener noreferrer">与《无声戏》的版本关系</a> <a href="https://zh.wikisource.org/w/index.php?title=Author:李漁&amp;oldid=12862397" target="_blank" rel="noopener noreferrer">李渔小传</a></div></section><section class="panel"><h2>篇章目录</h2><div class="summary-grid"><section id="volume-01"><article class="summary-entry" id="summary-lcb-v01"><h3><small>第一卷</small><a href="%E5%8D%B701.html#lcb-v01">谭楚玉戏里传情　刘藐姑曲终死节</a></h3><details><summary aria-label="谭楚玉戏里传情　刘藐姑曲终死节简介">简介</summary><p class="meta">本地原文局部节录</p><p>谭楚玉为了接近女伶刘藐姑，进戏班学演花面。两人当着同班的面，把文言私语念得像戏词，又设法让他改演正生。戏班容许他们在台上做夫妻，台下连一句私话都有人盯着。同样一本旧戏，观众忽然听出了从前没有的情意。两人终于在晏公庙前私订终身。</p><p>藐姑的母亲刘绛仙却把她许给富翁。婚期当天，藐姑点演《荆钗记》，演到钱玉莲投江，当真从戏台跃进水里，楚玉也跟了下去。莫渔翁夫妇救活二人，资助他们还乡。藐姑做针线供楚玉读书。楚玉中进士赴任，特地绕道谢恩，又请绛仙在旧台上演同一本戏。绛仙扮王十朋祭妻，哭着哭着把“妻”喊成了“儿”，帘后的女儿这才现身。后来绛仙还是回戏班唱戏，楚玉则辞官，和藐姑在七里溪边与渔翁为邻。</p></details></article></section><section id="volume-02"><article class="summary-entry" id="summary-lcb-v02"><h3><small>第二卷</small><a href="%E5%8D%B702.html#lcb-v02">老星家戏改八字　穷皂隶陡发万金</a></h3><details><summary aria-label="老星家戏改八字　穷皂隶陡发万金简介">简介</summary><p class="meta">本地原文局部节录</p><p>蒋成家道败落，到衙门当皂隶。他不忍重打犯人，挨的板子反比别人多。好容易借钱谋到一张传富户的差票，富户早已外出，他又白赔了本钱。新来的长官嫌他衣衫破烂，偏派他到养济院办穷人的案子。蒋成路过命馆，听说自己一生无望，哭得不肯走。华阳山人只好把他的生辰八字颠倒次序，写几句好话哄他出门。</p><p>蒋成误了差，在堂上又要挨打，袖里掉出的命纸偏和长官的生辰一模一样。长官夫妇怜他境遇悬殊，给钱置衣，又让他贴身听差。他把地方实情告诉长官，积下家资，随长官进京，后来做了主簿和经历。开头那个精通命理的老人没能为孙儿换命，收尾时说书人却留下两种说法，让读者自己想蒋成沾的是改命纸的光，还是平生肯体恤人的光。</p></details></article></section><section id="volume-03"><article class="summary-entry" id="summary-lcb-v03"><h3><small>第三卷</small><a href="%E5%8D%B703.html#lcb-v03">乞儿行好事　皇帝做媒人</a></h3><details><summary aria-label="乞儿行好事　皇帝做媒人简介">简介</summary><p>开篇先讲唐伯虎扮乞儿赴席作诗，又讲江宁一名乞儿在国难中留诗而死。正话里的“穷不怕”原有家产，因为替人打抱不平散尽钱财，做了乞丐仍把讨来的钱分给更急用的人。有人冒他的名在太原行乞，真穷不怕反而无人肯施舍，险些饿死。曾受他助葬之恩的刘氏认出了他，她和一位客人为他备棺，却把还活着的他救了回来，随后与他结为兄妹。</p><p>乡宦借一张假卖契扣住周家女儿，穷不怕把受赠的银子和戒指交给周母去赎人。乡宦看见元宝上有官银的印记，反把他告作劫犯。知县逼他认罪，事情眼看要闹出人命。那位赠银的客人原来是微服的正德皇帝，亲自追查，叫穷不怕在殿上抬头认人，又追究乡宦和知县。皇帝撮合他与周家女儿成婚。穷不怕辞谢官职。刘氏已入宫为妃，他便以义兄身份受赐姓刘，做了皇亲，还时常穿回乞丐衣服出门访察民情。</p></details></article></section><section id="volume-04"><article class="summary-entry" id="summary-lcb-v04"><h3><small>第四卷</small><a href="%E5%8D%B704.html#lcb-v04">清官不受扒灰谤　义士难伸窃妇冤</a></h3><details><summary aria-label="清官不受扒灰谤　义士难伸窃妇冤简介">简介</summary><p class="meta">本地原文局部节录</p><p>糖店和米店争一只量米的斗，开篇的知县能找出物证，让两家信服。正话却写另一位自信断案的知府。蒋瑜为避与邻妇何氏私相往来的嫌疑，特地搬了书房，偏巧何氏也搬到了隔壁。赵家交给儿媳何氏保管的一枚玉扇坠又莫名落到蒋家。爱议论别人家丑的赵玉吾见蒋瑜把它挂在扇上，便告二人通奸。知府看何氏俊俏、她丈夫粗陋，又有扇坠在眼前，竟用刑定了案。</p><p>不久，知府的夫人在丈夫书房发现了儿媳的一只绣鞋。儿媳受辱自尽，知府自己也背上私通的名声。他拆开墙洞，看见老鼠和衔来的杂物，这才想起那枚扇坠。复审时从鼠穴里起出两家失物，包括与玉坠原系在一处的香坠，两人的冤情才洗清。知府让何氏与蒋瑜成婚，自己上文请罚。别人赞他后来肯听民情，他家里被冤死的儿媳却已回不来了。</p></details></article></section><section id="volume-05"><article class="summary-entry" id="summary-lcb-v05"><h3><small>第五卷</small><a href="%E5%8D%B705.html#lcb-v05">美女同遭花烛冤　村郎偏享温柔福</a></h3><details><summary aria-label="美女同遭花烛冤　村郎偏享温柔福简介">简介</summary><p class="meta">底本有阙文 · 本地原文局部节录</p><p>荆州富户阙里侯自幼定亲。邹小姐出嫁时才认清，家人明知新郎的相貌和脾性，一直瞒着自己。她不肯再同房，搬进书房礼佛。阙里侯另娶何小姐，相亲时带了个漂亮朋友冒充自己。何氏进门才发现受骗，也躲进静室，倒和邹氏成了知己，一个教书写字，一个与她朝夕相伴。</p><p>阙里侯再去袁家相看周氏。袁夫人趁丈夫远行要遣走两名妾，周氏不肯去而自尽，原要嫁给别人的吴氏被送上阙家的轿子。吴氏也到静室与邹、何结为姐妹，等袁进士回来，却被他拒之门外。她回到阙家后，既不甘独自忍受阙里侯，又舍不得两位姐妹，便设局让三人一同面对这桩婚事。结尾写三人各生一子，亲自教读。说书人以“红颜薄命”劝女子安于婚配，几位女子受骗、反抗与互相亲近的经过也都留在故事里。</p></details></article></section><section id="volume-06"><article class="summary-entry" id="summary-lcb-v06"><h3><small>第六卷</small><a href="%E5%8D%B706.html#lcb-v06">遭风遇盗致奇赢　让本还财成巨富</a></h3><details><summary aria-label="遭风遇盗致奇赢　让本还财成巨富简介">简介</summary><p>南海商人杨百万看相放债。富一些的秦世芳上门，他不肯借。穷书生秦世良只敢借五两，他却主动给五百两。世良买绸缎出海，遇风又遭劫。杨百万照旧肯借，世良第二次出门，又被一名老仆卷走银钱。他取出最后二百两做米生意，恰遇与自己同姓、相貌也相似的世芳，两人结为兄弟。世芳发觉行囊里少了二百两，连银子的封数也对得上。为免世芳倾家，世良把自己的本钱全留下，空手回乡。</p><p>世芳用这笔钱买稻种和茶叶，接连获利，回家才知道自己的二百两原来忘在枕边。世芳要连本带利归还，世良只肯算自己的本钱。两人到杨百万面前评理，按一人出钱、一人出力对半分货，后来索性合产同住。还有两笔旧账到末尾才揭开。卷银的老仆是为救主人，主人后来做了知县来报恩。劫货的首领已成朝鲜驸马，凭绸缎上的印记认出货主，让世芳把钱带回给世良。</p></details></article></section><section id="volume-07"><article class="summary-entry" id="summary-lcb-v07"><h3><small>第七卷</small><a href="%E5%8D%B707.html#lcb-v07">妒妻守有夫之寡　懦夫还不死之魂</a></h3><details><summary aria-label="妒妻守有夫之寡　懦夫还不死之魂简介">简介</summary><p class="meta">底本有阙文 · 本地原文局部节录</p><p>费隐公被人称作“妒总管”。开头写朋友争看他娶了外号“醋大王”的寡妇后会怎样吵闹，等来的却是一连几天的家宴。正话就发生在他家隔壁。穆子大无子，想要纳妾，妻子淳于氏坚持不许。费隐公的门生打上门来，钱二妈在屋内劝她应承。说好许纳一妾，送来的却是两人。客人一散，淳于氏便重新掌管家门，两个新妇和丈夫都受了苦。旁人再来闹，她又把他们赶了出去。</p><p>穆子大借进京应试出了门，实际藏在费家。淳于氏把两个妾嫁给远客，却不知来人受了安排，她们出门便与穆子大重聚。接着家里收到丈夫的死讯和亲笔遗嘱，她当真守起寡来。等她决定改嫁，走进新房才发现，里面的家具、使女、丈夫都是自家的，两名妾还已生下三个孩子。淳于氏受骗羞愤，一度寻死，被两个妾和丫鬟救回。此后她抚养妾生的孩子。篇末说家族兴盛，归功于费隐公，写这番团圆时也留下了每个人为它承受的代价。</p></details></article></section><section id="volume-08"><article class="summary-entry" id="summary-lcb-v08"><h3><small>第八卷</small><a href="%E5%8D%B708.html#lcb-v08">妻妾败纲常　梅香完节操</a></h3><details><summary aria-label="妻妾败纲常　梅香完节操简介">简介</summary><p>马麟如病重时问身后事。妻罗氏、妾莫氏都说肯为他守节，通房丫鬟碧莲只说往后要看家里还缺谁。马麟如病愈后出门行医，治好知府，随他赴陕西。为保住扬州的生意，他让相貌相似的朋友万子渊暂用自己的名字。谁知托人寄家的书信失落，万子渊又病死在扬州，棺上写的偏是马麟如的姓名。家里收到死讯，连棺木也照这个名字运回安葬。</p><p>罗氏、莫氏各自改嫁，莫氏生的小儿子却无人肯养。碧莲留下来，靠针线养孩子和老仆。真正的马麟如得知府资助重拾举业，中举回乡，开门的人竟以为是他的鬼魂。问明经过，他才听懂碧莲从前那句回答的意思，重新行婚礼，以她为妻。他后来中了进士，也拒绝迎回罗、莫二人。罗氏受后夫凌辱而死，莫氏求儿子认亲不成，忧愤而终。马麟如身后，那个碧莲养大的孩子又扶持她亲生的两个儿子。</p></details></article></section><section id="volume-09"><article class="summary-entry" id="summary-lcb-v09"><h3><small>第九卷</small><a href="%E5%8D%B709.html#lcb-v09">寡妇设计赘新郎　众美齐心夺才子</a></h3><details><summary aria-label="寡妇设计赘新郎　众美齐心夺才子简介">简介</summary><p class="meta">本地原文局部节录</p><p>吕旭字哉生，自小受人注目。两位先生约束他的行止，他又亲眼见过旁人偷情引出的祸事，决意凭科举和正式婚配成家。原配病故后，他在南京和沈留云、朱艳雪、许仙俦三位名妓往来。三人怕将来的正妻容不得自己，便商定共同出资，替他挑中乔小姐。吕哉生自己却相中了会作诗的寡妇曹婉淑，答应坐她家的轿子去入赘。曹诗里一句不肯与章台之柳并栽的话，先让三人看破了她的心意。</p><p>成婚那天，三个姐妹先派轿子接走吕哉生，让他与乔小姐拜堂。曹家的轿子空着回来，还捎来一封戏弄她的信。曹婉淑到处寻人，吕哉生也没有忘了原约。给女人梳头的殷四娘从中往来，叫吕哉生装病，让各家为了“冲喜”肯退一步，又向几方都讨了谢礼。最终乔氏居正，曹氏次之，五人各出二百两合买花园，同吕哉生成家。他也收心读书，中举登第，做到了宪副。</p></details></article></section><section id="volume-10"><article class="summary-entry" id="summary-lcb-v10"><h3><small>第十卷</small><a href="%E5%8D%B710.html#lcb-v10">吃新醋正室蒙冤　续旧欢家堂和事</a></h3><details><summary aria-label="吃新醋正室蒙冤　续旧欢家堂和事简介">简介</summary><p class="meta">本地原文局部节录</p><p>开场先讲一户浙江人家，妾只想闹得丈夫不得安睡，一场火却烧了自家和邻舍。接着说南京富户韩一卿。正妻杨氏患病，他娶陈氏为妾。陈氏嘴上答应日后尊重前妻，私底下却和父亲谋害杨氏。按小说的写法，杨氏服毒后反而病愈。陈氏又挪走家中财物，栽在杨家亲戚头上，继而趁黑闯进房里，使韩一卿误以为是杨氏的表兄前来私会。杨氏虽免于被休，在家里却与丈夫形同陌路。</p><p>杨氏天天向家堂神明诉冤。此后韩一卿明明与陈氏同寝，醒来身边却换成杨氏，三个人各疑是别人做的手脚。等陈氏被移到猪圈，家人又亲耳听她一人说出两种声口，一面以神明的身份审问，一面承认是自己排布了前面的祸事。陈父和邻居道婆也吐露实情。杨氏洗雪冤屈，陈氏反染恶疾。说书人最后回到开头的“吃醋”，把席间调味的譬喻收回到妻妾争宠上。</p></details></article></section><section id="volume-11"><article class="summary-entry" id="summary-lcb-v11"><h3><small>第十一卷</small><a href="%E5%8D%B711.html#lcb-v11">重义奔丧奴仆好　贪财殒命子孙愚</a></h3><details><summary aria-label="重义奔丧奴仆好　贪财殒命子孙愚简介">简介</summary><p>开篇一位老人声称自己有两个孝子，伸手却从左右口袋各摸出一包银子。正话里，福建商人单龙溪年老，带小儿子单玉和长孙遗生到外地做买卖，让能干的仆人百顺留在家中。病倒以后，他告诉叔侄俩家中藏银的地点，想让他们日后平分。遗生先偷偷赶回家挖银，单玉也丢下父亲去追。反是百顺见他两人先后独自回来，趁主人还有一口气赶到病榻前。</p><p>龙溪立遗嘱，把在外的账款留给百顺，当地商户也愿意还清欠账，让他自立门户。百顺却当着众人的面烧了遗嘱，扶柩归乡。单玉已在争银时被遗生打死，遗生下狱，不久也病死，藏银耗尽。百顺先把祖孙三人葬在一处，又因梦里接连有人来告苦，只得把三座坟分开。他给两位遗孀另寻人家，自称继子，奉龙溪的神主。卷首把钱当儿子的笑话，到这里才有了另一个答案。</p></details></article></section><section id="volume-12"><article class="summary-entry" id="summary-lcb-v12"><h3><small>第十二卷</small><a href="%E5%8D%B712.html#lcb-v12">贞女守贞来异谤　朋侪相谑致奇冤</a></h3><details><summary aria-label="贞女守贞来异谤　朋侪相谑致奇冤简介">简介</summary><p class="meta">本地原文局部节录</p><p>一群同社读书人喝酒时，姜念兹为了逗乐，当众声称自己刚和马既闲的妻子上官氏有私，说得有声有色，朋友们便罚他喝冷酒。姜随后得病身亡，连医生的诊断都被众人当成他所言非虚的凭据。马既闲把丫鬟打得屈招，连妻子也休了。上官氏坚不肯认，娘家走到公堂上，要县官给个明白。</p><p>包知县看出宴席上的话有假，直接劝解却谁也不服。他让马既闲亲自到城隍庙投文，带回一份“阴司回文”和姜念兹的“亲笔”供状。众人认出这位亡友爱用对句的笔调，又听上官氏说起自己当时在石板上捶衣、丫鬟在灶前烧火的细节，这才信她清白，夫妻和好。多年后马既闲在京追问，知县才承认自己私下访过丫鬟，又调出姜的旧试卷取法笔迹和文风。马既闲后来也做了官，记得用刑得来的话靠不住。篇末劝断案人学这份体察冤情的用心。</p></details></article></section></div></section></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

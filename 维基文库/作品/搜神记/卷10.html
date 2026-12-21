@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜神记 · 卷十 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>搜神记 · 卷十</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ssj-10-001">邓皇后梦登梯扪天</a></li><li><a href="#ssj-10-002">吴夫人梦日月入怀</a></li><li><a href="#ssj-10-003">蔡茂梦禾三穗</a></li><li><a href="#ssj-10-004">周氏梦赐财与车子</a></li><li><a href="#ssj-10-005">卢汾梦游蚁穴</a></li><li><a href="#ssj-10-006">刘卓梦得火浣衫</a></li><li><a href="#ssj-10-007">刘雅梦蜥蜴入腹</a></li><li><a href="#ssj-10-008">张奂妻梦登楼</a></li><li><a href="#ssj-10-009">灵帝梦桓帝责问</a></li><li><a href="#ssj-10-010">吕石梦北斗门下三匹马</a></li><li><a href="#ssj-10-011">谢奉梦郭伯猷争钱</a></li><li><a href="#ssj-10-012">徐泰梦为叔父求寿</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-10">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">干宝（东晋） · 中文维基文库所据为明万历年间胡震亨编刻《秘册汇函》二十卷本。晋人原书旧载三十卷；传本有后人辑入、改动之处，卷次依此阅读本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ssj-10-001" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第1则</p><h2>邓皇后梦登梯扪天</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-001">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E6%BC%A2%E5%92%8C%E7%86%B9%E9%84%A7%E7%9A%87%E5%90%8E%EF%BC%8C%E5%98%97%E5%A4%A2%E7%99%BB%E6%A2%AF%E4%BB%A5%E6%8D%AB%E5%A4%A9%EF%BC%8C%E9%AB%94" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-001">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>汉和熹邓皇后梦见登梯摸到天，仰头饮下似钟乳般的东西。占梦人援引尧、汤的旧梦，向她解释这是古代圣王才有过的吉兆。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢和熹鄧皇后，嘗夢登梯以捫天，體蕩蕩正清滑，有若鐘乳狀”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-001-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢和熹鄧皇后，嘗夢登梯以捫天，體蕩蕩正清滑，有若鐘乳狀。乃仰嗡飲之。以訊諸占夢。言：「堯夢攀天而上，湯夢及天砥之，斯皆聖王之前占也。吉不可言。」</p></div><div class="modern"><h4>白话 · 1</h4><p>汉和熹邓皇后曾梦见自己登上一架梯子，以手触天。天体辽阔，十分清凉光滑，像有钟乳一般的东西，她便仰头吸饮。她把梦讲给占梦的人听，对方说：“尧曾梦见攀着天往上去，商汤也梦见够到了天，用舌头舔它。这都是从前圣王有过的预兆。吉利到难以说尽！”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B709.html#ssj-09-014">上一篇 · 刘宠庭血与锅中虫</a> <a href="#ssj-10-002">下一篇 · 吴夫人梦日月入怀</a></nav></article><article class="panel chapter" id="ssj-10-002" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第2则</p><h2>吴夫人梦日月入怀</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-002">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%AD%AB%E5%A0%85%E5%A4%AB%E4%BA%BA%E5%90%B3%E6%B0%8F%EF%BC%8C%E5%AD%95%E8%80%8C%E5%A4%A2%E6%9C%88%E5%85%A5%E6%87%B7%E3%80%82%E5%B7%B2%E8%80%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-002">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>吴夫人怀孙策时梦见月亮入怀，怀孙权时又梦见太阳入怀。孙坚听她说完，把日月解释成子孙兴旺的预兆。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“孫堅夫人吳氏，孕而夢月入懷”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-002-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>孫堅夫人吳氏，孕而夢月入懷。已而生策。及權在孕，又夢日入懷。以告堅曰：「妾昔懷策，夢月入懷；今又夢日，何也？」堅曰：「日月者，陰陽之精，極貴之象，吾子孫其興乎。」</p></div><div class="modern"><h4>白话 · 1</h4><p>孙坚的夫人吴氏怀孕时，梦见月亮落进怀里，不久生下孙策。后来怀孙权，她又梦见太阳进了怀中。她告诉孙坚：“我先前怀着策的时候梦见月亮入怀，如今又梦到太阳，这是怎么回事呢？”孙坚说：“日月是阴阳的精华，象征极其尊贵的身份。我们的子孙将要兴旺了吧！”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-001">上一篇 · 邓皇后梦登梯扪天</a> <a href="#ssj-10-003">下一篇 · 蔡茂梦禾三穗</a></nav></article><article class="panel chapter" id="ssj-10-003" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第3则</p><h2>蔡茂梦禾三穗</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-003">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E6%BC%A2%E8%94%A1%E8%8C%82%E5%AD%97%E5%AD%90%E7%A6%AE%EF%BC%8C%E6%B2%B3%E5%85%A7%E6%87%B7%E4%BA%BA%E4%B9%9F%E3%80%82%E5%88%9D%E5%9C%A8%E5%BB%A3" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-003">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>蔡茂梦见从大殿屋脊上摘下中间一穗禾，随后又丢了。郭贺用官署、三台星位和“禾”“失”合成“秩”的字谜解梦；不久，朝廷果然征召蔡茂。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢蔡茂字子禮，河內懷人也”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-003-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢蔡茂字子禮，河內懷人也。初在廣漢，夢坐大殿，極上有禾三穗。茂取之，得其中穗，輒復失之。以問主簿郭賀。賀曰：「大殿者，官府之形象也。極而有禾，人臣之上祿也。取中穗，是中台之象也。於字，『禾』『失』為『秩』，雖曰失之，乃所以祿也。兗職中闕，君其補之。」旬月，而茂徵焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>汉代的蔡茂，字子礼，是河内怀县人。他早年在广汉时，梦见自己坐在大殿里，殿顶屋脊上有三穗禾。他伸手去摘，得了中间那一穗，却转眼又失去了。他便询问主簿郭贺。郭贺说：“大殿是官府的象征。屋脊上有禾，指人臣的厚禄。你取到中间那穗，正是‘中台’的象征。按文字来说，‘禾’加一个‘失’就是秩禄的‘秩’。虽说丢了，反倒显示能得到俸禄。朝中重要职位有空缺，恐怕要由你来补上了。”此处底本作“兗職中闕”，四库本作“袞職有闕”。不过一个月左右，蔡茂果然被朝廷征召。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-002">上一篇 · 吴夫人梦日月入怀</a> <a href="#ssj-10-004">下一篇 · 周氏梦赐财与车子</a></nav></article><article class="panel chapter" id="ssj-10-004" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第4则</p><h2>周氏梦赐财与车子</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-004">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%91%A8%E6%93%A5%E5%98%96%E8%80%85%EF%BC%8C%E8%B2%A7%E8%80%8C%E5%A5%BD%E9%81%93%EF%BC%8C%E5%A4%B1%E5%A9%A6%E5%A4%9C%E8%80%95%EF%BC%8C%E5%9B%B0" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-004">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>穷人周揽啧梦见天上把尚未出世的张车子的财禄借给他，此后经商日有所得。张家雇工在车棚生子，正要取名车子，周才明白自己只是暂借这孩子的财运。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“周擥嘖者，貧而好道，失婦夜耕，困，息臥”。 “车子”是后文张家孩子的名字。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-004-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>周擥嘖者，貧而好道，失婦夜耕，困，息臥。夢天公過而哀之，敕外有以給與。司命按錄籍，云：「此人相貧，限不過此。惟有張車子，應賜祿千萬。車子未生，請以借之。」天公曰：「善。」曙覺，言之。於是夫婦戮力，晝夜治生，所為輒得，貲至千萬。先時，有張嫗者，嘗往周家傭賃，野合，有身，月滿，當孕，便遣出外，駐車屋下，產得兒。主人往視，哀其孤寒，作粥糜食之。問：「當名汝兒作何？」嫗曰：「今在車屋下而生，夢天告之，名為車子。」周乃悟曰：「吾昔夢從天換錢，外白以張車子錢貸我，必是子也。財當歸之矣。」自是居日衰減，車子長大，富於周家。</p></div><div class="modern"><h4>白话 · 1</h4><p>周揽啧家贫而好道。一天夜里耕作累了，他躺下歇息（底本此处作“失妇夜耕”，《太平御览》引《搜神记》及四库本作“夫妇夜耕”，即夫妻一起夜耕）。他梦见天公路过，十分怜悯，命手下拨些东西给他。司命查过名册说：“这人命里贫穷，不能超过现有的限度。只有张车子应当得到一千万的财禄，张车子眼下还没出生，请把这钱暂借给他。”天公说：“好。”天亮醒来，周揽啧把梦说了。此后他们夫妻合力，日夜经营生计，做一件就得一件，家财竟到千万。</p><p>先前有个张姓妇人，常到周家做雇工，与人相好怀了孕。等到十月临产，人们让她出去，她在停车的棚下生了一个男孩。主人去看，可怜她孤苦贫寒，熬粥给她吃，问：“你要给孩子取什么名字？”她说：“如今生在车棚下，梦里天公又告诉我，叫他车子。”周揽啧才明白：“当初我做梦向天上借钱，下面有人禀说把张车子的钱借我，一定就是这孩子。财产就要归他了。”从此周家资产一天天减少，车子长大后比周家还富。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-003">上一篇 · 蔡茂梦禾三穗</a> <a href="#ssj-10-005">下一篇 · 卢汾梦游蚁穴</a></nav></article><article class="panel chapter" id="ssj-10-005" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第5则</p><h2>卢汾梦游蚁穴</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A5%87%E7%89%A9%E5%BC%82%E5%A2%83">奇物异境</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-005">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%A4%8F%E9%99%BD%E7%9B%A7%E6%B1%BE%EF%BC%8C%E5%AD%97%E5%A3%AB%E6%BF%9F%EF%BC%8C%E5%A4%A2%E5%85%A5%E8%9F%BB%E7%A9%B4%EF%BC%8C%E8%A6%8B%E5%A0%82" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-005">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>卢汾梦里钻进蚁穴，眼前却有三间高大敞亮的厅堂，门额还写着“审雨堂”。这一则就停在他看见匾额的地方。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“夏陽盧汾，字士濟，夢入蟻穴，見堂宇三間，勢甚危豁，題其額，曰：審雨堂”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-005-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>夏陽盧汾，字士濟，夢入蟻穴，見堂宇三間，勢甚危豁，題其額，曰：審雨堂。</p></div><div class="modern"><h4>白话 · 1</h4><p>夏阳人卢汾，字士济，梦见自己进入一个蚂蚁洞。里面竟有三间厅堂，气势高大开阔，匾额上题着三个字：“审雨堂”。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-004">上一篇 · 周氏梦赐财与车子</a> <a href="#ssj-10-006">下一篇 · 刘卓梦得火浣衫</a></nav></article><article class="panel chapter" id="ssj-10-006" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第6则</p><h2>刘卓梦得火浣衫</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8F%98%E5%8C%96%E5%A5%87%E7%89%A9">变化奇物</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-006">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%90%B3%E9%81%B8%E6%9B%B9%E4%BB%A4%E5%8F%B2%E5%8A%89%E5%8D%93%EF%BC%8C%E7%97%85%E7%AF%A4%EF%BC%8C%E5%A4%A2%E8%A6%8B%E4%B8%80%E4%BA%BA%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-006">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>刘卓病危时梦见有人赠衣，告诉他衣服脏了可用火洗。醒来，那件单衫真在身边，后来他便用“火浣”的办法清洁它。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳選曹令史劉卓，病篤，夢見一人，以白越單衫與之，言曰：「汝著衫，污，火燒，便潔也”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-006-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳選曹令史劉卓，病篤，夢見一人，以白越單衫與之，言曰：「汝著衫，污，火燒，便潔也。」卓覺，果有衫在側。污，輒火浣之。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴国选曹令史刘卓病得很重，梦见有个人拿一件用白色越布做的单衫给他，说：“你穿着这件衣服，如果弄脏了，放进火里一烧，就能干净。”刘卓醒来，身边果真有这样一件衣服。后来衣服一脏，他就用火来洗它。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-005">上一篇 · 卢汾梦游蚁穴</a> <a href="#ssj-10-007">下一篇 · 刘雅梦蜥蜴入腹</a></nav></article><article class="panel chapter" id="ssj-10-007" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第7则</p><h2>刘雅梦蜥蜴入腹</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%96%BE%E7%97%85%E5%8C%BB%E8%8D%AF">疾病医药</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-007">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E6%B7%AE%E5%8D%97%E6%9B%B8%E4%BD%90%E5%8A%89%E9%9B%85%EF%BC%8C%E5%A4%A2%E8%A6%8B%E9%9D%92%E5%88%BA%E8%9C%B4%E5%BE%9E%E5%B1%8B%E8%90%BD%E5%85%B6" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-007">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>淮南书佐刘雅梦见一只青蜥蜴从屋上落入腹中，此后为腹痛所苦。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“淮南書佐劉雅，夢見青刺蜴從屋落其腹內，因苦腹痛病”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-007-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>淮南書佐劉雅，夢見青刺蜴從屋落其腹內，因苦腹痛病。</p></div><div class="modern"><h4>白话 · 1</h4><p>在淮南做书佐的刘雅，梦见一只青色的、有刺的蜥蜴从屋上掉进自己的肚里。从那以后，他一直受腹痛折磨。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-006">上一篇 · 刘卓梦得火浣衫</a> <a href="#ssj-10-008">下一篇 · 张奂妻梦登楼</a></nav></article><article class="panel chapter" id="ssj-10-008" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第8则</p><h2>张奂妻梦登楼</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-008">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%BE%8C%E6%BC%A2%E5%BC%B5%E5%A5%90%E7%82%BA%E6%AD%A6%E5%A8%81%E5%A4%AA%E5%AE%88%EF%BC%8C%E5%85%B6%E5%A6%BB%E5%A4%A2%E5%B8%9D%E8%88%87%E5%8D%B0" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-008">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>张奂的妻子梦见皇帝赐下印绶、登楼歌唱。占梦人说她将生个儿子，既会治理武威，也会死在那座楼里。后来儿子张猛做了武威太守，却在围城中死在楼上。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“後漢張奐為武威太守，其妻夢帝與印綬，登樓而歌”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-008-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>後漢張奐為武威太守，其妻夢帝與印綬，登樓而歌。覺，以告奐。奐令占之，曰：「夫人方生男，後臨此郡命終此樓。」後生子猛，建安中，果為武威太守殺刺史，邯鄲商州兵圍急，猛恥見擒，乃登樓自焚而死。</p></div><div class="modern"><h4>白话 · 1</h4><p>东汉时，张奂做武威太守，他的妻子梦见皇帝赐下官印和印绶，又梦见登楼歌唱。她醒后把梦告诉张奂。张奂请人占梦，所得的解释是：“夫人就要生个儿子，将来他会治理这个郡，最后也会死在这座楼里。”后来她果然生下张猛。建安年间，张猛做了武威太守，杀了刺史邯郸商。州兵围逼得很急，他以落入人手为耻，便登楼自焚而死。底本在“邯郸商”前后点断有歧义，这里按邯郸商为刺史姓名理解。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-007">上一篇 · 刘雅梦蜥蜴入腹</a> <a href="#ssj-10-009">下一篇 · 灵帝梦桓帝责问</a></nav></article><article class="panel chapter" id="ssj-10-009" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第9则</p><h2>灵帝梦桓帝责问</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-009">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E6%BC%A2%E9%9D%88%E5%B8%9D%E5%A4%A2%E8%A6%8B%E6%A1%93%E5%B8%9D%EF%BC%8C%E6%80%92%E6%9B%B0%EF%BC%9A%E3%80%8C%E5%AE%8B%E7%9A%87%E5%90%8E%E6%9C%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-009">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>灵帝梦见桓帝为宋皇后、渤海王刘悝鸣冤。桓帝说两人已向天申诉，灵帝醒来惊恐，不久在位上去世。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢靈帝夢見桓帝，怒曰：「宋皇后有何罪過，而聽用邪孽，使絕其命”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-009-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢靈帝夢見桓帝，怒曰：「宋皇后有何罪過，而聽用邪孽，使絕其命。渤海王悝，既已自貶，又受誅斃。今宋氏及悝，自訴於天，上帝震怒，罪在難救。」夢殊明察。帝既覺而恐，尋亦崩。</p></div><div class="modern"><h4>白话 · 1</h4><p>汉灵帝梦见汉桓帝。桓帝生气地质问道：“宋皇后有什么罪，你竟听信邪人的话，让她丧命？渤海王刘悝先前已经受了贬抑，后来又遭杀害。现在宋氏和刘悝亲自向天上申诉，上帝大怒，你的罪恐怕难以挽救了。”这场梦格外清楚。灵帝醒来非常害怕，不久也去世了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-008">上一篇 · 张奂妻梦登楼</a> <a href="#ssj-10-010">下一篇 · 吕石梦北斗门下三匹马</a></nav></article><article class="panel chapter" id="ssj-10-010" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第10则</p><h2>吕石梦北斗门下三匹马</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-010">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%90%B3%E6%99%82%E5%98%89%E8%88%88%E5%BE%90%E4%BC%AF%E5%A7%8B%E7%97%85%EF%BC%8C%E4%BD%BF%E9%81%93%E5%A3%AB%E5%91%82%E7%9F%B3%E5%AE%89%E7%A5%9E" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-010">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>吕石替病人徐伯始安置神座，梦见北斗门外的三匹马是来接自己和两个徒弟的。他赶紧带徒弟回家告别，隔一天后三人同时死去。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳時嘉興徐伯始病，使道士呂石安神座，石有弟子戴本、王思，三人居住海鹽，伯始迎之以助石”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-010-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳時嘉興徐伯始病，使道士呂石安神座，石有弟子戴本、王思，三人居住海鹽，伯始迎之以助石。晝臥，夢上天北斗門下見外鞍馬三匹。云：「明日當以一迎石，一迎本，一迎思。」石夢覺，語本、思云：「如此死期，可急還，與家別。」不卒事而去。伯始怪而留之。曰：「懼不得見家也。」間一日，三人同時死。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴国时，嘉兴人徐伯始病了，请道士吕石来安置神座。吕石有两个弟子戴本、王思，师徒三人住在海盐，徐伯始把弟子也迎来帮忙。吕石白天躺下，梦见自己上天到了北斗门下，看见外面停着三匹配好鞍的马，有声音说：“明天要用一匹迎吕石，一匹迎戴本，一匹迎王思。”吕石醒来便对两个弟子说：“这样看来，死期到了，赶快回去和家人告别。”事情还没做完，三人就要离开。徐伯始觉得奇怪，劝他们留下，他们说：“怕的是以后见不到家里人了。”隔了一天，三人同时死去。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-009">上一篇 · 灵帝梦桓帝责问</a> <a href="#ssj-10-011">下一篇 · 谢奉梦郭伯猷争钱</a></nav></article><article class="panel chapter" id="ssj-10-011" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第11则</p><h2>谢奉梦郭伯猷争钱</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%BA%BA%E6%83%85%E4%B8%96%E6%80%81">人情世态</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-011">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E6%9C%83%E7%A8%BD%E8%AC%9D%E5%A5%89%E8%88%87%E6%B0%B8%E5%98%89%E5%A4%AA%E5%AE%88%E9%83%AD%E4%BC%AF%E7%8C%B7%E5%96%84%EF%BC%8C%E8%AC%9D%E5%BF%BD" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-011">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>谢奉梦见好友郭伯猷争赌钱，被水神追责而溺亡。两人次日下棋谈梦，郭竟也记得争钱的梦境。他很快倒地身亡，梦里料理丧事的谢奉果然为他准备了葬具。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“會稽謝奉與永嘉太守郭伯猷善，謝忽夢郭與人於浙江上爭樗蒲錢”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-011-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>會稽謝奉與永嘉太守郭伯猷善，謝忽夢郭與人於浙江上爭樗蒲錢。因為水神所責，墮水而死。已營理郭凶事。及覺，即往郭許，共圍棋，良久，謝云：「卿知吾來意否？」因說所夢。郭聞之，悵然云：「吾作夜亦夢與人爭錢，如卿所夢，何期太的的也？」須臾，如廁，便倒，氣絕。謝為凶具。</p></div><div class="modern"><h4>白话 · 1</h4><p>会稽的谢奉和永嘉太守郭伯猷交好。谢奉忽然梦见郭伯猷在浙江上同别人争夺玩樗蒲的赌钱，因此受了水神责罚，落水而死；梦里谢奉已经着手操办郭的丧事。醒来后，他立刻去郭家，同郭下围棋。过了许久才说：“你知道我为什么来吗？”便讲起那个梦。郭听后惆怅地说：“我昨夜也梦见和人争钱，情形和你梦见的一样，怎么会这样一丝不差？”不一会儿郭去上厕所，随即倒下断了气。谢奉替他备办了丧具。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-010">上一篇 · 吕石梦北斗门下三匹马</a> <a href="#ssj-10-012">下一篇 · 徐泰梦为叔父求寿</a></nav></article><article class="panel chapter" id="ssj-10-012" tabindex="-1"><p class="kicker">搜神记 · 卷十 · 第12则</p><h2>徐泰梦为叔父求寿</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-10-012">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC10%E5%8D%B7&amp;oldid=2411944#:~:text=%E5%98%89%E8%88%88%E5%BE%90%E6%B3%B0%EF%BC%8C%E5%B9%BC%E5%96%AA%E7%88%B6%E6%AF%8D%EF%BC%8C%E5%8F%94%E7%88%B6%E9%9A%97%E9%A4%8A%E4%B9%8B%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-10-012">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>徐泰从小受叔父徐隗抚养。叔父生病时，他梦见两人持簿来定死期，苦苦替叔父求情。对方问起同名的人，终于答应让徐隗活下去。徐泰醒来，叔父的病也好了。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“嘉興徐泰，幼喪父母，叔父隗養之，甚於所生”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-10-012-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>嘉興徐泰，幼喪父母，叔父隗養之，甚於所生。隗病，泰營侍甚勤。是夜三更中，夢二人乘船持箱，上泰牀頭，發箱，出簿書示曰：「汝叔應死。」泰即於夢中叩頭祈請。良久，二人曰：「汝縣有同姓名人否？」泰思得，語二人云：「張隗，不姓徐。」二人云：「亦可強逼。念汝能事叔父，當為汝活之。」遂不復見。泰覺，叔病乃差。</p></div><div class="modern"><h4>白话 · 1</h4><p>嘉兴人徐泰年幼时失去父母，叔父徐隗把他养大，对他的疼爱超过亲生儿女。徐隗病了，徐泰一心一意在旁照料。这天夜里三更，徐泰梦见两人乘船而来，带着箱子到了他的床头。两人开箱取出簿册，指给他看：“你叔父该死了。”徐泰在梦里不停叩头求情。许久，两人问：“你们县还有同姓同名的人吗？”徐泰想起一个，告诉他们：“有个张隗，但不姓徐。”两人回答：“勉强也可以让他顶上。念你这样侍候叔父，我们就替你保全他的性命吧。”说完，那两个人便不见了。徐泰醒来，叔父的病也就好了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-10-011">上一篇 · 谢奉梦郭伯猷争钱</a> <a href="%E5%8D%B711.html#ssj-11-001">下一篇 · 熊渠子误石为虎</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

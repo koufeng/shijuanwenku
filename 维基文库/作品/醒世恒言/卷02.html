@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醒世恒言 · 第二卷 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>醒世恒言 · 第二卷</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#xshy-v02">三孝廉让产立高名</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-02">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC02%E5%8D%B7&amp;oldid=13385332" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">冯梦龙编纂（明）。卷首序署陇西可一居士 · 据中文维基文库《醒世恆言》总目、序及四十个分卷录文，每卷留固定修订。正文保留入话、正话、穿插的诗词书信及篇末评语。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both"> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern" checked> 只读白话</label><label><input type="radio" name="mode" value="study"> 只读疏读</label><label><input type="radio" name="mode" value="parallelStudy"> 原文与疏读对照</label></fieldset><div class="chapters"><article class="panel chapter" id="xshy-v02" tabindex="-1"><p class="kicker">醒世恒言 · 第二卷</p><h2>三孝廉让产立高名</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-e1eb45bad2afa4&amp;chapter=xshy-v02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC02%E5%8D%B7&amp;oldid=13385332" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-xshy-v02">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>开场从一棵紫荆树讲起。田家兄弟要分家，树竟枯倒，兄弟和好，树也复生。接着用唐玄宗与兄弟同被、曹丕逼曹植七步成诗，讲出手足之亲也可能变成相猜。</p><p>东汉许武年少丧亲，耕读之余抚养许晏、许普，因孝友被荐做官。见二弟有才却无人知晓，他回家主持分产，当着乡老把好田、壮仆留给自己。二弟毫不争执，因谦让得到举荐，乡里却都骂长兄贪婪。等二弟做了官，许武才拿出账册，说明自己宁受恶名，也要让人看见弟弟的德行。</p><p>兄弟争着把财产让给对方，最后听从乡老调处，三人又出产业设义庄接济乡里。朝廷表彰他们，许武不愿再出仕，弟弟们后来也交还官印，回乡陪伴长兄终老。</p></section><p class="note">第2段的“二分拨开”和重句照录，白话不强定份数。第5段“武三囚”存疑，白话暂作“武氏”，“取&gt;之义”所引文字缺失。第14段许武字长文，第15段歌谣称许季长，两处均依录文。第18、21、32段有断句或脱文，白话随段提示。第29段“未均”依原文，人名待考，“许宴”按上下文译作许晏。朝代、地名和官职沿用小说说法。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="xshy-v02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>紫荊枝下還家日，花萼樓中合被時。
+同氣從來兄與弟，千秋羞詠豆萁詩。</p></div><div class="modern plain"><h4>白话 · 1</h4><p>想想田家兄弟在紫荆树下重归一家的那天，再想想李家兄弟在花萼楼里同盖一床被子的时候。做兄弟的本来就血脉相连，千百年来，人们每念起那首煮豆烧豆秆的诗，都会为手足相残感到羞愧。</p></div><div class="modern study"><h4>简体疏读 · 1</h4><p>紫荆枝下还家日，花萼楼中合被时。
+同气从来兄与弟，千秋羞咏豆萁诗。</p><aside class="note" aria-label="随文疏解"><p><b>同气</b>　兄弟同受父母血气，引申为手足至亲。</p><p><b>花萼楼中合被时</b>　开头诗的头两句各藏一件事。田家兄弟因紫荆枯萎悔悟，又共居一家。唐明皇却是已贵为皇帝，仍把兄弟召来，同在花萼楼饮宴、同盖一条大被。一个是散而复合，一个是贵而不疏。</p></aside></div></div><div class="pair" id="xshy-v02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這首詩，為勸人兄弟和順而作，用著二個故事，看官聽在下一一分剖。第一句說：「紫荊枝下還家日」。昔時有田氏兄弟三人，小同居合爨。長的娶妻叫田大嫂，次的娶妻叫田二嫂。妯娌和睦，並無閒言。惟第三的年小，隨著哥嫂過日。後來長大娶妻，叫田三嫂。那田三嫂為人不賢，恃著自己有些妝奩，看見夫家一鍋裏煮飯，一桌上吃食，不用私錢，不動私秤，便私房要吃些東西，也不方便，日夜在丈夫面前攛掇：「公堂錢庫田產，都是伯伯們掌管，一出一入，你全不知道。</p><p>他是亮裏，你是暗裏。用一說十，用十說百，哪裏曉得！目今雖說同居，到底有個散場。若還家道消乏下來，只苦得你年幼的。依我說，不如早早分析，將財產三分撥開，各人自去營運，不好麼？」田三一時被妻言所惑，認為有理，央親戚對哥哥說，要分析而居。田大、田二初時不肯，被田三夫婦內外連連催逼，只得依允。將所有房產錢穀之類，二分撥開，分毫不多，分毫不多，分毫不少。只有庭前一捆大紫荊樹，積祖傳下，極其茂盛，既要析居，這樹歸著哪一個？</p><p>可惜正在開花之際，也說不得了。田大至公無私，議將此樹砍倒，將粗本分為三截，每人各得一截，其餘零枝碎葉，論秤分開。商議已妥，只待來日動手。</p></div><div class="modern plain"><h4>白话 · 2</h4><p>这首诗是劝做兄弟的和睦相处的。里头用了两个典故，各位听我慢慢道来。头一句说的是田家兄弟。从前有兄弟三人，打小就住在一起，吃一锅饭。老大、老二娶的媳妇，大家叫她们田大嫂、田二嫂。妯娌俩相处得好，从没拌过嘴。老三还小，就跟着哥哥嫂嫂过日子。后来老三也长大了，娶了田三嫂。这位三嫂自恃带来了些嫁妆，见婆家人吃饭同锅同桌，谁都不私下动钱，也不单独称取东西，连想在自己房里吃点什么都不方便，就成天在丈夫耳边撺掇他。</p><p>“公中的钱粮田产都归你两个哥哥管，进多少，出多少，你哪儿知道？他们在明处，你在暗处。花一个说花了十个，花十个说花了一百，你能知道吗？眼下虽说住在一起，总有散的一天。等家底耗空了，吃亏的还不是你这最小的？依我看，趁早分家，把家产分成三份，各自去经营，有什么不好？”田三听信了妻子的话，觉得很有道理，便托亲戚向两个哥哥提出分家。老大、老二起初不肯，禁不住老三两口子一个在家里催，一个在外头催，只得答应。</p><p>房产、钱粮之类全分清了，谁也没多拿一分，谁也没少得一分。唯独院子里有一大丛祖上传下来的紫荆，长得枝繁叶茂。分了家，这树归谁？眼下花开得正好，虽说可惜，也顾不得了。田大办事最公道，提议把树砍倒，粗树干锯成三截，一人一截，剩下的细枝碎叶过秤分。大家说定了，只等明天动手。</p></div><div class="modern study"><h4>简体疏读 · 2</h4><p>这首诗，为劝人兄弟和顺而作，用着二个故事，看官听在下一一分剖。第一句说：“紫荆枝下还家日”。昔时有田氏兄弟三人，小同居合爨。长的娶妻叫田大嫂，次的娶妻叫田二嫂。妯娌和睦，并无闲言。惟第三的年小，随着哥嫂过日。后来长大娶妻，叫田三嫂。那田三嫂为人不贤，恃着自己有些妆奁，看见夫家一锅里煮饭，一桌上吃食，不用私钱，不动私秤，便私房要吃些东西，也不方便，日夜在丈夫面前撺掇：“公堂钱库田产，都是伯伯们掌管，一出一入，你全不知道。</p><p>他是亮里，你是暗里。用一说十，用十说百，哪里晓得！目今虽说同居，到底有个散场。若还家道消乏下来，只苦得你年幼的。依我说，不如早早分析，将财产三分拨开，各人自去营运，不好么？”田三一时被妻言所惑，认为有理，央亲戚对哥哥说，要分析而居。田大、田二初时不肯，被田三夫妇内外连连催逼，只得依允。将所有房产钱谷之类，二分拨开，分毫不多，分毫不多，分毫不少。只有庭前一捆大紫荆树，积祖传下，极其茂盛，既要析居，这树归着哪一个？</p><p>可惜正在开花之际，也说不得了。田大至公无私，议将此树砍倒，将粗本分为三截，每人各得一截，其余零枝碎叶，论秤分开。商议已妥，只待来日动手。</p><aside class="note" aria-label="随文疏解"><p><b>合爨</b>　一同生火做饭，指兄弟几房人尚未分家。</p><p><b>分析而居</b>　分开田产和家业，各自立户，与今天“分析问题”的用法不同。</p><p><b>妆奁</b>　女子出嫁所带的妆具，亦泛指嫁妆。</p></aside></div></div><div class="pair" id="xshy-v02-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>次日天明，田大喚了兩個兄弟，同去砍樹。到得樹邊看時，枝枯葉萎，全無生氣。田大把手一推，其樹應手而倒根芽俱露。田大住手，向樹大哭。兩個兄弟道：「此樹值得甚麼！兄長何必如此痛惜！」田大道：「吾非哭此樹也。思我兄弟三人，產於一姓，同爺合母，比這樹枝枝葉葉，連根而生，分開不得。根生本，本生枝，枝生葉，所以榮盛。昨日議將此樹分為三截，樹不忍活活分離，一夜自家枯死。我兄弟三人若分離了，亦如此樹枯死，豈有榮盛之日？</p><p>吾所以悲哀耳。」田二、三聞哥哥所言，至情感動：「可以人而不如樹乎？」遂相抱做一堆，痛哭不已。大家不忍分析，情願依舊同居合爨。三房妻子聽得堂前哭聲，出來看時方知其故。大嫂二嫂，各各歡喜，惟三嫂不願，口出怨言。田三要將妻逐出。兩個哥哥再三勸住。三嫂羞慚，還房自縊而死。此乃自作孽不可活。這話擱過不題。再說田大可惜那棵紫荊樹，再來看其樹無整理，自然端正，枝枝再活，花萎重新，比前更加爛熳。田大喚兩個兄弟來看了，各人嗟訝不已。自此田氏累世同居。有詩為證：</p></div><div class="modern plain"><h4>白话 · 3</h4><p>天一亮，田大叫上两个弟弟去砍树。走近一看，枝条枯了，叶子蔫了，一点生气也没有。田大伸手一推，树就倒了，连根都露了出来。他一下子停住手，对着树放声大哭。两个弟弟说，“这棵树能值几个钱？哥哥何必心疼成这样！”田大说，“我哭的哪是这棵树！我想咱们兄弟三个，一个姓，一个爹娘生的，就像这树上的枝叶，连着同一条根，怎么分得开？根长出树干，树干长出枝条，枝条生出叶子，这才长得茂盛。</p><p>昨天咱们商量要把树分成三截，树不忍心活生生地分开，一夜工夫就自己枯死了。咱们三个要是分开了，也跟这棵枯树一样，哪儿还有兴旺的日子？我难过的是这个呀！”老二、老三听了哥哥这番掏心窝子的话，都动了感情，说，“难道人还不如一棵树吗？”三个人抱成一团，哭个不停。谁也舍不得再分家，都愿意照旧住在一起，吃一锅饭。三房媳妇听见堂前的哭声，出来一看才知道原委。大嫂、二嫂都高兴，只有三嫂不乐意，嘴里直埋怨。</p><p>田三要把她赶走，两个哥哥再三劝住。三嫂又羞又愧，回房上吊死了。说书人说，这叫自作孽，不可活。这件事暂且搁下。再说田大始终惦记那棵紫荆，回去一看，没人扶它，它自己就站直了。每根枝条都活了过来，萎谢的花朵重新绽放，开得比从前还要灿烂。田大忙喊两个弟弟来看，三个人啧啧称奇。从此田家一代接一代都住在一起。有首诗说得好。</p></div><div class="modern study"><h4>简体疏读 · 3</h4><p>次日天明，田大唤了两个兄弟，同去砍树。到得树边看时，枝枯叶萎，全无生气。田大把手一推，其树应手而倒根芽俱露。田大住手，向树大哭。两个兄弟道：“此树值得什么！兄长何必如此痛惜！”田大道：“吾非哭此树也。思我兄弟三人，产于一姓，同爷合母，比这树枝枝叶叶，连根而生，分开不得。根生本，本生枝，枝生叶，所以荣盛。昨日议将此树分为三截，树不忍活活分离，一夜自家枯死。我兄弟三人若分离了，亦如此树枯死，岂有荣盛之日？</p><p>吾所以悲哀耳。”田二、三闻哥哥所言，至情感动：“可以人而不如树乎？”遂相抱做一堆，痛哭不已。大家不忍分析，情愿依旧同居合爨。三房妻子听得堂前哭声，出来看时方知其故。大嫂二嫂，各各欢喜，惟三嫂不愿，口出怨言。田三要将妻逐出。两个哥哥再三劝住。三嫂羞惭，还房自缢而死。此乃自作孽不可活。这话搁过不题。再说田大可惜那棵紫荆树，再来看其树无整理，自然端正，枝枝再活，花萎重新，比前更加烂熳。田大唤两个兄弟来看了，各人嗟讶不已。自此田氏累世同居。有诗为证：</p></div></div><div class="pair" id="xshy-v02-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>紫荊花下說三田，人合人離花亦然。
+同氣連枝原不解，家中莫聽婦人言。</p></div><div class="modern plain"><h4>白话 · 4</h4><p>紫荆花下说起田家三兄弟，人分人合，花也跟着枯荣。本是同根相连的枝条，哪能拆开？诗末还劝人，别听家里女人挑拨。</p></div><div class="modern study"><h4>简体疏读 · 4</h4><p>紫荆花下说三田，人合人离花亦然。
+同气连枝原不解，家中莫听妇人言。</p></div></div><div class="pair" id="xshy-v02-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>第二句說「花萼樓中合被時」。那花萼樓在陝西長安城中，大唐玄宗皇帝所建。玄宗皇帝就是唐明皇。他原是唐家宗室，因為韋氏亂政，武三囚專權，明皇起兵誅之，遂即帝位。有五個兄弟，皆封王爵，時號「五王」。明皇友愛甚篤，起一座大樓，取&gt;之義，名日花萼。時時召五王登樓歡宴。又製成大幔，名為「五王帳」。帳中長枕大被，明皇和五王時常同寢其中。有詩為證：</p></div><div class="modern plain"><h4>白话 · 5</h4><p>第二句说的是兄弟在花萼楼里同盖一床被子的事。花萼楼在陕西长安城里，是唐玄宗建的。唐玄宗就是唐明皇。他原是唐朝皇族的一员，碰上韦氏扰乱朝政、武氏专权，便起兵诛讨，登上皇位。他有五个兄弟，全都封了王，当时合称“五王”。明皇十分疼爱兄弟，专门盖了座大楼，取名“花萼楼”〔取名所据的文字在底本这里已经残缺〕，常把五王请到楼上饮酒作乐。他还特制了一顶大帐子，叫“五王帐”，里头放着长枕头、大被子，明皇常跟五王一起睡在帐中。有诗这样写。</p></div><div class="modern study"><h4>简体疏读 · 5</h4><p>第二句说“花萼楼中合被时”。那花萼楼在陕西长安城中，大唐玄宗皇帝所建。玄宗皇帝就是唐明皇。他原是唐家宗室，因为韦氏乱政，武三囚专权，明皇起兵诛之，遂即帝位。有五个兄弟，皆封王爵，时号“五王”。明皇友爱甚笃，起一座大楼，取&gt;之义，名日花萼。时时召五王登楼欢宴。又制成大幔，名为“五王帐”。帐中长枕大被，明皇和五王时常同寝其中。有诗为证：</p><aside class="note" aria-label="随文疏解"><p><b>取&gt;之义</b>　此处维基录文在“取”和“之义”之间留下一个尖括号，所引文字有缺。本段接着写君王与五个兄弟同席同寝，仍能读出“花萼楼”和友爱的联系。</p></aside></div></div><div class="pair" id="xshy-v02-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>羯鼓頻敲玉笛催，朱樓宴罷夕陽微。
+宮人秉燭通宵坐，不信君王夜不歸。</p></div><div class="modern plain"><h4>白话 · 6</h4><p>羯鼓敲个不停，玉笛一声紧似一声。红楼上的宴席散了，夕阳也只剩一点余晖。宫人点着蜡烛坐等了一夜，总不相信皇上今晚真不回来了。</p></div><div class="modern study"><h4>简体疏读 · 6</h4><p>羯鼓频敲玉笛催，朱楼宴罢夕阳微。
+宫人秉烛通宵坐，不信君王夜不归。</p></div></div><div class="pair" id="xshy-v02-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>第四句說「千秋羞詠豆萁詩」。後漢魏王曹操長子曹丕，篡漢稱帝。有弟曹植，字子建，聰明絕世。操生時最所寵愛，幾遍欲立為嗣而不果。曹丕銜其舊恨，欲尋事而殺之。一日，召子建問曰：「先帝每誇汝詩才敏捷，朕未曾面試。今限汝七步之內，成詩一首。如若不成，當坐汝欺誑之罪。」子建未及七步，其詩已成，中寓規諷之意。詩曰：</p></div><div class="modern plain"><h4>白话 · 7</h4><p>第四句为什么说，千百年后读起那首咏豆秆的诗还会觉得羞愧？东汉末年，魏王曹操的长子曹丕夺了汉家的天下，自己做了皇帝。他有个弟弟叫曹植，字子建，聪明得少有人及。曹操在世时最宠他，好几次想立他做继承人，终究没立成。曹丕一直把这笔旧账记在心里，想找个借口杀他。有一天，他把子建叫来，说，“先帝常夸你做诗做得快，我还没当面试过。今天限你走七步，七步之内得做出一首诗来。做不出来，就治你欺君之罪。”子建还没走完七步，诗已做好，话里还暗暗劝诫了哥哥。他念道。</p></div><div class="modern study"><h4>简体疏读 · 7</h4><p>第四句说“千秋羞咏豆萁诗”。后汉魏王曹操长子曹丕，篡汉称帝。有弟曹植，字子建，聪明绝世。操生时最所宠爱，几遍欲立为嗣而不果。曹丕衔其旧恨，欲寻事而杀之。一日，召子建问曰：“先帝每夸汝诗才敏捷，朕未曾面试。今限汝七步之内，成诗一首。如若不成，当坐汝欺诳之罪。”子建未及七步，其诗已成，中寓规讽之意。诗曰：</p><aside class="note" aria-label="随文疏解"><p><b>豆萁诗</b>　曹植用豆秸烧煮同根的豆子，比喻兄长逼迫弟弟，诗中“相煎”即由此而来。</p></aside></div></div><div class="pair" id="xshy-v02-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>煮豆燃豆萁，豆在釜中泣。
+本是同根生，相煎何太急。</p></div><div class="modern plain"><h4>白话 · 8</h4><p>锅底烧的是豆秆，锅里煮着的豆子在哭泣。咱俩本是同一条根上长出来的，你何苦这样急着煎熬我呢？</p></div><div class="modern study"><h4>简体疏读 · 8</h4><p>煮豆燃豆萁，豆在釜中泣。
+本是同根生，相煎何太急。</p></div></div><div class="pair" id="xshy-v02-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>曹丕見詩感泣，遂釋前恨。後人有詩為證：</p></div><div class="modern plain"><h4>白话 · 9</h4><p>曹丕听了这首诗，感动得流下泪来，就此放下了旧日的怨恨。后人写诗感叹道。</p></div><div class="modern study"><h4>简体疏读 · 9</h4><p>曹丕见诗感泣，遂释前恨。后人有诗为证：</p></div></div><div class="pair" id="xshy-v02-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>從來寵貴起猜疑，七步詩成亦可危。
+堪歎釜萁仇未已，六朝骨肉盡誅夷。</p></div><div class="modern plain"><h4>白话 · 10</h4><p>自古争宠争权就容易招来猜忌，七步之内虽做成了诗，也真够险的。可叹拿豆秆煮豆子的仇杀并没从此消失，到了六朝，多少人竟把自家骨肉杀了个干净。</p></div><div class="modern study"><h4>简体疏读 · 10</h4><p>从来宠贵起猜疑，七步诗成亦可危。
+堪叹釜萁仇未已，六朝骨肉尽诛夷。</p></div></div><div class="pair" id="xshy-v02-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>說話的，為何今日講這兩三個故事？只為自家要說那《三孝廉讓產立高名》。這段話文不比曹丕忌刻，也沒子建風流，勝如紫荊花下三田，花萼樓中諸李，隨你不和順的弟兄，聽著在下講這節故事，都要學好起來。正是：</p></div><div class="modern plain"><h4>白话 · 11</h4><p>各位也许要问，“说书的，你今天为什么讲这两三个故事？”只因我要讲一篇《三孝廉让产立高名》。这里既没有曹丕那样猜忌刻薄的人，也没有曹子建那样才华横溢的人。可论起兄弟情分来，紫荆树下的田家三兄弟、花萼楼里的李家兄弟，都得让他们一头。任凭你们兄弟平日多么不和，听完我这段故事，也得跟着学好。正应了两句话。</p></div><div class="modern study"><h4>简体疏读 · 11</h4><p>说话的，为何今日讲这两三个故事？只为自家要说那《三孝廉让产立高名》。这段话文不比曹丕忌刻，也没子建风流，胜如紫荆花下三田，花萼楼中诸李，随你不和顺的弟兄，听着在下讲这节故事，都要学好起来。正是：</p></div></div><div class="pair" id="xshy-v02-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>要知天下事，須讀古人書。</p></div><div class="modern plain"><h4>白话 · 12</h4><p>要想知道天下都有哪些事，得读读古人留下的书。</p></div><div class="modern study"><h4>简体疏读 · 12</h4><p>要知天下事，须读古人书。</p></div></div><div class="pair" id="xshy-v02-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>這故事出在東漢光武年間。那時天下安，萬民樂業。朝有梧鳳之鳴，野無谷駒之歎。原來漢朝取士之法，不比今時。他不以科目取士，惟憑州郡選舉。雖則有博學宏詞、賢良方正等科，惟以孝廉為重。孝者，孝弟；廉者，廉潔。孝則忠君，廉則愛民。但是舉了孝廉，便得出身做官。若依了今日事勢，州縣考個童生，還有幾十封薦書，若是舉孝廉時，不知多少分上鑽刺，依舊是富貴子弟鑽去了。孤寒的便有曾參之孝，伯夷之廉，休想揚名顯姓。只是漢時法度甚妙，但是舉過芋人孝廉，其人若困然有才有德，不拘資格，驟熬升擢，連舉主俱紀錄受賞；若所舉不得其人，後日或貪財壞法，輕則罪黜，重則抄沒，連舉主一同受罪。那薦人的與所薦之人，休慼相關，不敢胡亂。所以公道大明，朝班清肅。不在話下。</p></div><div class="modern plain"><h4>白话 · 13</h4><p>故事发生在东汉光武帝年间。那时天下太平，百姓安居乐业，有才德的人都能在朝廷上施展本领，很少有人埋没在乡野，叹息自己怀才不遇。原来汉朝选官，跟咱们今天不同。那时不靠科举考试，全凭地方州郡推举。名目虽有博学宏词、贤良方正等好几种，最看重的还是孝廉。所谓“孝”，就是孝顺父母、敬爱兄长，所谓“廉”，就是清白廉洁。能孝顺的就能忠于君主，能廉洁的就能爱护百姓。一经举为孝廉，就有资格做官。</p><p>搁在咱们今天，州县考个童生，尚且有人送来几十封说情的信，真要举孝廉，那得有多少人托关系、钻门路？到头来，名额还得让有钱有势人家的子弟占了去。没依靠的穷书生，哪怕孝顺得像曾参，清廉得像伯夷，也休想出头。可汉朝这套办法妙就妙在，荐上去的人果真有才有德，朝廷就不拘资历，破格提拔，连举荐他的人也记功受赏。要是荐错了人，日后那人贪赃枉法，轻则治罪罢官，重则抄没家产，举荐他的人也跟着受罚。这么一来，荐人的和被荐的祸福相连，谁还敢乱来？所以办事公道，朝廷里也风气清正。这些话先放在一边。</p></div><div class="modern study"><h4>简体疏读 · 13</h4><p>这故事出在东汉光武年间。那时天下安，万民乐业。朝有梧凤之鸣，野无谷驹之叹。原来汉朝取士之法，不比今时。他不以科目取士，惟凭州郡选举。虽则有博学宏词、贤良方正等科，惟以孝廉为重。孝者，孝弟；廉者，廉洁。孝则忠君，廉则爱民。但是举了孝廉，便得出身做官。若依了今日事势，州县考个童生，还有几十封荐书，若是举孝廉时，不知多少分上钻刺，依旧是富贵子弟钻去了。孤寒的便有曾参之孝，伯夷之廉，休想扬名显姓。只是汉时法度甚妙，但是举过芋人孝廉，其人若困然有才有德，不拘资格，骤熬升擢，连举主俱纪录受赏；若所举不得其人，后日或贪财坏法，轻则罪黜，重则抄没，连举主一同受罪。那荐人的与所荐之人，休戚相关，不敢胡乱。所以公道大明，朝班清肃。不在话下。</p><aside class="note" aria-label="随文疏解"><p><b>不以科目取士</b>　这段把汉代地方官考察并荐举孝廉，同后世通过科举考试入仕区别开来。</p><p><b>孝弟</b>　“弟”通“悌”，说的是孝顺长辈、敬爱兄长。</p></aside></div></div><div class="pair" id="xshy-v02-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>且說會稽郡陽羨縣，有一人姓許名武，字長文，十五歲上，父母雙亡。雖然遺下些田產童僕，奈門戶單微，無人幫助。更兼有兩個兄弟，一名許晏，年方九歲，一名許普，年方七歲，都則幼小無知，終日趕著哥哥啼哭。那許武日則躬率童僕，耕田種圃，夜則挑燈讀書。但是耕種時，二弟雖未勝鋤，必使從旁觀看。但是讀時，把兩個小兄弟坐於案旁，將句讀親口傳授，細細講解，教以禮讓之節，成人之道。稍不率教，輒跪於家廟之前，痛自督責，說自己德行不足，不能化誨，願父母有靈，吞牖二弟，涕泣不已。</p><p>直待兄弟號泣請罪，方才起身，並不以疾言倨色相加也。室中只用舖陳一副，兄弟三人同睡。如此數年，二弟俱已長成，家事亦漸豐盛。有人勸許武娶妻，許武答道：「若娶妻，便當與二弟別居。篤夫婦之愛，而忘手足之情，吾不忍也。」繇是晝則同耕，夜則同讀，食必同器，宿必同床。鄉里傳出個大名，都稱為「孝弟許武」，又傳出幾句口號，道是：</p></div><div class="modern plain"><h4>白话 · 14</h4><p>再说会稽郡阳羡县有个人，姓许名武，字长文。十五岁那年，父母相继去世。家里虽留下些田产和仆人，无奈人丁单薄，没人帮他拿主意。下面还有两个弟弟，许晏才九岁，许普才七岁，都还小，不懂事，整天跟在哥哥后头哭。许武白天亲自带着仆人种田种菜，夜里挑亮灯芯读书。下地时，两个弟弟还拿不动锄头，他也一定让他们站在旁边看。读书时，就叫他俩坐在书桌边，亲口教他们一句一句地念，细细地讲给他们听，教他们怎样待人有礼、懂得谦让，怎样长大成人。</p><p>弟弟稍有不听教诲的地方，他就跪到家庙前，狠狠责备自己，说自己德行不够，没能把弟弟教好，求父母在天有灵，开导两个弟弟。他一边说一边流泪，直到弟弟也大哭着来认错，他才起身，从没冲他们大声呵斥、摆过脸色。屋里只有一套铺盖，兄弟三个睡在一起。几年下来，弟弟们都长大了，家里的日子也渐渐富足起来。有人劝许武娶妻，他说，“娶了妻，就得跟弟弟们分开住。为了夫妻恩爱，竟把手足情分撂在一边，我可不忍心。”</p><p>于是三人依旧白天一起耕田，晚上一起读书，吃饭同用一副碗盘，睡觉同睡一张床。许武的名声在乡里传开了，人人都叫他“孝悌许武”。乡间还流传着几句歌谣。</p></div><div class="modern study"><h4>简体疏读 · 14</h4><p>且说会稽郡阳羡县，有一人姓许名武，字长文，十五岁上，父母双亡。虽然遗下些田产童仆，奈门户单微，无人帮助。更兼有两个兄弟，一名许晏，年方九岁，一名许普，年方七岁，都则幼小无知，终日赶着哥哥啼哭。那许武日则躬率童仆，耕田种圃，夜则挑灯读书。但是耕种时，二弟虽未胜锄，必使从旁观看。但是读时，把两个小兄弟坐于案旁，将句读亲口传授，细细讲解，教以礼让之节，成人之道。稍不率教，辄跪于家庙之前，痛自督责，说自己德行不足，不能化诲，愿父母有灵，吞牖二弟，涕泣不已。</p><p>直待兄弟号泣请罪，方才起身，并不以疾言倨色相加也。室中只用铺陈一副，兄弟三人同睡。如此数年，二弟俱已长成，家事亦渐丰盛。有人劝许武娶妻，许武答道：“若娶妻，便当与二弟别居。笃夫妇之爱，而忘手足之情，吾不忍也。”繇是昼则同耕，夜则同读，食必同器，宿必同床。乡里传出个大名，都称为“孝弟许武”，又传出几句口号，道是：</p></div></div><div class="pair" id="xshy-v02-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>陽羨許季長，耕讀晝夜忙。教誨二弟俱成行，不是長兄是父娘。</p></div><div class="modern plain"><h4>白话 · 15</h4><p>阳羡有个许季长，白天耕田夜读书，日夜都在忙。两个弟弟让他教得有模有样，哪里只是个大哥，简直是又当爹又当娘。</p></div><div class="modern study"><h4>简体疏读 · 15</h4><p>阳羡许季长，耕读昼夜忙。教诲二弟俱成行，不是长兄是父娘。</p></div></div><div class="pair" id="xshy-v02-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>時州牧郡守俱聞其名，交章薦舉，朝廷徵為議郎，下詔會稽郡。太守奉旨，檄下縣令，刻日勸駕。許武迫於君命，料難推阻，吩咐兩個兄弟：「在家躬耕力學，一口我在家之時，不可懈廢業，有負先人遺訓。」又囑咐奴僕：「俱要小心安分，聽兩個家主役使，早起夜眠，共扶家業。」囑咐已畢，收拾行裝，不用官府車輛，自己僱了腳力登車，只帶一個童兒，望長安進發。不一日，到京朝見受職。</p></div><div class="modern plain"><h4>白话 · 16</h4><p>州牧和太守都听说了许武的名声，接连上奏举荐。朝廷征召他做议郎，下诏给会稽郡。太守接旨，行文给县令，限期请许武动身。许武料想皇命难辞，便嘱咐两个弟弟，“在家要亲自下田，勤奋读书，跟我在家时一样。可别偷懒荒废了正事，辜负了爹娘的教诲。”又交代仆人，“都要谨慎守本分，听两位家主差遣，早起晚睡，一起把家业撑起来。”交代妥当，他收拾好行李，没用官府派来的车，自己花钱雇了车马，只带一个小厮，直奔长安。没过多久就到了京城，拜见皇帝，领了官职。</p></div><div class="modern study"><h4>简体疏读 · 16</h4><p>时州牧郡守俱闻其名，交章荐举，朝廷征为议郎，下诏会稽郡。太守奉旨，檄下县令，刻日劝驾。许武迫于君命，料难推阻，吩咐两个兄弟：“在家躬耕力学，一口我在家之时，不可懈废业，有负先人遗训。”又嘱咐奴仆：“俱要小心安分，听两个家主役使，早起夜眠，共扶家业。”嘱咐已毕，收拾行装，不用官府车辆，自己雇了脚力登车，只带一个童儿，望长安进发。不一日，到京朝见受职。</p><aside class="note" aria-label="随文疏解"><p><b>劝驾</b>　地方官按诏催请获荐者上路任职，带有礼请的意味。</p></aside></div></div><div class="pair" id="xshy-v02-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>忽一日，思想二弟在家，力學多年，不見州郡薦舉，誠恐怠荒失業，意欲還家省視。遂上疏，其略云：</p></div><div class="modern plain"><h4>白话 · 17</h4><p>有一天，许武忽然想到，两个弟弟留在家里苦读多年，一直没见州郡举荐，真怕他们泄了气，荒废了学业，很想回去看看。于是他给皇帝上了道奏章，大意是这样。</p></div><div class="modern study"><h4>简体疏读 · 17</h4><p>忽一日，思想二弟在家，力学多年，不见州郡荐举，诚恐怠荒失业，意欲还家省视。遂上疏，其略云：</p></div></div><div class="pair" id="xshy-v02-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>臣以菲才，遭逢聖代，致位通顯，未謀報稱，敢圖暇逸？但古人云：「人生百行，孝弟為先。」「不孝有三，無後為大。」先父母早背，域兆未修；臣弟二人，學業未立；臣三十未娶。五天子覽奏，準給假暫歸，命乘傳衣錦還鄉，復賜黃金二十斤為婚禮之費。許武謝恩辭朝，百官俱於郊外送行。正是：</p></div><div class="modern plain"><h4>白话 · 18</h4><p>“臣才疏学浅，幸逢圣明的时代，才有了今天这样显要的职位。还没想出怎么报答皇恩，哪敢图清闲？只是古人说过，做人有种种德行，孝顺父母、敬爱兄长排在头一位。又说，不孝的事有三件，其中最要紧的是没有后代。臣的父母去世得早，墓地还没修整，两个弟弟学业未成，臣自己到了三十岁还没娶妻……”〔底本在这里衔接不清〕皇帝看过奏章，准他暂时休假回家，吩咐沿途驿站供给车马，让他风风光光地回乡，又赐了二十斤黄金给他办婚事。许武谢恩辞朝，文武百官都到郊外给他送行。正是这样两句。</p></div><div class="modern study"><h4>简体疏读 · 18</h4><p>臣以菲才，遭逢圣代，致位通显，未谋报称，敢图暇逸？但古人云：“人生百行，孝弟为先。”“不孝有三，无后为大。”先父母早背，域兆未修；臣弟二人，学业未立；臣三十未娶。五天子览奏，准给假暂归，命乘传衣锦还乡，复赐黄金二十斤为婚礼之费。许武谢恩辞朝，百官俱于郊外送行。正是：</p><aside class="note" aria-label="随文疏解"><p><b>先父母早背</b>　许武请假奏章的意思是，朝廷给了他官位，他不敢图清闲。但父母早亡，坟墓还没修整，两个弟弟学业未成，自己三十也未成婚。他请求暂归料理家事，皇帝另赐办婚礼用的黄金。</p></aside></div></div><div class="pair" id="xshy-v02-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>報道錦衣歸故里，爭誇白屋出公卿。</p></div><div class="modern plain"><h4>白话 · 19</h4><p>一听说许武衣锦还乡，人们都争着夸赞，寒门小户里也出了朝廷大员！</p></div><div class="modern study"><h4>简体疏读 · 19</h4><p>报道锦衣归故里，争夸白屋出公卿。</p></div></div><div class="pair" id="xshy-v02-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>許武既歸，省視先塋已畢，便乃納還官誥，只推有病，不願為官。過了些時，從容召二弟至前，詢其學業之進退。許晏、許普應答如流，理明詞暢。許武心中大喜。再稽查田宅之數，比前恢廓數倍，皆二弟勤儉之所積也。武於是遍訪里中良家女子，先與兩個兄弟定親，自己方才娶妻，續又與二弟婚配。</p></div><div class="modern plain"><h4>白话 · 20</h4><p>许武回家后，先去看过祖坟，接着就把任命文书交还朝廷，只说自己有病，不愿再做官。过了一阵子，他把两个弟弟叫到跟前，慢慢问他们学问上有没有长进。许晏、许普对答如流，道理讲得明白，话也说得流畅。许武心里高兴极了。再一查家里的田地房产，比从前多了好几倍，全是弟弟们勤俭攒下的。于是他在乡里四处打听好人家的姑娘，先给两个弟弟定了亲，自己才娶妻，随后又接连替两个弟弟办了婚事。</p></div><div class="modern study"><h4>简体疏读 · 20</h4><p>许武既归，省视先茔已毕，便乃纳还官诰，只推有病，不愿为官。过了些时，从容召二弟至前，询其学业之进退。许晏、许普应答如流，理明词畅。许武心中大喜。再稽查田宅之数，比前恢廓数倍，皆二弟勤俭之所积也。武于是遍访里中良家女子，先与两个兄弟定亲，自己方才娶妻，续又与二弟婚配。</p><aside class="note" aria-label="随文疏解"><p><b>官诰</b>　朝廷颁给受封者的文书。</p></aside></div></div><div class="pair" id="xshy-v02-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>約莫數月，忽然對二弟說道：「吾聞兄弟有析居之義。今吾與汝，皆已娶婦，田產不薄，理宜各立門戶。」二弟唯唯惟命。乃擇日治酒，遍召里中父老。三爵已過，乃告以析居之事。因悉召僮僕至前，將所有家財，一一分剖。首取廣宅自予，說道：「吾位為貴臣，門宜，體面不可不肅。汝輩力田耕作，得竹廬茅舍足矣。」又閱田地之籍，凡良田悉歸之已，將磽薄者量給二弟，說道：「我賓客眾盛，交遊日廣，非壯健伶俐者，說道：「吾出入跟隨，非此不足以給使令。汝輩合力耕作，正須此愚蠢者作伴，老弱饋食足矣，不須多人，費汝衣食也。」</p></div><div class="modern plain"><h4>白话 · 21</h4><p>约摸过了几个月，许武忽然对两个弟弟说，“听说兄弟长大了，也有分开过日子的道理。如今咱们三个都娶了媳妇，田产也不少了，该各自立个门户了。”两个弟弟连声答应，全听哥哥安排。许武挑了个日子，摆上酒席，把乡里的长辈都请来。酒过三巡，他说起分家的事，把家中仆人全叫到跟前，一样一样分派家产。头一件，他就把大宅子划给了自己，说，“我做过朝廷大员，门面总得像样。你们下地种田，住几间竹屋茅房足够了。”再翻开田册，好田全归自己，挑出些贫瘠的地分给两个弟弟。他说，“我家里客人多，来往的朋友一天比一天多……”〔底本这里话没说完，就转到了挑选仆人〕他又把强壮伶俐的挑给自己，说，“我进进出出要带着随从，只有这样的人才使唤得上。你们一起下地干活，正好让这些笨手笨脚的做个伴。老弱的能送送饭就行了。人多了，倒要白费你们的衣裳和粮食。”</p></div><div class="modern study"><h4>简体疏读 · 21</h4><p>约莫数月，忽然对二弟说道：“吾闻兄弟有析居之义。今吾与汝，皆已娶妇，田产不薄，理宜各立门户。”二弟唯唯惟命。乃择日治酒，遍召里中父老。三爵已过，乃告以析居之事。因悉召僮仆至前，将所有家财，一一分剖。首取广宅自予，说道：“吾位为贵臣，门宜，体面不可不肃。汝辈力田耕作，得竹庐茅舍足矣。”又阅田地之籍，凡良田悉归之已，将硗薄者量给二弟，说道：“我宾客众盛，交游日广，非壮健伶俐者，说道：“吾出入跟随，非此不足以给使令。汝辈合力耕作，正须此愚蠢者作伴，老弱馈食足矣，不须多人，费汝衣食也。”</p></div></div><div class="pair" id="xshy-v02-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>眾父老一向知許武是個孝弟之人，這番分財，定然辭多就少。不想他般般件件，自佔便宜。兩個小兄弟所得，不及他十分之五，全無謙讓之心，大有欺凌之意。眾人心中甚是不平，有幾個剛直老人氣忿不過，竟自去了。有個心直口快的，便想要開口，說公道話，與兩個小兄弟做喬主張。其中又有個老成的，背地裏捏手捏腳，教他莫說，以此罷了。那教他莫說的，也有些見識，他道：「富貴的人，與貧賤的人，不是一般肚腸。許武已做了顯官，比不得當初了。常言道：疏不間親。你我終是外人，怎管得他家事。就是好言相勸，料未必聽從，枉費了唇舌，到挑撥他兄弟不和。倘或做兄弟的肯讓哥哥，十分之美，你我又嘔這閒氣則甚！，若做兄弟的心上不甘，必然爭論。等他爭論時節，我們替他做個主張，卻不是好！」正是：</p></div><div class="modern plain"><h4>白话 · 22</h4><p>乡里的老人一向知道许武孝顺友爱，都以为这回分家他准会把大份让出去，自己拿小份。谁想他样样占便宜，两个弟弟分到的还不到他的一半。看不出半点谦让，倒像存心欺负人。大家心里都替弟弟们不平，有几个性子直的老人气得当场就走了。还有个心直口快的，正要开口讲句公道话，替两个弟弟出头。旁边一个老成持重的暗地里又捏他的手，又碰他的脚，叫他别说，他这才忍住。劝他别说的倒也有一番见识。他说，“富贵了，人的心思就跟穷的时候不一样了。许武做过大官，哪还比得上从前？俗话说，外人别插手人家骨肉之间的事。你我终究是外人，怎么管得了他的家务？好言相劝，他也未必听。白费口舌不说，倒挑得他们兄弟不和。万一做弟弟的心甘情愿让着哥哥，那是件大好事，你我又何必生这份闲气？要是他们心里不服，准得开口争。等他们争起来，咱们再出面做主，岂不更好？”正所谓。</p></div><div class="modern study"><h4>简体疏读 · 22</h4><p>众父老一向知许武是个孝弟之人，这番分财，定然辞多就少。不想他般般件件，自占便宜。两个小兄弟所得，不及他十分之五，全无谦让之心，大有欺凌之意。众人心中甚是不平，有几个刚直老人气忿不过，竟自去了。有个心直口快的，便想要开口，说公道话，与两个小兄弟做乔主张。其中又有个老成的，背地里捏手捏脚，教他莫说，以此罢了。那教他莫说的，也有些见识，他道：“富贵的人，与贫贱的人，不是一般肚肠。许武已做了显官，比不得当初了。常言道：疏不间亲。你我终是外人，怎管得他家事。就是好言相劝，料未必听从，枉费了唇舌，到挑拨他兄弟不和。倘或做兄弟的肯让哥哥，十分之美，你我又呕这闲气则甚！，若做兄弟的心上不甘，必然争论。等他争论时节，我们替他做个主张，却不是好！”正是：</p></div></div><div class="pair" id="xshy-v02-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>事非干已休多管，話不投機莫強言。</p></div><div class="modern plain"><h4>白话 · 23</h4><p>跟自己不相干的事，少去插手。话说不到一块儿，就别硬往下说。</p></div><div class="modern study"><h4>简体疏读 · 23</h4><p>事非干已休多管，话不投机莫强言。</p></div></div><div class="pair" id="xshy-v02-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>原來許晏、許普，自從蒙哥哥教誨，知書達禮，全以孝弟為重，見哥哥如此分析，以為理之當然，絕無幾微不平的意思。許武分撥已定，眾人皆散。許武居中住了正房，其左右小房，許晏、許普各住一邊。每日率領家奴下田耕種，暇則讀書，時時將疑義叩問哥哥，以此為常。妯娌之間，也與他兄弟三人一般和順。從此里中父老，人人薄許武之所為，都可憐他兩個兄弟，私下議論道路：「許武是個假孝廉，許晏、許普才是個真孝廉。他思念父母面上，一體同氣，聽其教誨，唯唯諾諾，並不違拗，豈不是孝？他又重義輕財，任分多少，全不爭論，豈不是廉？」起初里中傳個好名，叫做「孝弟許武」，如今抹落了武字，改做「孝弟許家」，把許晏、許普弄出一個大名來。那漢朝清議極重，又傳出幾句口號，道是：</p></div><div class="modern plain"><h4>白话 · 24</h4><p>许晏、许普从小受哥哥教导，读过书，懂礼数，把孝敬父母、敬爱兄长看得最重。见哥哥这样分家，他们觉得理当如此，心里连一丝不平也没有。许武分派完，众人就散了。许武住进当中的正房，左右两边的小屋，许晏、许普各住一边。两人每天带着家仆下田耕种，得空就读书，遇上不懂的地方，仍旧常去请教哥哥。妯娌之间也跟他们兄弟三个一样和睦。打这以后，乡里的老人个个瞧不起许武的做派，都替他两个弟弟委屈，路上碰见了就私下议论，“许武是个假孝廉，许晏、许普才是真孝廉。念着同是爹娘的骨肉，哥哥怎么教导，他们就怎么听，一声也不顶撞，这还不叫孝？他们把情义看得重，把钱财看得轻，分多分少都不争，这还不叫廉？”起先乡里夸的是“孝悌许武”，如今抹掉了那个“武”字，改叫“孝悌许家”，许晏、许普倒因此出了大名。汉朝极看重乡里对人品行的评议，这时又传出几句歌谣。</p></div><div class="modern study"><h4>简体疏读 · 24</h4><p>原来许晏、许普，自从蒙哥哥教诲，知书达礼，全以孝弟为重，见哥哥如此分析，以为理之当然，绝无几微不平的意思。许武分拨已定，众人皆散。许武居中住了正房，其左右小房，许晏、许普各住一边。每日率领家奴下田耕种，暇则读书，时时将疑义叩问哥哥，以此为常。妯娌之间，也与他兄弟三人一般和顺。从此里中父老，人人薄许武之所为，都可怜他两个兄弟，私下议论道路：“许武是个假孝廉，许晏、许普才是个真孝廉。他思念父母面上，一体同气，听其教诲，唯唯诺诺，并不违拗，岂不是孝？他又重义轻财，任分多少，全不争论，岂不是廉？”起初里中传个好名，叫做“孝弟许武”，如今抹落了武字，改做“孝弟许家”，把许晏、许普弄出一个大名来。那汉朝清议极重，又传出几句口号，道是：</p><aside class="note" aria-label="随文疏解"><p><b>清议</b>　当时社会对一个人品行的公开评议。许武故意承受骂名，正在利用这种评议。</p></aside></div></div><div class="pair" id="xshy-v02-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>假孝廉，做官員；真孝廉，出口錢。假孝廉，據高軒；真孝廉，守茅簷。假孝，富田園；真孝廉，執鋤鐮。真為玉，假為瓦，瓦登廈，玉拋野。不宜真，只宜假。</p></div><div class="modern plain"><h4>白话 · 25</h4><p>假孝廉，当大官，真孝廉，掏钱把税完。假孝廉，坐高车，真孝廉，守着茅屋檐。假孝廉，良田成片，真孝廉，手拿锄头和镰刀。真的是美玉，假的是瓦片，瓦片上了高楼顶，美玉扔在荒野间。这世道，当真的不合算，倒该去当个假的！</p></div><div class="modern study"><h4>简体疏读 · 25</h4><p>假孝廉，做官员；真孝廉，出口钱。假孝廉，据高轩；真孝廉，守茅檐。假孝，富田园；真孝廉，执锄镰。真为玉，假为瓦，瓦登厦，玉抛野。不宜真，只宜假。</p><aside class="note" aria-label="随文疏解"><p><b>假孝廉，做官员</b>　这是乡人分家后的议论。他们只看见许武得好田好屋，便把有官做、有车坐的哥哥骂成“假孝廉”，把种田纳税的弟弟夸成真孝廉。后来交出账册，这首歌才显出误会有多深。</p></aside></div></div><div class="pair" id="xshy-v02-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>那時明帝即，下詔求賢，令有司訪問篤行有學之士，登門禮聘，傳驛至京。詔書到會稽郡，郡守分諭各縣。縣令平昔已知許晏、許普讓產不爭之事，又值父老公舉他真孝真廉，行過其兄，把二人申報本郡。郡守和州牧皆素聞其名，一同舉薦。縣令親到其門，下車投謁，手奉玄束帛，備陳天子求賢之意。許晏、許普謙讓不已。許武道：「幼學壯行，君子本分之事，吾弟不可固辭。」</p></div><div class="modern plain"><h4>白话 · 26</h4><p>这时明帝登基，下诏招揽人才，命地方官寻访品行敦厚、有学问的人，亲自登门礼聘，由驿站送进京城。诏书到了会稽郡，太守分别通知各县。县令早就知道许晏、许普让产不争，又赶上乡老一致推举，说他们有真孝心，真廉洁，品行胜过哥哥，就把两人的名字报到郡里。太守、州牧也都久闻他们的名声，一同向朝廷举荐。县令亲自到许家门口，下车递上名帖，双手捧着成束的深色丝帛做聘礼，详细说明皇上求贤的心意。许晏、许普再三谦让。许武说，“小时候读书求学，长大了就把学到的道理用在做事上，这是君子的本分。你们不要一味推辞了。”</p></div><div class="modern study"><h4>简体疏读 · 26</h4><p>那时明帝即，下诏求贤，令有司访问笃行有学之士，登门礼聘，传驿至京。诏书到会稽郡，郡守分谕各县。县令平昔已知许晏、许普让产不争之事，又值父老公举他真孝真廉，行过其兄，把二人申报本郡。郡守和州牧皆素闻其名，一同举荐。县令亲到其门，下车投谒，手奉玄束帛，备陈天子求贤之意。许晏、许普谦让不已。许武道：“幼学壮行，君子本分之事，吾弟不可固辞。”</p></div></div><div class="pair" id="xshy-v02-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>二人只得應詔，別了哥嫂，乘傳到於長安，朝見天子。拜舞已畢，天子金口玉言，問道：「卿是許武之弟乎？」晏、普叩頭應詔。天子又道：「聞卿家有孝弟之名。卿之廉讓，有過於兄，朕心嘉悅。」晏、普叩頭道：「聖運龍興，闢門訪落，此乃帝王盛典。郡縣不以臣晏臣普為不肖，有溷聖聰。臣幼失怙恃，承兄武教訓，兢兢自守，耕耘誦讀之外，別無他長。弟等何能及兄武之萬一。」天子聞對，嘉其謙德，即日俱拜為內史。不五年間，皆至九卿之位。居官雖不如乃兄赫赫之名，然滿朝稱為廉讓。忽一日，許武致家書於二弟。二弟拆開看之，書曰：</p></div><div class="modern plain"><h4>白话 · 27</h4><p>两人只好应诏，拜别哥嫂，乘驿车来到长安，朝见天子。行完朝拜大礼，皇帝亲口问道，“你们就是许武的弟弟吗？”许晏、许普叩头答应。皇帝又说，“早听说你们家以孝顺友爱闻名。论清廉谦让，你们比哥哥还要出色，我心里很高兴。”两人叩头说，“陛下登基，广开门路访求人才，是帝王的盛举。郡县的官员没嫌我们兄弟不成器，竟把我们的名字报来，惊动了陛下。我们从小没了爹娘，靠哥哥许武教养，平日小心守着本分，除了种田读书，再没有别的长处。我们哪儿比得上哥哥的万分之一！”皇帝听他们答得谦逊，很是赞赏，当天就任命两人做内史。不到五年，两人都升到了九卿的高位。做官的名声虽没有哥哥那样响亮，满朝官员却都称赞他们清廉谦让。忽然有一天，许武给两个弟弟寄来一封家书。两人拆开一看，信上写道。</p></div><div class="modern study"><h4>简体疏读 · 27</h4><p>二人只得应诏，别了哥嫂，乘传到于长安，朝见天子。拜舞已毕，天子金口玉言，问道：“卿是许武之弟乎？”晏、普叩头应诏。天子又道：“闻卿家有孝弟之名。卿之廉让，有过于兄，朕心嘉悦。”晏、普叩头道：“圣运龙兴，辟门访落，此乃帝王盛典。郡县不以臣晏臣普为不肖，有溷圣聪。臣幼失怙恃，承兄武教训，兢兢自守，耕耘诵读之外，别无他长。弟等何能及兄武之万一。”天子闻对，嘉其谦德，即日俱拜为内史。不五年间，皆至九卿之位。居官虽不如乃兄赫赫之名，然满朝称为廉让。忽一日，许武致家书于二弟。二弟拆开看之，书曰：</p><aside class="note" aria-label="随文疏解"><p><b>乘传</b>　乘官府驿站提供的车马赶路。二弟受诏，得以用这一待遇。</p></aside></div></div><div class="pair" id="xshy-v02-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>匹夫而膺辟召，仕宦而至九卿，此亦人生之極榮也。二疏有言：「知足不辱，知止不殆。」</p></div><div class="modern plain"><h4>白话 · 28</h4><p>“从一介平民受到朝廷征召，做官又做到九卿，这已是人生莫大的荣耀了。疏广、疏受说过，知道满足，就不会蒙羞，知道什么时候该停下，就不会陷入危险。</p></div><div class="modern study"><h4>简体疏读 · 28</h4><p>匹夫而膺辟召，仕宦而至九卿，此亦人生之极荣也。二疏有言：“知足不辱，知止不殆。”</p><aside class="note" aria-label="随文疏解"><p><b>二疏有言</b>　“二疏”指汉代辞官归里的疏广、疏受。许武写给弟弟的信说，平民获荐已是荣幸，做到九卿更该知足。自量没有过人才干，就该懂得让位给贤者。</p></aside></div></div><div class="pair" id="xshy-v02-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>既無出類拔萃之才，宜急流勇退，以避賢路。晏、普得書，即日同上疏辭官。天子不許。疏三上，天子問宰相未均道：「許晏、許普壯入仕，備位九卿。朕待之不薄，而屢屢求退，何也？」未均奏道：「晏、普兄弟二人，天性孝友。今許武久居林下，而晏、普並駕天衢，其心或有未安。」天子道：「朕並召許武，使兄弟三人同朝輔政何如？」未均道：「臣察晏、普之意，出於至誠。陛下不若姑從所請，以遂其高。</p><p>異日更下詔徵之。或仿先朝故事，就近與一大郡，以展其未盡之才，因使便道歸省，則陛下好賢之誠，與晏、普友愛之義，兩得之矣。」天子准奏，即拜許宴為丹陽郡太守，許普為吳郡太守，各賜黃金二十斤，寬假三月，以盡兄弟之情。許晏、許普謝恩辭朝，公卿俱出郭到十里長亭，相餞而別。晏、普二人，星夜回到陽羨，拜見了哥哥，將朝廷所賜黃金，盡數獻出。許武道：「這是聖上恩賜，吾何敢當！」</p><p>教二弟各自收去。次日，許武備下三牲祭禮，率領二弟到父母墳塋，拜奠了畢，隨即設宴遍召里中父老。許氏三兄弟，都做了大官，雖然他不以富貴驕人，自然聲勢赫奕。聞他呼喚，不敢不來，況且加個請字？那時眾父老來得愈加整齊。許武手捧酒卮，親自勸酒。眾人都道：「長文公與二哥三哥接風之酒，老漢輩安敢僭先！」比時風俗淳厚，鄉黨序齒，許武出仕己久，還叫一句「長文公」。那兩個兄弟，又下一輩了，雖是九卿之貴，鄉尊故舊，依舊稱「哥」。</p><p>許武道：「下官此席，專屈諸鄉親下降，有句肺腑言奉告。必須滿飲三杯，方敢奉聞。」眾人被勸，只得吃了。許武教兩個兄弟次第把盞，各敬一杯。眾人飲罷，齊聲道：「老漢輩承賢崑玉厚愛，借花獻佛，也要奉敬。」許武等三人，亦各飲訖。眾人道：「適才長文公所諭金玉之言，老漢輩拱聽已久，願得示下。」許武疊兩個指頭，說將出來。言無數句，使聽者毛骨聳然。正是：</p></div><div class="modern plain"><h4>白话 · 29</h4><p>“既然没有超群的才干，就该趁着仕途顺利，及早退下来，把位子让给有本事的人。”许晏、许普看完信，当天就一同上奏辞官。皇帝不准。奏章递了三回，皇帝问宰相未均，“许晏、许普壮年入仕，如今都做到了九卿。我待他们不薄，怎么一再求退？”未均禀道，“他们兄弟俩天性孝顺友爱。如今许武在乡间闲居了这么久，许晏、许普却双双在朝中身居高位，心里或许过意不去。”皇帝说，“我把许武也召来，让兄弟三个同朝辅政，如何？”</p><p>未均说，“依臣看，许晏、许普是一片诚心。陛下不妨暂且答应他们，成全他们的高尚志向，过些日子再下诏征召。也可以照先帝时的成例，就近给他们各派一个大郡，让他们有机会施展还没用上的才干，顺路又能回家探望兄长。这样，陛下爱惜人才的诚意和他们兄弟友爱的情义就两全了。”皇帝采纳了这个主意，当即任命许晏为丹阳郡太守，许普为吴郡太守，各赐黄金二十斤，给了三个月的假，让他们兄弟好好团聚。</p><p>许晏、许普谢恩辞朝，公卿们都出城送到十里长亭，设宴饯行。兄弟俩连夜赶回阳羡，拜见哥哥，把朝廷赏的黄金全都捧了出来。许武说，“这是皇上赏给你们的，我怎么敢收！”叫他俩各自收好。第二天，许武备下三牲祭品，领着两个弟弟到父母坟前祭拜。祭拜完毕，随即摆酒，把乡里的老人全请了来。许家三兄弟都做过大官，虽说从不仗着富贵看不起人，那声势毕竟不同寻常。平常招呼一声，大家都不敢不来，何况还是郑重相请？</p><p>这一回，乡老来得比上回还齐。许武捧着酒杯，亲自劝酒。大家都说，“这是长文公给二哥、三哥接风的酒，我们这些老头子哪敢抢在前头喝！”那时候风俗淳朴，乡亲之间讲究按年岁排辈分。许武做官早，大家还尊称一声“长文公”。两个弟弟又小一辈，官位虽高到九卿，乡里长辈和老相识仍旧叫他们一声“哥”。许武说，“我今天摆这桌酒，专程请各位乡亲光临，是有几句心里话想说。各位得先喝足三杯，我才敢开口。”</p><p>众人推辞不过，只得喝了。许武又让两个弟弟依次上前，各敬一杯。喝完，老人们齐声说，“承蒙贤兄弟这样厚待，我们也得借花献佛，回敬几杯。”许武兄弟三个也各自喝了酒。众人说，“刚才长文公说有一番金玉良言，我们恭候多时了，请讲吧。”许武把两根手指一叠，开口说了起来。才说几句，听的人就惊得浑身汗毛都竖起来了。正是这样几句话。</p></div><div class="modern study"><h4>简体疏读 · 29</h4><p>既无出类拔萃之才，宜急流勇退，以避贤路。晏、普得书，即日同上疏辞官。天子不许。疏三上，天子问宰相未均道：“许晏、许普壮入仕，备位九卿。朕待之不薄，而屡屡求退，何也？”未均奏道：“晏、普兄弟二人，天性孝友。今许武久居林下，而晏、普并驾天衢，其心或有未安。”天子道：“朕并召许武，使兄弟三人同朝辅政何如？”未均道：“臣察晏、普之意，出于至诚。陛下不若姑从所请，以遂其高。</p><p>异日更下诏征之。或仿先朝故事，就近与一大郡，以展其未尽之才，因使便道归省，则陛下好贤之诚，与晏、普友爱之义，两得之矣。”天子准奏，即拜许宴为丹阳郡太守，许普为吴郡太守，各赐黄金二十斤，宽假三月，以尽兄弟之情。许晏、许普谢恩辞朝，公卿俱出郭到十里长亭，相饯而别。晏、普二人，星夜回到阳羡，拜见了哥哥，将朝廷所赐黄金，尽数献出。许武道：“这是圣上恩赐，吾何敢当！”</p><p>教二弟各自收去。次日，许武备下三牲祭礼，率领二弟到父母坟茔，拜奠了毕，随即设宴遍召里中父老。许氏三兄弟，都做了大官，虽然他不以富贵骄人，自然声势赫奕。闻他呼唤，不敢不来，况且加个请字？那时众父老来得愈加整齐。许武手捧酒卮，亲自劝酒。众人都道：“长文公与二哥三哥接风之酒，老汉辈安敢僭先！”比时风俗淳厚，乡党序齿，许武出仕己久，还叫一句“长文公”。那两个兄弟，又下一辈了，虽是九卿之贵，乡尊故旧，依旧称“哥”。</p><p>许武道：“下官此席，专屈诸乡亲下降，有句肺腑言奉告。必须满饮三杯，方敢奉闻。”众人被劝，只得吃了。许武教两个兄弟次第把盏，各敬一杯。众人饮罢，齐声道：“老汉辈承贤昆玉厚爱，借花献佛，也要奉敬。”许武等三人，亦各饮讫。众人道：“适才长文公所谕金玉之言，老汉辈拱听已久，愿得示下。”许武叠两个指头，说将出来。言无数句，使听者毛骨耸然。正是：</p></div></div><div class="pair" id="xshy-v02-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>斥鷃不知大鵬，河伯不知海若。
+聖賢一段苦心，庸夫豈能測度。</p></div><div class="modern plain"><h4>白话 · 30</h4><p>小雀儿哪里懂得大鹏的志向，河神又哪里知道海神的境界？圣贤的一番苦心，平常人怎么猜得透！</p></div><div class="modern study"><h4>简体疏读 · 30</h4><p>斥鷃不知大鹏，河伯不知海若。
+圣贤一段苦心，庸夫岂能测度。</p><aside class="note" aria-label="随文疏解"><p><b>斥鷃不知大鹏</b>　小鸟不能想见大鹏远飞的境界，河神也不能凭一条河揣度海神。说书人用两层比喻提醒听者，乡老正在用眼前一次分产猜许武多年的用心。</p></aside></div></div><div class="pair" id="xshy-v02-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>許武當時未曾開談，先流下淚來。嚇得眾人驚惶無措。兩個兄弟慌忙跪下，問道：「哥哥何事悲傷？」許武道：「我的心事，藏之數年，今日不得不言。」指著晏、普道：「只因為你兩個名譽未成，使我作違心之事，冒不韙之名，有玷於祖宗，貽笑於鄉里，所以流淚。」遂取出一卷冊籍，把與眾人觀看。原來田地屋宅及歷年收斂米粟布帛之數。眾人還未曉其意。許武又道：「我當初教育兩個兄弟，原要他立身修道，揚名顯親。</p><p>不想我虛名早著，遂先顯達。二弟在家，躬耕力學，不得州郡徵闢。我欲效古人祁大夫內舉不避親，誠恐不知二弟之學行者，說他因兄而得官，誤了終身名節。我故倡為析居之議，將大宅良田，強奴巧婢，悉據為已有。度吾弟素敦愛敬，決不爭競。吾暫冒貪饕之跡，吾弟有廉讓之名。困蒙鄉里公評，榮膺徵聘。今位列公卿，官常無玷，吾志已遂矣。這些田房奴婢，都是公共之物，吾豈可一人獨享！這幾年以來，所收米穀布帛，分毫不敢妄用，盡數開載在那冊籍上。今日交付二弟，表為兄的向來心跡，也教眾鄉尊得知。」</p></div><div class="modern plain"><h4>白话 · 31</h4><p>当时许武还没开口，眼泪就先流了下来。众人吓得不知所措。两个弟弟连忙跪下，问，“哥哥，有什么事这么伤心？”许武说，“这桩心事，我藏了好几年，今天非说不可了。”他指着许晏、许普说，“只因你们两个当年还没闯出名声，我做了违背本心的事，背上了人人指责的恶名，给祖宗抹了黑，叫乡亲们看了笑话。想到这些，我就忍不住要落泪。”说着，他拿出一本账册，递给众人看。上面记的是家里的田地房屋，还有历年收进来的米粮布帛的数目。</p><p>众人仍旧不明白他的意思。许武又说，“当初我教养两个弟弟，原想让他们立身行道，扬名在外，给爹娘争光。谁想我自己先得了个虚名，早早做了大官。弟弟们在家亲自耕种，埋头苦读，却一直等不到州郡来征召。我也想过学古时候的祁大夫，举荐人才不避自家亲属。可我实在怕那些不了解他们学问品行的人，说他们全靠哥哥才做上官，那就毁了他们一辈子的名声。所以我故意提议分家，把大宅子、好田地、身强力壮的男仆、手脚灵巧的丫鬟，全占在自己手里。</p><p>我料想两个弟弟一向敬我爱我，决不会跟我争。我暂时背个贪得无厌的名声，弟弟们就能落个清廉谦让的好名声。多亏乡亲们公道评议，他们才有幸受到征召。如今两人都做到了公卿，做官又没留下半点污点，我的心愿已经了了。这些田地、房屋、奴仆、婢女，本来就是我们三个人共有的，我怎么能一个人独享？几年来收进的米粮布帛，我一分一毫也没敢乱用，全记在这本账上。今天我把账册交给两个弟弟，让你们明白做哥哥的这些年存的是什么心，也让各位乡亲都知道。”</p></div><div class="modern study"><h4>简体疏读 · 31</h4><p>许武当时未曾开谈，先流下泪来。吓得众人惊惶无措。两个兄弟慌忙跪下，问道：“哥哥何事悲伤？”许武道：“我的心事，藏之数年，今日不得不言。”指着晏、普道：“只因为你两个名誉未成，使我作违心之事，冒不韪之名，有玷于祖宗，贻笑于乡里，所以流泪。”遂取出一卷册籍，把与众人观看。原来田地屋宅及历年收敛米粟布帛之数。众人还未晓其意。许武又道：“我当初教育两个兄弟，原要他立身修道，扬名显亲。</p><p>不想我虚名早着，遂先显达。二弟在家，躬耕力学，不得州郡征辟。我欲效古人祁大夫内举不避亲，诚恐不知二弟之学行者，说他因兄而得官，误了终身名节。我故倡为析居之议，将大宅良田，强奴巧婢，悉据为已有。度吾弟素敦爱敬，决不争竞。吾暂冒贪饕之迹，吾弟有廉让之名。困蒙乡里公评，荣膺征聘。今位列公卿，官常无玷，吾志已遂矣。这些田房奴婢，都是公共之物，吾岂可一人独享！这几年以来，所收米谷布帛，分毫不敢妄用，尽数开载在那册籍上。今日交付二弟，表为兄的向来心迹，也教众乡尊得知。”</p><aside class="note" aria-label="随文疏解"><p><b>祁大夫内举不避亲</b>　祁大夫举荐人才时不因是亲属而避嫌。许武说自己原也可以这样荐弟，但担心旁人因此不相信二弟有真才实德，所以另想了使二弟独自出名的办法。</p></aside></div></div><div class="pair" id="xshy-v02-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>眾父老到此，方知許武先年析產一片苦心，自愧見識低微，不能窺測，齊聲稱歎不已。只有許晏、許普哭倒在地，有累兄長。今日若非兄長自說，弟輩都在夢中。兄長盛德，從古未有。只是弟輩不肖之罪，萬分難贖。這些小家財，原是兄長苦掙來的，合該兄長管業。弟輩衣食自足，不消兄長掛念。」許武道：「做哥的力田有年，頗知生殖。況且宦情已淡，便當老於鋤，以終天年。二弟年富力強，方司民社，宜資莊產，以終廉節。」晏、普又道：「哥哥為弟輩而冊籍，聊減弟輩萬一之罪。」</p></div><div class="modern plain"><h4>白话 · 32</h4><p>直到这时，乡老们才明白当年许武分家时的一番苦心，都惭愧自己眼光短浅，没能看透，异口同声地赞叹起来。只有许晏、许普哭倒在地，说，“〔这里原文似有脱漏〕连累哥哥了！今天要不是哥哥亲口说出来，我们还蒙在鼓里。哥哥这样高尚的品德，从古到今也没见过。可我们兄弟俩不成器，犯下的过错怎么也补偿不了。这点家产本就是哥哥辛辛苦苦挣来的，理该由哥哥掌管。我们自己吃穿不愁，哥哥不用挂念。”许武说，“我种了这么多年地，多少懂些经营的门道。况且我早已无心做官，正打算守着锄头过完这辈子。你们正当壮年，刚担起治理一方百姓的责任，应该有些田产供给生活，才好一辈子守住清廉的操守。”许晏、许普又说，“哥哥为了我们……〔底本此处只剩零星的字句，提到了账册〕也好让我们稍稍减轻一点过错。”</p></div><div class="modern study"><h4>简体疏读 · 32</h4><p>众父老到此，方知许武先年析产一片苦心，自愧见识低微，不能窥测，齐声称叹不已。只有许晏、许普哭倒在地，有累兄长。今日若非兄长自说，弟辈都在梦中。兄长盛德，从古未有。只是弟辈不肖之罪，万分难赎。这些小家财，原是兄长苦挣来的，合该兄长管业。弟辈衣食自足，不消兄长挂念。”许武道：“做哥的力田有年，颇知生殖。况且宦情已淡，便当老于锄，以终天年。二弟年富力强，方司民社，宜资庄产，以终廉节。”晏、普又道：“哥哥为弟辈而册籍，聊减弟辈万一之罪。”</p></div></div><div class="pair" id="xshy-v02-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>眾父老見他兄弟三人交相推讓，你不收，我不受，一齊向前勸道：「賢崑玉所言，都則一般道理。長文公若獨得了這田產，不見得向來成全兩位這一段苦心；兩位若逕受了，又負了令兄長文公這一段美意。依老漢輩愚見，宜作三股均分，無厚無薄，這才見兄友弟恭，各盡其道。」他三個兀自你推我讓。那父老中有前番那幾個剛直的，挺身向前，厲聲說道：「吾等適才分處，甚得中庸之道，若再推遜，便是矯情沽譽了。把這冊籍來，待老漢與你分剖。」許武弟兄三人，更不敢多言，只得憑他主張，當時將田產配搭三股分開，各自管業。中間大宅，仍舊許武居住。左右屋宇窄狹，以所在粟帛之數補償晏、普，他日自行改造。其僮婢，亦皆分派。眾父老都稱為公平。許武等三人施禮作謝，邀入正席飲酒，盡歡而散。</p></div><div class="modern plain"><h4>白话 · 33</h4><p>乡老们见兄弟三人推来让去，你不肯收，我也不肯要，便一起上前劝道，“你们兄弟说得都有道理。长文公要是独得了这份田产，就显不出当年成全两位弟弟的苦心。两位要是这么全盘收下，又辜负了哥哥的一片好意。依我们这些老头子的浅见，分成三份，大家平分，谁也不偏向谁，这才能见出哥哥爱护弟弟，弟弟敬重哥哥，各自尽到了本分。”三人还是你推我让。上回那几个性子直的老人也在场，这时挺身上前，厉声说道，“我们刚才这番处置，再公道不过了。</p><p>要是还推来推去，那就是故意做给人看，想博个好名声了。拿账册来，老头子替你们分！”许武兄弟三个再也不敢多说，只好听他们安排。大家当场把田产好坏搭配着分成三份，各自掌管。当中的大宅子仍归许武住。左右两边的屋子窄小，就从现有的粮食和布帛里拨出一些补给许晏、许普，让他们往后自行改建。家里的仆人婢女也全分派好了。乡老们都说分得公平。许武兄弟三个行礼道谢，请大家入席正式喝酒，尽兴才散。</p></div><div class="modern study"><h4>简体疏读 · 33</h4><p>众父老见他兄弟三人交相推让，你不收，我不受，一齐向前劝道：“贤昆玉所言，都则一般道理。长文公若独得了这田产，不见得向来成全两位这一段苦心；两位若迳受了，又负了令兄长文公这一段美意。依老汉辈愚见，宜作三股均分，无厚无薄，这才见兄友弟恭，各尽其道。”他三个兀自你推我让。那父老中有前番那几个刚直的，挺身向前，厉声说道：“吾等适才分处，甚得中庸之道，若再推逊，便是矫情沽誉了。把这册籍来，待老汉与你分剖。”许武弟兄三人，更不敢多言，只得凭他主张，当时将田产配搭三股分开，各自管业。中间大宅，仍旧许武居住。左右屋宇窄狭，以所在粟帛之数补偿晏、普，他日自行改造。其僮婢，亦皆分派。众父老都称为公平。许武等三人施礼作谢，邀入正席饮酒，尽欢而散。</p><aside class="note" aria-label="随文疏解"><p><b>兀自</b>　仍旧，还在。</p></aside></div></div><div class="pair" id="xshy-v02-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>許武心中終以前香析產之事為歉，欲將所得良田之半，立為義莊，以贍鄉里，許晏、許普聞知，亦各出己產相助。里中人人歎服，又傳出幾句口號來，道是：真孝廉，惟許武；誰繼之？晏與普。弟不爭，兄不取。作義莊，贍鄉里，嗚呼孝廉誰可比！</p></div><div class="modern plain"><h4>白话 · 34</h4><p>许武想起上次分家的事，心里总有些过意不去，便想把自己分到的好田拿出一半来做义庄，用田里的收成接济乡亲。许晏、许普听说了，也各自拿出一份产业来帮忙。乡里人人佩服，又编出几句歌谣来。“谁是真孝廉？许武当得起！谁能接着来？许晏和许普。弟弟不肯争，哥哥不肯拿。合办义庄养乡亲，唉，这样的孝廉谁比得上！”</p></div><div class="modern study"><h4>简体疏读 · 34</h4><p>许武心中终以前香析产之事为歉，欲将所得良田之半，立为义庄，以赡乡里，许晏、许普闻知，亦各出己产相助。里中人人叹服，又传出几句口号来，道是：真孝廉，惟许武；谁继之？晏与普。弟不争，兄不取。作义庄，赡乡里，呜呼孝廉谁可比！</p><aside class="note" aria-label="随文疏解"><p><b>义庄</b>　留出土地，以收成长期赡济需要帮助的人。三兄弟把让产的心延伸到了乡里。</p></aside></div></div><div class="pair" id="xshy-v02-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>晏、普感兄之義，又將朝廷所賜黃金，大市牛酒，日日邀里中父老與哥哥會飲。如此三月，假期已滿，晏、普不忍與哥哥分別，各要納還官誥。許武再三勸諭，責以大義，二人只得聽從，各攜妻小赴任。</p></div><div class="modern plain"><h4>白话 · 35</h4><p>许晏、许普感念哥哥的情义，又拿出皇帝赏赐的黄金，买来许多牛和酒，天天请乡老们来陪哥哥喝酒。就这样过了三个月，假期满了，两人都舍不得跟哥哥分开，各自打算把任命文书交还朝廷。许武一劝再劝，拿他们对国家应尽的责任来责备他们。两人只得听从，各自带着妻儿上任去了。</p></div><div class="modern study"><h4>简体疏读 · 35</h4><p>晏、普感兄之义，又将朝廷所赐黄金，大市牛酒，日日邀里中父老与哥哥会饮。如此三月，假期已满，晏、普不忍与哥哥分别，各要纳还官诰。许武再三劝谕，责以大义，二人只得听从，各携妻小赴任。</p></div></div><div class="pair" id="xshy-v02-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>卻說里中父老，將許武一門孝弟之事，備細申聞郡縣，郡縣為之奏聞。聖旨命有司旌表其門，稱其里為孝弟里。後來三公九卿，交章薦許武德行絕倫，不宜逸之田野，累詔起用。許武只不奉詔，有人問其緣故，許武道：「兩弟在朝居位之時，吾曾諷以知足知止。我若今日復出應詔，是自食其吾了。況方今朝廷之上，是非相激，勢利相傾，恐非縉紳之福；不如躬耕樂道之為愈耳。」人皆服其高見。</p></div><div class="modern plain"><h4>白话 · 36</h4><p>再说乡里的老人把许家一门孝顺友爱的事，原原本本地报给郡县，地方官又奏报朝廷。皇帝下旨，命地方官公开表彰许家，把他们住的地方命名为“孝悌里”。后来朝廷的三公九卿接连上奏举荐，说许武品德出众，不该让他埋没在乡间。皇帝屡次下诏要他出来做官，许武始终没有应召。有人问他缘故，他说，“两个弟弟在朝里做官的时候，我曾写信婉转地劝他们，要懂得知足，懂得适可而止。我要是今天又应召出山，岂不是自己说话不算数？何况如今朝堂上，人们为了是非争得厉害，又为了权势利益互相排挤，恐怕做官的也未必有福气。还不如自己下田耕种，守着心里的道理过得快活。”听的人都佩服他的见识。</p></div><div class="modern study"><h4>简体疏读 · 36</h4><p>却说里中父老，将许武一门孝弟之事，备细申闻郡县，郡县为之奏闻。圣旨命有司旌表其门，称其里为孝弟里。后来三公九卿，交章荐许武德行绝伦，不宜逸之田野，累诏起用。许武只不奉诏，有人问其缘故，许武道：“两弟在朝居位之时，吾曾讽以知足知止。我若今日复出应诏，是自食其吾了。况方今朝廷之上，是非相激，势利相倾，恐非缙绅之福；不如躬耕乐道之为愈耳。”人皆服其高见。</p></div></div><div class="pair" id="xshy-v02-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>再說晏、普到任，守其乃兄之教，各以清節自勵，大有政聲。後聞其兄高致，不肯出仕。弟兄相約，各將印綬納還，奔回田裏，日奉其兄為山水之遊，盡老百年而終。許氏子孫昌茂，累代衣冠不絕，至今稱為「孝弟許家」雲。後人作歌歎道：</p></div><div class="modern plain"><h4>白话 · 37</h4><p>再说许晏、许普上任后，牢记哥哥的教诲，各自用清廉的操守勉励自己，都落下了很好的官声。后来听说哥哥志向高洁，不肯再出来做官，两人便商量好，各自交还官印和绶带，赶回乡下，天天陪着哥哥游山玩水，直到年老寿终。许家子孙兴旺，一代代都有人做官，直到今天，人们还管他们叫“孝悌许家”。后人写了首歌感叹这件事。</p></div><div class="modern study"><h4>简体疏读 · 37</h4><p>再说晏、普到任，守其乃兄之教，各以清节自励，大有政声。后闻其兄高致，不肯出仕。弟兄相约，各将印绶纳还，奔回田里，日奉其兄为山水之游，尽老百年而终。许氏子孙昌茂，累代衣冠不绝，至今称为“孝弟许家”云。后人作歌叹道：</p></div></div><div class="pair" id="xshy-v02-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>今人兄弟多分產，古人兄弟亦分產。</p></div><div class="modern plain"><h4>白话 · 38</h4><p>如今的兄弟多要分家产，古时候的兄弟也分家产。</p></div><div class="modern study"><h4>简体疏读 · 38</h4><p>今人兄弟多分产，古人兄弟亦分产。</p></div></div><div class="pair" id="xshy-v02-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>古人分產成弟名，今人分產但囂爭。</p></div><div class="modern plain"><h4>白话 · 39</h4><p>古人分家，成全了弟弟的好名声。今人分家，只听见吵闹争抢的声音。</p></div><div class="modern study"><h4>简体疏读 · 39</h4><p>古人分产成弟名，今人分产但嚣争。</p></div></div><div class="pair" id="xshy-v02-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>古人自汙為孝義，今人自汙爭微利。</p></div><div class="modern plain"><h4>白话 · 40</h4><p>古人为了孝义，甘愿让自己背上骂名。今人为了争一点蝇头小利，就把名声糟蹋了。</p></div><div class="modern study"><h4>简体疏读 · 40</h4><p>古人自污为孝义，今人自污争微利。</p><aside class="note" aria-label="随文疏解"><p><b>古人自污为孝义</b>　收尾把同一个“自污名声”写成两种人。许武宁受诟病，为的是弟弟。普通争产人因微利不顾名声，受损的则是整个家庭。</p></aside></div></div><div class="pair" id="xshy-v02-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>孝義名高身並榮，微利相爭家共傾。</p></div><div class="modern plain"><h4>白话 · 41</h4><p>看重孝义，名声传得远，兄弟几个都光彩。为小利争来争去，整个家都得跟着败落。</p></div><div class="modern study"><h4>简体疏读 · 41</h4><p>孝义名高身并荣，微利相争家共倾。</p></div></div><div class="pair" id="xshy-v02-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>安得盡居孝弟里，卻把鬩牆人愧死。</p></div><div class="modern plain"><h4>白话 · 42</h4><p>要是能让那些在家里闹得不可开交的兄弟，都到孝悌里住一住，该让他们羞愧得无地自容了！</p></div><div class="modern study"><h4>简体疏读 · 42</h4><p>安得尽居孝弟里，却把阋墙人愧死。</p><aside class="note" aria-label="随文疏解"><p><b>阋墙</b>　兄弟在自家墙内争吵。收尾用这个词讽刺眼里只有微薄家产的人。</p></aside></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B701.html#xshy-v01">上一篇 · 两县令竞义婚孤女</a> <a href="%E5%8D%B703.html#xshy-v03">下一篇 · 卖油郎独占花魁</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

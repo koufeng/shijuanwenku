@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剪灯新话 · 卷一 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">传奇小说 / 世情小说</div><h1>剪灯新话 · 卷一</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jd-v01-01">水宫庆会录</a></li><li><a href="#jd-v01-02">三山福地志</a></li><li><a href="#jd-v01-03">华亭逢故人记</a></li><li><a href="#jd-v01-04">金凤钗记</a></li><li><a href="#jd-v01-05">联芳楼记</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-01">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/1&amp;oldid=2600093" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">瞿佑（明，字宗吉） · 依中文维基文库《剪燈新話》总目所连 /0 至 /5 六页。首列四序，卷一至四各有五篇，第五卷题作附录，收《秋香亭记》《寄梅记》。维基文库未注明这套录文所据的纸本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jd-v01-01" tabindex="-1"><p class="kicker">剪灯新话 · 卷一 · 第1篇</p><h2>水宫庆会录</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v01-01">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/1&amp;oldid=2600093#%E6%B0%B4%E5%AE%AE%E6%85%B6%E6%9C%83%E9%8C%84" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v01-01">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>潮州书生余善文被两条黄龙载入南海水府。广利王要重建灵德殿，延请他撰写上梁文。他挥笔写就六方祝辞，于是获邀同席，亲见四海之王的冠服仪仗以及凌波、采莲两班歌舞。</p><p>东海随臣质问一介布衣凭什么列席，东海王当场喝退了他。三位客王又共同举杯请余善文作诗纪念。他凭一首二十韵的诗赢得满座欢心，带着夜明珠和通天犀角回乡致富，后来却舍家修道，游遍名山，不知所终。</p></section><p class="note">底本若干字似有形误，如“鳳雨”“落戍”“繹紗”“異昧”“憶萬”，白话依上下文分别按风雨、落成、绛纱、异味、亿万译出。据中国国家图书馆藏《剪燈新話》第一册书影（编号 NLC892-412000001758-155043），影印第10页右幅作“後夜瑤池王母降”，第12页作“淵宮開棟宇”。同页右幅末行接左幅首字，连读作“鳳舞三簷蓋”。此三处白话以方括号注明参校本读法。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v01-01-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>至正甲申歲，潮州士人余善文於所居白晝閒坐，忽有力士二人，黃巾繡祆，自外而入，致敬於前曰：「廣利王奉邀。」善文驚曰：「廣利洋海之神，善文塵世之士，幽顯路殊，安得相及？」二人曰：「君但請行，毋用辭阻。」遂與之偕出南門外，見大紅船泊於江滸。登船，有兩黃龍挾之而行，速如鳳雨，瞬息已至。止於門下，二人入報。頃之，請入。廣利降階而接曰：「久仰聲華，坐屈冠蓋，幸勿見訝。」遂延之上階，與之對坐。</p></div><div class="modern"><h4>白话 · 1</h4><p>元至正甲申年，潮州读书人余善文白天正闲坐家中，忽有两个力士从外面进来，都戴着黄巾，穿着绣袄，到他面前行礼，说：“广利王派我们来请您。”善文吃惊道：“广利王是大海之神，我不过是尘世读书人。幽明两界，各走各的路，怎么会牵涉到我？”二人说：“请您跟我们来，不必推辞。”他随二人一同出了南门，只见江岸泊着一条大红船。上船后，两条黄龙一左一右挟船疾行，快如风雨，转眼就到了。善文停在门外，二人进去通报。过了一会儿，请他进去。广利王走下台阶迎接，说：“仰慕您的声名很久了，劳动您亲自前来，请别见怪。”便请他上阶，坐在自己对面。</p></div></div><div class="pair" id="jd-v01-01-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>善文跼蹐退遜。廣利曰：「君居陽界，寡人處水府，不相統攝，可毋辭也。」善文曰：「大王貴重，僕乃一介寒儒，敢當盛禮！」固辭。廣利左右有二臣曰黿參軍、鱉主簿者，趨出奏曰：「客言是也，王可從其所請，不宜自損威德，有失觀視。」廣利乃居中而坐，別設一榻於右，命善文坐。乃言曰：「敝居僻陋，蛟鱷之與鄰，魚蟹之與居，無以昭示神威，闡揚帝命。今欲別構一殿，命名靈德，工匠已舉，木石咸具，所乏者惟上梁文爾。側聞君子負不世之才，蘊濟時之略，故特奉邀至此，幸為寡人製之。」即命近侍取白玉之硯，捧文犀之管，并鮫綃丈許，置善文前。善文俯首聽命，一揮而就，文不加點。其詞曰：</p></div><div class="modern"><h4>白话 · 2</h4><p>善文拘谨不安，一再退让。广利王说：“您住阳世，我住水府，彼此没有统属，不必推辞。”善文说：“大王何等尊贵，我一介穷书生，怎敢受此大礼！”仍坚决推让。广利王身边有鼋参军、鳖主簿两位臣子，快步上前奏道：“客人说得对。王可以依他之请，不宜自损威德，失了众人瞻仰的体统。”广利王于是居中而坐，让人在右边另设一张坐榻，请善文坐下。王说：“我这里偏远简陋，同蛟鳄做邻居，与鱼蟹住一处，无从显扬神威、宣示天帝的命令。如今打算另建一座宫殿，定名为灵德殿。工匠已经召集，木石俱已备齐，只缺上梁时诵读的祝文。听说先生身怀世所罕见的才华，有匡济时世的谋略，特地请您来，希望您替我写一篇。”他吩咐近侍取来白玉砚，捧来犀角花纹笔管的笔，又把一丈来长的鲛绡摆在善文面前。善文低头领命，一挥而就，连一字也不用涂改。他写道：</p></div></div><div class="pair" id="jd-v01-01-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>伏以天壤之間，海為最大；人物之內，神為最靈。既屬香火之依歸，可乏廟堂之壯麗？是用重營寶殿，新揭華名；掛龍骨以為梁，靈光耀日；緝魚鱗而作瓦，瑞氣蟠空。列明珠白璧之簾櫳，接青雀黃龍之舸艦。瑣窗啟而海色在戶，繡闥開而雲影臨軒。雨順風調，鎮南溟八千餘里；天高地厚，垂後世億萬斯年。通江漢之朝宗，受溪湖之獻納。天吳紫鳳，紛紜而到；鬼國羅剎，次第而來。巋然著魯靈光，美哉如漢景福。</p><p>控蠻荊而引甌越，永壯宏觀；叫閭闔而呈琅玕，宜興善頌。遂為短唱，助舉修樑。
+拋樑東，方丈蓬萊指顧中。笑看扶桑三百尺，金雞啼罷日輪紅。
+拋樑西，弱水流沙路不迷。後衣瑤池王母降，一雙青鳥向人啼。
+拋樑南，巨浸漫漫萬族涵。要識封疆寬幾許？大鵬飛盡水如藍。
+拋樑北，眾星絢爛環辰極。遙瞻何處是中原？一發青山浮翠色。
+拋樑上，乘龍夜去陪天仗。袖中奏罷一封書，盡與蒼生除禍瘴。</p><p>
+拋樑下，水族紛綸承德化。清曉頻聞贊拜聲，江坤河伯朝靈駕。
+伏願上樑之後，萬族歸仁，百靈仰德。珠宮貝闕，應無上之三光，袞衣繡裳，備人間之五福。</p></div><div class="modern"><h4>白话 · 3</h4><p>我想天地之间，海最广大。人和万物之中，神最灵通。既然四方香火都有了归依，怎能少了壮丽的庙堂？为此重新营建宝殿，题上新的美名。高悬龙骨作梁，灵光与日争辉。连缀鱼鳞作瓦，祥气盘绕天空。用明珠白璧装饰帘窗，迎接饰有青雀黄龙的大船。花格窗推开，海色便在门前。锦绣的门扉一开，云影映到廊前。愿风调雨顺，镇护南方大海八千多里。如天高地厚，福泽流传后世亿万年。江水、汉水来此朝宗，溪流湖泊把水献来。</p><p>水神天吴、紫色凤凰纷纷前到，鬼国众神和罗刹依次来朝。高高屹立，堪比鲁国的灵光殿。美轮美奂，如同汉宫的景福殿。连着荆楚，引着瓯越，长久为南方壮观增色。敲开天门，献上美玉，该当献辞称颂。如今唱几支短歌，助大家举起长梁。
+往东抛梁！方丈、蓬莱两座仙山都在举目之间。笑看三百尺高的扶桑树，金鸡啼过，一轮红日升起。
+往西抛梁！经过弱水、流沙，也不会迷路。〔到了后夜〕，瑶池的西王母降临，一双传信的青鸟朝着人啼叫。</p><p>
+往南抛梁！浩浩大海容纳万千生灵。要问这片疆土有多宽，大鹏飞到尽头，所见仍是一片蓝汪汪的水。
+往北抛梁！群星灿烂，环绕着北极星。遥望哪里才是中原？远处浮着一线发丝般青翠的山影。
+往上抛梁！夜里乘龙升天，陪侍天帝的仪仗。从袖里取出奏章呈上，为天下百姓除尽灾祸瘴疠。
+往下抛梁！繁盛的水族都承受神王恩德教化。清早不断听见唱名行拜礼的声音，江神、河伯正在朝见神王。
+伏愿上梁之后，万类归向王的仁爱，百神仰慕王的德泽。明珠宝殿，海贝宫阙，上应天上日月星三光。身穿礼服绣裳，尽享人世的五福。</p></div></div><div class="pair" id="jd-v01-01-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>書罷，進呈。廣利大喜。卜日落戍，發使詣東西北三海，請其王赴慶殿之會。翌日，三神皆至，從者千乘萬騎，神鮫毒蜃，踴躍後先，長鯨大鯤，奔馳左右，魚頭鬼面之卒，執旌旄而操戈戟者，又不知其幾多也。是日，廣利頂通天之冠，御繹紗之袍，秉碧玉之圭，趨迎於門，其禮甚肅。三神亦各盛其冠冕，嚴其劍珮，威儀極儼恪，但所服之袍，各隨其方而色不同焉。敘暄涼畢，揖讓而坐。善文亦以白衣坐於殿角，方欲與三神敘禮，忽東海廣淵王座後有一從臣，鐵冠而長髭者，號赤餫公，躍出廣利前而請曰：「今茲貴殿落成，特為三王而設斯會，雖江漢之長，川澤之君，咸不得預席，其禮可謂嚴矣。</p><p>彼白衣而末坐者為何人斯？乃敢於此唐突也！」廣利曰：「此乃潮陽秀士余君善文也，吾構靈德殿，請其作上梁文，故留之在此爾。」廣淵遽言曰：「文士在座，汝烏得多言？姑退！」赤餫公乃赧然而下。已而酒進樂作，有美女二十人，搖明璫，曳輕裾，於筵前舞凌波之隊，歌凌波之詞曰：</p></div><div class="modern"><h4>白话 · 4</h4><p>写完呈给广利王，王看了大喜。选定新殿落成的吉日，遣使分赴东、西、北三海，请那三位海王来参加庆会。次日三神都到了，随从的车马成千上万。神鲛、毒蜃前后腾跃，长鲸、大鲲左右奔驰，鱼头鬼脸、举着旌旗拿着戈戟的兵卒更不知有多少。这一天，广利王头戴通天冠，身披红纱袍，手执碧玉圭，快步迎到门口，礼数十分庄严。三神也各自戴着隆重的冠冕，整肃地佩着剑和玉，威仪端重，只有袍色随各自镇守的方位而不同。</p><p>彼此寒暄毕，拱手相让入座。善文一身布衣，坐在殿角，正要同三神行礼，东海广渊王座后忽然跳出一个戴铁冠、留长须的随臣，称作赤餫公。他到广利王面前说道：“贵殿落成，今天这个会特为三王而设，连江汉的长官、川泽的神君都不得入席，礼数可谓严格。那穿布衣坐在末座的是何人？怎么敢冒昧闯到这里？”广利王说：“这是潮阳的优秀读书人余善文。我盖灵德殿，请他写上梁文，所以留下他。”</p><p>广渊王赶快喝道：“文士在座，哪轮得到你多嘴？姑且退下！”赤餫公满面羞惭地退了。随后上酒奏乐，二十名美女摇动明珠耳饰，拖着轻盈裙裾，在筵前列队跳起凌波舞，唱道：</p></div></div><div class="pair" id="jd-v01-01-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>若有人兮波之中，折楊柳兮采芙蓉。振瑤環兮瓊珮，鏗鏘嗚兮玲瓏。衣翩翩兮若驚鴻，身矯矯兮如游龍。輕塵生兮羅襪，斜日照兮芳容。蹇獨立兮西復東，羌可遏兮不可從。忽飄然而長往，御泠泠之輕鳳。</p></div><div class="modern"><h4>白话 · 5</h4><p>仿佛有一位佳人在水波之中，折着杨柳，采着荷花。身上的玉环玉佩随舞步摇荡，玲珑清脆，铿锵作响。衣袂飘飘如惊飞的鸿雁，身姿矫健似遨游的蛟龙。薄罗袜下仿佛扬起轻尘，落日斜照着她芬芳的容颜。她独自站着，忽西又忽东，或许能迎面碰见，却休想跟得上。忽然飘然而去，乘着清凉轻快的风飞向远方。</p></div></div><div class="pair" id="jd-v01-01-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>舞竟，復有歌童四十輩，倚新妝，飄香袖，於庭下舞採蓮之隊，歌採蓮之曲曰：</p></div><div class="modern"><h4>白话 · 6</h4><p>舞完，又有四十名歌童，穿戴着新妆，香袖飘拂，在庭下列队跳起采莲舞，唱起采莲曲：</p></div></div><div class="pair" id="jd-v01-01-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>桂棹兮蘭舟，泛波光兮遠遊。捐予玦兮別浦，解予珮兮芳洲。波搖搖兮舟不定，折荷花兮斷荷柄。露何為兮沾裳？風何為兮吹鬢？棹歌起兮彩袖揮，翡翠散兮鴛鴦飛。張蓮葉兮為蓋，緝藕絲兮為衣。日欲落兮風更急，微煙生兮淡月出。早歸來兮難久留，對芳華兮樂不可以終極。</p></div><div class="modern"><h4>白话 · 7</h4><p>桂木的桨啊，木兰的舟，泛着水上波光远游。在送别的水湾投下我的玉玦，在芬芳的小洲解下我的佩玉。水摇荡，船儿不稳，伸手折荷花，折断了荷梗。露水为什么沾湿衣裳？风为什么吹乱鬓发？船歌一起，彩袖挥舞，翡翠鸟四散，鸳鸯也飞了起来。张开荷叶当作伞盖，把藕丝连缀起来做衣裳。太阳将落，风越刮越紧，轻烟升起，淡月初出。快归来吧，实在难以久留！对着这芬芳繁盛的美景，心中的欢乐却哪会有尽头！</p></div></div><div class="pair" id="jd-v01-01-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>二舞既畢，然後擊靈鼉之鼓，吹玉龍之笛，眾樂畢陳，觥籌交錯。於是東西北三神，共捧一觥，致善文前曰：「吾等僻處遐陬，不聞典禮，今日之會，獲睹盛儀，而又幸遇大君子在座，光采倍增，願為一詩以記之，使流傳於龍官水府，抑亦一勝事也。不知可乎？」善文不可辭，遂獻水宮慶會詩二十韻：</p></div><div class="modern"><h4>白话 · 8</h4><p>两场舞跳完，才敲起灵鼍皮鼓，吹起玉龙笛，各种乐器一齐奏响，酒杯、行酒筹码交错来往。东、西、北三神共同捧一大杯酒，送到善文面前，说：“我们僻处远方，少闻典礼。今日在会上亲眼看见这样隆重的仪式，又幸逢大君子在座，盛会倍添光彩。想请您写首诗记下这件事，让它在龙宫水府传下去，也是件美事。不知可肯？”善文推辞不得，便献上《水宫庆会》诗二十韵：</p></div></div><div class="pair" id="jd-v01-01-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>帝德乾坤大，神功嶺海安。
+淵宮舟棟宇，水路息波瀾。
+列爵王侯貴，分符地界寬。
+威靈聞赫羿，事業保全完。
+南極常通奏，炎方永授官。
+登堂朝玉帛，設宴會衣冠。
+鳳舞三簷盞，龍馱七寶鞍。
+傳書雙鯉躍，扶輦六鰲蟠。
+王母調金鼎，天妃捧玉盤。
+杯凝紅琥珀，袖拂碧琅玕。
+座上湘靈舞，頻將錦瑟彈。
+曲終漢女至，忙把翠旗看。
+瑞霧迷珠箔，祥煙繞畫欄。
+屏開雲母瑩，簾卷水晶寒。
+共飲三危露，同餐九轉丹。
+良辰宜酩酊，樂事稱盤桓。
+異昧充喉舌，靈光照肺肝。
+渾如到兜率，又似夢邯鄲。
+獻酢陪高台，歌呼得盡歡。
+題詩傳勝事，春色滿毫端。</p></div><div class="modern"><h4>白话 · 9</h4><p>天帝的德泽广大如天地，海神的功绩使岭南沿海安宁。
+深海的宫城〔建起〕新的殿宇，水道上的波浪也平息下来。
+列入封爵，是尊贵的王侯。分给符节，管辖的疆域宽广。
+显赫的神威远近闻名，他所守护的事业保全无缺。
+远在南极也常上奏天庭，炎热的南方长久由他镇守。
+来客登堂，奉上玉帛朝见。盛宴开设，冠服齐整的宾客相会。
+凤凰在〔三重檐的仪仗伞盖〕上飞舞，神龙驮着七宝装成的鞍。</p><p>
+传书的双鲤跃起水面，扶持君王车辇的六只巨鳌盘踞在旁。
+西王母在金鼎中调和珍味，天妃亲手捧上玉盘。
+杯中佳酿凝着红琥珀色，衣袖轻轻拂过碧绿的美玉。
+席上湘水女神起舞，不时弹响她的锦瑟。
+一曲终了，汉水女神到来，大家忙看她碧翠的旗帜。
+祥瑞的雾气迷蒙了珠帘，吉庆的烟云绕着彩绘栏杆。
+屏风展开，云母晶莹。帘子卷起，水晶透出寒光。
+大家共饮三危山的甘露，同吃九转炼成的仙丹。</p><p>
+好时光正该畅饮至醉，这般乐事，尽可流连不去。
+奇珍异味充满口中，神光一直照到肺腑。
+恍惚像到了兜率天宫，又像身在邯郸的一场美梦里。
+高台上陪诸位宾客相互敬酒，纵声歌唱欢呼，得以尽兴。
+题下这首诗传述今日盛事，仿佛整个春天都聚到了笔尖。</p></div></div><div class="pair" id="jd-v01-01-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>詩進，座間大悅。已而，日落咸池，月生東谷，諸神大醉，傾扶而出，各歸其國，車馬駢闐之聲，猶逾時不絕。明日，廣利特设一宴，以謝善文。宴罷，以玻璃盤盛照夜之珠十，通天之犀二，為潤筆之資，覆命二使送之還郡。善文到家，攜所得於波斯寶肆鬻焉，獲財憶萬計，遂為富族。後亦不以功名為意，棄家修道，遍游名山，不知所終。</p></div><div class="modern"><h4>白话 · 10</h4><p>诗一呈上，满座欢喜。不久太阳落入西方咸池，明月从东谷升起。诸神已然大醉，彼此搀扶着出去，各自回国。车马拥挤喧腾的声音，过了好一阵仍未断绝。次日广利王专设一宴，向善文致谢。宴罢，用玻璃盘盛了十颗夜明珠、两枚通天犀角，酬谢他动笔作文，又命原来的两个使者送他回潮州。善文到家，将所得拿到波斯人的珠宝店里卖了，得钱以亿万计，从此成了富户。后来他也无意追逐功名，离家修道，遍游名山，没有人知道最后去了哪里。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B700.html#jd-v00-04">上一篇 · 序四（桂衡）</a> <a href="#jd-v01-02">下一篇 · 三山福地志</a></nav></article><article class="panel chapter" id="jd-v01-02" tabindex="-1"><p class="kicker">剪灯新话 · 卷一 · 第2篇</p><h2>三山福地志</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v01-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/1&amp;oldid=2600093#%E4%B8%89%E5%B1%B1%E7%A6%8F%E5%9C%B0%E5%BF%97" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v01-02">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>山东人元自实曾不立借据，借二百两给同乡缪某赴任。战乱使元家破产，他带妻儿去福州投靠已得势的缪某。缪某一再推托，连答应除夕送来的米和银子也没有兑现。元自实想杀他泄愤，到了门前想到他的妻儿老母无辜，又转身回家。路旁念经的轩辕翁见他去时有恶鬼相随，回时却有福神相送。</p><p>元自实仍因困苦投井，井下竟通往三山福地。道士让他吃仙果，记起前世做翰林时仗势轻人、不肯提携后学，才有今生漂泊的遭遇。元自实听从指点，携全家到福宁耕作，掘银得以安居。三年之内，作威作福的官员相继遭祸，缪某也被王将军杀死，家产尽归将军。</p></section><p class="note">底本“挈奏子”“令椎子”“祿米二右”“西蕃沼”等处疑有形误，白话据上下文分别作带着妻儿、让幼子、两石俸米、给西蕃的诏书。末段“癱銀”的首字存疑，白话只译出银锭。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v01-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>元自實，山東人也。生而質鈍，不通詩書。家頗豐殖，以田莊為業。同里有繆君者，除得閩中一官，缺少路費，於自實處假銀二百兩。自實以鄉黨相處之厚，不問其文券，如數貸之。至正末，山東大亂，自實為群盜聽劫，家計一空。時陳有定據守福建，七閩頗安。自實乃挈奏子由海道趨福州，將訪繆君而投托焉。至則繆君果在有定幕下，當道用事，威權隆重，門戶赫弈。自實大喜，然而患難之餘，跋涉道途，衣裳襤褸，客貌憔粹，未敢遽見也。乃於城中僦屋，安頓其妻孥，整飾其冠服，卜日而往。適值繆君之出，拜於馬首。初似不相識，及敘鄉井，通姓名，方始驚謝。即延之入室，待以賓主之禮。良久，啜茶而罷。</p></div><div class="modern"><h4>白话 · 1</h4><p>元自实是山东人，天性迟钝，不通诗书，靠经营田庄为生，家境相当富裕。同乡缪某得授福建一个官职，缺盘缠，向他借二百两银子。自实念两家是相处多年的厚道乡亲，不要借据，如数借给了他。至正末年，山东大乱，盗贼把自实的家产劫掠一空。当时陈有定镇守福建，闽地还算安宁。自实便带妻儿从海路赶去福州，想投靠缪某。到了那里，缪某果然在陈有定幕下当权用事，威势很重，门庭显赫。自实大喜。但他刚遭患难，又一路跋涉，衣服破旧，人也憔悴，不敢马上见他，便在城里租屋安顿妻儿，将自己的衣帽收拾整齐，选了日子去拜访。恰好缪某骑马出门，自实便在马前下拜。缪某起初像不认得他，直到他谈起同乡旧事，报出姓名，才作惊讶状向他致意，请他进屋，依宾主的礼节接待。坐了好一会儿，也不过喝茶作别。</p></div></div><div class="pair" id="jd-v01-02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>明日，再往，酒果三杯而已，落落無顧念之意，亦不言銀兩之事。自實還家，旅寓荒涼，妻孥怨詈曰：「汝萬里投人，聽幹何事？今為三杯薄酒所賣，即便不出一言，吾等何所望也！」自實不得已，又明日，再往訪焉，則似已厭之矣。自實方欲啟口，繆君遽曰：「向者承借路費，銘心不忘，但一宦蕭條，俸入微薄，故人遠至，豈敢辜恩，望以文券付還，則當如數陸續酬納也。」自實悚然曰：「與君共同鄉里，自少交契深密，承命周急，素無文券，今日何以出此言也？」繆君正色曰：「文券承有之，但恐兵火之後，君失之耳。然券之有無，某亦不較，惟望寬其程限，使得致力焉。」自實唯唯而出，怪其言辭矯妄，負德若此，羝羊觸藩，進退維谷。</p></div><div class="modern"><h4>白话 · 2</h4><p>次日再去，只得三杯酒和一点果子。缪某态度冷淡，毫无顾念故人的意思，也不提银子。自实回到冷清的客舍，妻儿抱怨道：“你万里迢迢投靠人，到底想做什么？三杯薄酒就把你打发了，你连一句话也没说，我们还指望什么？”自实无可奈何，隔天又去，那人似乎已有了厌色。自实刚要开口，缪某抢先说：“从前承你借给路费，我铭记在心，可是做官也清苦，俸禄微薄。故人远来，哪敢辜负你的恩情？请将借据还给我，我就照数陆续偿还。”自实吃惊道：“咱们同乡，从小交情深厚。当初你开口，我帮你救急，根本没有借据，今天怎么这样说？”缪某板起脸道：“原有一张借据，只怕战乱以后你弄丢了。不过有没有我也不计较，只盼你放宽期限，容我设法筹措。”自实连声答应着退出，心里惊诧他睁眼说瞎话，如此辜负旧恩。自己像羊角顶进篱笆，进退都是难。</p></div></div><div class="pair" id="jd-v01-02-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>半月之後，再登其門，惟以溫言接之，終無一錢之惠。辗轉推托，遂及半年。市中有一小庵，自實往繆君之居，適當其中路，每於門下憩息。庵主軒轅翁者，有道之士也，見其往來頗久，與之敘話，因而情熟。時值季冬，已迫新歲，自實窮居無聊，詣繆君之居，拜且泣曰：「新正在邇，妻子饑寒，囊乏一錢，瓶無儲粟。向者銀兩，今不敢求，但願捐斗水而活涸轍之枯，下壺饗而救翳桑之餓，此則故人之賜也。伏望憐之憫之，哀之恤之！」遂匍匐於地。繆君扶之起，屈指計日之數，而告之曰：「更及一旬，當是除夕，君可於家專待，吾分祿米二右及銀二錠，令人馳送於宅，以為過歲之資，幸勿以少為怪。」且又再三丁寧。毋用他出以候之。自實感謝而退。歸以繆君之言慰其妻子。</p></div><div class="modern"><h4>白话 · 3</h4><p>过了半个月又上门，缪某只拿温言款待，一文钱也没给。如此推来推去，转眼半年。街市上有一座小庵，正当自实往缪家路的中途，他常在庵门前歇脚。庵主轩辕翁是位有道行的人，见他来往多时，同他谈起话来，两人渐熟。到了腊月，年关逼近，自实穷居无计，便去缪家，边拜边哭：“眼看就过年，妻儿又冷又饿，袋里没有一文钱，瓶里没有一粒米。以往借你的银子，我如今也不敢要了。只望你像给干车辙里的鱼一斗活命水，像救翳桑下的饥民一样拿出一壶吃的，这就算老朋友给我的恩赐。求你可怜我，周济我！”说罢伏倒在地。缪某扶起他，掐指算了日子，说：“再过十天就是除夕。你只管在家等着，我从俸米里拨两石，再添两锭银子，叫人赶紧送到府上，权充年资。东西少，可别见怪。”又再三嘱咐他那天在家等候，千万别出门。自实称谢而去，回家把这话告诉妻儿，宽慰他们。</p></div></div><div class="pair" id="jd-v01-02-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>至日，舉家懸望，自實端坐於床，令椎子於里門覘之。須臾，奔入曰：「有人負米至矣。」急出俟焉，則越其廬而不顧。自實猶謂來人不識其家，趨往問之，則曰：「張員外之饋館賓者也。」默然而返。頃之，稚子又入告曰：「有人攜錢來矣。」急出迓焉，則過其門而不入。再住扣之，則曰：「李縣令之贐遊客者也。」憮然而慚。如是者凡數度。</p></div><div class="modern"><h4>白话 · 4</h4><p>到了除夕，全家伸长脖子盼望。自实端坐在床边，让小儿子去巷口张望。孩子一会儿跑进来说：“有人背米来了！”他急忙出去等，来人却从屋前走过去，看也没看一眼。自实还以为那人不认得他家，追去问。那人答：“这是张员外馈赠家里客人的。”自实默默回来。过一会儿，小儿子又跑回来：“有人拿钱来了！”他赶紧出去迎接，那人又过门不入。他再去打听，却是李县令送给出行客人的盘缠。他满心失落，又很惭愧。这种事接连发生了好几回。</p></div></div><div class="pair" id="jd-v01-02-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>至晚，竟絕影響。明日，歲旦矣，反為所誤，粒米束薪，俱不及辦，妻子相向而哭。自實不勝其憤，陰礪白刃，坐以待旦。雞鳴鼓絕，逕投繆君之門，將俟其出而刺之。是時，晨方未啟，道無行人，惟小庵中軒轅翁方明燭轉經，當門而坐，見自實前行，有奇形異狀之鬼數十輩從之，或握刀劍，或執椎鑿，披頭露體，勢甚兇惡；一飯之頃，則自實復回，有金冠玉珮之士百餘人隨之，或擊幢蓋，或舉旌幡，和容婉色，意甚安閒。軒轅翁叵測，謂其已死矣。誦經已罷，急往訪之，則自實固無恙。坐定，軒轅翁問曰：「今日之晨，子將奚適？何其去之匆匆，而回之緩緩也？願得一聞。」</p></div><div class="modern"><h4>白话 · 5</h4><p>到了晚上，竟连一点音信也没有。明天就是大年初一，一家人让缪某给耽误了，连一粒米、一捆柴也来不及置办，妻儿面对面哭泣。自实实在气不过，暗中备了刀，坐等天亮。鸡叫过、夜鼓停了，他径往缪家，打算找他报仇。那时天还没亮，道上没有行人，只有小庵的轩辕翁正坐在门口点烛念经。他看见自实上前走时，身后跟着几十个奇形怪状的鬼，有的拿刀剑，有的拿锤凿，披头散发，袒露身体，凶恶得很。一顿饭工夫，自实又走回来，身后却跟着一百多位戴金冠、佩美玉的神人，有的执幢盖，有的举旌幡，神色温和，意态安闲。轩辕翁猜不透，还以为自实已经死了。念完经赶紧去探望，他分明好好的。坐定后，轩辕翁问：“今天清早你往哪里去？为什么去时匆匆，回来时却慢条斯理？愿听你说说。”</p></div></div><div class="pair" id="jd-v01-02-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>自實不敢隱，具言：「繆君之不義，令我狼狽！今早實礪霜刃於懷，將往殺之以快意，及至其門，忽自思曰：『彼實得罪於吾，妻子何尤焉。且又有老母在堂，今若殺之，其家何所依？寧人負我，毋我負人也。』遂隱忍而歸耳。」</p></div><div class="modern"><h4>白话 · 6</h4><p>自实不敢隐瞒，原原本本说道：“缪某不讲信义，害得我走投无路！今天早上确实是带了刀，想杀掉他出一口气。到了门口，忽然想到，得罪我的是他，他妻子儿女有什么过错？何况他还要奉养老母，我若杀了他，这一家人靠谁？宁可人负我，不能我负人。因此忍下这口气回来了。”</p></div></div><div class="pair" id="jd-v01-02-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>軒轅翁聞之，稽首而賀曰：「吾子將有後祿，神明已知之矣。」自實問其故。翁曰：「子一念之惡，而凶鬼至；一念之善，而福神臨。如影之隨形，如聲之應響，固知暗室之內，造次之間，不可蔭心而為惡，不可造罪而損德也。」因具言其所見而慰撫之，且以錢米少許周其急。然而自實終鬱鬱不樂。至晚，自投於三神山下八角井中。其水忽然開闢，兩岸皆石壁如削，中有狹徑，僅通行履。自實捫壁而行，將數百步，壁盡路窮，出一弄口，則天地明朗，日月照臨，儼然別一世界也。見大宮殿，金書其榜曰：「三山福地。」</p></div><div class="modern"><h4>白话 · 7</h4><p>轩辕翁听后，稽首祝贺：“你往后必有福禄，神明已经知道了。”自实问缘故。老人说：“你起一念恶意，凶鬼就来了。一念转为善心，福神就到了。影子跟着身子，回声应着声音，都是这样。可见哪怕在无人知晓的暗室里，哪怕只是一刹那，也不能昧着心做恶事，不能造罪败坏自己的德行。”他详细说出亲眼所见，抚慰自实，还拿些钱米来救急。然而自实始终抑郁不乐。到了晚上，他自己投进三神山下的八角井。井水忽然分开，两旁是刀削似的石壁，当中一条窄路刚容人行走。自实摸着石壁走出几百步，石壁和小路都到了头。走出一道巷口，眼前天地明朗，日月照耀，俨然是另一个世界。只见一座大宫殿，匾上用金字题着“三山福地”。</p></div></div><div class="pair" id="jd-v01-02-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>自實瞻仰而入，長廊晝靜，古殿煙消，徘徊四顧，闃無人蹤，惟聞鍾磐之聲，隱隱於雲外。饑餒頗甚，行末能前，困臥石壇之側。忽一道土，曳青霞之裾，振明月之珮，至前呼起之，笑而問曰：「翰林識旅遊滋味乎？」自實拱而對曰：「旅遊滋味，則盡足矣。翰林之稱，一何誤乎？」道士曰：「子不憶草西蕃詔於興聖殿乎？」自實曰：「某山東鄙人，布衣賤士，生歲四十，目不知書，平生未嘗遊覽京國，何有草詔之說乎？」道士曰：「子應為飢火所惱，不暇記前事耳。」乃於袖中出梨棗數枚令食之，曰：「此謂交梨火棗也。食之當知過去未來事。」</p></div><div class="modern"><h4>白话 · 8</h4><p>自实抬头看着走进去，只见白日里长廊静悄悄，古殿里的烟也消散了。他徘徊四顾，到处无人，只听见云外隐约传来钟磬声。他饿得厉害，已走不动，困顿地躺在石坛旁边。忽有一位道士，拖着青霞般的衣裾，胸前月光般的佩玉叮当作响，到跟前叫他起来，笑问：“翰林尝到羁旅在外的滋味了么？”自实拱手答：“在外漂泊的滋味，我可尝够了。称我作翰林，错得多远啊！”道士说：“你不记得在兴圣殿上草拟给西蕃的诏书了？”自实说：“我是山东乡下人，一个平民，活到四十岁连字都不认得，从没到过京城，哪来的拟诏一说？”道士说：“想必你饿得难受，顾不上记起旧事。”于是从袖里取出几枚梨枣让他吃，说：“这是仙家的交梨火枣，吃了，当能知道过去和将来。”</p></div></div><div class="pair" id="jd-v01-02-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>自實食訖，惺然明悟，因記為學士時，草西蕃沼於大都興聖殿側，如昨日焉。遂請於道士曰：「某前世造何罪而今受此報耶？」道士曰：「子亦無罪，但在職之時，以文學自高，不肯汲引後進，故今世令君愚懵而不識字；以爵位自尊，不肯接納游士，故今世令君漂泊而無所依耳。」</p></div><div class="modern"><h4>白话 · 9</h4><p>自实吃完，心里一下明白了。他记起自己当翰林学士时，在大都兴圣殿旁为西蕃草拟诏书的事，清楚得就像昨天一样。便问道士：“我前世犯了什么罪，今生受这样的报应？”道士说：“你倒也没有什么大罪，只是当官时自负文才，不肯提携后学，所以今世叫你愚钝不识字。又自恃官位尊贵，不肯接待四方游士，所以今世叫你漂泊在外，无人可以依靠。”</p></div></div><div class="pair" id="jd-v01-02-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>自實因指當世達官而問之曰：「某人為丞相。而貪饕不止，賄賂公行，異日當受何報？」道士曰：「彼乃無厭鬼王，地下有十爐以鑄其橫財，今亦福滿矣，當受幽囚之禍。」又問曰：「某人為平章，而不戢軍士，殺害良民，異日當受何報？」道士曰：「彼乃多殺鬼王，有陰兵三百，皆銅頭鐵額，輔之以助其虐，今亦命衰矣，當受割截之殃。」又問：「某人為監司，而刑罰不振；某人為郡守，而賦役不均；某人為宣慰，不聞所宣之何事；某人為經略，不聞所略之何方，然則當受何報也？」道士曰：「此等皆已杻械加其身，縲紲系其頸，腐肉穢骨，待戮余魂，何足算也！」</p></div><div class="modern"><h4>白话 · 10</h4><p>自实就当世显贵向他请教：“某人做丞相，贪得无厌，公然行贿受贿，将来会受什么报？”道士说：“他是无厌鬼王，地下有十座炉子为他铸造横财。现在他的福数也满了，必有囚禁之祸。”又问：“某人做平章，不约束军士，任他们杀害百姓，将来受什么报？”道士说：“他是多杀鬼王，有三百阴兵，个个铜头铁额，助他为虐。眼下他的命数已经衰了，必遭刀兵割截之灾。”自实又问：“某人是监司，管不好刑罚。某人是郡守，分派赋役不均。某人做宣慰，却不曾听说他宣达安抚过什么。某人做经略，也不曾听说他经略过哪一方。他们又会受什么报？”道士说：“这些人身上都有了刑具，脖上也都套了绳索。只剩一堆腐肉污骨、几个等着受戮的残魂，哪里值得数说！”</p></div></div><div class="pair" id="jd-v01-02-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>自實因舉繆君負債之事。道士曰：「彼乃王將軍之庫子，財物豈得妄動耶？」道士因言：「不出三年，世運變革，大禍將至，甚可畏也。汝宜擇地而居，否則恐預池魚之殃。」自實乞指避兵之地。道士曰：「福清可矣。」又曰：「不若福寧。」言訖，謂自實曰：「汝到此久，家人懸望，今可歸矣。」</p></div><div class="modern"><h4>白话 · 11</h4><p>自实又提起缪某欠债一事。道士说：“他不过是替王将军看库房的，哪能随便动那些财物？”又说：“不出三年，世道就要大变，大祸将至，十分可怕。你该选个地方安身，否则恐怕要像城池里的鱼一样无端受累。”自实请他指点个能躲兵灾的地方。道士说：“福清可以。”又说：“不如福宁。”接着对自实说：“你到这里也久了，家里正悬心盼着，可以回去了。”</p></div></div><div class="pair" id="jd-v01-02-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>自實告以無路，道士指一徑令其去，遂再拜而別。行二里許，於山後得一穴出，到家，則已半月矣。急攜妻子逕往福寧村中，墾田治圃而居。揮钁之際，錚然作聲，獲癱銀四錠，家遂稍康。其後張氏奪印，達丞相被拘，大軍臨城，陳平章遭擄，其餘官吏多不保其首領，而繆君為王將軍者所殺，家資皆歸之焉。以歲月記之，僅及三載，而道士之言悉驗矣。</p></div><div class="modern"><h4>白话 · 12</h4><p>自实说不知道回去的路，道士就指一条小径给他。他拜了两拜告别，走了约二里，从山后一个洞口钻出去。到了家才知道已经过去半个月。他赶紧带妻儿直奔福宁乡村，开荒种田，修整菜园住下来。挥动大锄时，地下铮的一声，竟掘出四锭银子，一家人的日子渐渐宽裕。后来张氏夺取官印，达丞相遭拘禁。大军兵临城下，陈平章被擒。其余官吏也多半保不住性命。缪某则为王将军所杀，全副家产尽归王将军。算算岁月，才到三年，道士的话已全部应验。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v01-01">上一篇 · 水宫庆会录</a> <a href="#jd-v01-03">下一篇 · 华亭逢故人记</a></nav></article><article class="panel chapter" id="jd-v01-03" tabindex="-1"><p class="kicker">剪灯新话 · 卷一 · 第3篇</p><h2>华亭逢故人记</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v01-03">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/1&amp;oldid=2600093#%E8%8F%AF%E4%BA%AD%E9%80%A2%E6%95%85%E4%BA%BA%E8%A8%98" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v01-03">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>全、贾两个松江书生向来自负有安定天下之才，元末投奔钱鹤皋，为张士诚一方出谋，兵败后双双投水。几年后，故友石若虚在华亭郊野偶遇二人，竟忘了他们已经去世，同坐草地，纵论前代起兵者的功过与进退。</p><p>全生拿绿皮袍押酒。二人受邀作诗，一改当年的豪言，全生叹身后无人，贾生恨壮志落空。告别后两人只走十来步就消失了。若虚到酒家追看那件皮袍，皮毛一触即碎。从此他再不敢路过那里。</p></section><p class="note">底本“僮僕救人”“坐子野”“故人在墜”“再下敢”等处，白话依文意分别作数名僮仆、坐在野外、故人在座、再不敢。骆宾王隐居、黄巢为僧等说法均出自故事人物席间谈论。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v01-03-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>松江士人有全、賈二子者，皆富有文學，豪放自得，嗜酒落魄，不拘小節，每以遊俠自任。至正末，張氏居有浙西，松江為屬郡。二子來往其間，大言雄辯，旁若無人。豪門叵族，望風承接，惟恐居後。全有詩曰：</p></div><div class="modern"><h4>白话 · 1</h4><p>松江读书人当中，有一位姓全，一位姓贾。两人都学识丰富，豪放自得，嗜酒疏狂，不拘小节，常以游侠自居。至正末年，张士诚据有浙西，松江是他辖下的州郡。全、贾二人往来其间，高谈阔论，旁若无人。豪门大族一闻他们的名声便争相迎接，唯恐落在人后。全生有诗说：</p></div></div><div class="pair" id="jd-v01-03-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>華髮衝冠感二毛，西風涼透鶼鹴袍。
+仰天不敢長噓氣，化作虹霓萬丈高。</p></div><div class="modern"><h4>白话 · 2</h4><p>斑白的头发直冲帽顶，黑白相杂的发色叫人感叹。西风凉透了身上鹔鹴鸟羽的皮袍。仰起脸来，连一声长叹也不敢，只怕这一口气化成长虹，腾空万丈高。</p></div></div><div class="pair" id="jd-v01-03-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>賈亦有詩曰：</p></div><div class="modern"><h4>白话 · 3</h4><p>贾生也有一首诗：</p></div></div><div class="pair" id="jd-v01-03-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>四海干戈未息肩，書生豈合老林泉！
+袖中一把龍泉劍，撐拄東南半壁天。</p></div><div class="modern"><h4>白话 · 4</h4><p>遍天下还扛着兵器，战乱不息，书生怎该老死在山林泉石间！我袖里藏着一柄龙泉宝剑，足以撑起东南的半壁江天。</p></div></div><div class="pair" id="jd-v01-03-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>其詩大率類是，人益信其自負。吳元年，國兵圍姑蘇，未撥。上洋人錢鶴皋起兵援張氏，二子自以嚴莊、尚讓為比，杖策登門，參其謀議，遂陷嘉興等郡。未幾，師潰，皆赴水死。</p></div><div class="modern"><h4>白话 · 5</h4><p>他们的诗大多如此，人们越发相信二人自负有大才。吴元年，朝廷的军队围住姑苏，还没有攻下。上洋人钱鹤皋起兵援助张士诚。二人拿严庄、尚让这些起兵者的谋士将领自比，拄着手杖登门投奔，参与军谋，因而攻占嘉兴等郡。不久军队溃败，两人都投水而死。</p></div></div><div class="pair" id="jd-v01-03-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>洪武四年。華亭士人石若虛，有故出近郊。素與二子友善，忽遇之於途，隨行僮僕救人，氣象宛如平昔。迎謂若虛曰：「石君無恙乎？」若虛忘其已死，與之揖讓，班荊而坐子野，談論逾時。</p></div><div class="modern"><h4>白话 · 6</h4><p>洪武四年，华亭读书人石若虚有事到近郊。他素与全、贾二人友好，忽在路上同他们相遇，只见几名僮仆跟着，神情气派同往日一模一样。两人迎上来问：“石兄别来无恙？”若虚一时竟忘了他们已经死去，同他们拱手相让，在野地铺开荆条坐下，谈论了好一阵。</p></div></div><div class="pair" id="jd-v01-03-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>全忽慨然長歎曰：「諸葛長民有言：『貧賤長思富貴，富貴復履危機。』此語非確論。苟慕富貴，危機豈能避？世間寧有揚州鶴耶？丈夫不能流芳百世，亦當遺臭萬年。劉黑闥既立為漢東王，臨死乃云：『我本在家鋤萊，為高雅賢輩所誤至此！』陋哉斯言，足以發千古一笑也！」</p></div><div class="modern"><h4>白话 · 7</h4><p>全生忽然感慨长叹：“诸葛长民说过：‘贫贱时总想着富贵，富贵了却又踩到险处。’这话说得不够确切。既然贪图富贵，危险怎么避得开呢？世上哪有既腰缠万贯又骑鹤上扬州这样的齐全好事？大丈夫纵不能流芳百世，也该遗臭万年。刘黑闼既已被立为汉东王，到临死却说：‘我本来在家锄草种菜，是高雅贤这些人误我到了这地步！’这话何等鄙陋，足够叫千古后人一笑！”</p></div></div><div class="pair" id="jd-v01-03-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>賈曰：「黑闥何足道！如漢之田橫，唐之李密，亦可謂鐵中錚錚者也。橫始與漢祖俱南面稱孤，恥更稱臣，逃居誨島，可以死矣，乃眩於大王小侯之語，行至東都而死。密之起兵，唐祖以書賀之，推為盟主，及兵敗入關，乃望以台司見處，其無知識如此！大丈夫死即死矣，何忍向人喉下取氣耶？夫韓信建炎漢之業，卒受誅夷；劉文靜啟晉陽之祚，終加戮辱。彼之功臣尚爾，於他人何有哉！」</p></div><div class="modern"><h4>白话 · 8</h4><p>贾生说：“黑闼有什么值得说！像汉时的田横、唐时的李密，还可算得上铁里铮铮作响的硬汉。田横起初同汉高祖各自称王，耻于改口称臣，逃到海岛上，那时死节也就罢了，却被‘来了，大可以封王，小也可做侯’的话迷了心，一直走到东都附近才死。李密起兵时，唐高祖写信祝贺，推他做盟主。等兵败入关，他居然还指望人家拿三公高位来安置他，竟这样缺少见识！大丈夫死便死了，怎能仰着脸，靠别人喉头底下那口气过活？韩信帮汉朝建立帝业，终于遭到诛灭。刘文静在晋阳辅佐李唐开国，终究也遭杀戮屈辱。他们自己立了大功的臣子尚且如此，何况旁人！”</p></div></div><div class="pair" id="jd-v01-03-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>全曰：「駱賓王佐李敬業起兵，檄武氏之惡，及兵敗也，復能優遊靈隱，詠桂子天香之句。黃巢擾亂唐室，罪下容誅，至於事敗，乃削髮被緇，逃遁蹤跡，題詩云：『鐵衣著盡著僧衣。』若二人者，身為首惡，而終能脫禍，可謂智術之深矣。」賈笑曰：「審如此，吾輩當愧之矣！」全遽曰：「故人在墜，不必閒論他事，徒增傷感爾。」</p></div><div class="modern"><h4>白话 · 9</h4><p>全生说：“骆宾王辅佐李敬业起兵，写檄文列举武氏的罪恶。等到兵败，还能在灵隐寺自在来往，咏出桂子落、天香飘的诗句。黄巢大乱唐室，杀头都不足以抵偿他的罪。等到败了，倒剃去头发，穿起僧衣，隐匿踪迹，题诗说：‘铁甲穿过，如今换穿和尚衣。’这两人身为首恶，最终却能脱祸，可说心智手段深得很。”贾笑道：“果真如此，我们这般人可得愧对他们了！”全忙说：“老朋友就在眼前，别再闲论这些事了，只会平添伤感。”</p></div></div><div class="pair" id="jd-v01-03-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>因解所御綠裘，令僕於近村質酒而飲。酒至，飲數巡，若虛請於二子曰：「二公平日篇什，播在人口，今日之會，可無佳制以記之乎？」於是籌思移時，全詩先成，即吟曰：</p></div><div class="modern"><h4>白话 · 10</h4><p>于是他脱下身上穿的绿皮袍，让仆人去邻村押了换酒。酒来了，几巡过后，若虚向二人请求：“二位平日的诗篇，大家口口传诵。今天这个聚会，难道能没有好诗留下作记？”两人沉吟构思了片刻，全生先成诗，吟道：</p></div></div><div class="pair" id="jd-v01-03-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>幾年兵火接天涯，白骨叢中度歲華。
+杜宇有冤能泣血，鄧攸無子可傳家。
+當時自詫遼東豕，今日翻成井底蛙。
+一片春光誰是主，野花開滿蒺藜沙。</p></div><div class="modern"><h4>白话 · 11</h4><p>几年来，战火一直烧到天边，我在累累白骨间度过了岁月。杜鹃有冤情，还能啼出血来。我像邓攸，竟无子传家。当初自夸是辽东罕见的白头猪，到今天才发现自己不过是井底的青蛙。这满眼春光，如今谁是它的主人？只有野花开遍了长着蒺藜的沙地。</p></div></div><div class="pair" id="jd-v01-03-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>賈繼詩曰：</p></div><div class="modern"><h4>白话 · 12</h4><p>贾生接着吟道：</p></div></div><div class="pair" id="jd-v01-03-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>漠漠荒郊鳥亂飛，人民城郭歎都非。
+沙沉枯骨何須葬，血污遊魂不得歸。
+麥飯無人作寒食，綈袍有淚哭斜暉。
+生存零落皆如此，惟恨平生壯志違。</p></div><div class="modern"><h4>白话 · 13</h4><p>无边的荒郊，鸟儿四散乱飞，我叹息城郭和人民都已全非。枯骨沉在沙里，又何必再葬？游魂染着血污，想回也回不去。寒食节连一碗麦饭也无人备来祭我，倒还有旧袍沾泪，对着斜阳哭泣。活着也罢，身死零落也罢，都到了这地步。只恨平生的壮志终于落空。</p></div></div><div class="pair" id="jd-v01-03-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>吟已，若虛駭曰：「二公平日吟詠極宕，今日之作，何其哀傷之過，與疇昔大不類耶？」二人相顧無語，但愀然長嘯數聲。須臾，酒罄，告別而去。行及十數步，闃無所見。若虛大驚，始悟其死久矣。但見林梢煙瞑，嶺首日沉，烏啼鵲噪於叢薄之間而已。急投前村酒家，訪其歷以取質酒之裘視之，則觸手紛紛而碎，若蝶翅之摶風焉。若虛借宿酒家，明早急回。其後再下敢經由是路矣。</p></div><div class="modern"><h4>白话 · 14</h4><p>吟罢，若虚惊问：“二位平日吟咏何等豪放！今天的诗怎么伤心得这样深，和往常大不一样？”二人互看无言，只凄然长啸了几声。不久酒尽，起身告别。才走十来步，便寂然不见。若虚大惊，这才醒悟，两人都死去多时了。只见树梢暮烟昏暗，岭头夕阳已沉，荒草丛中传出乌鸦啼、喜鹊噪的声音。他赶到前村酒家打听来历，要过押酒的皮袍来看。手指一碰，皮袍便纷纷碎落，好像蝴蝶的薄翅在风里扑动。他借宿酒家，次日一早急忙回去，从此再不敢走这条路。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v01-02">上一篇 · 三山福地志</a> <a href="#jd-v01-04">下一篇 · 金凤钗记</a></nav></article><article class="panel chapter" id="jd-v01-04" tabindex="-1"><p class="kicker">剪灯新话 · 卷一 · 第4篇</p><h2>金凤钗记</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v01-04">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/1&amp;oldid=2600093#%E9%87%91%E9%B3%B3%E9%87%B5%E8%A8%98" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v01-04">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>扬州吴家女儿兴娘与崔家兴哥幼年定亲，以一支金凤钗为信。崔家远赴任所，十五年没有消息，兴娘因思念成疾而死，凤钗随葬。崔生守丧归来，清明那天在轿边捡到金钗。夜里有女子自称是妹妹庆娘，与他相会，又怕父母责罚，同他投奔崔家旧仆金荣。</p><p>一年后两人回吴家，崔生才知道庆娘整年卧床。病榻上的庆娘忽然起身，以兴娘的口吻说，她从冥司告假一年，特来尽与崔郎的缘分，并求父亲准妹妹续婚。父亲答应，兴娘辞别，庆娘病愈成婚。崔生变卖凤钗为兴娘设醮，她最后一次托梦道谢，嘱咐他善待妹妹。</p></section><p class="note">底本“後士夫人”依所掌幽冥之神祇译为后土夫人。吴防御以官称入文，作者没有交代其本名。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v01-04-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>大德中，揚州富人吳防禦居春風樓側，與宦族崔君為鄰，交契甚厚。崔有子曰興哥，防禦有女曰興娘，俱在襁褓。崔君因求女為興哥婦，防禦許之，以金鳳釵一隻為約。既而崔君游宦遠方，凡一十五載，並無一字相聞。</p></div><div class="modern"><h4>白话 · 1</h4><p>元朝大德年间，扬州富人吴防御住在春风楼旁，邻居崔某出身官宦，两家交情很深。崔家有个儿子叫兴哥，吴家有个女儿叫兴娘，都还在襁褓之中。崔某求吴防御把兴娘许给兴哥为妻。吴防御答应了，两家拿一支金凤钗作定亲信物。不久崔某去远方做官，整整十五年，没有一个字的音信。</p></div></div><div class="pair" id="jd-v01-04-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>女處閨闈，年十九矣。其母謂防禦曰：「崔家郎君一去十五載，不通音耗，興娘長成矣，不可執守前言，令其挫失時節也。」防禦曰：「吾已許吾故人矣，況成約已定，吾豈食言者也。」女亦望生不至，因而感疾，沉綿枕席，半歲而終。父母哭之慟。</p></div><div class="modern"><h4>白话 · 2</h4><p>兴娘在闺中长到十九岁了。母亲对吴防御说：“崔家郎君一走十五年，音信全无。兴娘已经长大，不能死守当初的一句话，误了她出嫁的年纪。”吴防御说：“我已答应了老朋友，何况有婚约为定，我岂是说话不算数的人！”女儿盼崔生不来，也因此生了病，缠绵病榻半年便去世了。父母伤心痛哭。</p></div></div><div class="pair" id="jd-v01-04-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>臨斂，母持金鳳釵撫屍而泣曰：「此汝夫家物也，今汝已矣，吾留此安用！」遂簪於其髻而殯焉。</p></div><div class="modern"><h4>白话 · 3</h4><p>快收殓时，母亲拿着那支金凤钗，抚尸哭道：“这是你夫家的东西。如今你已去了，我还留它干什么！”便把它插在女儿的发髻上，一同入殓。</p></div></div><div class="pair" id="jd-v01-04-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>殯之兩月，而崔生至。防禦延接之，訪問其故，則曰：「父為宣德府理官而卒，母亦先逝數年矣，今已服除，故不遠千里而至此。」防禦下淚曰：「興娘薄命，為念君故，得疾，於兩月前飲恨而終，今已殯之矣。」因引生入室，至其靈几前，焚楮錢以告之，舉家號慟。</p></div><div class="modern"><h4>白话 · 4</h4><p>入殓两个月后，崔生到了。吴防御迎他进来，问起别后的缘故。他说：“我父亲在宣德府做理刑的官，死在任上。母亲又比他早死几年。如今我已经守满了丧，所以不远千里来到这里。”吴防御流着泪说：“兴娘命薄，因为思念你得病，两个月前含恨而终，早已收殓了。”说罢领崔生进屋，到兴娘灵前烧纸钱，把他到来的消息告诉亡女。全家放声痛哭。</p></div></div><div class="pair" id="jd-v01-04-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>防禦謂生曰：「郎君父母既歿，到途又遠，今既來此，可便於吾家宿食。故人之子，即吾子也，勿以興娘歿故，自同外人。」即令搬挈行李，於門側小齋安泊。</p></div><div class="modern"><h4>白话 · 5</h4><p>吴防御对他说：“你的父母都不在了，来路又远，既然来到这里，吃住就在我家。老朋友的儿子就是我的儿子，别因兴娘已死而拿自己当外人。”便叫人搬进行李，让他在大门旁的小书房住下。</p></div></div><div class="pair" id="jd-v01-04-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>將及半月。時值清明，防禦以女歿之故，舉家上塚。興娘有妹曰慶娘，年十七矣，是日亦同往。惟留生在家看守。</p></div><div class="modern"><h4>白话 · 6</h4><p>快半个月了，正逢清明。因为兴娘新丧，吴防御全家祭扫坟墓。兴娘有个妹妹叫庆娘，已十七岁，这天也跟着去了，只留崔生在家照看。</p></div></div><div class="pair" id="jd-v01-04-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>至暮而歸，天已曛黑，生於門左迎接；有轎二乘，前轎已入，後轎至生前，似有物墮地，鏗然作聲，生俟其過，急往拾之，乃金鳳釵一隻也。欲納還於內，則中門已闔，不可得而入矣。遂還小齋，明燭獨坐。自念婚事不成，隻身孤苦，寄跡人入門，亦非久計，長歎數聲。</p></div><div class="modern"><h4>白话 · 7</h4><p>到了傍晚众人回来，天已经黑了。崔生在大门左边迎候。一共两乘轿子，前面的已经进门，后面的走到他面前，好像有件东西落在地上，铿的一声响。他等轿子过了，急忙上前捡起，原来是一支金凤钗。他想送还内宅，中门却已关上，无法进去。只好回小书房，点烛独坐。想到婚事落空，自己孤身无依，寄住在人家门下也不是长久之计，不由连叹几声。</p></div></div><div class="pair" id="jd-v01-04-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>方欲就枕，忽聞剝啄扣門聲，問之不答，斯須復扣，如是者三度。乃啟關視之，則一美姝立於門外，見戶開，遽搴裙而入。生大驚。女低容斂氣，向生細語曰：「郎不識妾耶？妾即興娘之妹慶娘也。向者投釵轎下，郎拾得否？」即挽生就寢。生以其父待之厚，辭曰：「不敢。」拒之甚厲，至於再三。女忽赬爾怒曰：「吾父以子侄之禮待汝，置汝門下，汝乃於深夜誘我至此，將欲何為？我將訴之於父，訟汝於官，必不捨汝矣。」生懼，不得已而從焉。至曉，乃去。</p></div><div class="modern"><h4>白话 · 8</h4><p>正要睡下，忽听笃笃的敲门声。他问是谁，外面不答，片刻又敲，如此反复三回。他抽开门闩一看，一个美貌女子站在门外，见开了门，马上提裙进来。崔生大吃一惊。女子低着头，屏着气，小声说：“郎君不认得我么？我就是兴娘的妹妹庆娘。方才我把钗从轿子里丢下，你拾到了吗？”说着拉他就寝。崔生想起她父亲待自己恩厚，连称不敢，一再严辞拒绝。女子忽然涨红脸怒道：“我父亲待你像自己的子侄，留你住在家里，你竟深夜引诱我到这里，究竟想干什么？我这就去告诉父亲，告你到官府，决不饶你！”崔生害怕，被逼得只好依从。等到天亮她才离开。</p></div></div><div class="pair" id="jd-v01-04-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>自是暮隱而入，朝隱而出，往來於門側小齋，凡及一月有半。</p></div><div class="modern"><h4>白话 · 9</h4><p>从此她黄昏悄悄进来，清晨悄悄出去，在门旁的小书房这样往来，过了一个半月。</p></div></div><div class="pair" id="jd-v01-04-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>一夕，謂生曰：「妾處深閨，君居外館，今日之事，幸而無人知覺。誠恐好事多魔，佳期易阻，一旦聲跡彰露，親庭罪責，閉籠而鎖鸚鵡，打鴨而驚鴛鴦，在妾固所甘心，於君誠恐累德。莫若先事而發，懷璧而逃，或晦跡深村，或藏蹤異郡，庶得優遊偕老，不致睽離也。」生頗然其計，曰：「卿言亦自有理，吾方思之。」因自念零丁孤苦，素質親知，雖欲逃亡，竟將焉往？嘗聞父言：有舊僕金榮者，信義人也，居鎮江呂城，以耕種為業。今往投之，庶不我拒。至明夜五鼓，與女輕裝而出，買船過瓜州，奔丹陽，訪於村氓，果有金榮者，家甚殷富，見為本村保正。</p></div><div class="modern"><h4>白话 · 10</h4><p>一天晚上，她对崔生说：“我住内宅，你住外面的客房。眼下这事幸而无人知觉，可我实在担心好事多磨，相会容易受阻。一旦露出风声，爹娘怪罪，就会把笼门一关锁住鹦鹉，想打鸭子先惊散鸳鸯。我自己固然甘愿承受，只怕连累你的名声。不如在出事前先行一步，你带着我这块玉璧逃走，或隐居偏远的乡村，或藏在别的州郡，才能自在地一起到老，不至分开。”崔生颇赞成这个主意，说：“你说得有理，我也正想着呢。”他想到自己孤零零的，向来少有亲友，真要逃走，又能去哪里？曾听父亲说起，一位旧仆名叫金荣，为人讲信义，住在镇江吕城，务农为生，如今去投靠他，或许不会拒绝。次日夜里五更，他同女子带着简单的行装出走，雇船过瓜州，奔丹阳。向村民一打听，果然有个金荣，家道十分殷实，正做本村保正。</p></div></div><div class="pair" id="jd-v01-04-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>生大喜，直造其門，至則初不相識也，生言其父姓名爵里及己乳名，方始記認，則設位而哭其主，捧生而拜於座，曰：「此吾家郎君也。」生具告以故，乃虛正堂而處之，事之如事舊主，衣食之需，供給甚至。生處榮家，將及一年。</p></div><div class="modern"><h4>白话 · 11</h4><p>崔生大喜，径直登门。金荣起初不认识他，直到崔生报出父亲的姓名、官职、籍贯，还有自己的小名，他才想起来。他设下灵位为旧主人痛哭，扶崔生上座行礼，说：“这是我家的少主人啊！”崔生将缘由一一告诉他。金荣空出正堂安置两人，服侍他就像当初服侍老主人，衣食所需，供给得十分周到。崔生住在金荣家，快满一年了。</p></div></div><div class="pair" id="jd-v01-04-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>女告生曰：「始也懼父母之責，故與君為卓氏之逃，蓋出於不獲已也。今則舊谷既沒，新谷既登，歲月如流，已及期矣。且愛子之心，人皆有之，今而自歸，喜於再見，必不我罪。況父母生我，恩莫大焉，豈有終絕之理？盍往見之乎？」</p></div><div class="modern"><h4>白话 · 12</h4><p>女子对崔生说：“当初是怕爹娘责罚，才像卓文君那样随你私奔，实在出于不得已。眼下陈谷已尽，新谷又收上来了，日子如流水，整整一年了。谁没有爱孩子的心呢？如今自己回去，父母会为重逢高兴，必定不再怪罪。何况父母生我，恩情再大不过，岂有永远断绝来往的道理？何不回去看看他们？”</p></div></div><div class="pair" id="jd-v01-04-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>生從其言，與之渡江入城。將及其家，謂生曰：「妾逃竄一年，今遽與君同往，或恐逢彼之怒，君宜先往覘之，妾艤舟於此以俟。」臨行，復呼生回，以金鳳釵授之，曰：「如或疑拒，當出此以示之，可也。」生至門，防禦聞之，欣然出見，反致謝曰：「日昨顧待不周，致君不安其所，而有他適，老夫之罪也。幸勿見怪！」生拜伏在地，不敢仰視，但稱「死罪」，口不絕聲。防禦曰：「有何罪過？遽出此言。願賜開陳，釋我疑慮。」</p></div><div class="modern"><h4>白话 · 13</h4><p>崔生听从她，同她渡江进城。快到家时，她对崔生说：“我逃走一年，若突然同你一齐上门，只怕触怒他们。你先去看看，我把船靠在这里等着。”临走又叫他回来，将金凤钗递给他：“要是他们怀疑，不肯认你，便把它拿出来给他们看。”崔生到了吴家门口。吴防御听说，欢欢喜喜出来相见，反向他赔不是：“从前我招待不周，让你住得不安心，又去了别处，这是老夫的罪过。请你千万别怪！”崔生拜伏在地，不敢抬眼，口里只管连声叫“死罪”。吴防御问：“有什么罪过，突然说这样的话？愿你告诉我详情，解除我的疑惑。”</p></div></div><div class="pair" id="jd-v01-04-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>生乃作而言曰：「曩者房帷事密，兒女情多，負不義之名，犯私通之律，不告而娶，竊負而逃，竄伏村墟，遷延歲月，音容久阻，書問莫傳，情雖篤於夫妻，恩敢忘乎父母！今則謹攜令愛，同此歸寧，伏望察其深情，恕其重罪，使得終能偕老，永遂又於飛。大人有溺愛之恩，小子有宜家之樂，是所望也，惟翼憫焉。」防禦聞之，驚曰：「吾女臥病在床，今及一歲，饘粥不進，轉側需人，豈有是事耶？」</p></div><div class="modern"><h4>白话 · 14</h4><p>崔生这才起身说：“先前闺房里的事隐秘，儿女私情又重，我背上不义的坏名声，犯了私通的法律。不禀告长辈便娶妻，偷偷带着她逃走，躲在乡村，耽搁了岁月。很久不能见面，也没有通个消息。夫妻间感情虽深，又怎敢忘记父母之恩！如今我谨带着您的女儿一道回来省亲。伏望您体察这份深情，宽恕我俩的重罪，让我们能一起到老，永远像一双鸟比翼而飞。您能施爱女之恩，我也能享夫妻成家的快乐。这正是我的愿望，求您怜悯！”吴防御听得大惊，说：“我的女儿卧病在床，到今天已有一年。稠粥也吃不下，翻身都得人帮忙，怎么会有这回事？”</p></div></div><div class="pair" id="jd-v01-04-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>生謂其恐為門戶之辱，故飾詞以拒之，乃曰：「目今慶娘在於舟中，可令人舁取之來。」防禦雖不信，然且令家僮馳往視之，至則無所見。方詰怒崔生，責其妖妄，生於袖中，出金鳳釵以進。防禦見，始大驚曰：「此吾亡女興娘殉葬之物也，胡為而至此哉？」</p></div><div class="modern"><h4>白话 · 15</h4><p>崔生以为他怕有辱门风，故意编话推拒，便说：“庆娘此刻就在船上，可以叫人把她抬来。”吴防御虽然不信，仍派家僮赶去查看，到了船边谁也没见着。他正生气地盘问崔生，责他妖言妄语，崔生从袖中取出金凤钗呈上。吴防御见了这才大为惊骇：“这是我死去的女儿兴娘随葬的东西，怎么会到你这里？”</p></div></div><div class="pair" id="jd-v01-04-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>疑惑之際，慶娘忽於床上欻然而起，直至堂前，拜其父曰：「興娘不幸，早辭嚴侍，遠棄荒郊，然與崔家郎君緣分未斷，今之來此，意亦無他，特欲以愛妹慶娘，續其婚耳。如所請肯從，則病患當即痊除；不用妾言，命盡此矣。」舉家驚駭，視其身則慶娘，而言詞舉止則興娘也。父詰之曰：「汝既死矣，安得復於人世為此亂惑也？」對曰：「妾之死也，冥司以妾無罪，不復拘禁，得隸後士夫人帳下，掌傳箋奏。妾以世緣未盡，故特給假一年，來與崔郎了此一段因緣爾。」</p></div><div class="modern"><h4>白话 · 16</h4><p>众人疑惑之际，庆娘忽然从床上起身，一直走到堂前，向父亲行礼道：“女儿兴娘命薄，早早离开父亲身边，孤零零葬在远郊，可是我与崔家郎君的缘分还没断。这次来并无他意，只想让亲爱的妹妹庆娘同他续上这门亲事。若肯答应我的请求，妹妹的病会马上痊愈。若不听我的话，她的命就到这里为止了。”全家惊骇，眼前这个人，身体明明是庆娘，言语举止却正是兴娘。父亲问：“你既然已经死了，怎么还能回人间来做这种惑乱人的事？”她答：“我死后，冥司认为我无罪，不再拘禁，让我到后土夫人帐下，掌管传送笺札奏章。因为我同人间的缘分未尽，才特准我放假一年，回来与崔郎了结这一段姻缘。”</p></div></div><div class="pair" id="jd-v01-04-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>父聞其語切，乃許之，即斂容拜謝，又與崔生執手歔欷為別。且曰：「父母許我矣！汝好作嬌客，慎毋以新人而忘故人也。」言訖，慟哭而仆於地，視之，死矣。急以湯藥灌之，移時乃蘇，疾病已去，行動如常，問其前事，並不知之，殆如夢覺。遂涓吉續崔生之婚。生感興娘之情，以釵貨於市，得鈔二十錠，盡買香燭楮幣，賚詣瓊花觀，命道士建醮三晝夜以報之。復見夢於生曰：「蒙君薦拔，尚有餘情，雖隔幽明，實深感佩。小妹柔和，宜善視之。」生驚悼而覺。從此遂絕。嗚呼異哉！</p></div><div class="modern"><h4>白话 · 17</h4><p>父亲听她说得恳切，便答应了。兴娘随即敛容拜谢，又同崔生握手，抽泣着告别：“爹娘答应我了！你好好做他们的好女婿，千万别有了新人便忘了旧人。”说罢痛哭倒地，众人查看，她已经像死了一般。急忙给她灌下汤药，过了一阵才苏醒。庆娘的病已全好，行动如常，问起早先的事，她全不知道，仿佛只做了一场梦。吴家遂选吉日，让她与崔生续成婚姻。崔生有感于兴娘的深情，在市上变卖金凤钗，得纸钞二十锭，全部买了香烛纸钱，带到琼花观，请道士设醮三昼夜作为报答。兴娘又在梦里见他，说：“蒙你替我追荐超度，可知你对我还有余情。虽然人鬼相隔，我实在深为感激。小妹性情柔和，请好好待她。”崔生因惊因悲醒来，从此兴娘再没有出现。唉，真是奇事！</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v01-03">上一篇 · 华亭逢故人记</a> <a href="#jd-v01-05">下一篇 · 联芳楼记</a></nav></article><article class="panel chapter" id="jd-v01-05" tabindex="-1"><p class="kicker">剪灯新话 · 卷一 · 第5篇</p><h2>联芳楼记</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a> / <a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v01-05">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/1&amp;oldid=2600093#%E8%81%AF%E8%8A%B3%E6%A8%93%E8%A8%98" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v01-05">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>吴郡米商薛家的两个女儿兰英、蕙英同住联芳楼，写诗唱和。她们见人争写西湖竹枝词，便写姑苏十章，咏本地风物，受到杨铁崖题诗赞许。世交之子郑生来做买卖，泊舟楼下。姐妹先投两颗荔枝示意，夜里又垂下竹篮，接他登楼相会。</p><p>三人以诗互赠。郑生担心事情泄露会被迫分离，姐妹却表示认定了他，甘愿承担后果。后来薛父从箱中发现郑生的题诗，考虑两家门当户对，写信给郑父，请媒人补行婚礼，招郑生入赘。</p></section><p class="note">姐妹联句“瑤釵墜枕鬢”未满七字。核中国国家图书馆藏《剪燈新話》第一册书影（编号 NLC892-412000001758-155043），影印第20页左幅自右第三行，“鬢”后尚有“鬖髿”二字，形容头发蓬松披散。白话以方括号补明，原文仍从维基文库底本。献璧典故的主人公在本段原写“汴和”，白话按献璧的卞和释读。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v01-05-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳郡富室有姓薛者，至正初，居於閶闔門外，以糶米為業。有二女，長曰蘭英，次曰蕙英，皆聰明秀麗，能為詩賦。遂於宅後建一樓以處之，名曰蘭蕙聯芳之樓。適承天寺僧雪窗，善以水墨寫蘭蕙，乃以粉塗四壁，邀其繪畫於上，登之者藹然如入春風之室矣。二女日夕於其間吟詠不輟，有詩數百首，號《聯芳集》，好事者往往傳誦。時會稽楊鐵崖制西湖《竹枝曲》，和者百餘家，鏤版書肆。二女見之，笑曰：「西湖有《竹枝曲》，東吳獨無《竹枝曲》乎？」乃效其體，作蘇台《竹枝曲》十章曰：</p></div><div class="modern"><h4>白话 · 1</h4><p>吴郡有户姓薛的富家，至正初年住在阊阖门外，靠卖米为业。有两个女儿，姐姐叫兰英，妹妹叫蕙英，都聪慧秀丽，会作诗写赋。父亲就在住宅后面另建一座楼给她们住，名叫“兰蕙联芳之楼”。恰巧承天寺有个雪窗和尚，擅长以水墨画兰和蕙，薛家便用白粉涂了四壁，请他在上面作画。登楼的人无不觉得和暖可亲，仿佛进了满室春风之中。姐妹俩早晚在楼里吟咏不辍，积下数百首诗，称作《联芳集》，喜爱诗文的人常常传诵。当时会稽杨铁崖创作了西湖《竹枝曲》，有百余家唱和，书铺将这些诗刻印发售。薛家姐妹看了笑道：“西湖有《竹枝曲》，难道偏偏我们东吴就没有吗？”便仿照这种体裁，合写了《苏台竹枝曲》十章：</p></div></div><div class="pair" id="jd-v01-05-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>姑蘇台上月團團，姑蘇台下水潺潺。
+月落西邊有時出，水流東去幾時還？
+館娃宮中麋鹿游，西施去泛五湖舟。
+香魂玉骨歸何處？不及真娘葬虎丘。
+虎丘山上塔層層，夜靜分明見佛燈。
+約伴燒香寺中去，自將釵釧施山僧。
+門泊東吳萬里船，烏啼月落水如煙。
+寒山寺裡鐘聲早，漁火江楓惱客眠。
+洞庭金柑三寸黃，笠澤銀魚一尺長。
+東南佳味人知少，玉食無由進尚方。
+荻芽抽筍楝花開，不見河豚石首來。
+早起腥風滿城市，郎從海口販鮮回。
+楊柳青青楊柳黃，青黃變色過年光。
+妾似柳絲易憔悴，郎如柳絮太顛狂。
+翡翠雙飛不待呼，鴛鴦並宿幾曾孤！
+生憎寶帶橋頭水，半入吳江半太湖。
+一綱鳳髻綠於雲，八字牙梳白似銀。
+斜倚朱門翹首立，往來多少斷腸人。
+百尺高樓倚碧天，闌干曲曲畫屏連。
+儂家自有蘇台曲，不去西湖唱採蓮。</p></div><div class="modern"><h4>白话 · 2</h4><p>姑苏台上，圆月团团。姑苏台下，流水潺潺。月亮落下西山，还有重新升起的时候。水流向东方，几时才能折返？
+馆娃宫里，如今只有麋鹿游荡，西施已经乘舟泛向五湖。她芬芳的魂魄、玉一般的身骨都归向何处？竟还不及真娘，至少知道她葬在虎丘。
+虎丘山上，佛塔层层耸起。夜一静，佛灯看得分明。约上伙伴一道进寺烧香，亲手把发钗、臂钏布施给山僧。
+门前泊着能从东吴远航万里的船，乌啼月落，水气如烟。</p><p>寒山寺里钟声响得早，点点渔火、江上枫树，惹得旅客睡不安稳。
+洞庭的金柑三寸大，黄澄澄的。笠泽的银鱼足有一尺长。东南这些美味，知道的人太少，纵是珍馐，也无从献进御膳房。
+荻草抽出笋般的嫩芽，楝花也开了，怎么还不见河豚、石首鱼运来？一早起来，满城都是海鲜的腥风，原来是我的郎君从海口贩鲜回来了。
+杨柳青青，杨柳黄，青黄变换，年华已经流过。我像柳丝一样容易憔悴，郎君却像柳絮四处飞扬，太过轻狂。</p><p>
+一双翡翠鸟不用人唤便并飞，鸳鸯成双栖宿，几曾孤单！最恨宝带桥头的水，一半分入吴江，一半分入太湖。
+一头凤髻浓翠胜过云鬓，八字分插的象牙梳洁白如银。斜倚朱门，抬头而立，叫来来往往多少人为之断肠。
+百尺高楼紧挨着碧蓝的天，曲折的栏杆连着一扇扇画屏。我们自有姑苏台的曲子，不去西湖唱采莲歌。</p></div></div><div class="pair" id="jd-v01-05-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>他作亦皆稱是，其才可知矣。鐵崖見其稿，手寫二詩於後曰：</p></div><div class="modern"><h4>白话 · 3</h4><p>她们别的作品也都配得上这些诗，由此可知两人的才华。杨铁崖看了稿子，亲笔在后面题了两首诗：</p></div></div><div class="pair" id="jd-v01-05-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>錦江只說薛濤箋，吳郡今傳蘭蕙篇。
+文采風流知有自，聯珠合璧照華筵。
+難弟難兄並有名，英英端不讓瓊瓊。
+好將筆底春風句，譜作瑤箏弦上聲。</p></div><div class="modern"><h4>白话 · 4</h4><p>提起锦江，人们只知道薛涛的彩笺。如今在吴郡，流传的却是兰英、蕙英的诗篇。这样风流的文采自有来处，两人的作品好比美珠相联、宝璧相合，照亮了华美的宴席。
+好一个不相上下的姊妹，同样都有了名声。两位名字中带“英”的才女，实在不让那名为琼琼的佳人。好把笔下这些春风般的诗句，谱成美玉装饰的筝上悦耳的弦声。</p></div></div><div class="pair" id="jd-v01-05-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>由是名播遠邇，咸以為班姬、蔡女復出，易安、淑真而下不論也。其樓下瞰官河，舟楫皆經過焉。</p></div><div class="modern"><h4>白话 · 5</h4><p>从此姐妹的名声传遍远近，人们都说好像班姬、蔡女重新出世，至于李易安、朱淑真以下的才女，都不在比较之列了。她们的楼临空俯瞰官河，往来的船都打楼下经过。</p></div></div><div class="pair" id="jd-v01-05-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>崑山有鄭生者，亦甲族，其父與薛素厚，乃令生興販於郡。至則泊舟樓下，依薛為主。薛以其父之故，待以通家子弟，往來無間也。生以青年，氣韻溫和，性質俊雅。夏月於船首澡浴，二女於窗隙窺見之，以荔枝一雙投下。生雖會其意，然仰視飛甍峻宇，縹緲於霄漢，自非身具羽翼，莫能至也。既而更深漏靜，月墮河傾，萬籟俱寂，企立船舷，如有所俟。忽聞樓窗啞然有聲，顧盼之頃，則二女以鞦韆絨索，垂一竹兜，墜於其前，生乃乘之而上。既見，喜極不能言，相攜入寢，盡繾綣之意焉。長女口占一詩贈生曰：</p></div><div class="modern"><h4>白话 · 6</h4><p>昆山有个郑生，也出自大族。他父亲同薛家素来交好，叫他去吴郡做买卖。他来了便把船停在楼下，投在薛家作客。薛父因与他父亲的交情，拿他当世交家的子弟，两边来往亲密无间。郑生年少，风度温和，天性俊雅。夏天他在船头洗澡，姐妹俩从窗缝看到他，扔下一对荔枝。郑生虽然明白她们的心意，可仰望那飞翘的屋脊、高峻的楼宇，简直缥缈在云霄里，除非身上长出翅膀，谁也够不到。等到夜深漏静，月落、银河西斜，四下寂然无声，他踮着脚站在船边，像在盼着什么。忽听楼窗呀的一声开了。抬头看时，姐妹俩用秋千的绒绳系着一只竹篮，垂到面前。郑生乘篮上去。相见时，欢喜得说不出话，便携手入寝，尽诉相爱的情意。姐姐当即口占一首诗送给他：</p></div></div><div class="pair" id="jd-v01-05-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>玉砌雕欄花兩枝，相逢恰是未開時。
+妖姿未慣風和雨，吩咐東君好護持。</p></div><div class="modern"><h4>白话 · 7</h4><p>玉石台阶、雕花栏杆间，有两枝花，你遇上她们，恰在含苞未放的时候。娇美的花姿还没经惯风雨，且嘱咐掌管春天的东君，好好爱护她们。</p></div></div><div class="pair" id="jd-v01-05-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>次女亦吟曰：</p></div><div class="modern"><h4>白话 · 8</h4><p>妹妹也吟道：</p></div></div><div class="pair" id="jd-v01-05-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>寶篆煙消燭影低，枕屏搖動鎮幃犀。
+風流好似魚游水，才過東來又向西。</p></div><div class="modern"><h4>白话 · 9</h4><p>盘成篆字的香已经燃尽，烛影也低了。枕旁的屏风摇动，连压住帷帐的犀角饰物也动起来。这般风流，恰似鱼儿在水里游，刚从东边过来，又往西边去了。</p></div></div><div class="pair" id="jd-v01-05-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>至曉，復乘之而下，自是無夕而不會。二女吟詠頗多，不能盡記。生恥無以答，一夕，見案有剡溪玉葉箋，遂濡筆題一詩於上曰：</p></div><div class="modern"><h4>白话 · 10</h4><p>天快亮时，郑生又坐竹篮下来。从此没有一晚不相会。两位姑娘吟的诗很多，无法全部记下。郑生惭愧自己没有诗回答。一天夜里，见桌上有剡溪所出的玉叶笺纸，便蘸了墨，在上面题了一首：</p></div></div><div class="pair" id="jd-v01-05-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>誤入蓬山頂上來，芙蓉芍葯兩邊開。
+此身得似偷香蝶，遊戲花叢日幾回。</p></div><div class="modern"><h4>白话 · 11</h4><p>我误打误撞，上了蓬莱山顶，只见芙蓉、芍药在两边盛开。自己竟像一只偷香的蝴蝶，一天不知几回在花丛里游玩。</p></div></div><div class="pair" id="jd-v01-05-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>二女得詩，喜甚，藏之篋笥。已而就枕，生復索其吟詠。長女即唱曰：</p></div><div class="modern"><h4>白话 · 12</h4><p>姐妹俩得到诗，非常欢喜，将它收在箱中。过了一会儿就寝，郑生又央她们吟诗。姐姐先唱：</p></div></div><div class="pair" id="jd-v01-05-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>連理枝頭並蒂花，明珠無價玉無瑕。</p></div><div class="modern"><h4>白话 · 13</h4><p>像两朵并蒂花，开在连理枝头。又像无价的明珠，毫无斑点的美玉。</p></div></div><div class="pair" id="jd-v01-05-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>次女續曰：</p></div><div class="modern"><h4>白话 · 14</h4><p>妹妹接着唱：</p></div></div><div class="pair" id="jd-v01-05-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>合歡幸得逢蕭史，乘興難同訪戴家。</p></div><div class="modern"><h4>白话 · 15</h4><p>今夕合欢，有幸遇见了弄玉的佳婿萧史。这样的兴致，却难比王子猷乘兴访戴、到了门前便转回。</p></div></div><div class="pair" id="jd-v01-05-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>長女又續曰：</p></div><div class="modern"><h4>白话 · 16</h4><p>姐姐又接：</p></div></div><div class="pair" id="jd-v01-05-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>羅襪生塵魂蕩漾，瑤釵墜枕鬢。</p></div><div class="modern"><h4>白话 · 17</h4><p>轻罗袜下仿佛生了微尘，心魂为之荡漾。玉钗掉在枕上，鬓发〔蓬松散乱〕。</p></div></div><div class="pair" id="jd-v01-05-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>次女結之曰：</p></div><div class="modern"><h4>白话 · 18</h4><p>妹妹以两句作结：</p></div></div><div class="pair" id="jd-v01-05-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>他時洩漏春消息，不悔今宵一念差。</p></div><div class="modern"><h4>白话 · 19</h4><p>纵然将来泄露了这场春情的消息，我也不后悔今晚这一念之差。</p></div></div><div class="pair" id="jd-v01-05-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>遂足成律詩一篇。又一夕，中夜之後，生忽悵然曰：「我本羈旅，托跡門下；今日之事，尊人惘知。一旦事跡彰聞，恩情間阻，則樂昌之鏡，或恐從此而遂分；延平之劍，不知何時而再合也。」因哽咽泣下。二女曰：「妾之鄙陋，自知甚明。久處閨闈，粗通經史，非不知鑽穴之可醜，韞櫝之可佳也。然而秋月春花，每傷虛度，雲情水性，失於自持。曩者偷窺宋玉之牆，自獻汴和之璧。感君不棄，特賜俯從，雖六禮之未行，諒一言之已定。方欲同歡衽席，永奉衣巾，奈何遽出此言，自生疑阻？鄭君鄭君，妾雖女子，計之審矣！他日機事彰聞，親庭譴責，若從妾所請，則終奉箕帚於君家；如不遂所圖，則求我於黃泉之下，必不再登他門也。」</p></div><div class="modern"><h4>白话 · 20</h4><p>就这样，两人凑成了一首律诗。又有一夜，半夜过后，郑生忽然怅然说：“我原是寄身旅途的客人，蒙你家收留才得在这里落脚。可我们今天的事，你们父亲全不知情。一旦事情传开，被人隔断了恩爱，只怕像乐昌公主的铜镜，从此分为两片。又像当年延平津的两柄宝剑，不知何时才能再聚。”说着哽咽落泪。姐妹说：“我们有多少见识，自己知道。久在闺中，也粗通经史，怎会不知钻墙窥人可耻，好玉收在匣里自珍才好？</p><p>只是每逢秋月春花，总叹年华虚度，情思像云水浮动，没能自持。当初是我们去墙头偷看宋玉，又自己把卞和的美玉献给你。多谢你不嫌弃，肯屈就我们。婚姻六礼虽还没行过，总该相信咱们一句话早已定了终身。正想与你同床共枕，长久照料你的衣裳巾帕，怎么忽然说出这样的话，自己横生疑虑阻隔？郑君，郑君，我们虽是女子，已经仔细打算好了。他日机密传开，父母责备，若肯听我们所求，我们就终身到你家操持家务。若不能如愿，只好到黄泉之下去找我们，决不再嫁进别人家！”</p></div></div><div class="pair" id="jd-v01-05-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>一日，登樓，於篋中得生所為詩，大駭。然事已如此，無可奈何，顧生亦少年標緻，門戶亦正相敵，乃以書抵生之父，喻其意。生父如其所請。仍命媒氏通二姓之好，問名納彩，贅以為婿。是時生年二十有二，長女年二十，幼女年十八矣。吳下人多知之，或傳之為掌記云。</p></div><div class="modern"><h4>白话 · 21</h4><p>一天，薛父登楼，从箱里找到郑生题的诗，大吃一惊。可事情既然到了这个地步，也没别的法子。他看郑生是个标致少年，两家门第也正相当，便写信给郑父说明意思。郑父依从了他的请求。于是仍由媒人通两姓之好，照礼问名、下聘，把郑生招赘为女婿。这时郑生二十二岁，姐姐二十岁，妹妹十八岁。吴地许多人知道这件事，有人把它流传下来，写成了这篇记录。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v01-04">上一篇 · 金凤钗记</a> <a href="%E5%8D%B702.html#jd-v02-01">下一篇 · 令狐生冥梦录</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

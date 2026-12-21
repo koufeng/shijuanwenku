@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醒世恒言 · 第十九卷 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>醒世恒言 · 第十九卷</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#xshy-v19">白玉娘忍苦成夫</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-19">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC19%E5%8D%B7&amp;oldid=13383463" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">冯梦龙编纂（明）。卷首序署陇西可一居士 · 据中文维基文库《醒世恆言》总目、序及四十个分卷录文，每卷留固定修订。正文保留入话、正话、穿插的诗词书信及篇末评语。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both"> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern" checked> 只读白话</label><label><input type="radio" name="mode" value="study"> 只读疏读</label><label><input type="radio" name="mode" value="parallelStudy"> 原文与疏读对照</label></fieldset><div class="chapters"><article class="panel chapter" id="xshy-v19" tabindex="-1"><p class="kicker">醒世恒言 · 第十九卷</p><h2>白玉娘忍苦成夫</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E4%BE%A0%E4%B9%89%E6%81%A9%E4%BB%87">侠义恩仇</a></p><div class="links"><a href="../../index.html#read?book=b-e1eb45bad2afa4&amp;chapter=xshy-v19">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC19%E5%8D%B7&amp;oldid=13383463" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-xshy-v19">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>宋末战乱，程万里和白玉娘先后被掳，在张万户家做了仆人，又由主人配成夫妻。玉娘劝丈夫逃回宋境，程万里疑心是主人派她来试探自己，两次告发。头一回，张夫人赶在鞭子落下前救了玉娘。第二回，张万户决定把她卖掉。临别前，玉娘拿一只绣鞋换了丈夫的一只旧鞋，约定日后凭鞋相认。</p><p>程万里借出门送寿礼的机会逃回南宋，在福建做了官，始终不肯再娶。玉娘被卖到顾家，顾大郎想强占她，她以死相抗。顾家夫妇认她做了义女。她日夜纺织，织出的布已值身价的两倍，便拿来赎身。顾家把布全送还给她，又送她到昙花庵出家。</p><p>二十多年后，程万里归顺元朝，升任陕西参政，派家仆程惠寻妻。程惠坐在庵门里的佛堂门槛上摆弄两只鞋，玉娘取出贴身藏的另两只，恰好配成两双。她起初不肯回去，只托程惠劝丈夫做个好官，别欺压百姓。太守亲自来请，她才答应。她给老尼留下养老钱，托人改葬张氏夫妇，为白家做法事，又登门拜别顾家二老。只做了六天夫妻的两个人终于重聚，抱头痛哭。后来程万里封唐国公，玉娘受封一品夫人。</p></section><p class="note">据中文维基文库卷十九固定修订 13383463 的本地录文整理，未逐叶校勘刻本。第3段人名“王允”照录，“買臣室達太晚”按朱买臣迟迟未显达译意。第7段“留為家叮程萬里”按“留为家丁。程万里”断读。第17、19段写张万户下令鞭打，夫人在动手前制止。第25段夫妻互换一只鞋，参看第31、45、52及56至60段，两人各留一只自己的鞋、一只对方的鞋，合起来正是两双。第60段“移文本剩”“笙肅”依上下文暂解为行文给本省长官、笙箫。第62段“左輿”按轿子译，“白氏一門老校好事已畢”暂按“白氏一门老小。好事已毕”断读。第66段说分别二十余年，末诗概称廿载。朝代沿革、职衔、地名依本篇叙述。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="xshy-v19-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>兩眼乾坤舊恨，一腔今古閒愁。隋宮吳苑舊風流，寂寞斜陽渡口。興到豪吟百首，醉餘憑吊千秋。</p></div><div class="modern plain"><h4>白话 · 1</h4><p>放眼天地间，尽是前人留下的遗恨，古往今来的闲愁，都装在我胸中。隋朝的宫殿、吴王的园林，当年何等风流，如今只剩斜阳下冷清清的渡口。
+兴致一来，放声吟诗百首。酒醉之后，凭吊千年往事。</p></div><div class="modern study"><h4>简体疏读 · 1</h4><p>两眼乾坤旧恨，一腔今古闲愁。隋宫吴苑旧风流，寂寞斜阳渡口。兴到豪吟百首，醉余凭吊千秋。</p></div></div><div class="pair" id="xshy-v19-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>神仙迂怪總虛浮，只有綱常不朽。</p></div><div class="modern plain"><h4>白话 · 2</h4><p>神仙的传说、离奇古怪的事，终究虚无缥缈，只有人伦纲常长存不灭。</p></div><div class="modern study"><h4>简体疏读 · 2</h4><p>神仙迂怪总虚浮，只有纲常不朽。</p></div></div><div class="pair" id="xshy-v19-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>這首《西江月》詞，是勸人力行仁義，扶植綱常。從古以來富貴空花，榮華泡影，只有那忠臣孝子，義夫節婦，名傳萬古，隨你負擔小人，聞之起敬。今日且說義夫節婦：如宋弘不棄糟糠，羅敷不從使君，此一輩豈不是扶植綱常的？又如王允欲娶高門，預逐其婦；買臣室達太晚，見棄於妻，那一輩豈不是敗壞綱常的？真個是人心不同，涇渭各別。有詩為證：王允棄妻名遂損，買臣離婦志堪悲。</p></div><div class="modern plain"><h4>白话 · 3</h4><p>这首《西江月》，劝人把仁义落实在行动上，维护人伦纲常。自古以来，富贵好比空中幻花，荣华就像水上泡影。只有忠臣、孝子、重情义的丈夫、守节的妻子，才会留下万古的名声，哪怕是个挑担过活的小百姓，听了也要肃然起敬。
+今天单说重情义的丈夫和守节的妻子。譬如宋弘发迹后不肯抛弃跟他同吃过糟糠的妻子，罗敷不肯依从太守，这些人岂不都维护了纲常？又譬如王允想娶高门大户的女儿，先把自己的妻子赶走了。朱买臣迟迟没能发迹，妻子等不及，丢下他走了。那一班人岂不都败坏了纲常？人心果然大不相同，就像泾水和渭水，清浊分明。有诗为证，
+王允抛弃妻子，名声从此受损。买臣的妻子决意离他而去，这番心思也叫人叹息。</p></div><div class="modern study"><h4>简体疏读 · 3</h4><p>这首《西江月》词，是劝人力行仁义，扶植纲常。从古以来富贵空花，荣华泡影，只有那忠臣孝子，义夫节妇，名传万古，随你负担小人，闻之起敬。今日且说义夫节妇：如宋弘不弃糟糠，罗敷不从使君，此一辈岂不是扶植纲常的？又如王允欲娶高门，预逐其妇；买臣室达太晚，见弃于妻，那一辈岂不是败坏纲常的？真个是人心不同，泾渭各别。有诗为证：王允弃妻名遂损，买臣离妇志堪悲。</p><aside class="note" aria-label="随文疏解"><p><b>力行仁义</b>　序词所谓“纲常”，在这一篇具体落到夫妇在贫贱、离乱中是否肯相守。</p><p><b>糟糠</b>　以酒糟、谷糠度日，借指贫贱。宋弘故事里的“糟糠”指共患难的妻子。</p></aside></div></div><div class="pair" id="xshy-v19-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>夫妻本是鴛鴦鳥，一對棲時一對飛。</p></div><div class="modern plain"><h4>白话 · 4</h4><p>夫妻本是成双的鸳鸯，歇下来一起栖息，飞起来也该成双。</p></div><div class="modern study"><h4>简体疏读 · 4</h4><p>夫妻本是鸳鸯鸟，一对栖时一对飞。</p></div></div><div class="pair" id="xshy-v19-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>話中單表宋末時，一個丈夫姓程，雙名萬里，表字鵬舉，本貫彭城人氏。父親程文業，官拜尚書。萬里十六歲時，椿萱俱喪，十九歲以父蔭補國子生員。生得人材魁岸，志略非凡，性好讀書，兼習弓馬。聞得元兵日盛，深以為憂，曾獻戰、守、和三策，以直言觸忤時宰，恐其治罪，棄了童僕，單身潛地走出京都。卻又不敢回鄉，欲往江陵府，投奔京湖制置使馬光祖。未到漢口，傳說元將兀良哈歹統領精兵，長驅而入，勢如破竹。程萬里聞得這個消息，大吃一驚，遂不敢前行。躊躇之際，天色已晚，但見：片片晚霞迎落日，行行倦鳥盼歸巢。</p></div><div class="modern plain"><h4>白话 · 5</h4><p>咱们这回单说宋朝末年的一位男子，姓程，名万里，字鹏举，祖籍彭城。父亲程文业，官做到尚书。万里十六岁时，父母都已去世，十九岁凭着父亲留下的恩荫，补了个国子监学生的名额。
+他生得身材高大，相貌堂堂，志向、谋略都不同寻常。平生爱读书，也练习骑马射箭。听说元兵的势力一天比一天大，心里很是忧虑，曾向朝廷献上作战、防守、议和三套计策。只因说话太直，得罪了当朝宰相，怕被治罪，便撇下随身的童仆，独自悄悄逃出京城。
+他又不敢回乡，打算到江陵府去投奔京湖制置使马光祖。还没到汉口，就听人传说，元将兀良哈歹率领精兵一路打了进来，势如破竹。程万里听见这个消息，吃了一惊，不敢再往前走。正犹豫间，天色已经晚了。只见，
+一片片晚霞迎着落日，一行行倦鸟盼着归巢。</p></div><div class="modern study"><h4>简体疏读 · 5</h4><p>话中单表宋末时，一个丈夫姓程，双名万里，表字鹏举，本贯彭城人氏。父亲程文业，官拜尚书。万里十六岁时，椿萱俱丧，十九岁以父荫补国子生员。生得人材魁岸，志略非凡，性好读书，兼习弓马。闻得元兵日盛，深以为忧，曾献战、守、和三策，以直言触忤时宰，恐其治罪，弃了童仆，单身潜地走出京都。却又不敢回乡，欲往江陵府，投奔京湖制置使马光祖。未到汉口，传说元将兀良哈歹统领精兵，长驱而入，势如破竹。程万里闻得这个消息，大吃一惊，遂不敢前行。踌躇之际，天色已晚，但见：片片晚霞迎落日，行行倦鸟盼归巢。</p><aside class="note" aria-label="随文疏解"><p><b>椿萱</b>　以长寿的椿树和萱草合指父亲、母亲。</p></aside></div></div><div class="pair" id="xshy-v19-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>程萬里想道：「且尋宿店，打聽個實信，再作區處。」其夜，只聞得戶外行人，奔走不絕，卻都是上路逃難來的百姓，哭哭啼啼，耳不忍聞。程萬里已知元兵迫近，夜半便起身，趁眾同走。走到天明，方才省得忘記了包裹在客店中。來路已遠，卻又不好轉去取討，身邊又沒盤纏，腹中又餓，不免到村落中告乞一飯，又好掙扎路途。約莫走半里遠近，忽然斜插裏一陣兵，直沖出來。程萬里見了，飛向側邊一個林子裏躲避。那枝兵不是別人，乃是元朝元帥兀良哈歹部下萬戶張猛的遊兵。前鋒哨探，見一個漢子，面目雄壯，又無包裹，躲向樹林中而去，料道必是個細作，追入林中，不管好歹，一索捆翻，解到張萬戶營中。程萬里稱是避兵百姓，並非細作。</p></div><div class="modern plain"><h4>白话 · 6</h4><p>程万里心想：“先找家客店住下，打听个准信，再作打算。”
+那一夜，只听门外奔走的脚步声连绵不断，全是上路逃难的百姓。一路哭哭啼啼，叫人不忍心听。程万里知道元兵已经逼近，半夜就起身，跟着大伙儿一道走。直到天亮，才想起包袱忘在客店里了。来路已经走得太远，不好再折回去取，身上又没了路费，肚里又饿，只好到村里去讨口饭吃，才有力气再往前赶。
+走了约莫半里地，忽然斜刺里冲出一队兵来。程万里一见，飞跑进路边一片林子里躲避。这队人马正是元朝元帅兀良哈歹手下、万户张猛派出来的游兵。打头的哨探见一个汉子身材魁梧，又不带包袱，直往树林里躲，料定是个探子。追进林里，也不问青红皂白，一根绳子就把他捆倒在地，押到张万户的营里。程万里分辩说，自己只是个逃避兵乱的百姓，绝不是探子。</p></div><div class="modern study"><h4>简体疏读 · 6</h4><p>程万里想道：“且寻宿店，打听个实信，再作区处。”其夜，只闻得户外行人，奔走不绝，却都是上路逃难来的百姓，哭哭啼啼，耳不忍闻。程万里已知元兵迫近，夜半便起身，趁众同走。走到天明，方才省得忘记了包裹在客店中。来路已远，却又不好转去取讨，身边又没盘缠，腹中又饿，不免到村落中告乞一饭，又好挣扎路途。约莫走半里远近，忽然斜插里一阵兵，直冲出来。程万里见了，飞向侧边一个林子里躲避。那枝兵不是别人，乃是元朝元帅兀良哈歹部下万户张猛的游兵。前锋哨探，见一个汉子，面目雄壮，又无包裹，躲向树林中而去，料道必是个细作，追入林中，不管好歹，一索捆翻，解到张万户营中。程万里称是避兵百姓，并非细作。</p><aside class="note" aria-label="随文疏解"><p><b>万户</b>　元军将领的官称。张万户后来把俘获的男女分配为家仆。</p><p><b>细作</b>　刺探军情的人。程万里遇兵首先要说明自己只是逃难百姓。</p></aside></div></div><div class="pair" id="xshy-v19-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>張萬戶見他面貌雄壯，留為家叮程萬里事出無奈，只得跟隨。每日間見元兵所過，殘滅如秋風掃葉，心中暗暗悲痛，正是：</p></div><div class="modern plain"><h4>白话 · 7</h4><p>张万户见他相貌威武，便把他留下做了家丁。程万里事出无奈，只得跟着他。每天眼看元兵所过之处，摧残扫荡，如同秋风卷走落叶，心里暗暗悲痛。正是，</p></div><div class="modern study"><h4>简体疏读 · 7</h4><p>张万户见他面貌雄壮，留为家叮程万里事出无奈，只得跟随。每日间见元兵所过，残灭如秋风扫叶，心中暗暗悲痛，正是：</p></div></div><div class="pair" id="xshy-v19-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>寧為太平犬，莫作離亂人。</p></div><div class="modern plain"><h4>白话 · 8</h4><p>宁愿做太平年间的一条狗，也不愿做兵荒马乱时的一个人。</p></div><div class="modern study"><h4>简体疏读 · 8</h4><p>宁为太平犬，莫作离乱人。</p></div></div><div class="pair" id="xshy-v19-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>卻說張萬戶乃興元府人氏，有千斤膂力，武藝精通。昔年在鄉里間豪橫，守將知得他名頭，收在部下為偏裨之職。後來元兵犯境，殺了守將，叛歸元朝。元主以其有獻城之功，封為萬戶，撥在兀良哈歹部下為前部向導，屢立戰功。今番從軍日久，思想家裏，寫下一封家書，把那一路擄掠下金銀財寶，裝做一車，又將擄到人口男女，分做兩處，差帳前兩個將校，押送回家。可憐程萬里遠離鄉土，隨著家人，一路啼啼哭哭，直至興元府，到了張萬戶家裏，將校把家書金銀，交割明白，又令那些男女，叩見了夫人。那夫人做人賢慧，就各撥一個房戶居住，每日差使伏侍。將校討了回書，自向軍前回覆去了。程萬里住在興元府，不覺又經年餘。</p></div><div class="modern plain"><h4>白话 · 9</h4><p>再说这位张万户，原是兴元府人，膂力过人，两臂有千斤之力，又精通武艺。早年在乡里横行霸道，守城的将领听说他有些名头，收在部下，给了他个副将的差使。后来元兵进犯，他杀了守将，献城投降了元朝。元朝皇帝因他献城有功，封他做了万户，拨到兀良哈歹部下，在前军带路。他又屡次立下战功。
+这一回出征日久，张万户想念家里，写了封家信，把沿途抢来的金银财宝装了一车，又把掳来的人分成男女两队，派帐前两个军官押送回家。可怜程万里远离故乡，跟着这群家仆，一路哭哭啼啼，直到了兴元府张万户家里。
+两个军官把家书和金银一一交代清楚，又叫这些男女上前叩见夫人。夫人为人贤惠，给他们各自分派了住处，每天叫他们听差伺候。两个军官取了回信，便回前线复命去了。程万里住在兴元府，不知不觉又过了一年多。</p></div><div class="modern study"><h4>简体疏读 · 9</h4><p>却说张万户乃兴元府人氏，有千斤膂力，武艺精通。昔年在乡里间豪横，守将知得他名头，收在部下为偏裨之职。后来元兵犯境，杀了守将，叛归元朝。元主以其有献城之功，封为万户，拨在兀良哈歹部下为前部向导，屡立战功。今番从军日久，思想家里，写下一封家书，把那一路掳掠下金银财宝，装做一车，又将掳到人口男女，分做两处，差帐前两个将校，押送回家。可怜程万里远离乡土，随着家人，一路啼啼哭哭，直至兴元府，到了张万户家里，将校把家书金银，交割明白，又令那些男女，叩见了夫人。那夫人做人贤慧，就各拨一个房户居住，每日差使伏侍。将校讨了回书，自向军前回覆去了。程万里住在兴元府，不觉又经年余。</p></div></div><div class="pair" id="xshy-v19-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>那時宋元兩朝講和，各自罷軍，壯士寧家。張萬戶也回到家中，與夫人相見過了，閤家奴僕，都來叩頭。程萬里也只得隨班行禮。又過數日，張萬戶把擄來的男女，揀身材雄壯的留了幾個，其餘都轉賣與人。張萬戶喚家人來分忖道：「你等不幸生於亂離時世，遭此塗炭，或有父母妻子，料必死於亂軍之手。就是汝等，還有得遇我，所以尚在，逢著別個，死去幾時了。今在此地，雖然是個異鄉，既為主僕，即如親人一般。今晚各配妻子與你們，可安心居住，勿生異心。後日帶到軍前，尋些功績，博個出身，一般富貴。若有他念，犯出事來，斷然不饒的。」家人都流淚叩頭道：「若得如此，乃老爹再生之恩，豈敢又生他念。」當晚張萬戶就把那擄來的婦女，點了幾名。夫人又各賞幾件衣服。張萬戶與夫人同出堂前，眾婦女跟隨在後。堂中燈燭輝煌，眾人都叉手侍立兩傍。</p></div><div class="modern plain"><h4>白话 · 10</h4><p>那时宋、元两朝议和，各自收兵，出征的将士得以回家团聚。张万户也回到家中，跟夫人见过面，满门奴仆都来磕头。程万里也只得跟着众人行礼。
+又过了几天，张万户从掳来的男女中挑了几个身强力壮的留下，其余都转卖给了别人。他把家仆们叫来，吩咐道：“你们不幸生在这乱世，吃了这么多苦。你们若有父母妻儿，想来也都死在乱兵手里了。就连你们自己，也亏得碰上我，才活到今天。换了旁人，早不知死了多久。</p><p>如今这地方虽说是异乡，既然做了主仆，就跟一家人一样。今晚我给你们各配个妻子，好让你们安心住下来，别生二心。日后带你们到军前去，找机会立些功劳，挣个前程，照样能享富贵。若有别的念头，干出什么事来，我决不轻饶！”
+家仆们流着泪磕头说：“真能这样，就是老爷给了我们第二条命，哪还敢生别的心思！”
+当晚，张万户就在掳来的妇女中点了几名，夫人又各赏了几件衣裳。张万户和夫人一同来到堂前，那几名女子跟在后面。堂上灯烛辉煌，众人两手交拱，恭恭敬敬侍立两旁。</p></div><div class="modern study"><h4>简体疏读 · 10</h4><p>那时宋元两朝讲和，各自罢军，壮士宁家。张万户也回到家中，与夫人相见过了，閤家奴仆，都来叩头。程万里也只得随班行礼。又过数日，张万户把掳来的男女，拣身材雄壮的留了几个，其余都转卖与人。张万户唤家人来分忖道：“你等不幸生于乱离时世，遭此涂炭，或有父母妻子，料必死于乱军之手。就是汝等，还有得遇我，所以尚在，逢着别个，死去几时了。今在此地，虽然是个异乡，既为主仆，即如亲人一般。今晚各配妻子与你们，可安心居住，勿生异心。后日带到军前，寻些功绩，博个出身，一般富贵。若有他念，犯出事来，断然不饶的。”家人都流泪叩头道：“若得如此，乃老爹再生之恩，岂敢又生他念。”当晚张万户就把那掳来的妇女，点了几名。夫人又各赏几件衣服。张万户与夫人同出堂前，众妇女跟随在后。堂中灯烛辉煌，众人都叉手侍立两傍。</p><aside class="note" aria-label="随文疏解"><p><b>叉手</b>　两手交拱在身前，表示恭敬。</p></aside></div></div><div class="pair" id="xshy-v19-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>張萬戶一一喚來配合。眾人一齊叩首謝恩，各自領歸房戶。且說程萬里配得一個女子，引到房中，掩上門兒，夫妻敘禮。程萬里仔細看那女子，年紀到有十五六歲，生得十分美麗，不像個以下之人。怎見得？有《西江月》為證：兩道眉彎新月，一雙眼注微波。青絲七尺挽盤螺，粉臉吹彈得破。望日嫦娥盼夜，秋宵織女停梭。</p></div><div class="modern plain"><h4>白话 · 11</h4><p>张万户一个个叫上前来，给他们配成夫妻。众人一齐磕头谢恩，各自领着妻子回房。
+单说程万里，领着配给自己的姑娘进了屋，掩上房门，彼此行过夫妻之礼。他仔细打量那姑娘，约莫十五六岁，生得十分美丽，看着不像从小做下人的。怎么见得？有一首《西江月》为证，
+两道眉弯如新月，一双眼里漾着细波。七尺乌发盘起螺髻，粉白的脸颊娇嫩得吹弹可破。
+月圆那天，嫦娥也盼夜来，秋夜银河边，织女也停下了梭子。</p></div><div class="modern study"><h4>简体疏读 · 11</h4><p>张万户一一唤来配合。众人一齐叩首谢恩，各自领归房户。且说程万里配得一个女子，引到房中，掩上门儿，夫妻叙礼。程万里仔细看那女子，年纪到有十五六岁，生得十分美丽，不像个以下之人。怎见得？有《西江月》为证：两道眉弯新月，一双眼注微波。青丝七尺挽盘螺，粉脸吹弹得破。望日嫦娥盼夜，秋宵织女停梭。</p><aside class="note" aria-label="随文疏解"><p><b>房户</b>　这里是供新配的夫妇居住的房间。婚配由主人做主。</p><p><b>怎见得</b>　说书或设问时引出下文，相当于“从哪里看得出来？”</p></aside></div></div><div class="pair" id="xshy-v19-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>畫堂花燭聽歡呼，兀自含羞怯步。</p></div><div class="modern plain"><h4>白话 · 12</h4><p>画堂里花烛高照，听众人欢声贺喜，她还含着羞，怯生生迈不开步。</p></div><div class="modern study"><h4>简体疏读 · 12</h4><p>画堂花烛听欢呼，兀自含羞怯步。</p><aside class="note" aria-label="随文疏解"><p><b>兀自</b>　仍旧，还在。</p></aside></div></div><div class="pair" id="xshy-v19-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>程萬里得了一個美貌女子，心中歡喜，問道：「小娘子尊姓何名？可是從幼在宅中長大的麼？」那女子見問，沉吟未語，早落下兩行珠淚。程萬里把袖子與他拭了，問道：「娘子為何掉淚？」那女子道：「奴家本是重慶人氏，姓白，小字玉娘，父親白忠，官為統制。四川制置使餘玠，調遣鎮守嘉定府。不意餘制置身亡，元將兀良哈歹乘虛來攻。食盡兵疲，力不能支。破城之日，父親被擒，不屈而死。兀良元帥怒我父守城抗拒，將妾一門抄戮。</p><p>張萬戶憐妾幼小，幸得免誅，帶歸家中為婢，伏侍夫人，不意今日得配君子。不知君乃何方人氏，亦為所擄？」程萬里見說亦是羈囚，觸動其心，不覺也流下淚來。把自己家鄉姓名，被擄情由，細細說與。兩下悽慘一場，卻已二鼓。夫妻解衣就枕。一夜恩情，十分美滿。明早，起身梳洗過了，雙雙叩謝張萬戶已畢，玉娘原到裏邊去了。程萬里感張萬戶之德，一切幹辦公事，加倍用心，甚得其歡。</p></div><div class="modern plain"><h4>白话 · 13</h4><p>程万里得了个美貌妻子，心中欢喜，问道：“小娘子贵姓，叫什么名字？是打小就在这府里长大的吗？”
+姑娘听他一问，迟疑着还没开口，两行眼泪早已滚了下来。程万里拿衣袖替她擦了，问：“娘子为什么掉眼泪？”
+姑娘说：“我本是重庆人，姓白，小名玉娘。父亲白忠，官任统制，四川制置使余玠派他去镇守嘉定府。不料余制置去世，元将兀良哈歹趁虚攻来。城里粮食吃光了，将士也累垮了，再没力气抵挡。</p><p>城破那天，父亲被擒，不肯屈服，死了。兀良元帅恨我父亲坚守城池，抵抗元兵，下令抄了我家，满门杀尽。亏得张万户见我年纪小，动了怜悯之心，我才免了一死。他把我带回家做丫鬟，伺候夫人。没想到今天能嫁给郎君。不知郎君是哪里人？也是被掳来的吗？”
+程万里听说她跟自己一样，也是个俘虏，触动了心事，不觉也流下泪来。他把自己的家乡、姓名和被掳的经过细细说给她听。两人相对伤心了一场，已经是二更了。</p><p>夫妻俩便安歇了。这一夜，彼此情投意合。
+第二天早上，起身梳洗过后，两人一同去叩谢张万户。玉娘仍回内宅伺候。程万里感念张万户的恩情，凡是经手办理的公事，都加倍用心，张万户很是喜欢他。</p></div><div class="modern study"><h4>简体疏读 · 13</h4><p>程万里得了一个美貌女子，心中欢喜，问道：“小娘子尊姓何名？可是从幼在宅中长大的么？”那女子见问，沉吟未语，早落下两行珠泪。程万里把袖子与他拭了，问道：“娘子为何掉泪？”那女子道：“奴家本是重庆人氏，姓白，小字玉娘，父亲白忠，官为统制。四川制置使余玠，调遣镇守嘉定府。不意余制置身亡，元将兀良哈歹乘虚来攻。食尽兵疲，力不能支。破城之日，父亲被擒，不屈而死。兀良元帅怒我父守城抗拒，将妾一门抄戮。</p><p>张万户怜妾幼小，幸得免诛，带归家中为婢，伏侍夫人，不意今日得配君子。不知君乃何方人氏，亦为所掳？”程万里见说亦是羁囚，触动其心，不觉也流下泪来。把自己家乡姓名，被掳情由，细细说与。两下凄惨一场，却已二鼓。夫妻解衣就枕。一夜恩情，十分美满。明早，起身梳洗过了，双双叩谢张万户已毕，玉娘原到里边去了。程万里感张万户之德，一切干办公事，加倍用心，甚得其欢。</p></div></div><div class="pair" id="xshy-v19-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>其夜是第三夜了，程萬里獨坐房中，猛然想起功名未遂，流落異國，身為下賤，玷宗辱祖，可不忠孝兩虛！欲待乘間逃歸，又無方便，長歎一聲，潸潸淚下。正在自悲自歎之際，卻好玉娘自內而出。萬里慌忙拭淚相迎，容顏慘淡，餘涕尚存。玉娘是個聰明女子，見貌辨色，當下挑燈共坐，叩其不樂之故。萬里是個把細的人，倉卒之間，豈肯傾心吐膽。自古道：夫妻且說三分話，未可全拋一片心。</p></div><div class="modern plain"><h4>白话 · 14</h4><p>转眼到了成亲的第三夜。程万里独自坐在房里，猛然想起自己功名未成，流落异国，沦为奴仆，辱没祖宗，这岂不把忠孝两头都耽误了！有心趁机逃回去，又找不到机会，不由得长叹一声，眼泪簌簌往下落。
+正自伤心叹气，恰好玉娘从内宅回来。万里慌忙擦了泪迎上去，可脸色凄惨，泪痕还在。玉娘是个聪明女子，最会察言观色，当下挑亮灯芯，挨着他坐下，问他为什么不快活。万里是个小心谨慎的人，一时之间，怎么肯把心里话全倒出来？古话说得好，
+就算夫妻之间，也且把话说上三分，别把一颗心全掏出来。</p></div><div class="modern study"><h4>简体疏读 · 14</h4><p>其夜是第三夜了，程万里独坐房中，猛然想起功名未遂，流落异国，身为下贱，玷宗辱祖，可不忠孝两虚！欲待乘间逃归，又无方便，长叹一声，潸潸泪下。正在自悲自叹之际，却好玉娘自内而出。万里慌忙拭泪相迎，容颜惨淡，余涕尚存。玉娘是个聪明女子，见貌辨色，当下挑灯共坐，叩其不乐之故。万里是个把细的人，仓卒之间，岂肯倾心吐胆。自古道：夫妻且说三分话，未可全抛一片心。</p></div></div><div class="pair" id="xshy-v19-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>當下強作笑容，只答應得一句道：「沒有甚事！」玉娘情知他有含糊隱匿之情，更不去問他。直至掩戶息燈，解衣就寢之後，方才低低啟齒，款款開言道：「程郎，妾有一言，日欲奉勸，未敢輕談。適見郎君有不樂之色，妾已猜其八九。郎君何用相瞞！」萬里道：「程某並無他意，娘子不必過疑。」玉娘道：「妾觀郎君才品，必非久在人後者，何不覓便逃歸，圖個顯祖揚宗，卻甘心在此，為人奴僕，豈能得個出頭的日子！」</p></div><div class="modern plain"><h4>白话 · 15</h4><p>当下万里勉强挤出个笑容，只答了一句：“没什么事！”
+玉娘明知他含糊其辞，有事瞒着自己，便不再追问。一直等到关门熄灯，两人躺下了，才轻声细语地说：“程郎，我有句话，天天都想劝你，又不敢轻易开口。刚才见你愁眉不展，我已经猜着八九分了。郎君何必瞒我！”
+万里说：“我并没有别的心思，娘子不必多疑。”
+玉娘说：“我看郎君的才干人品，决不会长久屈居人下。为什么不找个机会逃回去，干一番光宗耀祖的事业？甘心留在这里，给人家当奴仆，哪还有出头的日子！”</p></div><div class="modern study"><h4>简体疏读 · 15</h4><p>当下强作笑容，只答应得一句道：“没有甚事！”玉娘情知他有含糊隐匿之情，更不去问他。直至掩户息灯，解衣就寝之后，方才低低启齿，款款开言道：“程郎，妾有一言，日欲奉劝，未敢轻谈。适见郎君有不乐之色，妾已猜其八九。郎君何用相瞒！”万里道：“程某并无他意，娘子不必过疑。”玉娘道：“妾观郎君才品，必非久在人后者，何不觅便逃归，图个显祖扬宗，却甘心在此，为人奴仆，岂能得个出头的日子！”</p></div></div><div class="pair" id="xshy-v19-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>程萬里見妻子說出恁般說話，老大驚訝，心中想道：「他是婦人女子，怎麼有此丈夫見識，道著我的心事？況且尋常人家，夫婦分別，還要多少留戀不捨。今成親三日，恩愛方才起頭，豈有反勸我還鄉之理？只怕還是張萬戶教他來試我。」便道：「豈有此理！我為亂兵所執，自分必死。幸得主人釋放，留為家丁，又以妻子配我，此恩天高地厚，未曾報得，豈可為此背恩忘義之事？汝勿多言！」玉娘見說，嘿然無語。程萬里愈疑是張萬戶試他。</p></div><div class="modern plain"><h4>白话 · 16</h4><p>程万里听妻子说出这番话，大为吃惊，心里想：“她一个女子，怎么竟有男子汉的见识，一句话就说中了我的心事？况且寻常人家，夫妻要分开，还不知有多少留恋舍不得。我们才成亲三天，恩爱刚开了个头，哪有她反过来劝我还乡的道理？只怕是张万户叫她来试探我。”
+便说：“岂有此理！我叫乱兵抓住，自己料定必死。幸亏主人放了我，留在身边做家丁，又给我娶了妻子。这恩情天高地厚，我还没能报答，怎么能做这种忘恩负义的事？你别再说了！”
+玉娘听罢，默然不语。程万里越发疑心是张万户在试探他。</p></div><div class="modern study"><h4>简体疏读 · 16</h4><p>程万里见妻子说出恁般说话，老大惊讶，心中想道：“他是妇人女子，怎么有此丈夫见识，道着我的心事？况且寻常人家，夫妇分别，还要多少留恋不舍。今成亲三日，恩爱方才起头，岂有反劝我还乡之理？只怕还是张万户教他来试我。”便道：“岂有此理！我为乱兵所执，自分必死。幸得主人释放，留为家丁，又以妻子配我，此恩天高地厚，未曾报得，岂可为此背恩忘义之事？汝勿多言！”玉娘见说，嘿然无语。程万里愈疑是张万户试他。</p><aside class="note" aria-label="随文疏解"><p><b>恁般</b>　这样，这般。</p></aside></div></div><div class="pair" id="xshy-v19-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>到明早起身，程萬里思想：「張萬戶教他來試我，我今日偏要當面說破，固住了他的念頭，不來提防，好辦走路。」梳洗已過，請出張萬戶到廳上坐下，說道：「稟老爹，夜來妻子忽勸小人逃走。小人想來，當初被遊兵捉住，蒙老爹救了性命，留作家丁，如今又配了妻子。這般恩德，未有寸報。況且小人父母已死，親戚又無，只此便是家了，還教小人逃到那裏去？小人昨夜已把他埋怨一番。恐怕他自己情虛，反來造言累害小人，故此特稟知老爹。」張萬戶聽了，心中大怒，即喚出玉娘罵道：「你這賤婢！當初你父抗拒天兵，兀良元帥要把你闔門盡斬，我可憐你年紀幼小，饒你性命，又恐為亂軍所殺，帶回來恩養長大，配個丈夫。你不思報效，反教丈夫揹我，要你何用！」教左右快取家法來，吊起賤婢打一百皮鞭。那玉娘滿眼垂淚，啞口無言。眾人連忙去取索子家法，將玉娘一索捆翻。正是：</p></div><div class="modern plain"><h4>白话 · 17</h4><p>第二天一早起来，程万里心想：“张万户叫她来试探我，我今天偏要当面说破，好让他认准我没有二心，不再防着我，那才好脱身。”
+梳洗完了，便请张万户出来，到厅上坐下，禀道：“老爷，昨晚我妻子忽然劝小人逃走。小人想，当初给游兵捉住，蒙老爷救了性命，留我做家丁，如今又给我娶了妻子。这么大的恩德，我连一点也没报答。何况小人父母双亡，又没有亲戚，这儿就是家了，还叫小人往哪儿逃呢？</p><p>昨晚小人已经埋怨了她一顿。只怕她自己心虚，反来编些话陷害小人，所以特来禀告老爷。”
+张万户听了，勃然大怒，马上叫出玉娘来骂道：“你这贱婢！当初你父亲抗拒天兵，兀良元帅要把你满门斩尽。我可怜你年纪小，饶了你一命，又怕你叫乱军杀了，带回家好生养大，还给你配了个丈夫。你不想着怎么报答，反倒叫你丈夫背叛我，留你有什么用！”
+喝令左右快取家法来，把这贱婢吊起来打一百皮鞭。玉娘满眼是泪，一句话也说不出。众人忙去取来绳子、皮鞭，把玉娘一绳子捆倒在地。正是，</p></div><div class="modern study"><h4>简体疏读 · 17</h4><p>到明早起身，程万里思想：“张万户教他来试我，我今日偏要当面说破，固住了他的念头，不来提防，好办走路。”梳洗已过，请出张万户到厅上坐下，说道：“禀老爹，夜来妻子忽劝小人逃走。小人想来，当初被游兵捉住，蒙老爹救了性命，留作家丁，如今又配了妻子。这般恩德，未有寸报。况且小人父母已死，亲戚又无，只此便是家了，还教小人逃到那里去？小人昨夜已把他埋怨一番。恐怕他自己情虚，反来造言累害小人，故此特禀知老爹。”张万户听了，心中大怒，即唤出玉娘骂道：“你这贱婢！当初你父抗拒天兵，兀良元帅要把你阖门尽斩，我可怜你年纪幼小，饶你性命，又恐为乱军所杀，带回来恩养长大，配个丈夫。你不思报效，反教丈夫揹我，要你何用！”教左右快取家法来，吊起贱婢打一百皮鞭。那玉娘满眼垂泪，哑口无言。众人连忙去取索子家法，将玉娘一索捆翻。正是：</p></div></div><div class="pair" id="xshy-v19-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>分明指與平川路，反把忠言當惡言。</p></div><div class="modern plain"><h4>白话 · 18</h4><p>明明给他指了一条平坦大路，他反把好心相劝当成了恶意。</p></div><div class="modern study"><h4>简体疏读 · 18</h4><p>分明指与平川路，反把忠言当恶言。</p></div></div><div class="pair" id="xshy-v19-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>程萬里在旁邊，見張萬戶發怒，要吊打妻子，心中懊悔道：「原來他是真心，到是我害他了！」又不好過來討饒。正在危急之際，恰好夫人聞得丈夫發怒，要打玉娘，急走出來救護。原來玉娘自到他家，因德性溫柔，舉止閒雅，且是女工中第一伶俐，夫人平昔極喜歡他的。名雖為婢，相待卻像親生一般，立心要把他嫁個好丈夫。因見程萬里人材出眾，後來必定有些好日，故此前晚就配與為妻。今日見說要打他，不知因甚緣故，特地自己出來。</p><p>見家人正待要動手，夫人止住，上前道：「相公因甚要吊打玉娘？」張萬戶把程萬里所說之事，告與夫人。夫人叫過玉娘道：「我一向憐你幼小聰明，特揀個好丈夫配你，如何反教丈夫背主逃走？本不當救你便是，姑念初犯，與老爹討饒，下次再不可如此！」玉娘並不回言，但是流淚。夫人對張萬戶道：「相公，玉娘年紀甚小，不知世務，一時言語差誤，可看老身份上，姑恕這次罷。」張萬戶道：「既夫人討饒，且恕這賤婢。</p><p>倘若再犯，二罪俱罰。」玉娘含淚叩謝而去。張萬戶喚過程萬里道：「你做人忠心，我自另眼看你。」程萬里滿口稱謝，走到外邊，心中又想道：「還是做下圈套來試我！若不是，怎麼這樣大怒要打一百，夫人剛開口討饒，便一下不打？況夫人在裏面，那裏曉得這般快就出來護救？且喜昨夜不曾說別的言語還好。」</p></div><div class="modern plain"><h4>白话 · 19</h4><p>程万里站在一旁，见张万户发火，要把妻子吊起来打，心里懊悔道：“原来她说的是真心话，倒是我害了她！”却又不好上前求情。
+正在危急关头，恰好夫人听说丈夫发了脾气，要打玉娘，急忙赶出来相救。原来玉娘自打到了张家，性情温柔，举止文雅，论起针线活儿来，又数她头一个心灵手巧。夫人平日极喜欢她，名分上虽是丫鬟，待她却像亲生女儿一样，一心想给她挑个好丈夫。见程万里一表人才，将来必定有好日子过，所以前晚就把玉娘许配给他。</p><p>今天听说要打她，不知什么缘故，特地亲自出来了。
+眼见家仆就要动手，夫人赶紧喝住，上前问道：“相公为什么要把玉娘吊起来打？”
+张万户把程万里说的事告诉了夫人。夫人叫过玉娘，说：“我一向怜惜你年纪小，人又聪明，特地挑个好丈夫配给你。你怎么反倒教丈夫背着主人逃走？照说我就不该救你。姑且念你是头一回犯错，替你向老爷求个情。下回可再也不能这样了！”
+玉娘并不答话，只管流泪。</p><p>夫人又对张万户说：“相公，玉娘年纪还小，不懂世事，一时说错了话。看在我的面上，姑且饶她这一回吧。”
+张万户说：“既有夫人求情，暂且饶了这贱婢。倘若再犯，两次的罪一块儿罚。”
+玉娘含着眼泪磕头谢过，走了。张万户把程万里叫过来，说：“你为人忠心，我自然另眼看待你。”
+程万里满口称谢。走到外面，心里却又想：“说到底，还是设下圈套来试我！要不然，怎么刚才发那么大的火，嚷着要打一百鞭，夫人才开口求情，就一下也不打了？况且夫人在内宅，怎么知道得那么快，马上就出来护着她？幸亏我昨晚没说别的话。”</p></div><div class="modern study"><h4>简体疏读 · 19</h4><p>程万里在旁边，见张万户发怒，要吊打妻子，心中懊悔道：“原来他是真心，到是我害他了！”又不好过来讨饶。正在危急之际，恰好夫人闻得丈夫发怒，要打玉娘，急走出来救护。原来玉娘自到他家，因德性温柔，举止闲雅，且是女工中第一伶俐，夫人平昔极喜欢他的。名虽为婢，相待却像亲生一般，立心要把他嫁个好丈夫。因见程万里人材出众，后来必定有些好日，故此前晚就配与为妻。今日见说要打他，不知因甚缘故，特地自己出来。</p><p>见家人正待要动手，夫人止住，上前道：“相公因甚要吊打玉娘？”张万户把程万里所说之事，告与夫人。夫人叫过玉娘道：“我一向怜你幼小聪明，特拣个好丈夫配你，如何反教丈夫背主逃走？本不当救你便是，姑念初犯，与老爹讨饶，下次再不可如此！”玉娘并不回言，但是流泪。夫人对张万户道：“相公，玉娘年纪甚小，不知世务，一时言语差误，可看老身份上，姑恕这次罢。”张万户道：“既夫人讨饶，且恕这贱婢。</p><p>倘若再犯，二罪俱罚。”玉娘含泪叩谢而去。张万户唤过程万里道：“你做人忠心，我自另眼看你。”程万里满口称谢，走到外边，心中又想道：“还是做下圈套来试我！若不是，怎么这样大怒要打一百，夫人刚开口讨饶，便一下不打？况夫人在里面，那里晓得这般快就出来护救？且喜昨夜不曾说别的言语还好。”</p></div></div><div class="pair" id="xshy-v19-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>到了晚間，玉娘出來，見他雖然面帶憂容，卻沒有一毫怨恨意思。程萬里想道：「一發是試我了。」說話越加謹慎。又過了三日，那晚，玉娘看了丈夫，上下只管相著，欲言不言，如此三四次，終是忍耐不住，又道：「妾以誠心告君，如何反告主人，幾遭箠撻！幸得夫人救免。然細觀君才貌，必為大器，為何還不早圖去計？若戀戀於此，終作人奴，亦有何望！」</p></div><div class="modern plain"><h4>白话 · 20</h4><p>到了晚上，玉娘从内宅出来。程万里见她脸上虽带着愁容，却没有半点怨恨的意思，心里想：“这就更准是试探我了。”说起话来越发小心。
+又过了三天。那天晚上，玉娘上下打量着丈夫，想说又不说，一连三四回，终究忍不住，又开口道：“我一片真心跟你说话，你怎么反去告诉主人，害我差点挨了鞭子！幸亏夫人救了我。可是我仔细看你的才貌，将来一定能成大器。你为什么还不趁早想个脱身的办法？要是留恋这里，一辈子给人做奴仆，还有什么盼头！”</p></div><div class="modern study"><h4>简体疏读 · 20</h4><p>到了晚间，玉娘出来，见他虽然面带忧容，却没有一毫怨恨意思。程万里想道：“一发是试我了。”说话越加谨慎。又过了三日，那晚，玉娘看了丈夫，上下只管相着，欲言不言，如此三四次，终是忍耐不住，又道：“妾以诚心告君，如何反告主人，几遭箠挞！幸得夫人救免。然细观君才貌，必为大器，为何还不早图去计？若恋恋于此，终作人奴，亦有何望！”</p></div></div><div class="pair" id="xshy-v19-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>程萬里見妻子又勸他逃走，心中愈疑道：「前日恁般嗔責，他豈不怕，又來說起？一定是張萬戶又教他來試我念頭果然決否。」也不回言，徑自收拾而臥。</p></div><div class="modern plain"><h4>白话 · 21</h4><p>程万里见妻子又劝他逃走，心里越发起疑：“上回挨了那么一顿训斥，她难道不怕，竟又提起来？一定是张万户再叫她来试试，看我究竟是不是铁了心。”
+他也不答话，径自收拾收拾睡了。</p></div><div class="modern study"><h4>简体疏读 · 21</h4><p>程万里见妻子又劝他逃走，心中愈疑道：“前日恁般嗔责，他岂不怕，又来说起？一定是张万户又教他来试我念头果然决否。”也不回言，径自收拾而卧。</p></div></div><div class="pair" id="xshy-v19-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>到明早，程萬里又來稟知張萬戶。張萬戶聽了，暴躁如雷，連喊道：「這賤婢如此可恨，快拿來敲死了罷！」左右不敢怠緩，即向裏邊來喚，夫人見喚玉娘，料道又有甚事，不肯放將出來。張萬戶見夫人不肯放玉娘出來，轉加焦躁，卻又礙著夫人面皮，不好十分催逼，暗想道：「這賤婢已有外心，不如打發他去罷。倘然夫妻日久恩深，被這賤婢哄熱，連這好人的心都要變了。」乃對程萬里道：「這賤婢兩次三番誘你逃歸，其心必有他念，料然不是為你。</p><p>久後必被其害。待今晚出來，明早就教人引去賣了，別揀一個好的與你為妻。」程萬里見說要賣他妻子，方才明白渾家果是一片真心，懊悔失言，便道：「老爹如今警戒兩番，下次諒必不敢。總再說，小人也斷然不聽。若把他賣了，只怕人說小人薄情，做親才六日，就把妻子來賣。」張萬戶道：「我做了主，誰敢說你！」道罷，徑望裏邊而去。夫人見丈夫進來，怒氣未息，恐還要責罰玉娘，連忙教閃過一邊，起身相迎，並不問起這事。張萬戶卻又怕夫人不捨得玉娘出去，也分毫不題。</p></div><div class="modern plain"><h4>白话 · 22</h4><p>第二天一早，程万里又去禀告张万户。张万户听罢，暴跳如雷，连声喊：“这贱婢实在可恨，快拖来打死算了！”
+左右不敢耽搁，立刻进内宅去叫。夫人见又来叫玉娘，料想又出了什么事，不肯放她出来。张万户见夫人不放人，越发急躁，却又碍着夫人的面子，不好催逼太紧，暗想：“这贱婢的心已经向着外头，不如打发她走吧。万一小夫妻日子过久，感情深了，叫这贱婢把他哄得热络起来，连这个好人也要变心了。”</p><p>
+便对程万里说：“这贱婢一再引诱你逃回去，心里必有别的打算，想来绝不是为你好。日子久了，你准要受她的害。等今晚她出来，明早我就叫人领去卖了，另挑个好的给你做妻子。”
+程万里一听要卖妻子，这才明白她果然是一片真心，后悔自己说错了话，忙说：“老爷已经警告过她两回，想来下次不敢了。就算她再说，小人也决不听她的。要是卖了她，只怕人家说小人薄情，成亲才六天，就把妻子卖了。”</p><p>
+张万户说：“我做的主，谁敢说你！”说罢径自进了内宅。夫人见丈夫进来，怒气还没消，怕他还要责罚玉娘，赶紧叫她躲到一旁，自己起身迎接，压根没问这件事。张万户又怕夫人舍不得放玉娘走，也一个字没提。</p></div><div class="modern study"><h4>简体疏读 · 22</h4><p>到明早，程万里又来禀知张万户。张万户听了，暴躁如雷，连喊道：“这贱婢如此可恨，快拿来敲死了罢！”左右不敢怠缓，即向里边来唤，夫人见唤玉娘，料道又有甚事，不肯放将出来。张万户见夫人不肯放玉娘出来，转加焦躁，却又碍着夫人面皮，不好十分催逼，暗想道：“这贱婢已有外心，不如打发他去罢。倘然夫妻日久恩深，被这贱婢哄热，连这好人的心都要变了。”乃对程万里道：“这贱婢两次三番诱你逃归，其心必有他念，料然不是为你。</p><p>久后必被其害。待今晚出来，明早就教人引去卖了，别拣一个好的与你为妻。”程万里见说要卖他妻子，方才明白浑家果是一片真心，懊悔失言，便道：“老爹如今警戒两番，下次谅必不敢。总再说，小人也断然不听。若把他卖了，只怕人说小人薄情，做亲才六日，就把妻子来卖。”张万户道：“我做了主，谁敢说你！”道罢，径望里边而去。夫人见丈夫进来，怒气未息，恐还要责罚玉娘，连忙教闪过一边，起身相迎，并不问起这事。张万户却又怕夫人不舍得玉娘出去，也分毫不题。</p><aside class="note" aria-label="随文疏解"><p><b>浑家</b>　明代白话中常指妻子。</p></aside></div></div><div class="pair" id="xshy-v19-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>且說程萬里見張萬戶決意要賣，心中不忍割捨，坐在房中暗泣。直到晚間，玉娘出來，對丈夫哭道：「妾以君為夫，故誠心相告，不想君反疑妾有異念，數告主人。主人性氣粗雄，必然懷恨。妾不知死所矣！然妾死不足惜，但君堂堂儀表，甘為下賤，不圖歸計為恨耳！」程萬里聽說，淚如雨下，道：「賢妻良言指迷，自恨一時錯見，疑主人使汝試我，故此告知，不想反累賢妻！」玉娘道：「君若肯聽妾言，雖死無恨。」</p></div><div class="modern plain"><h4>白话 · 23</h4><p>再说程万里，见张万户决意把妻子卖掉，心里实在舍不得，独自坐在房中偷偷落泪。等到晚上，玉娘出来，哭着对丈夫说：“我把你当丈夫看，才真心实意告诉你。想不到你反疑心我另有所图，一次次去禀告主人。主人脾气粗暴，必定记恨在心。我这条命还不知要断送在哪里！可是我死了也不足惜。我只恨你堂堂一表人才，竟甘心屈居人下，不想办法回去！”
+程万里听罢，泪如雨下，说：“贤妻好言指点我这个糊涂人，只恨我一时看错了，疑心是主人派你来试探我，这才去告诉他。谁想反倒连累了贤妻！”
+玉娘说：“你若肯听我的话，我就是死了也没什么遗憾。”</p></div><div class="modern study"><h4>简体疏读 · 23</h4><p>且说程万里见张万户决意要卖，心中不忍割舍，坐在房中暗泣。直到晚间，玉娘出来，对丈夫哭道：“妾以君为夫，故诚心相告，不想君反疑妾有异念，数告主人。主人性气粗雄，必然怀恨。妾不知死所矣！然妾死不足惜，但君堂堂仪表，甘为下贱，不图归计为恨耳！”程万里听说，泪如雨下，道：“贤妻良言指迷，自恨一时错见，疑主人使汝试我，故此告知，不想反累贤妻！”玉娘道：“君若肯听妾言，虽死无恨。”</p></div></div><div class="pair" id="xshy-v19-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>程萬里見妻子恁般情真，又思明日就要分離，愈加痛泣，卻又不好對他說知，含淚而寢，直哭到四更時分。玉娘見丈夫哭之不已，料必有甚事故，問道：「君如此悲慟，定是主人有害妾之意。何不明言？」程萬里料瞞不過，方道：「自恨不才，有負賢妻。明日主人將欲鬻汝，勢已不能挽回，故此傷痛！」</p></div><div class="modern plain"><h4>白话 · 24</h4><p>程万里见妻子这样情真意切，又想到明天就要分离，越发痛哭起来，却又不忍心告诉她。含着泪躺下，一直哭到四更天。玉娘见丈夫哭个不停，料想一定有事，便问道：“你伤心到这地步，准是主人有意要害我。为什么不明说呢？”
+程万里料想瞒不过去，这才说：“只恨我没用，辜负了贤妻。主人明天就要把你卖了，事情已经没法挽回，我这才这么伤心！”</p></div><div class="modern study"><h4>简体疏读 · 24</h4><p>程万里见妻子恁般情真，又思明日就要分离，愈加痛泣，却又不好对他说知，含泪而寝，直哭到四更时分。玉娘见丈夫哭之不已，料必有甚事故，问道：“君如此悲恸，定是主人有害妾之意。何不明言？”程万里料瞒不过，方道：“自恨不才，有负贤妻。明日主人将欲鬻汝，势已不能挽回，故此伤痛！”</p></div></div><div class="pair" id="xshy-v19-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>玉娘聞言，悲泣不勝。兩個攪做一團，哽哽咽咽，卻又不敢放聲。天未明，即便起身梳洗。玉娘將所穿繡鞋一隻，與丈夫換了一隻舊履，道：「後日倘有見期，以此為證。萬一永別，妾抱此而死，有如同穴。」說罷，復相抱而泣，各將鞋子收藏。</p></div><div class="modern plain"><h4>白话 · 25</h4><p>玉娘一听，哭得肝肠寸断。两人紧紧搂在一起，哽哽咽咽，又不敢哭出声。天还没亮，就起来梳洗。玉娘脱下自己穿的一只绣鞋，换了丈夫的一只旧鞋，说：“往后若还有见面的日子，就拿这个作凭据。万一这一别就是永别，我死的时候抱着这只鞋，也就像跟你合葬在一处了。”
+说罢，两人又抱头痛哭，各自把鞋收好。</p></div><div class="modern study"><h4>简体疏读 · 25</h4><p>玉娘闻言，悲泣不胜。两个搅做一团，哽哽咽咽，却又不敢放声。天未明，即便起身梳洗。玉娘将所穿绣鞋一只，与丈夫换了一只旧履，道：“后日倘有见期，以此为证。万一永别，妾抱此而死，有如同穴。”说罢，复相抱而泣，各将鞋子收藏。</p></div></div><div class="pair" id="xshy-v19-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>到了天明，張萬戶坐在中堂，教人來喚。程萬里忍住眼淚，一齊來見。張萬戶道：「你這賤婢！我自幼撫你成人，有甚不好，屢教丈夫背主！本該一劍斬你便是。且看夫人分上，姑饒一死。你且到好處受用去罷。」叫過兩個家人分忖道：「引他到牙婆人家去，不論身價，但要尋一下等人家，磨死不受人抬舉的這賤婢便了。」玉娘要求見夫人拜別，張萬戶不許。</p></div><div class="modern plain"><h4>白话 · 26</h4><p>天亮了，张万户坐在正厅，派人来叫他们。程万里忍住眼泪，和玉娘一同去见。张万户骂道：“你这贱婢！我从小把你抚养成人，哪一点亏待了你？你竟一再教丈夫背叛主人！本该一剑砍了你。且看在夫人面上，饶你一死。你就到好地方享福去吧！”
+叫来两个家仆吩咐道：“领她到牙婆家去，卖多少钱不论，只要给她找个下等人家，把这不识抬举的贱婢磨死就行。”
+玉娘求见夫人，想当面拜别，张万户不许。</p></div><div class="modern study"><h4>简体疏读 · 26</h4><p>到了天明，张万户坐在中堂，教人来唤。程万里忍住眼泪，一齐来见。张万户道：“你这贱婢！我自幼抚你成人，有甚不好，屡教丈夫背主！本该一剑斩你便是。且看夫人分上，姑饶一死。你且到好处受用去罢。”叫过两个家人分忖道：“引他到牙婆人家去，不论身价，但要寻一下等人家，磨死不受人抬举的这贱婢便了。”玉娘要求见夫人拜别，张万户不许。</p><aside class="note" aria-label="随文疏解"><p><b>牙婆</b>　居间介绍买卖的妇人。主人藉她将玉娘卖出，使夫妇分离。</p></aside></div></div><div class="pair" id="xshy-v19-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>玉娘向張萬戶拜了兩拜，起來對著丈夫道聲「保重」，含著眼淚，同兩個家人去了。程萬里腹中如割，無可奈何，送出大門而回。正是：</p></div><div class="modern plain"><h4>白话 · 27</h4><p>玉娘向张万户拜了两拜，站起来，对丈夫说了声“保重”，含着眼泪跟两个家仆走了。程万里心如刀割，却无可奈何，送出大门，只得回来。正是，</p></div><div class="modern study"><h4>简体疏读 · 27</h4><p>玉娘向张万户拜了两拜，起来对着丈夫道声“保重”，含着眼泪，同两个家人去了。程万里腹中如割，无可奈何，送出大门而回。正是：</p></div></div><div class="pair" id="xshy-v19-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>世上萬般哀苦事，無非死別與生離。</p></div><div class="modern plain"><h4>白话 · 28</h4><p>世上千般愁、万般苦，最难熬的无非死别和生离。</p></div><div class="modern study"><h4>简体疏读 · 28</h4><p>世上万般哀苦事，无非死别与生离。</p></div></div><div class="pair" id="xshy-v19-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>比及夫人知覺，玉娘已自出門去了。夫人曉得張萬戶情性，誠恐他害了玉娘性命。今日脫離虎口，到也繇他。</p></div><div class="modern plain"><h4>白话 · 29</h4><p>等夫人知道，玉娘早就出了门。夫人深知张万户的脾气，实在怕他要了玉娘的命。如今玉娘能脱离虎口，倒也就由他去了。</p></div><div class="modern study"><h4>简体疏读 · 29</h4><p>比及夫人知觉，玉娘已自出门去了。夫人晓得张万户情性，诚恐他害了玉娘性命。今日脱离虎口，到也繇他。</p></div></div><div class="pair" id="xshy-v19-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>且說兩個家人，引玉娘到牙婆家中，恰好市上有個經紀人家，要討一婢，見玉娘生得端正，身價又輕，連忙兌出銀子，交與張萬戶家人，將玉娘領回家去不題。</p></div><div class="modern plain"><h4>白话 · 30</h4><p>再说两个家仆把玉娘领到牙婆家，正巧街上有户做买卖的人家要买个丫鬟，见玉娘长得端正，要价又低，赶忙称出银子，交给张万户的家仆，把玉娘领回家去了。这头暂且不说。</p></div><div class="modern study"><h4>简体疏读 · 30</h4><p>且说两个家人，引玉娘到牙婆家中，恰好市上有个经纪人家，要讨一婢，见玉娘生得端正，身价又轻，连忙兑出银子，交与张万户家人，将玉娘领回家去不题。</p></div></div><div class="pair" id="xshy-v19-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>且說程萬里自從妻子去後，轉思轉悔，每到晚間，走進房門，便覺慘傷，取出那兩只鞋兒，在燈前把玩一回，嗚嗚的啼泣一回。哭勾多時，方才睡臥。次後訪問得，就賣在市上人家，幾遍要悄地去再見一面，又恐被人覷破，報與張萬戶，反壞了自己大事，因此又不敢去。那張萬戶見他不聽妻子言語，信以為實，諸事委託，毫不提防。程萬里假意殷勤，愈加小心。張萬戶好不喜歡，又要把妻子配與。程萬里不願，道：「且慢著，候隨老爺到邊上去有些功績回來，尋個名門美眷，也與老爺爭氣。」</p></div><div class="modern plain"><h4>白话 · 31</h4><p>单说程万里，自从妻子走后，越想越悔。每天晚上，一迈进房门，便觉得满心凄凉。取出那两只鞋来，在灯下拿着端详一阵，就呜呜咽咽哭一阵，直哭上好半天才睡。
+后来打听到妻子就卖在街上一户人家，几次想偷偷去再见她一面，又怕被人识破，报给张万户，反误了自己脱身的大事，因此又没敢去。
+张万户见他不听妻子的话，就真信他一片忠心，什么事都托给他办，丝毫不加提防。程万里有意在他跟前显得格外殷勤，行事越发小心。张万户喜欢得很，又想给他配个妻子。程万里不肯，说：“先不忙。等我跟老爷到边上去立下些功劳回来，再娶位名门出身的好姑娘，也给老爷争口气。”</p></div><div class="modern study"><h4>简体疏读 · 31</h4><p>且说程万里自从妻子去后，转思转悔，每到晚间，走进房门，便觉惨伤，取出那两只鞋儿，在灯前把玩一回，呜呜的啼泣一回。哭勾多时，方才睡卧。次后访问得，就卖在市上人家，几遍要悄地去再见一面，又恐被人觑破，报与张万户，反坏了自己大事，因此又不敢去。那张万户见他不听妻子言语，信以为实，诸事委托，毫不提防。程万里假意殷勤，愈加小心。张万户好不喜欢，又要把妻子配与。程万里不愿，道：“且慢着，候随老爷到边上去有些功绩回来，寻个名门美眷，也与老爷争气。”</p></div></div><div class="pair" id="xshy-v19-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>光陰迅速，不覺又過年餘。那時兀良哈歹在鄂州鎮守，值五十誕辰，張萬戶昔日是他麾下裨將，收拾了許多金珠寶玉，思量要差一個能幹的去賀壽，未得其人。程萬里打聽在肚裏，思量趁此機會，脫身去罷，即來見張萬戶道：「聞得老爺要送兀良爺的壽禮，尚未差人。我想眾人都有掌管，脫身不得。小人總是在家沒有甚事，到情願任這差使。」張萬戶道：「若得你去最好。只怕路上不慣，吃不得辛苦。」程萬里道：「正為在家自在慣了，怕後日隨老爺出征，受不得辛苦，故此先要經歷些風霜勞碌，好跟老爹上陣。」張萬戶見他說得有理，並不疑慮，就依允了，寫下問候書札，上壽禮帖，又取出一張路引，以防一路盤詰。諸事停當，擇日起身。程萬里打疊行李，把玉娘繡鞋，都藏好了。到臨期，張萬戶把東西出來，交付明白，又差家人張進，作伴同行。又把十兩銀子與他盤纏。</p></div><div class="modern plain"><h4>白话 · 32</h4><p>日子过得飞快，不觉又过了一年多。那时兀良哈歹镇守鄂州，正逢五十大寿。张万户从前是他部下的副将，备下许多金珠宝玉，打算差个能干的人去贺寿，一时还没挑中人。
+程万里听到消息，暗暗记在心里，想趁这机会脱身，便来见张万户，说：“听说老爷要给兀良老爷送寿礼，还没派人去。我想大伙儿各有各管的事，都脱不开身。小人在家横竖没多少事，倒情愿领这趟差使。”
+张万户说：“你肯去最好。</p><p>只怕你不惯出远门，吃不了路上的苦。”
+程万里说：“正因为在家里自在惯了，怕将来跟老爷出征，经不起辛苦，这才想先去受些风霜劳累，往后好跟老爷上阵。”
+张万户见他说得有理，毫不疑心，便答应了。写好问候的书信和贺寿的礼帖，又取出一张路引，预备沿途盘查。万事齐备，挑好日子动身。程万里收拾行李，把玉娘的绣鞋妥妥帖帖藏好。临出发，张万户把东西拿出来，当面交点清楚，又派了家仆张进作伴同去，给了十两银子作路费。</p></div><div class="modern study"><h4>简体疏读 · 32</h4><p>光阴迅速，不觉又过年余。那时兀良哈歹在鄂州镇守，值五十诞辰，张万户昔日是他麾下裨将，收拾了许多金珠宝玉，思量要差一个能干的去贺寿，未得其人。程万里打听在肚里，思量趁此机会，脱身去罢，即来见张万户道：“闻得老爷要送兀良爷的寿礼，尚未差人。我想众人都有掌管，脱身不得。小人总是在家没有甚事，到情愿任这差使。”张万户道：“若得你去最好。只怕路上不惯，吃不得辛苦。”程万里道：“正为在家自在惯了，怕后日随老爷出征，受不得辛苦，故此先要经历些风霜劳碌，好跟老爹上阵。”张万户见他说得有理，并不疑虑，就依允了，写下问候书札，上寿礼帖，又取出一张路引，以防一路盘诘。诸事停当，择日起身。程万里打叠行李，把玉娘绣鞋，都藏好了。到临期，张万户把东西出来，交付明白，又差家人张进，作伴同行。又把十两银子与他盘缠。</p><aside class="note" aria-label="随文疏解"><p><b>盘缠</b>　出门沿路的日用开支。程万里外出送礼，藉此得到离开的机会。</p><p><b>路引</b>　旧时出行供关津查验的通行凭证。</p><p><b>打叠</b>　收拾、料理妥当。</p></aside></div></div><div class="pair" id="xshy-v19-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>程萬里見又有一人同去，心中煩惱，欲要再稟，恐張萬戶疑惑，且待臨時，又作區處。當了拜別張萬戶，把東西裝上生口，離了興元，望鄂州而來。一路自有館驛支討口糧，並無擔閣。不期一日，到了鄂州，借個飯店寓下。來日清早，二人繼了書札禮物，到帥府衙門掛號伺候。那兀良元帥是節鎮重臣，故此各處差人來上壽的，不計其數，衙門前好不熱鬧。</p></div><div class="modern plain"><h4>白话 · 33</h4><p>程万里见还要添个人同行，心里发愁。想再去说两句，又怕惹张万户起疑，只好等到了地方再作打算。当下拜别张万户，把东西驮上牲口，离开兴元，往鄂州进发。一路上自有驿站供给口粮，没受什么耽搁。
+不久到了鄂州，找家饭店住下。第二天一早，两人带着书信、礼物，到元帅府衙门报了名，等候传见。兀良元帅是镇守一方的重臣，各处派来贺寿的人数也数不过来，衙门前好不热闹！</p></div><div class="modern study"><h4>简体疏读 · 33</h4><p>程万里见又有一人同去，心中烦恼，欲要再禀，恐张万户疑惑，且待临时，又作区处。当了拜别张万户，把东西装上生口，离了兴元，望鄂州而来。一路自有馆驿支讨口粮，并无担阁。不期一日，到了鄂州，借个饭店寓下。来日清早，二人继了书札礼物，到帅府衙门挂号伺候。那兀良元帅是节镇重臣，故此各处差人来上寿的，不计其数，衙门前好不热闹。</p></div></div><div class="pair" id="xshy-v19-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>三通畫角，兀良元帥開門升帳。許多將官僚屬，參見已過，然後中軍官引各處差人進見，呈上書札禮物。兀良元帥一一看了，把禮物查收，分付在外伺候回書。眾人答應出來不題。</p></div><div class="modern plain"><h4>白话 · 34</h4><p>三通画角吹过，兀良元帅开了府门，升帐理事。众将官和僚属参见完毕，中军官这才领各地来的使者上前拜见，呈上书信、礼物。兀良元帅一一看过，叫人清点收下礼物，吩咐众人到外面等候回信。大家答应一声，退了出来，暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 34</h4><p>三通画角，兀良元帅开门升帐。许多将官僚属，参见已过，然后中军官引各处差人进见，呈上书札礼物。兀良元帅一一看了，把礼物查收，分付在外伺候回书。众人答应出来不题。</p></div></div><div class="pair" id="xshy-v19-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>且說程萬里送禮已過，思量要走，怎奈張進同行同臥，難好脫身，心中無計可施。也是他時運已到，天使其然。那張進因在路上鞍馬勞倦，卻又受了些風寒，在飯店上生起病來。</p></div><div class="modern plain"><h4>白话 · 35</h4><p>再说程万里，送完礼物，心里就盘算着要走。无奈张进跟他白天一道走，夜里一处睡，难以脱身，一时想不出法子。也是他时来运转，老天偏这么安排，张进一路鞍马劳顿，又受了些风寒，竟在饭店里病倒了。</p></div><div class="modern study"><h4>简体疏读 · 35</h4><p>且说程万里送礼已过，思量要走，怎奈张进同行同卧，难好脱身，心中无计可施。也是他时运已到，天使其然。那张进因在路上鞍马劳倦，却又受了些风寒，在饭店上生起病来。</p></div></div><div class="pair" id="xshy-v19-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>程萬里心中歡喜：「正合我意！」欲要就走，卻又思想道：「大丈夫作事，須要來去明白。」原向帥府候了回書，到寓所看張進時，人事不省，毫無知覺。自己即便寫下一封書信，一齊放入張進包裹中收好。先前這十兩盤纏銀子，張進便要分用，程萬里要穩住張進的心，卻總放在他包裹裏面。等到鄂州一齊買人事送人。今日張進病倒，程萬里取了這十兩銀子，連路引舖陳打做一包，收拾完備，卻叫過主人家來分忖道：「我二人乃興元張萬戶老爹特差來與兀良爺上壽，還要到山東史丞相處公幹。</p><p>不想同伴的上路辛苦，身子有些不健，如今行動不得。若等他病好時，恐怕誤了正事，只得且留在此調養幾日。我先往那裏公幹回來，與他一齊起身。」即取出五錢銀子遞與道：「這薄禮權表微忱，勞主人家用心看顧，得他病體痊安，我回時還有重謝。」主人家不知是計，收了銀子道：「早晚伏侍，不消牽掛。但長官須要作速就來便好。」程萬里道：「這個自然。」又討些飯來吃飽，背上包裹，對主人家叫聲暫別，大踏步而走。正是：</p></div><div class="modern plain"><h4>白话 · 36</h4><p>程万里心里一喜：“正合我意！”本想马上就走，转念又想：“大丈夫做事，总得有个明明白白的交代。”于是仍到元帅府等到了回信。回住处一看，张进已昏迷不醒，什么都不知道了。他自己也赶紧写了封信，连同元帅的回信，一起放进张进的包袱里收好。
+先前那十两盘缠银子，张进原想分开用，程万里为了让他放心，索性全放在他包袱里，说好等到了鄂州，一道买些礼物送人。如今张进病倒，程万里拿出这十两银子，连同路引、铺盖，打成一个包袱。</p><p>
+收拾妥当，便把店主人叫过来，交代道：“我们俩是兴元张万户老爷特地派来给兀良老爷贺寿的，还要到山东史丞相那里去办公事。不想我这同伴路上辛苦，身子有些不舒服，如今走动不得。若等他病好，只怕误了正事，只得暂且留他在这里调养几天。我先去那边办完公事，回来再跟他一起动身。”
+说着取出五钱银子递过去：“薄礼略表一点心意，劳烦店家好好照看。等他病好了，我回来另有重谢。”</p><p>
+店主人不知是计，收了银子，说：“我早晚伺候着，您不必挂心。只是长官还得快去快回才好。”
+程万里说：“这个自然。”又要了些饭来吃饱，背上包袱，跟店主人说了声“暂且告别”，迈开大步就走。正是，</p></div><div class="modern study"><h4>简体疏读 · 36</h4><p>程万里心中欢喜：“正合我意！”欲要就走，却又思想道：“大丈夫作事，须要来去明白。”原向帅府候了回书，到寓所看张进时，人事不省，毫无知觉。自己即便写下一封书信，一齐放入张进包裹中收好。先前这十两盘缠银子，张进便要分用，程万里要稳住张进的心，却总放在他包裹里面。等到鄂州一齐买人事送人。今日张进病倒，程万里取了这十两银子，连路引铺陈打做一包，收拾完备，却叫过主人家来分忖道：“我二人乃兴元张万户老爹特差来与兀良爷上寿，还要到山东史丞相处公干。</p><p>不想同伴的上路辛苦，身子有些不健，如今行动不得。若等他病好时，恐怕误了正事，只得且留在此调养几日。我先往那里公干回来，与他一齐起身。”即取出五钱银子递与道：“这薄礼权表微忱，劳主人家用心看顾，得他病体痊安，我回时还有重谢。”主人家不知是计，收了银子道：“早晚伏侍，不消牵挂。但长官须要作速就来便好。”程万里道：“这个自然。”又讨些饭来吃饱，背上包裹，对主人家叫声暂别，大踏步而走。正是：</p></div></div><div class="pair" id="xshy-v19-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>鰲魚脫卻金鉤去，擺尾搖頭再不來。</p></div><div class="modern plain"><h4>白话 · 37</h4><p>好比大鳌挣脱了金钩，摇头摆尾，一去就再不回来。</p></div><div class="modern study"><h4>简体疏读 · 37</h4><p>鳌鱼脱却金钩去，摆尾摇头再不来。</p></div></div><div class="pair" id="xshy-v19-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>離了鄂州，望著建康而來。一路上有了路引，不怕盤詰，並無阻滯。此時淮東地方，已盡數屬了胡元，萬里感傷不已。</p></div><div class="modern plain"><h4>白话 · 38</h4><p>程万里离开鄂州，径往建康去。一路有路引在手，不怕盘查，走得毫无阻碍。这时候，淮东一带已经全落到元朝手里，万里心中感伤不已。</p></div><div class="modern study"><h4>简体疏读 · 38</h4><p>离了鄂州，望着建康而来。一路上有了路引，不怕盘诘，并无阻滞。此时淮东地方，已尽数属了胡元，万里感伤不已。</p></div></div><div class="pair" id="xshy-v19-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>一徑到宋朝地面，取路直至臨安。舊時在朝宰執，都另換了一班人物。訪得現任樞密副使周翰，是父親的門生，就館於其家。正值度宗收錄先朝舊臣子孫，全虧周翰提摯，程萬里亦得補福建福清縣尉。尋了個家人，取名程惠，擇日上任。不在話下。</p></div><div class="modern plain"><h4>白话 · 39</h4><p>一直走到宋朝境内，又取道直奔临安。当年在朝中执掌大权的宰相大臣，早已换了一班人。他打听到现任枢密副使周翰是父亲的门生，就住到了周家。恰逢宋度宗起用先朝旧臣的子孙，全靠周翰提携，程万里也补了个福建福清县尉的缺。他找了个仆人，取名程惠，择日上任。这头暂且不表。</p></div><div class="modern study"><h4>简体疏读 · 39</h4><p>一径到宋朝地面，取路直至临安。旧时在朝宰执，都另换了一班人物。访得现任枢密副使周翰，是父亲的门生，就馆于其家。正值度宗收录先朝旧臣子孙，全亏周翰提挚，程万里亦得补福建福清县尉。寻了个家人，取名程惠，择日上任。不在话下。</p></div></div><div class="pair" id="xshy-v19-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>且說張進在飯店中，病了數日，方才精神清楚，眼前不見了程萬里，問主人家道：「程長官怎麼不見？」主人家道：「程長官十日前說還要往山東史丞相處公幹，因長官有恙，他獨自去了，轉來同長官回去。」張進大驚道：「何嘗又有山東公幹！被這賊趁我有病逃了。」主人家驚問道：「長官一同來的，他怎又逃去？」張進把當初擄他情由細說，主人懊悔不迭。</p></div><div class="modern plain"><h4>白话 · 40</h4><p>再说张进，在饭店里病了好些天，神志才清醒过来。眼前不见程万里，便问店主人：“怎么没见程长官？”
+店主人说：“程长官十天前说，还要到山东史丞相那里去办公事。因为长官您病了，他就独自去了，说好回来再跟您一道回去。”
+张进大惊道：“哪有什么山东的公事！这贼趁我生病，逃走了！”
+店主人也吃了一惊，问道：“你们两位长官一道来的，他怎么倒逃了？”
+张进把当初掳来程万里的经过细说了一遍。店主人听了，后悔不迭。</p></div><div class="modern study"><h4>简体疏读 · 40</h4><p>且说张进在饭店中，病了数日，方才精神清楚，眼前不见了程万里，问主人家道：“程长官怎么不见？”主人家道：“程长官十日前说还要往山东史丞相处公干，因长官有恙，他独自去了，转来同长官回去。”张进大惊道：“何尝又有山东公干！被这贼趁我有病逃了。”主人家惊问道：“长官一同来的，他怎又逃去？”张进把当初掳他情由细说，主人懊悔不迭。</p></div></div><div class="pair" id="xshy-v19-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>張進恐怕連他衣服取去，即忙教主人家打開包裹看時，卻留下一封書信，並兀良元帥回書一封，路引盤纏，盡皆取去，其餘衣服，一件不失。張進道：「這賊狼子野心！老爹恁般待他，他卻一心戀著南邊。怪道連妻子也不要！」又將息了數日，方才行走得動，便去稟知兀良元帥，另自打發盤纏路引，一面行文挨獲程萬里。那張進到店中算還了飯錢，作別起身。星夜趕回家，參見張萬戶，把兀良元帥回書呈上看過，又將程萬里逃歸之事稟知。張萬戶將他遺書拆開看時，上寫道：門下賤役程萬里，奉書恩主老爺臺下：萬里向蒙不殺之恩，收為廝養，委以腹心，人非草木，豈不知感。但聞越鳥南棲，狐死首丘，萬里親戚墳墓，俱在南朝，早暮思想，食不甘味。意欲稟知恩相，乞假歸省，誠恐不許，以此鬥膽輒行。在恩相幕從如雲，豈少一走卒？放某還鄉如放一鴿耳。大恩未報，刻刻於懷。銜環結草，生死不負。</p></div><div class="modern plain"><h4>白话 · 41</h4><p>张进怕程万里连自己的衣裳也拿走了，忙叫店主人打开包袱一看，里头却留下了程万里的一封信，还有兀良元帅的一封回信。路引、盘缠全给拿走了，其余的衣服一件没少。
+张进说：“这贼，真是狼子野心！老爷这么待他，他却一心惦记着南边。怪不得连妻子也不要！”
+又将养了几天，张进才走得动路，便去禀报兀良元帅。元帅另给他发了路费和路引，同时发下公文，沿途搜捕程万里。张进回店结清饭钱，告辞动身，连夜赶路回家。</p><p>见了张万户，先呈上兀良元帅的回信，又禀报程万里逃回南方的事。张万户拆开程万里留下的信，只见上面写着，
+门下小仆程万里，谨致书恩主老爷座前。
+万里从前蒙您饶我不死，收在身边做仆人，又把我当心腹一样信任。人非草木，岂有不知感恩的道理！只是常听说，南来的越鸟总挑朝南的枝头栖息，狐狸临死也要把头朝向故乡的山丘。万里的亲眷、祖坟都在南朝，朝思暮想，连饭也吃不出滋味。原想禀明恩主，告个假回乡探望，实在怕您不准，这才斗胆擅自离去。</p><p>
+恩主帐下随从如云，难道还缺我一个跑腿的？放我回乡，就当放走一只鸽子吧。大恩未报，万里时刻记在心头。衔环也好，结草也好，无论生死，我都要报答您的恩情。</p></div><div class="modern study"><h4>简体疏读 · 41</h4><p>张进恐怕连他衣服取去，即忙教主人家打开包裹看时，却留下一封书信，并兀良元帅回书一封，路引盘缠，尽皆取去，其余衣服，一件不失。张进道：“这贼狼子野心！老爹恁般待他，他却一心恋着南边。怪道连妻子也不要！”又将息了数日，方才行走得动，便去禀知兀良元帅，另自打发盘缠路引，一面行文挨获程万里。那张进到店中算还了饭钱，作别起身。星夜赶回家，参见张万户，把兀良元帅回书呈上看过，又将程万里逃归之事禀知。张万户将他遗书拆开看时，上写道：门下贱役程万里，奉书恩主老爷台下：万里向蒙不杀之恩，收为厮养，委以腹心，人非草木，岂不知感。但闻越鸟南栖，狐死首丘，万里亲戚坟墓，俱在南朝，早暮思想，食不甘味。意欲禀知恩相，乞假归省，诚恐不许，以此斗胆辄行。在恩相幕从如云，岂少一走卒？放某还乡如放一鸽耳。大恩未报，刻刻于怀。衔环结草，生死不负。</p><aside class="note" aria-label="随文疏解"><p><b>越鸟南栖，狐死首丘</b>　程万里在留书里用越鸟向南、狐狸死时把头朝向原来的丘穴，比自己惦念南方的亲友和祖坟。他怕请求回乡得不到允许，才没有先禀告主人。</p><p><b>岂少一走卒</b>　信里说，您身边随从如云，想来不缺我一个跑腿的。程万里求张万户把放走自己看作放走一只鸽子，给双方留下情面。</p><p><b>衔环结草，生死不负</b>　两个古代报恩的典故连用。程万里在信末许诺，不管生死都记着对方当初饶命、收留的恩情。</p></aside></div></div><div class="pair" id="xshy-v19-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>張萬戶看罷，頓足道：「我被這賊用計瞞過，吃他逃了！</p></div><div class="modern plain"><h4>白话 · 42</h4><p>张万户看罢，跺脚道：“我中了这贼的计，叫他瞒过我逃走了！</p></div><div class="modern study"><h4>简体疏读 · 42</h4><p>张万户看罢，顿足道：“我被这贼用计瞒过，吃他逃了！</p></div></div><div class="pair" id="xshy-v19-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>有日拿住，教他碎屍萬段。」後來張萬戶貪婪太過，被人參劾，全家抄沒，夫妻雙雙氣死。此是後話不題。</p></div><div class="modern plain"><h4>白话 · 43</h4><p>“有朝一日捉住，定把他碎尸万段！”
+后来张万户贪得无厌，被人弹劾，全家遭了抄没，夫妻俩双双气死。这是后话，暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 43</h4><p>有日拿住，教他碎尸万段。”后来张万户贪婪太过，被人参劾，全家抄没，夫妻双双气死。此是后话不题。</p></div></div><div class="pair" id="xshy-v19-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>且說程萬里自從到任以來，日夜想念玉娘恩義，不肯再娶。但南北分爭，無由訪覓。時光迅速，歲月如流，不覺又是二十餘年。程萬里因為官清正廉能，已做到閩中安撫使之職。那時宋朝氣數已盡，被元世祖直搗江南，如入無人之境。</p></div><div class="modern plain"><h4>白话 · 44</h4><p>再说程万里，自从上任以来，日夜惦记着玉娘待他的情义，始终不肯再娶。无奈南北交战，没法去打听她的下落。岁月如流水，不知不觉又过了二十多年。程万里为官清正廉洁，又有才干，已经做到闽中安抚使。
+那时宋朝气数已尽，元世祖挥军直入江南，如入无人之境，</p></div><div class="modern study"><h4>简体疏读 · 44</h4><p>且说程万里自从到任以来，日夜想念玉娘恩义，不肯再娶。但南北分争，无由访觅。时光迅速，岁月如流，不觉又是二十余年。程万里因为官清正廉能，已做到闽中安抚使之职。那时宋朝气数已尽，被元世祖直捣江南，如入无人之境。</p></div></div><div class="pair" id="xshy-v19-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>逼得宋末帝奔入廣東崖山海島中駐蹕。止有八閩全省，未經兵火。然亦彈丸之地，料難抵敵。行省官不忍百姓罹於塗炭，商議將圖籍版輿，上表亦歸元主。元主將合省官俱加三級。程萬里升為陝西行省參知政事。到任之後，思想興元乃是所屬地方，即遣家人程惠，將了向日所贈繡鞋，並自己這只鞋兒，前來訪問妻子消息，不題。</p></div><div class="modern plain"><h4>白话 · 45</h4><p>逼得宋朝末代皇帝一路逃到广东崖山的海岛上驻扎。只有八闽，也就是福建全省，还没遭到战火。可是只剩这么一小片地方，想来也抵挡不住。省里的官员不忍心看百姓遭殃，一商量，便把地图、户籍等册子一同献上，上表归顺了元朝皇帝。
+元朝皇帝把全省官员都升了三级。程万里升任陕西行省参知政事。到任后，想到兴元就在自己管辖之内，立刻派家仆程惠带上当年玉娘送他的绣鞋和他自己留下的那只鞋，去打听妻子的下落。这头暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 45</h4><p>逼得宋末帝奔入广东崖山海岛中驻跸。止有八闽全省，未经兵火。然亦弹丸之地，料难抵敌。行省官不忍百姓罹于涂炭，商议将图籍版舆，上表亦归元主。元主将合省官俱加三级。程万里升为陕西行省参知政事。到任之后，思想兴元乃是所属地方，即遣家人程惠，将了向日所赠绣鞋，并自己这只鞋儿，前来访问妻子消息，不题。</p><aside class="note" aria-label="随文疏解"><p><b>参知政事</b>　此处是行省高级官职，文中以“程参政”称做了官的程万里。</p></aside></div></div><div class="pair" id="xshy-v19-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>且說娶玉娘那人，是市上開酒店的顧大郎，家中頗有幾貫錢鈔。夫妻兩口，年紀將近四十，並無男女。渾家和氏，每勸丈夫討個丫頭伏侍，生育男女。顧大郎初時恐怕淘氣，心中不肯。到是渾家叮囑牙婆尋覓，聞得張萬戶家發出個女子，一力攛掇討回家去。渾家見玉娘人物美麗，性格溫存，心下歡喜，就房中側邊打個舖兒，到晚間又準備些夜飯，擺在房中。玉娘暗解其意，佯為不知，坐在廚下。和氏自家走來道：「夜飯已在房裏了，你怎麼反坐在此？」</p><p>玉娘道：「大娘自請，婢子有在這裏。」和氏道：「我們是小戶人家，不像大人家有許多規矩。止要勤儉做人家，平日只是姊妹相稱便了。」玉娘道：「婢子乃下賤之人，倘有不到處，得免嗔責足矣，豈敢與大娘同列！」和氏道：「不要疑慮！我不是那等嫉妒之輩，就是娶你，也到是我的意思。只為官人中年無子，故此勸他取個偏房。若生得一男半女，即如與我一般。你不要害羞，可來同坐吃杯合歡酒。」玉娘道：「婢子蒙大娘抬舉，非不感激。但生來命薄，為夫所棄，誓不再適。倘必欲見辱，有死而已！」</p></div><div class="modern plain"><h4>白话 · 46</h4><p>却说当初买下玉娘的，是街上开酒店的顾大郎，家里颇有些积蓄。夫妻俩年近四十，一个儿女也没有。妻子和氏常劝丈夫买个丫鬟回来，一面伺候他，一面也好生儿育女。顾大郎起初怕招来烦恼，心里不愿意。倒是妻子嘱咐牙婆去物色，听说张万户家要卖出个姑娘，极力怂恿丈夫买了回来。
+和氏见玉娘容貌美丽，性情温和，心下欢喜，便在自己房里靠边的地方给她搭了张铺。到了晚上，又备下晚饭，摆在房里。</p><p>玉娘心里明白她的用意，却装作不知，坐在厨房里。
+和氏亲自来叫她：“晚饭都摆在房里了，你怎么倒坐在这儿？”
+玉娘说：“大娘请自用，婢子在这里有饭吃。”
+和氏说：“咱们小户人家，不像大户人家有那么多规矩。只要勤俭过日子，平常咱俩就姐妹相称好了。”
+玉娘说：“婢子是个下人，有什么做得不到的地方，能不挨责骂就知足了，哪敢跟大娘平起平坐！”
+和氏说：“你别多心！我不是那种爱吃醋的人。</p><p>就连娶你进门，也是我的主意。只因官人到了中年还没儿子，我才劝他纳个妾。你若生下一男半女，就跟我亲生的一样。你也别害羞，来坐下一道喝杯合欢酒吧。”
+玉娘说：“承大娘抬举，婢子心里感激。只是我生来命苦，叫丈夫抛弃了，早已立誓，决不再嫁。要是一定逼我受辱，我也只有一死！”</p></div><div class="modern study"><h4>简体疏读 · 46</h4><p>且说娶玉娘那人，是市上开酒店的顾大郎，家中颇有几贯钱钞。夫妻两口，年纪将近四十，并无男女。浑家和氏，每劝丈夫讨个丫头伏侍，生育男女。顾大郎初时恐怕淘气，心中不肯。到是浑家叮嘱牙婆寻觅，闻得张万户家发出个女子，一力撺掇讨回家去。浑家见玉娘人物美丽，性格温存，心下欢喜，就房中侧边打个铺儿，到晚间又准备些夜饭，摆在房中。玉娘暗解其意，佯为不知，坐在厨下。和氏自家走来道：“夜饭已在房里了，你怎么反坐在此？”</p><p>玉娘道：“大娘自请，婢子有在这里。”和氏道：“我们是小户人家，不像大人家有许多规矩。止要勤俭做人家，平日只是姐妹相称便了。”玉娘道：“婢子乃下贱之人，倘有不到处，得免嗔责足矣，岂敢与大娘同列！”和氏道：“不要疑虑！我不是那等嫉妒之辈，就是娶你，也到是我的意思。只为官人中年无子，故此劝他取个偏房。若生得一男半女，即如与我一般。你不要害羞，可来同坐吃杯合欢酒。”玉娘道：“婢子蒙大娘抬举，非不感激。但生来命薄，为夫所弃，誓不再适。倘必欲见辱，有死而已！”</p><aside class="note" aria-label="随文疏解"><p><b>贯钱</b>　“贯”是成串铜钱的计数单位，各时地实值有别。</p><p><b>撺掇</b>　从旁撺唆、催着别人去做。</p></aside></div></div><div class="pair" id="xshy-v19-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>和氏見說，心中不悅道：「你既自願為婢，只怕吃不得這樣苦哩。」玉娘道：「但憑大娘所命。若不如意，任憑責罰。」</p></div><div class="modern plain"><h4>白话 · 47</h4><p>和氏听了，心里不痛快，说：“你自己愿意当丫鬟，只怕你吃不了那个苦呢。”
+玉娘说：“一切听大娘吩咐。若有不合心意的地方，任凭大娘责罚。”</p></div><div class="modern study"><h4>简体疏读 · 47</h4><p>和氏见说，心中不悦道：“你既自愿为婢，只怕吃不得这样苦哩。”玉娘道：“但凭大娘所命。若不如意，任凭责罚。”</p></div></div><div class="pair" id="xshy-v19-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>和氏道：「既如此，可到房中伏侍。」玉娘隨至房中。他夫妻對坐而飲，玉娘在旁篩酒，和氏故意難為他。直飲至夜半，顧大郎吃得大醉，衣也不脫，向床上睡了。玉娘收拾過家火，向廚中吃些夜飯，自來舖上和衣而睡。明早起來，和氏限他一日紡績。玉娘頭也不抬，不到晚都做完了，交與和氏。和氏暗暗稱奇，又限他夜中趲趕多少。玉娘也不推辭，直紡到曉。</p></div><div class="modern plain"><h4>白话 · 48</h4><p>和氏说：“既然这样，就到房里来伺候吧。”
+玉娘跟着她进了房。两口子对坐喝酒，玉娘站在旁边斟酒，和氏存心要她吃点苦头。直喝到半夜，顾大郎烂醉，连衣服都不脱，往床上一倒就睡了。玉娘收拾好杯盘，到厨房吃了点晚饭，自己回到铺上，和衣睡下。
+第二天一早，和氏给她定下了一天要纺完的活儿。玉娘连头也没抬，天还没黑就全做完了，交给和氏。和氏暗暗称奇，又给她定了数，叫她夜里再赶出一批。玉娘也不推辞，一直纺到天亮。</p></div><div class="modern study"><h4>简体疏读 · 48</h4><p>和氏道：“既如此，可到房中伏侍。”玉娘随至房中。他夫妻对坐而饮，玉娘在旁筛酒，和氏故意难为他。直饮至夜半，顾大郎吃得大醉，衣也不脱，向床上睡了。玉娘收拾过家火，向厨中吃些夜饭，自来铺上和衣而睡。明早起来，和氏限他一日纺绩。玉娘头也不抬，不到晚都做完了，交与和氏。和氏暗暗称奇，又限他夜中趱赶多少。玉娘也不推辞，直纺到晓。</p></div></div><div class="pair" id="xshy-v19-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>一連數日如此，毫無厭倦之意。顧大郎見他不肯向前，日夜紡績，只道渾家妒忌，心中不樂，又不好說得，幾番揹他渾家與玉娘調戲。玉娘嚴聲厲色。顧大郎懼怕渾家知得笑話，不敢則聲。過了數日，忍耐不過，一日對渾家道：「既承你的美意，娶這婢子與我，如何教他日夜紡績，卻不容他近我？」和氏道：「非我之過。只因他第一夜，如此作喬，恁般推阻，為此我故意要難他轉來。你如何反為好成歉？」顧大郎不信道：「你今夜不要他紡績，教他早睡，看是怎麼？」和氏道：「這有何難！」</p></div><div class="modern plain"><h4>白话 · 49</h4><p>一连几天都是这样，玉娘丝毫没露出厌倦的意思。顾大郎见她不肯近身，日夜只管纺纱，当是妻子嫉妒，心里不快，又不好说出口，几次背着妻子来调戏玉娘。玉娘每次都板起脸，厉声回绝。顾大郎怕妻子知道了笑话自己，也就没敢声张。
+又过了几天，顾大郎实在忍不住了，有一天对妻子说：“承你一番好意，替我娶了这丫头，怎么又叫她日夜纺纱，不让她近我的身？”
+和氏说：“这可怪不得我。头一晚她就那样拿腔作势，推三阻四，我才有意为难她，想叫她回心转意。怎么我一片好心，倒落了你的埋怨？”
+顾大郎不信，说：“你今晚别叫她纺纱，让她早点睡，看她怎么样？”
+和氏说：“这有什么难的！”</p></div><div class="modern study"><h4>简体疏读 · 49</h4><p>一连数日如此，毫无厌倦之意。顾大郎见他不肯向前，日夜纺绩，只道浑家妒忌，心中不乐，又不好说得，几番揹他浑家与玉娘调戏。玉娘严声厉色。顾大郎惧怕浑家知得笑话，不敢则声。过了数日，忍耐不过，一日对浑家道：“既承你的美意，娶这婢子与我，如何教他日夜纺绩，却不容他近我？”和氏道：“非我之过。只因他第一夜，如此作乔，恁般推阻，为此我故意要难他转来。你如何反为好成歉？”顾大郎不信道：“你今夜不要他纺绩，教他早睡，看是怎么？”和氏道：“这有何难！”</p></div></div><div class="pair" id="xshy-v19-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>到晚間，玉娘交過所限生活。和氏道：「你一連做了這幾時，今晚且將息一晚，明日做罷。」玉娘也十數夜未睡，覺道甚勞倦，甚合其意，吃過夜飯，收拾已完，到房中各自睡下。</p></div><div class="modern plain"><h4>白话 · 50</h4><p>到了晚上，玉娘交了当天定下的活儿。和氏说：“你一连干了这些日子，今晚姑且歇一夜，明天再做吧。”
+玉娘已经十几个晚上没睡，实在累得很，这话正合心意。吃过晚饭，收拾停当，大家回到房里，各自睡下。</p></div><div class="modern study"><h4>简体疏读 · 50</h4><p>到晚间，玉娘交过所限生活。和氏道：“你一连做了这几时，今晚且将息一晚，明日做罢。”玉娘也十数夜未睡，觉道甚劳倦，甚合其意，吃过夜饭，收拾已完，到房中各自睡下。</p></div></div><div class="pair" id="xshy-v19-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>玉娘是久困的人，放倒頭便睡著了。顧大郎悄悄的到他舖上，輕輕揭開被，挨進身子，把他身上一摸，卻原來和衣而臥。顧大郎即便與他解脫衣裳。那衣帶都是死結，如何扯拽得開。顧大郎性急，把他亂扯。才扯斷得一條帶子，玉娘在睡夢中驚醒，連忙跳起，被顧大郎雙手抱住，那裏肯放。玉娘亂喊殺人，顧大郎道：「既在我家，喊也沒用，不怕你不從我！」和氏在床，假做睡著，聲也不則。玉娘摔脫不得，心生一計，道：「官人，你若今夜辱了婢子，明日即尋一條死路。張萬戶夫人平昔極愛我的，曉得我死了，料然決不與你干休。只怕那時破家蕩產，連性命亦不能保，悔之晚矣。」顧大郎見說，果然害怕，只得放手，原走到自己床上睡了。玉娘眼也不合，直坐到曉。和氏見他立志如此，料不能強，反認為義女。玉娘方才放心，夜間只是和衣而臥，日夜辛勤紡織。</p></div><div class="modern plain"><h4>白话 · 51</h4><p>玉娘困了这么久，头一沾枕就睡着了。顾大郎悄悄来到她铺边，揭开被子，挤了进去，一碰才发觉她穿着衣裳睡。他要解她的衣裳，可一根根衣带都打了死结，怎么拉也解不开。顾大郎着了急，胡乱撕扯。才扯断一根带子，玉娘从梦里惊醒，赶忙跳起来，顾大郎却两手抱住她，死活不肯松开。
+玉娘大喊：“杀人啦！”
+顾大郎说：“进了我家，喊也没用，瞧你还敢不依我！”
+和氏躺在床上装睡，一声不吭。</p><p>玉娘挣不脱，情急之下想出个法子，说：“官人，你今晚要是糟蹋了我，明天我就去死。张万户的夫人平日最疼我，知道我死了，断不会跟你善罢甘休。只怕到时候你不光要倾家荡产，连命也保不住，后悔就晚了！”
+顾大郎一听，果然害怕起来，只好松了手，回到自己床上睡了。玉娘一眼没合，直坐到天亮。和氏见她心意这样坚决，料想勉强不得，反倒认了她做干女儿。玉娘这才放下心来，夜里仍旧和衣而睡，日夜勤勤恳恳地纺纱织布。</p></div><div class="modern study"><h4>简体疏读 · 51</h4><p>玉娘是久困的人，放倒头便睡着了。顾大郎悄悄的到他铺上，轻轻揭开被，挨进身子，把他身上一摸，却原来和衣而卧。顾大郎即便与他解脱衣裳。那衣带都是死结，如何扯拽得开。顾大郎性急，把他乱扯。才扯断得一条带子，玉娘在睡梦中惊醒，连忙跳起，被顾大郎双手抱住，那里肯放。玉娘乱喊杀人，顾大郎道：“既在我家，喊也没用，不怕你不从我！”和氏在床，假做睡着，声也不则。玉娘摔脱不得，心生一计，道：“官人，你若今夜辱了婢子，明日即寻一条死路。张万户夫人平昔极爱我的，晓得我死了，料然决不与你干休。只怕那时破家荡产，连性命亦不能保，悔之晚矣。”顾大郎见说，果然害怕，只得放手，原走到自己床上睡了。玉娘眼也不合，直坐到晓。和氏见他立志如此，料不能强，反认为义女。玉娘方才放心，夜间只是和衣而卧，日夜辛勤纺织。</p><aside class="note" aria-label="随文疏解"><p><b>干休</b>　罢手，了结，多见于“不肯干休”一类说法。</p></aside></div></div><div class="pair" id="xshy-v19-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>約有一年，玉娘估計積成布匹，比身價已有二倍，將來交與顧大郎夫婦，求為尼姑。和氏見他誠懇，更不強留，把他這些布匹，盡施與為出家之費，又備了些素禮，夫婦兩人，同送到城南曇花庵出家。玉娘本性聰明，不勾三月，把那些經典諷誦得爛熟。只是心中記掛著丈夫，不知可能勾脫身走逃。將那兩只鞋子，做個囊兒盛了，藏於貼肉。老尼出庵去了，就取出觀玩，對著流淚。次後央老尼打聽，知得乘機走了，心中歡喜，早晚誦經祈保。又感顧大郎夫婦恩德，也在佛前保祐。後來聞知張萬戶全家抄沒，夫婦俱喪。玉娘想念夫人幼年養育之恩，大哭一場，禮懺追薦，詩云：</p></div><div class="modern plain"><h4>白话 · 52</h4><p>约莫过了一年，玉娘估量自己积下的布匹，已经值当初买她身价的两倍，便拿来交给顾大郎夫妇，求他们准她出家做尼姑。和氏见她态度诚恳，也就不再强留，把这些布匹全数送给她，作出家的费用。又备了些素礼，夫妻俩一同送她到城南昙花庵里出家。
+玉娘天资聪明，不到三个月，那些经书就背诵得滚瓜烂熟了。只是心里总惦记着丈夫，不知道他能不能脱身逃走。她做了个袋子，装好自己留着的那两只鞋，贴身藏着。老尼姑一出庵，她就把鞋拿出来，一面看，一面掉眼泪。后来托老尼姑去打听，得知丈夫已趁着机会逃走了，心里欢喜，早晚念经，祈求佛祖保佑他。又感念顾大郎夫妇的恩德，也在佛前为他们祈福。
+再后来，听说张万户全家遭了抄没，夫妻双双身亡。玉娘想起夫人从小养育自己的恩情，痛哭一场，诵经礼忏，替夫人超度。有诗说道，</p></div><div class="modern study"><h4>简体疏读 · 52</h4><p>约有一年，玉娘估计积成布匹，比身价已有二倍，将来交与顾大郎夫妇，求为尼姑。和氏见他诚恳，更不强留，把他这些布匹，尽施与为出家之费，又备了些素礼，夫妇两人，同送到城南昙花庵出家。玉娘本性聪明，不勾三月，把那些经典讽诵得烂熟。只是心中记挂着丈夫，不知可能勾脱身走逃。将那两只鞋子，做个囊儿盛了，藏于贴肉。老尼出庵去了，就取出观玩，对着流泪。次后央老尼打听，知得乘机走了，心中欢喜，早晚诵经祈保。又感顾大郎夫妇恩德，也在佛前保祐。后来闻知张万户全家抄没，夫妇俱丧。玉娘想念夫人幼年养育之恩，大哭一场，礼忏追荐，诗云：</p><aside class="note" aria-label="随文疏解"><p><b>礼忏追荐</b>　举行佛事悼念亡者。玉娘记得养育过自己的张家夫人。</p></aside></div></div><div class="pair" id="xshy-v19-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>數載難忘養育恩，看經禮懺薦夫人。
+為人若肯存忠厚，雖不關親也是親。</p></div><div class="modern plain"><h4>白话 · 53</h4><p>几年来的养育之恩难以忘怀，诵经礼忏，为夫人祈求冥福。
+做人若肯存一颗忠厚的心，纵然没有亲缘，也同亲人一样。</p></div><div class="modern study"><h4>简体疏读 · 53</h4><p>数载难忘养育恩，看经礼忏荐夫人。
+为人若肯存忠厚，虽不关亲也是亲。</p></div></div><div class="pair" id="xshy-v19-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>且說程惠奉了主人之命，星夜趕至興元城中，尋個客店寓下。明日往市中，訪到顧大郎家裏。那時顧大郎夫婦，年近七旬，須鬢俱白，店也收了，在家持齋唸佛，人都稱他為顧道人。程惠走至門前，見老人家正在那裏掃地。程惠上前作揖道：「太公，借問一句說話。」顧老還了禮，見不是本外鄉音，便道：「客官可是要問路徑麼？」程惠道：「不是。要問昔年張萬戶家出來的程娘子，可在你家了？」顧老道：「客官，你是那裏來的？問他怎麼？」程惠道：「我是他的親戚，幼年離亂時失散，如今特來尋訪。」顧老道：「不要說起！當初我因無子，要娶他做個通房。不想自到家來，從不曾解衣而睡。</p></div><div class="modern plain"><h4>白话 · 54</h4><p>再说程惠奉了主人的命令，日夜兼程，赶到兴元城里，找了家客店住下。第二天到街市上打听，找到了顾大郎家。这时顾大郎夫妻俩都快七十岁了，须发都白了，店也歇了，在家里吃斋念佛，人人都称他顾道人。程惠走到门前，见老人家正扫地，便上前作了个揖，说：“老伯，向您打听件事。”
+顾老还了礼，听他口音像是外乡人，便问：“客官是要问路吗？”
+程惠说：“不是。我想打听当年离开张万户家的那位程娘子，还在您家吗？”
+顾老说：“客官，你打哪儿来？问她做什么？”
+程惠说：“我是她的亲戚，小时候兵荒马乱的，失散了，如今特地来找她。”
+顾老说：“别提啦！当初我因为没儿子，想娶她来做妾。哪知她自从到了我家，连睡觉都从没脱过衣裳。</p></div><div class="modern study"><h4>简体疏读 · 54</h4><p>且说程惠奉了主人之命，星夜赶至兴元城中，寻个客店寓下。明日往市中，访到顾大郎家里。那时顾大郎夫妇，年近七旬，须鬓俱白，店也收了，在家持斋念佛，人都称他为顾道人。程惠走至门前，见老人家正在那里扫地。程惠上前作揖道：“太公，借问一句说话。”顾老还了礼，见不是本外乡音，便道：“客官可是要问路径么？”程惠道：“不是。要问昔年张万户家出来的程娘子，可在你家了？”顾老道：“客官，你是那里来的？问他怎么？”程惠道：“我是他的亲戚，幼年离乱时失散，如今特来寻访。”顾老道：“不要说起！当初我因无子，要娶他做个通房。不想自到家来，从不曾解衣而睡。</p></div></div><div class="pair" id="xshy-v19-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>我幾番捉弄他，他執意不從。見他立性貞烈，不敢相犯，到認做義女，與老荊就如嫡親母子。且是勤儉紡織，有時直做到天明。不上一年，將做成布匹，抵償身價，要去出家。我老夫妻不好強留，就將這些布匹，送與他出家費用。又備些素禮，送他到南城曇花庵為尼。如今二十餘年了，足跡不曾出那庵門。我老夫婦到時常走去看看他，也當做親人一般。又聞得老尼說，至今未嘗解衣寢臥，不知他為甚緣故。這幾時因老病不曾去看得。客官，既是你令親，徑到那裏去會便了，路也不甚遠。見時，到與老夫代言一聲。」</p></div><div class="modern plain"><h4>白话 · 55</h4><p>“我几次三番想占她的便宜，她硬是不肯。我见她性子刚烈，决意守节，就不敢再冒犯她，倒认了她做干女儿。她跟我老伴就像亲母女一样。她又勤俭，纺纱织布，有时一直干到天亮。还不到一年，就把织成的布拿来抵偿身价，说要出家。我们老两口不好硬留，就把这些布送给她，作出家的费用，又备了些素礼，送她到城南昙花庵里做了尼姑。到如今二十多年了，她一步也没迈出过庵门。我们老两口倒时常去看看她，也拿她当亲人看待。又听老尼姑说，她至今睡觉还不脱衣裳，也不知是什么缘故。近来我们年老多病，没能去看她。客官，既是你的亲戚，径直到那儿去见她就是了，路也不远。见了面，倒请你替我捎个问候。”</p></div><div class="modern study"><h4>简体疏读 · 55</h4><p>我几番捉弄他，他执意不从。见他立性贞烈，不敢相犯，到认做义女，与老荆就如嫡亲母子。且是勤俭纺织，有时直做到天明。不上一年，将做成布匹，抵偿身价，要去出家。我老夫妻不好强留，就将这些布匹，送与他出家费用。又备些素礼，送他到南城昙花庵为尼。如今二十余年了，足迹不曾出那庵门。我老夫妇到时常走去看看他，也当做亲人一般。又闻得老尼说，至今未尝解衣寝卧，不知他为甚缘故。这几时因老病不曾去看得。客官，既是你令亲，径到那里去会便了，路也不甚远。见时，到与老夫代言一声。”</p></div></div><div class="pair" id="xshy-v19-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>程惠得了實信，別了顧老，問曇花庵一路而來。不多時就到了，看那庵也不甚大。程惠走進了庵門，轉過左邊，便是三間佛堂。見堂中坐著個尼姑誦經，年紀雖是中年，人物到還十分整齊。程惠想道：「是了。」且不進去相間，就在門檻上坐著，袖中取出這兩只鞋來細玩，自言自語道：「這兩只好鞋，可惜不全！」那誦經的尼姑，卻正是玉娘。他一心對在經上，忽聞得有人說話，方才抬起頭來。見一人坐在門檻上，手中玩弄兩只鞋子，看來與自己所藏無二，那人卻又不是丈夫，心中驚異，連忙收掩經卷，立起身向前問訊。程惠把鞋放在檻上，急忙還禮。尼姑問道：「檀越，借鞋履一觀。」程惠拾起遞與，尼姑看了，道：「檀越，這鞋是那裏來的？」程惠道：「是主人差來尋訪一位娘子。」尼姑道：「你主人姓甚？</p></div><div class="modern plain"><h4>白话 · 56</h4><p>程惠得了准信，辞别顾老，一路打听着往昙花庵走去。没多久便到了，一看那庵也不很大。他进了庵门，往左一拐，便是三间佛堂。只见堂里坐着个尼姑，正在念经。人虽已到中年，模样还十分端正。程惠心想：“就是她了。”
+他也不进去问，先在门槛上坐下，从袖子里掏出那两只鞋，翻来覆去细看，自言自语道：“多好的两只鞋，可惜都不成双！”
+那念经的尼姑正是玉娘。她一门心思都在经书上，忽然听见有人说话，这才抬起头来。</p><p>只见一个人坐在门槛上，手里摆弄着两只鞋，瞧着跟自己收着的一模一样，那人却又不是丈夫。她心里惊奇，连忙合起经卷，站起来上前行礼。程惠把鞋放在门槛上，赶紧还礼。
+尼姑说：“施主，借鞋给我看看。”
+程惠拾起鞋来递给她。尼姑看了，问道：“施主，这鞋是从哪儿来的？”
+程惠说：“是我家主人差我带来寻访一位娘子的。”
+尼姑问：“你家主人姓什么？</p></div><div class="modern study"><h4>简体疏读 · 56</h4><p>程惠得了实信，别了顾老，问昙花庵一路而来。不多时就到了，看那庵也不甚大。程惠走进了庵门，转过左边，便是三间佛堂。见堂中坐着个尼姑诵经，年纪虽是中年，人物到还十分整齐。程惠想道：“是了。”且不进去相间，就在门槛上坐着，袖中取出这两只鞋来细玩，自言自语道：“这两只好鞋，可惜不全！”那诵经的尼姑，却正是玉娘。他一心对在经上，忽闻得有人说话，方才抬起头来。见一人坐在门槛上，手中玩弄两只鞋子，看来与自己所藏无二，那人却又不是丈夫，心中惊异，连忙收掩经卷，立起身向前问讯。程惠把鞋放在槛上，急忙还礼。尼姑问道：“檀越，借鞋履一观。”程惠拾起递与，尼姑看了，道：“檀越，这鞋是那里来的？”程惠道：“是主人差来寻访一位娘子。”尼姑道：“你主人姓甚？</p></div></div><div class="pair" id="xshy-v19-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>何處人氏？」程惠道：「主人姓程名萬里，本貫彭城人氏，今現任陝西參政。」尼姑聽說，即向身邊囊中取出兩只鞋來，恰好正是兩對。尼姑眼中流淚不止。</p></div><div class="modern plain"><h4>白话 · 57</h4><p>“是哪里人？”
+程惠说：“我家主人姓程，名万里，原籍彭城，现任陕西参政。”
+尼姑听了，立刻从贴身的袋子里取出两只鞋来，四只鞋正好配成了两双。尼姑眼里的泪水止不住地往下流。</p></div><div class="modern study"><h4>简体疏读 · 57</h4><p>何处人氏？”程惠道：“主人姓程名万里，本贯彭城人氏，今现任陕西参政。”尼姑听说，即向身边囊中取出两只鞋来，恰好正是两对。尼姑眼中流泪不止。</p></div></div><div class="pair" id="xshy-v19-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>程惠見了，倒身下拜道：「相公特差小人來尋訪主母。適才問了顧太公，指引到此，幸而得見。」尼姑道：「你相公如何得做這等大官？」程惠把歷官閩中，並歸元升任至此，說了一遍。又道：「相公分付，如尋見主母，即迎到任所相會。望主母收拾行裝，小人好去僱倩車輛。」尼姑道：「吾今生已不望鞋履複合。今幸得全，吾願畢矣，豈別有他想。你將此鞋歸見相公夫人，為吾致意，須做好官，勿負朝廷，勿虐民下。</p></div><div class="modern plain"><h4>白话 · 58</h4><p>程惠一见，扑地便拜，说：“相公特地差小人来找主母。刚才问了顾老伯，承他指点到这里来，幸好见着了。”
+尼姑问：“你家相公怎么做了这么大的官？”
+程惠把主人在福建先后做过哪些官，后来又怎样归顺元朝，升到如今的职位，一一说了。又说：“相公吩咐，找着了主母，就迎到任上去团聚。请主母收拾行装，小人好去雇车。”
+尼姑说：“我这辈子早就不指望这些鞋还能配成双了。如今有幸凑齐，我的心愿已经了了，哪里还有别的念头？你带着这些鞋回去见相公和夫人，替我问候他们。告诉相公，务必要做个好官，别辜负了朝廷，别欺压百姓。</p></div><div class="modern study"><h4>简体疏读 · 58</h4><p>程惠见了，倒身下拜道：“相公特差小人来寻访主母。适才问了顾太公，指引到此，幸而得见。”尼姑道：“你相公如何得做这等大官？”程惠把历官闽中，并归元升任至此，说了一遍。又道：“相公分付，如寻见主母，即迎到任所相会。望主母收拾行装，小人好去雇倩车辆。”尼姑道：“吾今生已不望鞋履复合。今幸得全，吾愿毕矣，岂别有他想。你将此鞋归见相公夫人，为吾致意，须做好官，勿负朝廷，勿虐民下。</p><aside class="note" aria-label="随文疏解"><p><b>勿负朝廷，勿虐民下</b>　玉娘出家多年，得知丈夫在陕西任职，首先托人劝他尽官员的本分，别欺压百姓。她起初并未答应接回去做官夫人。</p></aside></div></div><div class="pair" id="xshy-v19-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>我出家二十餘年，無心塵世久矣。此後不必掛念。」程惠道：「相公因念夫人之義，誓不再娶。夫人不必固辭。」尼姑不聽，望裏邊自去。程惠央老尼再三苦告，終不肯出。</p></div><div class="modern plain"><h4>白话 · 59</h4><p>“我出家二十多年，早已无心过问尘世间的事。往后不必再惦记我了。”
+程惠说：“相公感念夫人的情义，发誓不再娶妻。夫人就别再推辞了。”
+尼姑不听，自顾自往里头去了。程惠央求老尼姑再三替他苦劝，玉娘始终不肯出来。</p></div><div class="modern study"><h4>简体疏读 · 59</h4><p>我出家二十余年，无心尘世久矣。此后不必挂念。”程惠道：“相公因念夫人之义，誓不再娶。夫人不必固辞。”尼姑不听，望里边自去。程惠央老尼再三苦告，终不肯出。</p></div></div><div class="pair" id="xshy-v19-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>程惠不敢苦逼，將了兩雙鞋履，回至客店，取了行李，連夜回到陝西衙門，見過主人，將鞋履呈上，細述顧老言語，並玉娘認鞋，不肯同來之事。程參政聽了，甚是傷感，把鞋履收了，即移文本剩那省官與程參政昔年同在閩中為官，有僚友之誼，見了來文，甚以為奇，即行檄仰興元府官吏，具禮迎請。興元府官不敢怠慢，準備衣服禮物，香車細輦，笙肅鼓樂，又取兩個丫鬟伏侍，同了僚屬，親到曇花庵來禮請。</p></div><div class="modern plain"><h4>白话 · 60</h4><p>程惠不敢苦苦相逼，带着两双鞋回客店取了行李，连夜赶回陕西衙门。见了主人，呈上鞋子，把顾老说的那些话，以及玉娘怎样认出了鞋子、怎样不肯跟他同来，一一细说。程参政听了，十分伤感，把鞋收好，立刻发公文给本省长官。那位长官早年跟程参政同在福建做官，有同僚的交情，看了来文，觉得这事十分稀奇，随即下令兴元府官吏备礼迎请。兴元府长官不敢怠慢，备下衣服礼物、华美的车轿和吹笙箫、打鼓的乐队，又挑了两个丫鬟随身伺候，领着同僚属官，亲自到昙花庵来行礼迎请。</p></div><div class="modern study"><h4>简体疏读 · 60</h4><p>程惠不敢苦逼，将了两双鞋履，回至客店，取了行李，连夜回到陕西衙门，见过主人，将鞋履呈上，细述顾老言语，并玉娘认鞋，不肯同来之事。程参政听了，甚是伤感，把鞋履收了，即移文本剩那省官与程参政昔年同在闽中为官，有僚友之谊，见了来文，甚以为奇，即行檄仰兴元府官吏，具礼迎请。兴元府官不敢怠慢，准备衣服礼物，香车细辇，笙肃鼓乐，又取两个丫鬟伏侍，同了僚属，亲到昙花庵来礼请。</p></div></div><div class="pair" id="xshy-v19-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>那時滿城人家盡皆曉得，當做一件新聞，扶老挈幼，爭來觀看。</p></div><div class="modern plain"><h4>白话 · 61</h4><p>这时候满城人家都知道了，把它当作一桩新鲜事，扶老携幼，争着来看。</p></div><div class="modern study"><h4>简体疏读 · 61</h4><p>那时满城人家尽皆晓得，当做一件新闻，扶老挈幼，争来观看。</p></div></div><div class="pair" id="xshy-v19-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>且說太守同僚屬到了庵前下馬，約退從人，徑進庵中。老尼出來迎接。太守與老尼說知來意，要請程夫人上車。老尼進去報知。玉娘見太守與眾官來請，料難推託，只得出來相見。太守道：「本省上司奉陝西程參政之命，特著下官等具禮迎請夫人上車，往陝西相會。左輿已備，望夫人易換袍服，即便登輿。」教丫鬟將禮物服飾呈上。玉娘不敢固辭，教老尼收了，謝過眾官，即將一半禮物送與老尼為終老之資，餘一半囑托地方官員將張萬戶夫妻以禮改葬，報其養育之恩。又起七晝夜道場，追薦白氏一門老校好事已畢，丫鬟將袍服呈上。玉娘更衣，到佛前拜了四拜，又與老尼作別，出庵上車。</p></div><div class="modern plain"><h4>白话 · 62</h4><p>再说太守和同僚属官到了庵前，下了马，叫随从退下，径直走进庵里。老尼姑出来迎接。太守向她说明来意，要请程夫人上车。老尼姑进去通报。玉娘见太守和众官亲自来请，料想推托不掉，只得出来相见。
+太守说：“本省上司接到陕西程参政的嘱托，特地派下官等备礼来迎请夫人上车，到陕西去跟程参政团聚。轿子已经备好，请夫人换上袍服，这就上轿。”
+说罢，叫丫鬟把礼物和衣饰呈上。玉娘不敢再三推辞，叫老尼姑收下，谢过众官，随即把一半礼物送给老尼姑，供她养老。余下一半托付给地方官，请他们把张万户夫妇依礼重新安葬，报答二人的养育之恩。她又做了七天七夜的法事，超度白家满门老小。
+法事办完，丫鬟捧上袍服。玉娘换了衣裳，到佛前拜了四拜，又向老尼姑告别，出了庵门上车。</p></div><div class="modern study"><h4>简体疏读 · 62</h4><p>且说太守同僚属到了庵前下马，约退从人，径进庵中。老尼出来迎接。太守与老尼说知来意，要请程夫人上车。老尼进去报知。玉娘见太守与众官来请，料难推托，只得出来相见。太守道：“本省上司奉陕西程参政之命，特着下官等具礼迎请夫人上车，往陕西相会。左舆已备，望夫人易换袍服，即便登舆。”教丫鬟将礼物服饰呈上。玉娘不敢固辞，教老尼收了，谢过众官，即将一半礼物送与老尼为终老之资，余一半嘱托地方官员将张万户夫妻以礼改葬，报其养育之恩。又起七昼夜道场，追荐白氏一门老校好事已毕，丫鬟将袍服呈上。玉娘更衣，到佛前拜了四拜，又与老尼作别，出庵上车。</p></div></div><div class="pair" id="xshy-v19-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>府縣官俱隨於後。玉娘又分忖：還要到市中去拜別顧老夫妻。</p></div><div class="modern plain"><h4>白话 · 63</h4><p>府里、县里的官员都跟在后面。玉娘又吩咐，还要到街市上去，向顾老夫妇拜别。</p></div><div class="modern study"><h4>简体疏读 · 63</h4><p>府县官俱随于后。玉娘又分忖：还要到市中去拜别顾老夫妻。</p></div></div><div class="pair" id="xshy-v19-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>路上鼓樂喧闐，直到顧家門首下車。顧老夫婦出來，相迎慶喜。玉娘到裏邊拜別，又將禮物贈與顧老夫婦，謝他昔年之恩。老夫妻流淚收下，送至門前，不忍分別。</p></div><div class="modern plain"><h4>白话 · 64</h4><p>一路上鼓乐喧天，直到了顾家门口，玉娘才下车。顾老夫妇迎出来道喜。玉娘进屋拜别，又送了礼物给老两口，感谢他们当年的恩情。老两口流着泪收下，一直送到门口，舍不得分手。</p></div><div class="modern study"><h4>简体疏读 · 64</h4><p>路上鼓乐喧阗，直到顾家门首下车。顾老夫妇出来，相迎庆喜。玉娘到里边拜别，又将礼物赠与顾老夫妇，谢他昔年之恩。老夫妻流泪收下，送至门前，不忍分别。</p></div></div><div class="pair" id="xshy-v19-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>玉娘亦覺慘然，含淚登車。各官直送至十里長亭而別。太守又委僚屬李克復，率領步兵三百，防護車輿。一路經過地方，官員知得，都來迎送饋禮。直至陝西省城，那些文武僚屬，準備金鼓旗幡，離城十里迎接。程參政也親自出城遠迎。</p></div><div class="modern plain"><h4>白话 · 65</h4><p>玉娘心里也一阵酸楚，含泪上了车。众官一直送到十里长亭才告别。太守又派属官李克复带领三百名步兵，护送车驾。一路经过的地方，官员们得了消息，都来迎送赠礼。到了陕西省城，文武官员备好锣鼓旗幡，出城十里迎接。程参政也亲自出城，远远地迎了上来。</p></div><div class="modern study"><h4>简体疏读 · 65</h4><p>玉娘亦觉惨然，含泪登车。各官直送至十里长亭而别。太守又委僚属李克复，率领步兵三百，防护车舆。一路经过地方，官员知得，都来迎送馈礼。直至陕西省城，那些文武僚属，准备金鼓旗幡，离城十里迎接。程参政也亲自出城远迎。</p></div></div><div class="pair" id="xshy-v19-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>一路金鼓喧天，笙簫振地，百姓們都滿街結彩，香花燈燭相迎，直至衙門後堂私衙門口下車。程參政分付僚屬明日相見，把門掩上，回至私衙。夫妻相見，拜了四雙八拜，起來相抱而哭。各把別後之事，細說一遍。說罷，又哭。然後奴僕都來叩見。安排慶喜筵席。直飲至二更，方才就寢。可憐成親止得六日，分離到有二十餘年。此夜再合，猶如一夢。次日，程參政升堂，僚屬俱來送禮慶賀。程參政設席款待，大吹大擂，一連開宴三日。各處屬下曉得，都遣人稱賀，自不必說。</p></div><div class="modern plain"><h4>白话 · 66</h4><p>一路上锣鼓震天，笙箫声响彻四方。百姓们沿街张灯结彩，摆上香花灯烛迎接。玉娘一直到了衙门后堂的内宅门口才下车。程参政吩咐众官明天再见，掩上门，回到内宅。
+夫妻相见，两人相对行礼，一连拜了四回，合起来八拜。起身时，两人抱头痛哭。各自把别后的事细细说了一遍，说完，又哭了一场。这时仆人们才都来磕头拜见，摆下喜宴。两人一直喝到二更才去睡。可叹他们成亲才六天，一别竟有二十多年。今夜重聚，恍如梦中。
+第二天，程参政升堂，同僚和属官都来送礼道贺。程参政摆酒款待，吹吹打打，一连开了三天宴席。各地的下属得了消息，自然也都派人来道喜。</p></div><div class="modern study"><h4>简体疏读 · 66</h4><p>一路金鼓喧天，笙箫振地，百姓们都满街结彩，香花灯烛相迎，直至衙门后堂私衙门口下车。程参政分付僚属明日相见，把门掩上，回至私衙。夫妻相见，拜了四双八拜，起来相抱而哭。各把别后之事，细说一遍。说罢，又哭。然后奴仆都来叩见。安排庆喜筵席。直饮至二更，方才就寝。可怜成亲止得六日，分离到有二十余年。此夜再合，犹如一梦。次日，程参政升堂，僚属俱来送礼庆贺。程参政设席款待，大吹大擂，一连开宴三日。各处属下晓得，都遣人称贺，自不必说。</p></div></div><div class="pair" id="xshy-v19-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>且說白夫人治家有方，上下欽服。因自己年長，料難生育，廣置姬妾。程參政連得二子，自己直加銜平章，封唐國公，白氏封一品夫人，二子亦為顯官。後人有詩為證：</p></div><div class="modern plain"><h4>白话 · 67</h4><p>再说白夫人治家有方，全家上下都很佩服她。她觉得自己年纪大了，恐怕难以生育，便给丈夫纳了好些妾。程参政接连得了两个儿子，自己后来加衔平章，受封唐国公，白氏受封一品夫人，两个儿子也都做了大官。后人有诗为证，</p></div><div class="modern study"><h4>简体疏读 · 67</h4><p>且说白夫人治家有方，上下钦服。因自己年长，料难生育，广置姬妾。程参政连得二子，自己直加衔平章，封唐国公，白氏封一品夫人，二子亦为显官。后人有诗为证：</p></div></div><div class="pair" id="xshy-v19-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>六日夫妻廿載別，剛腸一樣堅如鐵。
+分鞋今日再成雙，留與千秋作話說。</p></div><div class="modern plain"><h4>白话 · 68</h4><p>做了六天夫妻，一别就是二十年，
+两人的心志都像铁一样坚定。
+当年分开的鞋，今天又配成了双，
+留下一段故事，让后世千年传讲。</p></div><div class="modern study"><h4>简体疏读 · 68</h4><p>六日夫妻廿载别，刚肠一样坚如铁。
+分鞋今日再成双，留与千秋作话说。</p><aside class="note" aria-label="随文疏解"><p><b>六日夫妻廿载别</b>　“廿”是二十。两人只一同生活六日，却分开二十余年，诗里的两只鞋重新成双，给这段年月一个看得见的凭证。</p><p><b>分鞋</b>　分离时两人各拿了对方一只鞋，并非鞋子破了。再配成双就是重聚的凭据。</p></aside></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B718.html#xshy-v18">上一篇 · 施润泽滩阙遇友</a> <a href="%E5%8D%B720.html#xshy-v20">下一篇 · 张廷秀逃生救父</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

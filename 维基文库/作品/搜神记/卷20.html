@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜神记 · 卷二十 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>搜神记 · 卷二十</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ssj-20-001">孙登与病龙报恩</a></li><li><a href="#ssj-20-002">苏易为虎接生</a></li><li><a href="#ssj-20-003">哙参放雀得珠</a></li><li><a href="#ssj-20-004">杨宝救黄雀</a></li><li><a href="#ssj-20-005">隋侯珠</a></li><li><a href="#ssj-20-006">孔愉放龟</a></li><li><a href="#ssj-20-007">古巢石龟</a></li><li><a href="#ssj-20-008">董昭之救蚁出狱</a></li><li><a href="#ssj-20-009">义犬黑龙救主人</a></li><li><a href="#ssj-20-010">华隆与义犬“的尾”</a></li><li><a href="#ssj-20-011">虫救庞氏狱中人</a></li><li><a href="#ssj-20-012">临川猿母断肠</a></li><li><a href="#ssj-20-013">虞荡夜猎遇能言之麈</a></li><li><a href="#ssj-20-014">陈甲与大蛇索命</a></li><li><a href="#ssj-20-015">邛都老姥养角蛇</a></li><li><a href="#ssj-20-016">建业妇人与蚕茧背瘤</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-20">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">干宝（东晋） · 中文维基文库所据为明万历年间胡震亨编刻《秘册汇函》二十卷本。晋人原书旧载三十卷；传本有后人辑入、改动之处，卷次依此阅读本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ssj-20-001" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第1则</p><h2>孙登与病龙报恩</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9C%B0%E6%96%B9%E4%BC%A0%E8%AF%B4">地方传说</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%97%B1%E7%81%BE">旱灾</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-001">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E6%99%89%E9%AD%8F%E9%83%A1%E4%BA%A2%E9%99%BD%EF%BC%8C%E8%BE%B2%E5%A4%AB%E7%A6%B1%E6%96%BC%E9%BE%8D%E6%B4%9E%EF%BC%8C%E5%BE%97%E9%9B%A8%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-001">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>魏郡大旱，农夫得雨便要祭谢。孙登从雨水腥臭看出龙有病，一位老人随即前来求治。几日后大雨降下，石中现井，乡人把它看作龙的报答。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“晉魏郡亢陽，農夫禱於龍洞，得雨，將祭謝之”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-001-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>晉魏郡亢陽，農夫禱於龍洞，得雨，將祭謝之。孫登見曰：「此病龍，雨，安能蘇禾稼乎？如弗信，請嗅之。」水果腥穢。龍時背生大疽，聞登言，變為一翁，求治，曰：「疾痊，當有報。」不數日，果大雨。見大石中裂開一井，其水湛然，龍蓋穿此井以報也。</p></div><div class="modern"><h4>白话 · 1</h4><p>晋代魏郡久旱，农夫们到龙洞祈祷，果然下了雨，正打算祭祀答谢。孙登看见，说：“这是病龙，它降下的雨，怎么能让庄稼苏醒？不信的话，闻一闻。”那雨水果然腥臭。当时龙背上长着大疮，听见孙登的话，就变成一位老人来求治，说：“病好了，一定报答。”过不了几天，果然下了大雨，人们又见一块大石从中裂开，露出一口井，井水澄澈。书中说，大约是龙凿通此井来报答孙登的。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B719.html#ssj-19-009">上一篇 · 陈仲举闻黄申之子寿数</a> <a href="#ssj-20-002">下一篇 · 苏易为虎接生</a></nav></article><article class="panel chapter" id="ssj-20-002" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第2则</p><h2>苏易为虎接生</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%94%9F%E4%BA%A7%E8%82%B2%E5%84%BF">生产育儿</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%B9%A1%E9%87%8C%E4%BC%A0%E9%97%BB">乡里传闻</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-002">在文库中阅读</a> <a href="#ssj-20-002-p1">选段引文 · 第1段</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E8%98%87%E6%98%93%E8%80%85%EF%BC%8C%E5%BB%AC%E9%99%B5%E5%A9%A6%E4%BA%BA%EF%BC%8C%E5%96%84%E7%9C%8B%E7%94%A2%EF%BC%8C%E5%A4%9C%E5%BF%BD%E7%82%BA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-002">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>接生妇苏易夜里被虎带走，到了野地才看见有只母虎难产。她帮忙接下三只小虎，母虎把她背回家，还多次送来野味。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“蘇易者，廬陵婦人，善看產，夜忽為虎所取，行六七里，至大壙，厝易置地，蹲而守，見有牝虎當產，不得解，匍匐欲死，輒仰視”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-002-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>蘇易者，廬陵婦人，善看產，夜忽為虎所取，行六七里，至大壙，厝易置地，蹲而守，見有牝虎當產，不得解，匍匐欲死，輒仰視。易怪之，乃為探出之，有三子。生畢，牝虎負易還，再三送野肉於門內。</p></div><div class="modern"><h4>白话 · 1</h4><p>苏易是庐陵妇人，很会接生。夜里她突然被一只老虎带走，走了六七里，来到一片旷地。老虎把她放在地上，蹲在一旁守着。她看见一只母虎临产，怎么也生不下来，趴在地上像要死去，时不时仰头望她。苏易觉得奇怪，便帮它把小虎接出来，一共三只。生产完，母虎把她背了回去，后来还一次又一次把猎来的野兽肉送进她家门。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-001">上一篇 · 孙登与病龙报恩</a> <a href="#ssj-20-003">下一篇 · 哙参放雀得珠</a></nav></article><article class="panel chapter" id="ssj-20-003" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第3则</p><h2>哙参放雀得珠</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A5%87%E7%8F%8D%E5%BC%82%E5%AE%9D">奇珍异宝</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%B6%E5%BA%AD%E4%BC%A6%E7%90%86">家庭伦理</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-003">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%99%B2%E5%8F%83%EF%BC%8C%E9%A4%8A%E6%AF%8D%E8%87%B3%E5%AD%9D%EF%BC%8C%E6%9B%BE%E6%9C%89%E7%8E%84%E9%9B%80%EF%BC%8C%E7%82%BA%E5%BC%8B%E4%BA%BA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-003">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>哙参收留一只被射伤的黑雀，养好伤便放它离开。后来黑雀带着配偶夜里来到门外，一对鸟各衔一颗明珠报答他。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“噲參，養母至孝，曾有玄雀，為弋人所射，窮而歸參，參收養，療治其瘡，愈而放之”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-003-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>噲參，養母至孝，曾有玄雀，為弋人所射，窮而歸參，參收養，療治其瘡，愈而放之。後雀夜到門外，參執燭視之，見雀雌雄雙至，各銜明珠以報參焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>哙参奉养母亲，十分孝顺。曾有一只黑雀被猎鸟的人射中，走投无路，逃到哙参这里。哙参收养了它，给它治伤，等伤一好就放飞了。后来那只雀夜里来到门外，哙参拿灯烛照看，只见雌雄两只雀一起来，各衔着一颗明珠，报答他的恩情。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-002">上一篇 · 苏易为虎接生</a> <a href="#ssj-20-004">下一篇 · 杨宝救黄雀</a></nav></article><article class="panel chapter" id="ssj-20-004" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第4则</p><h2>杨宝救黄雀</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E4%BC%A0%E8%AF%B4">神仙传说</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%B6%E6%97%8F%E5%85%B4%E8%A1%B0">家族兴衰</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-004">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E6%BC%A2%E6%99%82%EF%BC%8C%E5%BC%98%E8%BE%B2%E6%A5%8A%E5%AF%B6%EF%BC%8C%E5%B9%B4%E4%B9%9D%E6%AD%B2%E6%99%82%E3%80%82%E8%87%B3%E8%8F%AF%E9%99%B0" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-004">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>九岁的杨宝救下一只受伤的黄雀。后来穿黄衣的童子登门，自称是西王母的使者，赠他四枚白环，祝愿他的后代清白并位列三公。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢時，弘農楊寶，年九歲時”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-004-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢時，弘農楊寶，年九歲時。至華陰山北，見一黃雀，為鴟梟所搏，墜於樹下，為螻蟻所困。寶見，愍之，取歸置巾箱中，食以黃花，百餘日，毛羽成，朝去，暮還。一夕，三更，寶讀書未臥，有黃衣童子，向寶再拜曰：「我西王母使者，使蓬萊，不慎，為鴟梟所搏。君仁愛，見拯，實感盛德。」乃以白環四枚與寶曰：「令君子孫潔白，位登三事，當如此環。」</p></div><div class="modern"><h4>白话 · 1</h4><p>汉代弘农人杨宝九岁时，来到华阴山的北边，看见一只黄雀被鸱鸮扑击，掉到树下，又被蝼蚁围困。他心生怜悯，把鸟带回家，安置在放巾帕的箱子里，拿黄色的花喂它。一百多天后，羽毛长齐了，早晨飞走，傍晚又回来。一晚三更时分，杨宝还在读书，没有就寝，一个穿黄衣的童子走来，对他拜了两拜，说：“我是西王母的使者，出使蓬莱时，一不小心被鸱鸮扑伤。您仁厚慈爱，救了我，我实在感激这份大德。”便送给杨宝四枚白玉环，说：“愿您的子孙品行清白，位列三公，正如这玉环一般。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-003">上一篇 · 哙参放雀得珠</a> <a href="#ssj-20-005">下一篇 · 隋侯珠</a></nav></article><article class="panel chapter" id="ssj-20-005" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第5则</p><h2>隋侯珠</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A5%87%E7%8F%8D%E5%BC%82%E5%AE%9D">奇珍异宝</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9C%B0%E6%96%B9%E4%BC%A0%E8%AF%B4">地方传说</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-005">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E9%9A%8B%E7%B8%A3%E6%BA%A0%E6%B0%B4%E5%81%B4%EF%BC%8C%E6%9C%89%E6%96%B7%E8%9B%87%E9%82%B1%E3%80%82%E9%9A%8B%E4%BE%AF%E5%87%BA%E8%A1%8C%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-005">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>隋侯出行救下一条重伤的大蛇。过了一年多，大蛇衔来一颗夜间能照亮屋子的白珠，后来便有了隋侯珠、灵蛇珠、明月珠几个名字。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“隋縣溠水側，有斷蛇邱”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-005-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>隋縣溠水側，有斷蛇邱。隋侯出行，見大蛇被傷，中斷，疑其靈異，使人以藥封之，蛇乃能走，因號其處斷蛇邱。歲餘，蛇銜明珠以報之。珠盈逕寸，純白，而夜有光，明如月之照，可以燭室。故謂之「隋侯珠」，亦曰「靈蛇珠」，又曰「明月珠」。邱南有隋季良大夫池。</p></div><div class="modern"><h4>白话 · 1</h4><p>隋县溠水边有个地方叫断蛇丘。隋侯出行时，看见一条大蛇受了伤，身子从中间断开，觉得它也许有灵性，便让人拿药给它裹住伤口，蛇这才又能游走。人们因此管那个地方叫断蛇丘。过了一年多，大蛇衔来一颗明珠报答隋侯。那珠子直径足有一寸，通体纯白，夜间发光，如同明月，足以把屋子照亮。因此叫它“隋侯珠”，也叫“灵蛇珠”，还叫“明月珠”。断蛇丘南面还有一口池塘，相传与隋国大夫季良有关。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-004">上一篇 · 杨宝救黄雀</a> <a href="#ssj-20-006">下一篇 · 孔愉放龟</a></nav></article><article class="panel chapter" id="ssj-20-006" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第6则</p><h2>孔愉放龟</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E4%BB%95%E9%80%94">官场仕途</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%99%A8%E7%89%A9%E4%B8%BA%E8%AF%81">器物为证</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-006">在文库中阅读</a> <a href="#ssj-20-006-p1">选段引文 · 第1段</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%AD%94%E6%84%89%EF%BC%8C%E5%AD%97%E6%95%AC%E5%BA%B7%EF%BC%8C%E6%9C%83%E7%A8%BD%E5%B1%B1%E9%99%B0%E4%BA%BA%EF%BC%8C%E5%85%83%E5%B8%9D%E6%99%82" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-006">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>孔愉年轻时买下一只笼龟放生，见它在溪中几次向左回头。后来他受封亭侯，官印上的龟纽连铸三次都向左回头。他想起了那只龟，便佩受了这枚印。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“孔愉，字敬康，會稽山陰人，元帝時以討華軼功，封侯，愉少時嘗經行餘不亭，見籠龜於路者，愉買之，放於飲不溪中”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-006-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>孔愉，字敬康，會稽山陰人，元帝時以討華軼功，封侯，愉少時嘗經行餘不亭，見籠龜於路者，愉買之，放於飲不溪中。龜中流左顧者數過。及後，以功封餘不亭侯，鑄印，而龜鈕左顧，三鑄，如初，印工以聞，愉乃悟其為龜之報，遂取佩焉。累遷尚書左僕射，贈車騎將軍。</p></div><div class="modern"><h4>白话 · 1</h4><p>孔愉字敬康，是会稽山阴人。晋元帝时，他因讨伐华轶有功，受封为侯。孔愉年轻时经过余不亭，见有人在路边笼着乌龟，便把它买下，放进溪里（底本作“饮不溪”）。乌龟游到水流中间，几次朝左边回头。后来，孔愉凭功获封余不亭侯，给他铸印时，作印纽的龟总把头转向左边，一连铸了三次，次次如此。铸印的工匠把这事上报，孔愉才明白，这是从前那只龟的报答，就收下佩在身上。他后来屡经升迁，做了尚书左仆射，死后追赠车骑将军。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-005">上一篇 · 隋侯珠</a> <a href="#ssj-20-007">下一篇 · 古巢石龟</a></nav></article><article class="panel chapter" id="ssj-20-007" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第7则</p><h2>古巢石龟</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%B4%AA%E6%B0%B4%E7%81%BE%E5%BC%82">洪水灾异</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9C%B0%E6%96%B9%E4%BC%A0%E8%AF%B4">地方传说</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-007">在文库中阅读</a> <a href="#ssj-20-007-p1">选段引文 · 第1段</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%8F%A4%E5%B7%A2%EF%BC%8C%E4%B8%80%E6%97%A5%E6%B1%9F%E6%B0%B4%E6%9A%B4%E6%BC%B2%EF%BC%8C%E5%B0%8B%E5%BE%A9%E6%95%85%E9%81%93%EF%BC%8C%E6%B8%AF" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-007">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>古巢人分吃一条死去的巨鱼，只有一个老妇没吃。鱼父给她报信，说石龟眼红时城要下陷。孩子们的玩笑使她提前走出城，随后龙子领她上山，城真的沉成了湖。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“古巢，一日江水暴漲，尋復故道，港有巨魚，重萬斤，三日乃死，合郡皆食之”。 卷十三另有由拳城陷为湖的故事，本段起于古巢江水暴涨，沿用已有选段的拟题。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-007-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>古巢，一日江水暴漲，尋復故道，港有巨魚，重萬斤，三日乃死，合郡皆食之。一老姥獨不食。忽有老叟曰：「此吾子也。不幸罹此禍，汝獨不食，吾厚報汝。若東門石龜目赤，城當陷。」姥日往視。有稚子訝之，姥以實告。稚子欺之，以朱傅龜目；姥見，急出城。有青衣童子曰：「吾龍之子。」乃引姥登山，而城陷為湖。</p></div><div class="modern"><h4>白话 · 1</h4><p>古巢有一天江水暴涨，不久又退回旧河道。港汊里留下一条重达万斤的巨鱼，过了三天才死。全郡的人都分来吃，只有一个老妇人没有吃。忽然有个老人对她说：“那是我儿子，不幸遭了这样的灾祸。只有你没吃，我会好好报答你。若见东门那只石龟的眼睛红了，城就要陷下去。”老妇天天去看。有孩子觉得奇怪，老妇便如实相告。孩子拿朱砂涂红石龟的眼睛，想骗她。老妇一看，连忙出城。一个穿青衣的小童对她说：“我是龙的儿子。”领她上了山；城池随即沉陷，变成一座湖。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-006">上一篇 · 孔愉放龟</a> <a href="#ssj-20-008">下一篇 · 董昭之救蚁出狱</a></nav></article><article class="panel chapter" id="ssj-20-008" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第8则</p><h2>董昭之救蚁出狱</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%89%A2%E7%8B%B1%E5%86%A4%E6%A1%88">牢狱冤案</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%89%98%E6%A2%A6">托梦</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-008">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%90%B3%E5%AF%8C%E9%99%BD%E7%B8%A3%E8%91%A3%E6%98%AD%E4%B9%8B%EF%BC%8C%E5%98%97%E4%B9%98%E8%88%B9%E9%81%8E%E9%8C%A2%E5%A1%98%E6%B1%9F%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-008">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>董昭之过钱塘江时，瞒过想踩死蚂蚁的船客，救下一只蚁王。十多年后他被诬为强盗首领而下狱，向蚂蚁求救。再梦见黑衣蚁王时，身上刑具已被啮开，他逃出后赶上赦令。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳富陽縣董昭之，嘗乘船過錢塘江，中央，見有一蟻，著一短蘆，走一頭，回覆向一頭，甚惶遽”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-008-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳富陽縣董昭之，嘗乘船過錢塘江，中央，見有一蟻，著一短蘆，走一頭，回覆向一頭，甚惶遽。昭之曰：「此畏死也。」欲取著船。船中人罵：「此是毒螫物，不可長，我當蹋殺之。」昭意甚憐此蟻，因以繩繫蘆，著船，船至岸，蟻得出。其夜夢一人，烏衣，從百許人來，謝云：「僕是蟻中之王。不慎，墮江，慚君濟活。若有急難，當見告語。」歷十餘年，時所在劫盜，昭之被橫錄為劫主，繫獄餘杭。昭之忽思蟻王夢，緩急當告，今何處告之。結念之際，同被禁者問之。昭之具以實告。其人曰：「但取兩三蟻。著掌中，語之。」昭之如其言。夜，果夢烏衣人云：「可急投餘杭山中，天下既亂，赦令不久也。」於是便覺。蟻齧械已盡。因得出獄，過江，投餘杭山。旋遇赦，得免。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴地富阳县的董昭之有一次乘船过钱塘江，行到江心，看见一只蚂蚁依附在短短的芦秆上，从这一头跑到另一头，又折返回来，慌张得很。昭之说：“它是怕死呀。”想把它弄到船上。同船的人骂：“这东西有毒、会蜇人，留不得，我要踩死它。”昭之实在可怜这只蚂蚁，便用绳把芦秆系在船上。船到了岸，蚂蚁才脱了险。当夜他梦见一个黑衣人带着百来个随从，向他道谢：“我是蚁王，一不小心掉进江里，多亏您救我活命。</p><p>以后有急难，只管告诉我。”十多年后，当地盗劫猖獗，昭之无端被指为强盗头目，关在余杭的牢狱里。他忽然想起蚁王梦里说过有急事相告，可如今上哪儿去告诉它？他正惦记这事，同牢的人问起，他便把实情告诉对方。那人说：“只要找两三只蚂蚁，放在手掌上，把话告诉它们。”昭之照做。当夜果然梦见黑衣人说：“赶紧去余杭山里避一避。如今天下已乱，不久就会有赦令。”醒来一看，蚁群已把他的刑具啮断了。他得以出狱，渡江，投奔余杭山，随后果然遇赦，免了罪。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-007">上一篇 · 古巢石龟</a> <a href="#ssj-20-009">下一篇 · 义犬黑龙救主人</a></nav></article><article class="panel chapter" id="ssj-20-009" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第9则</p><h2>义犬黑龙救主人</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%95%91%E9%9A%BE">救难</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9C%B0%E6%96%B9%E4%BC%A0%E8%AF%B4">地方传说</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-009">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%AD%AB%E6%AC%8A%E6%99%82%E6%9D%8E%E4%BF%A1%E7%B4%94%EF%BC%8C%E8%A5%84%E9%99%BD%E7%B4%80%E5%8D%97%E4%BA%BA%E4%B9%9F%EF%BC%8C%E5%AE%B6%E9%A4%8A" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-009">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>李信纯醉卧荒草间，风把火势推向他。狗黑龙唤不醒主人，便一次次下溪沾湿皮毛，带水回来救他，最后累死。太守听说后命人厚葬黑龙。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“孫權時李信純，襄陽紀南人也，家養一狗，字曰黑龍，愛之尤甚，行坐相隨，飲饌之間，皆分與食”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-009-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>孫權時李信純，襄陽紀南人也，家養一狗，字曰黑龍，愛之尤甚，行坐相隨，飲饌之間，皆分與食。忽一日，於城外飲酒，大醉。歸家不及，臥於草中。遇太守鄭瑕出獵，見田草深，遣人縱火爇之。信純臥處，恰當順風，犬見火來，乃以口拽純衣，純亦不動。臥處比有一溪，相去三五十步，犬即奔往入水，濕身走來臥處，周回以身灑之，獲免主人大難。犬運水困乏，致斃於側。俄爾信純醒來，見犬已死，遍身毛濕，甚訝其事。睹火蹤跡，因爾慟哭。聞於太守。太守憫之曰：「犬之報恩，甚於人，人不知恩，豈如犬乎！」即命具棺槨衣衾葬之，今紀南有義犬葬，高十餘丈。</p></div><div class="modern"><h4>白话 · 1</h4><p>孙权时，襄阳纪南人李信纯养了一条名叫黑龙的狗，十分喜爱，走到哪儿都带着，饮食时也总把吃的分给它。一天他在城外喝得大醉，来不及回家，就躺倒在草里。碰上太守郑瑕出猎，嫌田间的草太深，叫人放火烧草。李信纯躺的位置正处在下风。黑龙见火烧来，咬着主人的衣服往外拖，主人却一动不动。离他躺的地方三五十步有条小溪，黑龙就跑进水里，把全身浸湿，奔回来绕着主人，把身上的水洒在四周，终于使主人躲过大难。狗为运水累得筋疲力尽，死在他身旁。不久李信纯醒来，见爱犬已死，浑身的毛都是湿的，非常惊讶。看到火烧过的痕迹，他这才明白，放声痛哭。事情传到太守那里，太守怜惜这条狗，说：“狗报恩比人还深。人若不懂得报恩，哪里及得上一条狗？”便命人备棺椁和衣被埋葬它。篇末说，纪南当时还有义犬的坟，高十几丈。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-008">上一篇 · 董昭之救蚁出狱</a> <a href="#ssj-20-010">下一篇 · 华隆与义犬“的尾”</a></nav></article><article class="panel chapter" id="ssj-20-010" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第10则</p><h2>华隆与义犬“的尾”</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%95%91%E9%9A%BE">救难</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%BF%A0%E7%8A%AC">忠犬</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-010">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%A4%AA%E8%88%88%E4%B8%AD%EF%BC%8C%E5%90%B3%E6%B0%91%E8%8F%AF%E9%9A%86%EF%BC%8C%E9%A4%8A%E4%B8%80%E5%BF%AB%E7%8A%AC%EF%BC%8C%E8%99%9F%E7%9A%84" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-010">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>华隆在江边割荻，被大蛇缠住，失去知觉。爱犬的尾咬死蛇，又往返草丛与船边把同伴引来。主人昏迷时它不肯吃饭，一直等到华隆醒过来。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“太興中，吳民華隆，養一快犬，號的尾，常將自隨”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-010-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>太興中，吳民華隆，養一快犬，號的尾，常將自隨。隆後至江邊伐荻，為大蛇盤繞，犬奮咋蛇，蛇死。隆僵仆無知，犬彷徨涕泣，走還舟，復反草中。徒伴怪之，隨往，見隆悶絕。將歸家。犬為不食。比隆復甦，始食。隆愈愛惜，同於親戚。</p></div><div class="modern"><h4>白话 · 1</h4><p>晋太兴年间，吴地百姓华隆养了一只敏捷的狗，名叫的尾，常带在身边。后来华隆去江边割荻草，被一条大蛇缠住。狗奋力扑咬，把蛇咬死。华隆直挺挺地倒在地上，已经失去知觉。狗在旁边来回踱步，像在流泪，跑回船边，又折返草丛。同行的人觉得奇怪，跟去一看，见华隆昏迷不醒，便把他带回家。狗为此连东西都不肯吃，直到华隆苏醒才又进食。华隆从此越发疼爱它，把它当亲人一样。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-009">上一篇 · 义犬黑龙救主人</a> <a href="#ssj-20-011">下一篇 · 虫救庞氏狱中人</a></nav></article><article class="panel chapter" id="ssj-20-011" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第11则</p><h2>虫救庞氏狱中人</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%89%A2%E7%8B%B1%E5%86%A4%E6%A1%88">牢狱冤案</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%AD%E7%A5%80%E9%A3%8E%E4%BF%97">祭祀风俗</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-011">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%BB%AC%E9%99%B5%E5%A4%AA%E5%AE%88%E5%A4%AA%E5%8E%9F%E9%BE%90%E4%BC%81%EF%BC%8C%E5%AD%97%E5%AD%90%E5%8F%8A%EF%BC%8C%E8%87%AA%E8%A8%80%E5%85%B6" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-011">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>庞企自述祖上蒙冤下狱，在狱里把饭分给一只小虫吃。虫子越长越大，临刑前一夜掘开墙根，使他脱险。后代在四时节令祭祀这种虫，祭品后来也有变化。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“廬陵太守太原龐企，字子及，自言其遠祖，不知幾何世也，坐事繫獄，而非其罪，不堪拷掠，自誣服之，及獄將上，有螻咕蟲行其左右，乃謂之曰：「使爾有神，能活我死，不當善乎”。 底本写“螻咕蟲”。标题从庞氏先人的冤狱与获救一事。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-011-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>廬陵太守太原龐企，字子及，自言其遠祖，不知幾何世也，坐事繫獄，而非其罪，不堪拷掠，自誣服之，及獄將上，有螻咕蟲行其左右，乃謂之曰：「使爾有神，能活我死，不當善乎。」因投飯與之。螻咕食飯盡，去，頃復來，形體稍大。意每異之，乃復與食。如此去來，至數十日間，其大如豚。及竟報，當行刑，螻咕夜掘壁根為大孔，乃破械，從之出。去久，時遇赦，得活。於是龐氏世世常以四節祠祀之於都衢處。後世稍怠，不能復特為饌，乃投祭祀之餘以祀之，至今猶然。</p></div><div class="modern"><h4>白话 · 1</h4><p>庐陵太守庞企字子及，太原人。他自己说，不知多少代以前，他有位远祖因一桩本非自己犯下的事入狱，受不住拷打，屈招认了罪。案卷将要上报时，有一只蝼蛄一类的小虫在他身边爬来爬去。他对虫说：“你若真有灵性，能让我免掉死罪，岂不是件好事？”把自己的饭分给它。虫吃光了便走，过了一会儿又回来，身子似乎大了些。他越看越奇，又分饭给它。如此往返几十天，竟长到小猪一般大。等到最后的批复下来，眼看要行刑了，虫子夜里在墙根掘出一个大洞。那人挣脱刑具，跟着它走了出去。离开一段日子后，恰遇朝廷赦免，得以活命。于是庞家世世代代逢一年中的四个节令，就在四通八达的大路口祭祀这种虫。后人渐渐懈怠，不能再特备祭食，改用别项祭祀剩下的东西来祭它；到讲述这件事时还是如此。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-010">上一篇 · 华隆与义犬“的尾”</a> <a href="#ssj-20-012">下一篇 · 临川猿母断肠</a></nav></article><article class="panel chapter" id="ssj-20-012" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第12则</p><h2>临川猿母断肠</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%82%B2%E6%83%85">动物悲情</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%BA%B2%E5%AD%90%E5%85%B3%E7%B3%BB">亲子关系</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%96%84%E6%81%B6%E6%8A%A5%E5%BA%94">善恶报应</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-012">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E8%87%A8%E5%B7%9D%E6%9D%B1%E8%88%88%E6%9C%89%E4%BA%BA%E5%85%A5%E5%B1%B1%EF%BC%8C%E5%BE%97%E7%8C%BF%E5%AD%90%EF%BC%8C%E4%BE%BF%E5%B0%87%E6%AD%B8" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-012">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>猎人把幼猿带回家，母猿一路追来哀求。幼猿终被打死，母猿也悲痛而死。篇末把猎人全家半年内死于疫病，接在母猿断肠的叙述之后。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“臨川東興有人入山，得猿子，便將歸，猿母自後逐至家”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-012-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>臨川東興有人入山，得猿子，便將歸，猿母自後逐至家。此人縛猿子於庭中樹上以示之。其母便摶頰向人欲乞哀，狀直謂口不能言耳。此人既不能放，竟擊殺之。猿母悲喚，自擲而死。此人破腸視之，寸寸斷裂。未半年，其家疫死，滅門。</p></div><div class="modern"><h4>白话 · 1</h4><p>临川东兴有个人进山，逮到一只小猿，带回家来。母猿一路从后面追，追到他家。他当着母猿的面把小猿系在院中的树上。母猿拍着自己的脸颊，朝那人做出乞求哀怜的样子，看那神情，只差不能开口说话。那人仍不肯放，竟把小猿打死了。母猿悲声号叫，往地上一投，也死了。那人剖开母猿察看，只见肠子一寸寸全都断裂。不到半年，他家染上疫病，一家人都死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-011">上一篇 · 虫救庞氏狱中人</a> <a href="#ssj-20-013">下一篇 · 虞荡夜猎遇能言之麈</a></nav></article><article class="panel chapter" id="ssj-20-013" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第13则</p><h2>虞荡夜猎遇能言之麈</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E5%BC%82%E9%97%BB">动物异闻</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9B%A0%E6%9E%9C%E6%8A%A5%E5%BA%94">因果报应</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%A9%E7%8C%8E">狩猎</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-013">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E9%A6%AE%E4%B9%98%E8%99%9E%E8%95%A9%E5%A4%9C%E7%8D%B5%EF%BC%8C%E8%A6%8B%E4%B8%80%E5%A4%A7%E9%BA%88%EF%BC%8C%E5%B0%84%E4%B9%8B%E3%80%82%E9%BA%88" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-013">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>虞荡夜猎，射中一只会叫他姓名的大麈。次日清晨猎物才被带回来，虞荡随即丧了命。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“馮乘虞蕩夜獵，見一大麈，射之”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-013-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>馮乘虞蕩夜獵，見一大麈，射之。麈便云：「虞蕩！汝射殺我耶？」明晨，得一麈而入，實時蕩死。</p></div><div class="modern"><h4>白话 · 1</h4><p>冯乘人虞荡夜里出去打猎，见到一只大麈，也就是一种大鹿，便射了它。那只麈竟开口说：“虞荡！你射杀我吗？”第二天一早，有人得到一只麈，把它带进来。就在这时，虞荡死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-012">上一篇 · 临川猿母断肠</a> <a href="#ssj-20-014">下一篇 · 陈甲与大蛇索命</a></nav></article><article class="panel chapter" id="ssj-20-014" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第14则</p><h2>陈甲与大蛇索命</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E5%A4%8D">动物报复</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%89%98%E6%A2%A6">托梦</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%A9%E7%8C%8E">狩猎</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-014">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%90%B3%E9%83%A1%E6%B5%B7%E9%B9%BD%E7%B8%A3%E5%8C%97%E9%84%89%E4%BA%AD%E9%87%8C%EF%BC%8C%E6%9C%89%E5%A3%AB%E4%BA%BA%E9%99%B3%E7%94%B2%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-014">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>陈甲猎杀一条大蛇，三年没有把事情说出去。与人在原处重游时，他说出自己正是杀蛇的人，当夜便梦见黑衣人找上门来责问，次日腹痛身亡。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳郡海鹽縣北鄉亭里，有士人陳甲，本下邳人，晉元帝時寓居華亭，獵於東野大藪，欻見大蛇，長六七丈，形如百斛船，玄黃五色，臥岡下”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-014-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳郡海鹽縣北鄉亭里，有士人陳甲，本下邳人，晉元帝時寓居華亭，獵於東野大藪，欻見大蛇，長六七丈，形如百斛船，玄黃五色，臥岡下。陳即射殺之，不敢說。三年，與鄉人共獵，至故見蛇處，語同行曰：「昔在此殺大蛇。」其夜夢見一人，烏衣，黑幘，來至其家，問曰：「我昔昏醉，汝無狀殺我。我昔醉，不識汝面，故三年不相知；今日來就死。」其人即驚覺。明日，腹痛而卒。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴郡海盐县北乡亭里有个士人陈甲，本是下邳人，晋元帝时寄居华亭。有一回他在东郊的大泽打猎，忽见一条大蛇躺在山冈下面，长六七丈，身形如同可载百斛的大船，身上黑黄杂陈，斑斓多色。他把蛇射死，没敢告诉别人。过了三年，他和乡人一同打猎，又到了当初见蛇的地方，对同行的人说：“从前我在这里杀过一条大蛇。”当夜他梦见一个穿黑衣、戴黑头巾的人到他家责问：“从前我喝得昏醉，你竟无缘无故杀我。那时我醉着，认不出你的脸，这才整整三年不知道你是谁。今天，你来受死吧。”陈甲惊醒。第二天就肚子痛，随后死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-013">上一篇 · 虞荡夜猎遇能言之麈</a> <a href="#ssj-20-015">下一篇 · 邛都老姥养角蛇</a></nav></article><article class="panel chapter" id="ssj-20-015" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第15则</p><h2>邛都老姥养角蛇</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E6%8A%A5%E6%81%A9">动物报恩</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%BA%B2%E5%AD%90%E5%85%B3%E7%B3%BB">亲子关系</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%B4%AA%E6%B0%B4%E7%81%BE%E5%BC%82">洪水灾异</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-015">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E9%82%9B%E9%83%BD%E7%B8%A3%E4%B8%8B%E6%9C%89%E4%B8%80%E8%80%81%E5%A7%A5%EF%BC%8C%E5%AE%B6%E8%B2%A7%EF%BC%8C%E5%AD%A4%E7%8D%A8%EF%BC%8C%E6%AF%8F" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-015">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>邛都老妇养大一条头上有角的小蛇。县令因爱马被蛇弄死，迁怒杀了老妇。蛇宣称要为母报仇，四十多天后城池陷成湖，只有老妇的宅子安然无恙，后来成为渔人避风处。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“邛都縣下有一老姥，家貧，孤獨，每食，輒有小蛇，頭上戴角，在牀間，姥憐而飴之”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-015-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>邛都縣下有一老姥，家貧，孤獨，每食，輒有小蛇，頭上戴角，在牀間，姥憐而飴之。食後稍長大，遂長丈餘。令有駿馬，蛇遂吸殺之，令因大忿恨，責姥出蛇。姥云：「在牀下。」令即掘地，愈深愈大，而無所見。令又遷怒，殺姥。蛇乃感人以靈言，瞋令：「何殺我母？當為母報讎。」此後每夜輒聞若雷若風，四十許日，百姓相見，咸驚語：「汝頭那忽戴魚？」是夜，方四十里，與城一時俱陷為湖，土人謂之為陷湖，唯姥宅無恙，訖今猶存。漁人採捕，必依止宿，每有風浪，輒居宅側，恬靜無他。風靜水清，猶見城郭樓櫓畟然。今水淺時，彼土人沒水，取得舊木，堅貞光黑如漆。今好事人以為枕，相贈。</p></div><div class="modern"><h4>白话 · 1</h4><p>邛都县有个穷苦孤独的老妇。每逢她吃饭，总有条头上生角的小蛇出现在床边，她怜惜它，便分食给它。小蛇吃着她喂的食物渐渐长大，终于长到一丈多。县令养着一匹骏马，竟被蛇一吸而死。县令愤恨之极，逼老妇交蛇。老妇说：“在床下。”县令便叫人掘地，越掘越深、掘开的地方越来越大，还是没见到蛇，于是迁怒杀了老妇。蛇便让人受感而替它传话，向县令怒斥：“为什么杀我母亲？我要给母亲报仇。”</p><p>从此每夜都有人听见像雷又像风的响声。过了约四十天，百姓相见，彼此惊叫：“你头上怎么忽然戴着鱼？”当天夜里，方圆四十里连同县城一齐陷下去成了湖。当地人叫它陷湖，只有老妇人的宅子无恙，书中说一直留存到当时。打鱼的人来捕鱼，必定依傍这座宅子过夜，遇到风浪就在宅旁停歇，那里平静无事。风止水清时，还能看见水底的城郭和城上楼橹，轮廓分明。水浅时，当地人潜水捞出的旧木坚硬，光黑如漆。当时喜欢收藏奇物的人拿它做枕头，彼此相赠。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-014">上一篇 · 陈甲与大蛇索命</a> <a href="#ssj-20-016">下一篇 · 建业妇人与蚕茧背瘤</a></nav></article><article class="panel chapter" id="ssj-20-016" tabindex="-1"><p class="kicker">搜神记 · 卷二十 · 第16则</p><h2>建业妇人与蚕茧背瘤</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%96%84%E6%81%B6%E6%8A%A5%E5%BA%94">善恶报应</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E8%9A%95%E6%A1%91">蚕桑</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%B9%A1%E9%87%8C%E4%BC%A0%E9%97%BB">乡里传闻</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-20-016">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC20%E5%8D%B7&amp;oldid=2411945#:~:text=%E5%BB%BA%E6%A5%AD%E6%9C%89%E5%A9%A6%E4%BA%BA%E8%83%8C%E7%94%9F%E4%B8%80%E7%98%A4%EF%BC%8C%E5%A4%A7%E5%A6%82%E6%95%B8%E6%96%97%E5%9B%8A%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-20-016">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>建业一名乞妇背上生出沉重的瘤，走动时里面会响。她自述当年因自己连年养蚕不利，偷烧了嫂辈的一袋茧，此后背上便发疮、长瘤。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“建業有婦人背生一瘤，大如數斗囊，中有物，如繭栗，甚眾，行即有聲”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-20-016-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>建業有婦人背生一瘤，大如數斗囊，中有物，如繭栗，甚眾，行即有聲。恒乞於市。自言：「村婦也，常與姊姒輩分養蠶，己獨頻年損耗，因竊其姒一囊繭焚之，頃之，背患此瘡，漸成此瘤。以衣覆之，即氣閉悶；常露之，乃可，而重如負囊。」</p></div><div class="modern"><h4>白话 · 1</h4><p>建业有个妇人背上长着一个瘤，大得像能装几斗东西的袋子，里头仿佛装着许多蚕茧和栗子一般的硬物，走起来就会响。她常在集市乞讨，自己说：“我是个村妇，从前常和姐姐、妯娌们分开养蚕，偏偏只有我连年遭受损失。我就偷偷拿了嫂子一袋蚕茧烧掉。过了不久，我背上生了这个疮，渐渐长成这样的瘤。一用衣服遮住，我就憋闷得透不过气；得一直露在外面才行。压在背上，就跟背着个沉甸甸的袋子一样。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-20-015">上一篇 · 邛都老姥养角蛇</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

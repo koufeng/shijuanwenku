@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整理进度 · 文库选题室</title>
+<style>
+:root{--ink:#18333c;--blue:#142f3c;--muted:#536863;--rule:#d4ddd7;--rust:#9e412b;--wash:#edf2eb;--serif:"Songti SC",STSong,serif}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+nav,main{width:min(1150px,92%);margin:auto}header{background:var(--blue);border-bottom:4px solid #ad533c;color:white}
+nav,.row,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}nav{min-height:60px;padding-block:10px;font-size:14px}
+nav b{margin-right:auto;font:700 22px var(--serif)}a{color:#245565;text-underline-offset:4px}nav a{color:white}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.35}h1{font-size:clamp(34px,4vw,48px);margin:30px 0 16px}h2{font-size:27px}
+.row{margin:32px 0 12px;justify-content:space-between}small,.note,footer{color:var(--muted);font-size:14px}
+#metrics{display:grid;grid-template-columns:repeat(6,1fr);background:var(--blue);border-radius:6px;padding:20px 0;color:#d7e5e0}
+#metrics div{padding-inline:clamp(10px,2vw,24px);font-size:14px}#metrics div+div{border-left:1px solid #45616a}
+strong{display:block;color:white;font:600 clamp(26px,3vw,38px)/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.box{background:white;border:1px solid var(--rule);border-radius:6px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 13px;white-space:nowrap}th,tfoot{background:var(--wash);font-weight:600}
+tr+tr,tbody tr:first-child,tfoot{border-top:1px solid #e2e8e2}tbody tr:hover{background:#fafbf8}
+th:first-child,td:first-child,#pending :is(td,th):nth-child(2){text-align:left}
+td:first-child,th:first-child{position:sticky;left:0;background:inherit}tbody td:first-child{background:white}
+td:first-child a{font-weight:600}.warn{color:var(--rust);font-weight:bold}
+.note{margin:10px 0}.filters{margin:14px 0;gap:8px}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #b8c9c1;border-radius:5px;padding:7px 10px;max-width:100%}
+input{flex:1;min-width:170px}button,summary{cursor:pointer}button:hover{background:var(--wash)}
+summary{color:#315a4a}details p{white-space:normal;margin:6px 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#coverage{padding:10px 0;border-bottom:1px solid var(--rule)}#coverage p{margin:12px 0}
+#pending td:nth-child(2){max-width:440px;white-space:normal;min-width:215px}
+#pending td:last-child{white-space:normal;min-width:95px}#pending details{text-align:left}
+#pending td:first-child small{display:block}footer{padding:24px 0 48px}
+@media(max-width:800px){#metrics{grid-template-columns:repeat(3,1fr);row-gap:16px}#metrics div:nth-child(4){border:0}#metrics div{font-size:13px}nav b{width:100%}nav{gap:6px 12px}.filters>*{font-size:14px}th,td{padding:8px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header><nav><b>文库选题室</b><a href="#local">本地篇章</a><a href="#next">待扩充书目</a><a href="篇章阅读.html">篇章总目录</a><a href="小说选题审核.html">选题审核</a></nav></header>
+<main>
+<h1>文库整理进度</h1>
+<div id="metrics"></div>
+<p id="overview" class="note"></p>
+<div class="row" id="local"><h2>本地篇章</h2><small>点击书名打开目录。篇目含卷首、附录和仅存题名的条目。</small></div>
+<div class="box">
+<table><thead><tr><th>作品</th><th>故事卡</th><th>已列篇目</th><th>简介</th><th>本地原文</th><th>逐段白话</th><th>其中初译</th><th>其中节译</th><th>旧白话疏读</th><th>有原文待简介</th></tr></thead>
+<tbody id="works"></tbody><tfoot id="total"></tfoot></table>
+</div>
+<p id="kinds" class="note"></p>
+<p id="gaps" class="note"></p>
+<details id="coverage"><summary>查看各书底本范围、节略与缺文说明</summary></details>
+<div class="row" id="next"><h2>待扩充书目</h2><a href="小说AIGC适配总榜.html">查看 AIGC 适配总榜</a></div>
+<p class="note">以下书目尚未建立本地篇章页。点击书名查看导读，展开推荐起读篇目可查看已有故事卡和选段。排名沿用全库总榜。</p>
+<form class="filters" id="filters">
+<input type="search" aria-label="搜索书名、篇名或故事卡" placeholder="搜索书名、篇名或故事卡">
+<select aria-label="门户分类" id="category"><option value="">全部分类</option></select>
+<select aria-label="导读依据" id="basis"><option value="">全部导读依据</option></select>
+<select aria-label="排序" id="sort"><option value="rank">按改编排名</option><option value="cards">故事卡多的在前</option></select>
+<button type="reset">重置</button></form>
+<p class="note" id="result" aria-live="polite"></p>
+<div class="box"><table id="pending"><thead><tr><th>作品与分类</th><th>推荐起读与选段</th><th>故事卡</th><th>全库排名</th><th>导读依据</th></tr></thead><tbody></tbody></table></div>
+<footer>统计据本地目录与篇章数据生成。跨类书目按来源标识去重，版本、续书分别计数。门户红链按入库时的状态标注。<a id="source">核对门户版本</a></footer>
+</main>
+<script type="application/json" id="data"><!--插入进度数据--></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const {rows,categories,revision}=JSON.parse($('#data').textContent);
+const local=rows.filter(b=>b.href),pending=rows.filter(b=>!b.href);
+const count=(list,key)=>list.reduce((n,b)=>n+(key==='cards'?b.cards.length:b.counts[key]||0),0);
+const sum=key=>count(local,key);
+const fmt=n=>n.toLocaleString('zh-CN');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const review=(id,s)=>'<a href="小说选题审核.html#item='+encodeURIComponent(id)+'">'+esc(s)+'</a>';
+$('#source').href='https://zh.wikisource.org/wiki/Special:PermanentLink/'+revision;
+for (const [label,n] of [['门户书目',rows.length],['故事卡',count(rows,'cards')],['已建篇章页的书',local.length],['已列篇目',sum('listed')],['本地原文',sum('original')],['篇章简介',sum('summary')]]){
+  $('#metrics').innerHTML+='<div>'+label+'<strong>'+fmt(n)+'</strong></div>';
+}
+const bases=[...new Set(rows.map(b=>b.basis))];
+$('#overview').textContent=categories.length+' 个门户分类。导读依据分为'+bases.map(k=>k+' '+rows.filter(b=>b.basis===k).length+' 条').join('、')+'。本地作品有 '+sum('cards')+' 张故事卡，另有 '+count(pending,'cards')+' 张对应待扩充书目。';
+function line(label,list){
+  return '<tr><td>'+label+'</td>'+['cards','listed','summary','original','modern','machine-draft','abridged','annotated','todo'].map(k=>{
+    const n=count(list,k);
+    return '<td class="'+(n&&['machine-draft','todo'].includes(k)?'warn':'')+'">'+fmt(n)+'</td>';
+  }).join('')+'</tr>';
+}
+local.sort((a,b)=>b.counts.listed-a.counts.listed);
+$('#works').innerHTML=local.map(b=>line('<a href="'+b.href+'">'+esc(b.name)+'</a>',[b])).join('');
+$('#total').innerHTML=line('本地合计',local);
+$('#kinds').textContent='逐段白话按数据标记分为已对照整理 '+fmt(sum('reviewed'))+' 条、机器初译待校 '+sum('machine-draft')+' 条、局部节译 '+sum('abridged')+' 条、未标类型 '+sum('unmarked')+' 条。旧白话疏读另计。已对照整理的篇目仍可能含底本缺字或局部转述。';
+$('#gaps').textContent=local.filter(b=>b.counts.listed>b.counts.original).map(b=>'《'+b.name+'》'+[b.counts.missing&&b.counts.missing+' 条仅存目',b.counts.relocated&&b.counts.relocated+' 条移见他卷'].filter(Boolean).join('、')).map(s=>s+'。').join('');
+$('#coverage').insertAdjacentHTML('beforeend',local.map(b=>'<p><b>《'+esc(b.name)+'》</b> '+esc(b.coverage)+'</p>').join(''));
+for(const cat of categories) $('#category').add(new Option(cat,cat));
+for(const basis of bases) $('#basis').add(new Option(basis,basis));
+function render(){
+  const term=$('input').value.trim().toLowerCase(),category=$('#category').value,basis=$('#basis').value;
+  const matches=pending.filter(b=>(!category||b.cats.includes(category))&&(!basis||b.basis===basis)&&
+    [b.name,b.start,...b.cards.flatMap(c=>c.slice(1))].join(' ').toLowerCase().includes(term));
+  matches.sort((a,b)=>($('#sort').value==='cards'?b.cards.length-a.cards.length:0)||(a.rank??Infinity)-(b.rank??Infinity));
+  $('#result').textContent='显示 '+matches.length+' / '+pending.length+' 条书目，含 '+count(matches,'cards')+' 张故事卡。';
+  $('#pending tbody').innerHTML=matches.map(b=>'<tr><td>'+review(b.id,b.name)+(b.missing?' <small class="warn">门户红链</small>':'')+'<small>'+esc(b.cats.join(' · '))+'</small></td><td><details><summary>'+esc(b.start)+'</summary>'+
+   b.cards.map(([id,t,s])=>'<p>'+review(id,t)+'<br>'+esc(s)+'</p>').join('')+'</details></td><td>'+b.cards.length+'</td><td>'+(b.rank??'待评')+'</td><td>'+esc(b.basis)+'</td></tr>').join('');
+}
+$('#filters').oninput=render;
+$('#filters').onsubmit=e=>e.preventDefault();
+$('#filters').onreset=()=>setTimeout(render,0);
+render();
+</script>
+</body></html>

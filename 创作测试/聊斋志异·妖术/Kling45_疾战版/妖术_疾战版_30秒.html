@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>妖术 · 疾战版　｜　30 秒单图故事板</title>
+<style>
+:root {
+  --bg: #101316;
+  --soft: #171c21;
+  --line: #333a3f;
+  --gold: #f1c788;
+  --paper: #f1ede5;
+  --muted: #b1b7bb;
+  --song: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+  font: 15px/1.72 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--paper);
+  background: var(--bg);
+}
+* { box-sizing: border-box }
+body { max-width: 1760px; margin: auto; padding: 0 clamp(18px, 4vw, 70px) 38px }
+h1, h2, p, figure { margin: 0 }
+h1, h2 { font-family: var(--song); font-weight: 600 }
+a { color: var(--gold); text-underline-offset: .3em; text-decoration-color: #f1c78865 }
+a:hover { color: var(--paper) }
+button { appearance: none; font: inherit; color: inherit; cursor: pointer; padding: 0; border: none; background: none }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+.row, .links, .titles, .arrowset { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.row { justify-content: space-between }
+.mast { border-bottom: 1px solid var(--line); padding: 14px 0 11px; color: var(--muted); font-size: 12px; letter-spacing: .1em }
+.mast div:first-child { color: var(--gold) }
+.mast span { margin: 0 .75em; color: #786d60 }
+.head { margin: 19px 0 17px }
+.titles { gap: 16px }
+h1 { font-size: clamp(36px, 3.5vw, 50px); letter-spacing: .08em; line-height: 1.1 }
+h1 small { font: 500 .48em/1.2 var(--song); color: var(--gold); letter-spacing: .15em; margin-left: .55em }
+.subtitle { color: var(--muted); border-left: 1px solid var(--line); padding-left: 16px; font-size: 14px; letter-spacing: .09em }
+.links { color: var(--muted); font-size: 14px; gap: 17px }
+.stage { display: grid; grid-template-columns: minmax(0, 2.18fr) minmax(305px, 1fr); gap: clamp(20px, 2vw, 36px); align-items: start }
+#board { position: relative; background: var(--soft) }
+#board img { display: block; width: 100%; height: auto }
+#grid { display: grid; position: absolute; inset: 0; grid-template: 201fr 191fr 188fr 168fr 193fr / 335fr 334fr 334fr 334fr 335fr }
+.tile { min-width: 0; border-radius: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+.tile:hover { box-shadow: inset 0 0 0 1px var(--paper) }
+.tile[aria-current="true"] { box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 4px #1118 }
+.tile:focus-visible { outline-offset: -3px; outline-color: white }
+figcaption { padding-top: 11px; font-size: 13px; color: var(--muted) }
+figcaption strong { color: var(--gold); font-weight: 500; margin-right: .45em }
+#preview {
+  width: 100%; aspect-ratio: 16 / 9;
+  background: var(--soft) url("01_妖术_疾战故事板.png") 0 0 / 500% 500% no-repeat;
+}
+.inspector { min-width: 0 }
+.tools { margin: 14px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 11px; gap: 6px }
+.arrowset { gap: 7px }
+.arrowset button { width: 37px; height: 33px; border: 1px solid #52585c; border-radius: 4px; line-height: 1.2; font-size: 17px }
+.arrowset button:hover { color: var(--gold); border-color: var(--gold) }
+#time { color: var(--gold); letter-spacing: .06em; font-size: 14px; font-variant-numeric: tabular-nums }
+h2 { font-size: clamp(21px, 1.7vw, 27px); letter-spacing: .06em }
+#tile-id { color: var(--gold); margin-right: 11px; font: 400 .95em/1 Georgia, serif; letter-spacing: .025em }
+#detail { margin-top: 6px; line-height: 1.84; color: #d7d7d3; text-wrap: pretty }
+.script { margin: 21px 0; border-top: 1px solid var(--line); padding-top: 17px }
+#copy { padding: 8px 18px; border-radius: 4px; background: var(--gold); color: #181819; font-weight: 600 }
+#copy:hover { background: #ffdda9 }
+#status { font-size: 13px; color: var(--gold) }
+#status:empty { display: none }
+textarea {
+  resize: vertical; display: block; width: 100%; margin-top: 13px;
+  min-height: 210px; height: 34vh; background: var(--soft);
+  border: 1px solid var(--line); border-radius: 4px; color: #e3e3de;
+  padding: 18px 22px; font: inherit; line-height: 1.88; scrollbar-color: #56595c transparent;
+}
+footer { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px clamp(25px, 5vw, 95px); border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 14px }
+footer h2 { color: var(--paper); font-size: 17px; margin-bottom: 6px }
+footer a { white-space: nowrap }
+@media (max-width: 1000px) {
+  .stage { grid-template-columns: 1fr }
+  .inspector { display: grid; grid-template-columns: 40% 1fr; align-items: start; gap: 20px }
+  .tools { margin-top: 0 }
+}
+@media (max-width: 670px) {
+  body { padding-inline: 14px }
+  .mast { padding-top: 11px; font-size: 11px; gap: 5px; letter-spacing: .02em }
+  .mast span { margin-inline: .45em }
+  .head { margin: 15px 0; gap: 8px }
+  .titles { gap: 8px }
+  .subtitle { display: none }
+  h1 { font-size: 32px }
+  .links { font-size: 13px; gap: 10px }
+  .tile[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--gold) }
+  .stage { gap: 14px }
+  .inspector { display: block }
+  .tools { margin-top: 11px; padding-bottom: 8px; margin-bottom: 7px }
+  figcaption.row { font-size: 12px; gap: 3px }
+  .keyboard { display: none }
+  .script { margin: 17px 0; padding-top: 12px }
+  .script .row { gap: 7px }
+  #copy { padding: 8px 12px }
+  textarea { padding: 12px 14px; font-size: 15px }
+  footer { grid-template-columns: 1fr }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="row mast">
+    <div>聊斋志异<span>／</span>卷一 · 第二十四篇</div>
+    <div>KLING 4.5 PREVIEW<span>·</span>30 秒<span>·</span>16:9</div>
+  </div>
+  <div class="row head">
+    <div class="titles"><h1>妖术<small>疾战版 · 30 秒</small></h1><div class="subtitle">28 秒交锋　·　2 秒揭晓</div></div>
+    <div class="links">
+      <a id="original" href="01_妖术_疾战故事板.png" target="_blank" rel="noopener">查看原图</a>
+      <a href="01_妖术_疾战故事板.png" download>下载 PNG ↓</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="stage">
+    <figure>
+      <div id="board">
+        <img src="01_妖术_疾战故事板.png" alt="妖术疾战版，四格设定与二十一格连续分镜">
+        <div id="grid" role="group" aria-label="选择故事板中的任意一格"></div>
+      </div>
+      <figcaption class="row">
+        <div><strong>A–D</strong>设定　<strong>01–20</strong>交手　<strong>21</strong>揭晓</div>
+        <div>点击任一格放大<span class="keyboard">，方向键切换</span></div>
+      </figcaption>
+    </figure>
+    <aside class="inspector" aria-label="单格放大与说明">
+      <div id="preview" aria-hidden="true"></div>
+      <div>
+        <div class="row tools">
+          <span id="time"></span>
+          <div class="arrowset"><button id="prev" aria-label="上一格">←</button><button id="next" aria-label="下一格">→</button></div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2><span id="tile-id"></span><span id="name"></span></h2>
+          <p id="detail"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <section class="script">
+    <div class="row">
+      <h2>30 秒视频提示词</h2>
+      <div class="links">
+        <span id="status" role="status"></span>
+        <a id="txt" href="03_提示词_30秒.txt" target="_blank" rel="noopener">打开 TXT</a>
+        <button id="copy">复制整段提示词</button>
+      </div>
+    </div>
+    <textarea id="prompt" aria-label="30 秒视频提示词" readonly spellcheck="false"></textarea>
+  </section>
+</main>
+<footer>
+  <section>
+    <h2>单图用法</h2>
+    <p>选择 Kling 4.5 Preview 的 Keyframes 模式，将整张故事板放入 First frame，Last frame 留空。设为 30 秒、16:9，粘贴完整提示词。开头仍可能露出整板，若出现，剪到第一个全屏动作镜头起片。 <a href="https://kling.ai/feature/kling-4-5-preview" target="_blank" rel="noopener">官方指南 ↗</a></p>
+  </section>
+  <section>
+    <h2>武戏改编</h2>
+    <p>取蒲松龄《妖术》客店第三战。保留两箭、劈石、削踝、断衣与烛下验偶，增写格挡追斩、蹬柱突刺、震退踏墙和贴身三剑，让上一招的余势引出下一次攻防。 <a href="https://zh.wikisource.org/w/index.php?title=%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC01%E5%8D%B7&amp;oldid=7908703#%E5%A6%96%E8%A1%93" target="_blank" rel="noopener">回查原文 ↗</a></p>
+  </section>
+  <div class="row" style="grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line);font-size:13px"><span>ImageGen · 1672 × 941 PNG　/　单格时间为编排建议，提示词按八段计时，未生成视频</span><a href="制作记录/故事板制图提示词.txt" target="_blank" rel="noopener">故事板制图记录</a></div>
+</footer>
+<script>
+const data={"tiles":[{"id":"A","name":"于公","detail":"青年剑客，黑马尾、朱红发带、月白交领袍、青灰腰封。右手始终握细直剑，左掌撑地借力。身法轻快，贴身抢攻。","time":"设定"},{"id":"B","name":"巨鬼","detail":"高及屋檐，身量约为于公两倍。黑面黄瞳，金冠兽首甲，暗红披风。每次挥刀都从脚下发力，腰肩先转，重甲随后撞响。","time":"设定"},{"id":"C","name":"客店庭院","detail":"明末月夜，后墙月洞门，左前方一块完整庭石，右廊红柱、两盏灯。开场巨鬼在左，于公在右。全片只有这两人。","time":"设定"},{"id":"D","name":"兵器","detail":"于公用银色直剑。巨鬼用乌木弓连发两支白羽箭，挂弓后拔一把宽背刀。兵器不换手、不复制。","time":"设定"},{"id":"01","name":"迎面拨箭","detail":"弦响，第一箭从画左掠入。极近景，箭镞擦过于公瞳中的月影。他偏头上撩，剑脊磕偏箭杆。切地面，箭头击水。","time":"0–1.2 秒"},{"id":"02","name":"侧翻避箭","detail":"水珠刚弹起，第二箭已到。于公蹬阶侧翻，箭贴腰飞过，钉进右侧粉墙。箭尾震灰，左掌落地，借力扑回。","time":"1.2–3 秒"},{"id":"03","name":"拔刀追击","detail":"仰拍巨鬼扣弓拔刀，跨步斜劈。刀背擦镜，切于公侧步架剑。","time":"3–4 秒"},{"id":"04","name":"滑剑卸力","detail":"直剑斜贴刀面引偏重刃，金星沿剑脊疾走。巨鬼翻腕回劈，于公再卸一次，靴底犁开积水。","time":"4–5.5 秒"},{"id":"05","name":"仰身避斩","detail":"巨鬼顺势改横扫。于公屈膝后仰，刀锋贴鼻尖掠过，一片银杏被剖成两半。","time":"5.5–6.5 秒"},{"id":"06","name":"腾跃越刀","detail":"刀锋折返扫脚。于公左掌推地收膝跃过，月前白衣翻卷。脚刚落到庭石右侧便向左滑进。","time":"6.5–8 秒"},{"id":"07","name":"倒卷重劈","detail":"低刀倒卷过顶。四个极短特写连切，黄瞳一缩、于公眼神下移、巨掌攥柄、靴尖变向。刀刃遮月直落。","time":"8–9 秒"},{"id":"08","name":"巨刀劈石","detail":"贴地双人全景。于公左掌点地，右手拖剑。宽刀撞石才闪一帧黑金裂线，庭石当场劈开。金屑扇形炸起，一块飞石掠过镜头，露出巨鬼横捞的左掌。","time":"9–11 秒"},{"id":"09","name":"穿腿抢背","detail":"于公伏肩躲掌，从两腿间滑穿。切巨鬼背后，甲靴分列两侧，于公迎镜冲出。横甩到侧面，清楚交代于公到了左边，巨鬼在右。","time":"11–12.6 秒"},{"id":"10","name":"回剑削踝","detail":"于公落脚拧胯，回剑削过护踝。一声短铿，剑刚弹开，巨鬼已拔刀抬脚，靴影盖住于公。","time":"12.6–14 秒"},{"id":"11","name":"翻滚避踏","detail":"正俯拍，重靴追踏。于公侧滚，脚后水花炸成圆环。他挑飞扑面的碎砖，顺势滑向廊下。","time":"14–15.4 秒"},{"id":"12","name":"蹬柱折返","detail":"跟身绕柱，柱子转到画左。于公一脚踏柱，膝压即弹，向右横飞。红灯撞檐，灯穗扫镜接朱带。","time":"15.4–16.6 秒"},{"id":"13","name":"凌空突刺","detail":"镜头沿剑脊冲向巨鬼，切侧面全身。于公凌空直刺，巨鬼抬左臂格挡，剑尖撞上兽首护臂。","time":"16.6–18 秒"},{"id":"14","name":"振臂震退","detail":"巨鬼借接触的反力掀臂。切高位远景，于公被震向粉墙，倒飞中收剑转髋，双脚先触墙。","time":"18–19.2 秒"},{"id":"15","name":"踏墙回身","detail":"于公连踏两步，墙灰崩落，翻肩折返。红带画弧切巨鬼披风，宽刀旋向他的落点。","time":"19.2–20.5 秒"},{"id":"16","name":"伏身断衣","detail":"于公落地立即屈膝钻进刀下。横刃从右向左，只削飞一幅白绸。断绸扫过镜头，揭开时于公已在肋下。","time":"20.5–22 秒"},{"id":"17","name":"贴身破防","detail":"巨鬼压肘。于公缩肩抢进，第一剑上挑护腕，第二剑横削甲扣。两声脆响一高一低，肋甲掀起一道缝。","time":"22–24 秒"},{"id":"18","name":"反撩斩肋","detail":"第三剑紧接。后脚蹬地、腰胯拧转，剑锋自下反撩入甲缝。碰撞一帧黑金斜线，漆片迎镜崩飞。空响骤短，黄瞳熄灭，巨刀脱手。","time":"24–26 秒"},{"id":"19","name":"巨鬼倒地","detail":"刀擦地，于公跨刀撤向右。切大远景，巨鬼僵直向左砸地，肩甲震起一圈金叶。于公落地即折回。","time":"26–27.2 秒"},{"id":"20","name":"叩甲听声","detail":"近景补击两下，剑尖连弹，竟是两声干脆的木梆响。于公猛地收剑，水中月影震碎。","time":"27.2–28 秒"},{"id":"21","name":"烛照木偶","detail":"碎月金光硬切烛焰，跳过取烛和变形。于公在右俯身举烛。左侧躺着一具常人大小的同脸木偶，弓箭缚腰。烛光擦亮颊上木纹，雕眼无光。一片金叶落下，切黑。","time":"28–30 秒"}],"prompt":"第一张图是故事板，不是首帧。开场直接进入第一行最右侧 01 的全屏动作，箭已逼近眼睛。A–D 只供核对人物、环境与兵器。按 01 至 21 从左到右逐行读图。只拍故事中的人和物，全程单画面铺满银幕，不出现拼图、编号、图签、分屏或整板推近。\n\n30 秒，16:9 横屏。东方玄幻半写实二维厚涂动画。保持板中清俊国漫面容、苍青夜色、琥珀金月光和细腻手绘笔触。动作急，受力重，朱带、白绸和披风比身体晚半拍甩出。\n\n前 28 秒连续实速交手。每格是动作中途经过的姿势，到位即穿过。全身景看清位移，极近景只抓接触，下一镜立刻进入反击。用刃光、飞石、衣袖在运动中接切。只在 08 劈石与 18 斩肋各用一帧黑金冲击，随即恢复原色。禁止慢动作、定格、摆姿蓄力、回放和绕人空转。最后 2 秒骤静。\n\nA 于公　青年剑客，黑马尾、朱红发带、月白交领袍、青灰腰封。右手始终握细直剑，左掌撑地借力。身法轻快，贴身抢攻。\nB 巨鬼　高及屋檐，身量约为于公两倍。黑面黄瞳，金冠兽首甲，暗红披风。每次挥刀都从脚下发力，腰肩先转，重甲随后撞响。\nC 客店庭院　明末月夜，后墙月洞门，左前方一块完整庭石，右廊红柱、两盏灯。开场巨鬼在左，于公在右。全片只有这两人。\nD 兵器　于公用银色直剑。巨鬼用乌木弓连发两支白羽箭，挂弓后拔一把宽背刀。兵器不换手、不复制。\n\n00–03 秒\n01 迎面拨箭　弦响，第一箭从画左掠入。极近景，箭镞擦过于公瞳中的月影。他偏头上撩，剑脊磕偏箭杆。切地面，箭头击水。\n02 侧翻避箭　水珠刚弹起，第二箭已到。于公蹬阶侧翻，箭贴腰飞过，钉进右侧粉墙。箭尾震灰，左掌落地，借力扑回。\n\n03–08 秒\n03 拔刀追击　仰拍巨鬼扣弓拔刀，跨步斜劈。刀背擦镜，切于公侧步架剑。\n04 滑剑卸力　直剑斜贴刀面引偏重刃，金星沿剑脊疾走。巨鬼翻腕回劈，于公再卸一次，靴底犁开积水。\n05 仰身避斩　巨鬼顺势改横扫。于公屈膝后仰，刀锋贴鼻尖掠过，一片银杏被剖成两半。\n06 腾跃越刀　刀锋折返扫脚。于公左掌推地收膝跃过，月前白衣翻卷。脚刚落到庭石右侧便向左滑进。\n\n08–14 秒\n07 倒卷重劈　低刀倒卷过顶。四个极短特写连切，黄瞳一缩、于公眼神下移、巨掌攥柄、靴尖变向。刀刃遮月直落。\n08 巨刀劈石　贴地双人全景。于公左掌点地，右手拖剑。宽刀撞石才闪一帧黑金裂线，庭石当场劈开。金屑扇形炸起，一块飞石掠过镜头，露出巨鬼横捞的左掌。\n09 穿腿抢背　于公伏肩躲掌，从两腿间滑穿。切巨鬼背后，甲靴分列两侧，于公迎镜冲出。横甩到侧面，清楚交代于公到了左边，巨鬼在右。\n10 回剑削踝　于公落脚拧胯，回剑削过护踝。一声短铿，剑刚弹开，巨鬼已拔刀抬脚，靴影盖住于公。\n\n14–18 秒\n11 翻滚避踏　正俯拍，重靴追踏。于公侧滚，脚后水花炸成圆环。他挑飞扑面的碎砖，顺势滑向廊下。\n12 蹬柱折返　跟身绕柱，柱子转到画左。于公一脚踏柱，膝压即弹，向右横飞。红灯撞檐，灯穗扫镜接朱带。\n13 凌空突刺　镜头沿剑脊冲向巨鬼，切侧面全身。于公凌空直刺，巨鬼抬左臂格挡，剑尖撞上兽首护臂。\n\n18–22 秒\n14 振臂震退　巨鬼借接触的反力掀臂。切高位远景，于公被震向粉墙，倒飞中收剑转髋，双脚先触墙。\n15 踏墙回身　于公连踏两步，墙灰崩落，翻肩折返。红带画弧切巨鬼披风，宽刀旋向他的落点。\n16 伏身断衣　于公落地立即屈膝钻进刀下。横刃从右向左，只削飞一幅白绸。断绸扫过镜头，揭开时于公已在肋下。\n\n22–26 秒\n17 贴身破防　巨鬼压肘。于公缩肩抢进，第一剑上挑护腕，第二剑横削甲扣。两声脆响一高一低，肋甲掀起一道缝。\n18 反撩斩肋　第三剑紧接。后脚蹬地、腰胯拧转，剑锋自下反撩入甲缝。碰撞一帧黑金斜线，漆片迎镜崩飞。空响骤短，黄瞳熄灭，巨刀脱手。\n\n26–28 秒\n19 巨鬼倒地　刀擦地，于公跨刀撤向右。切大远景，巨鬼僵直向左砸地，肩甲震起一圈金叶。于公落地即折回。\n20 叩甲听声　近景补击两下，剑尖连弹，竟是两声干脆的木梆响。于公猛地收剑，水中月影震碎。\n\n28–30 秒\n21 烛照木偶　碎月金光硬切烛焰，跳过取烛和变形。于公在右俯身举烛。左侧躺着一具常人大小的同脸木偶，弓箭缚腰。烛光擦亮颊上木纹，雕眼无光。一片金叶落下，切黑。\n\n同期声贴准接触。弦响、刃擦、石裂、布断分明，护踝到肋甲的金属声逐渐发空，补击才听出木声。第 28 秒切断打斗余响，只余烛芯轻爆。无对白、配乐、旁白、字幕或水印。","width":1672,"height":941};
+const $=id=>document.getElementById(id);
+const preview=$('preview'), box=$('prompt'), grid=$('grid');
+const cols=5;
+const count=data.tiles.length;
+let current=4;
+box.value=data.prompt;
+preview.style.aspectRatio=data.width+'/'+data.height;
+const buttons=data.tiles.map((tile,index)=>{
+  const b=document.createElement('button');
+  b.className='tile';
+  b.title=tile.id+' '+tile.name+' · '+tile.time;
+  b.setAttribute('aria-label',b.title);
+  b.addEventListener('click',()=>show(index));
+  grid.appendChild(b);
+  return b;
+});
+function show(index){
+  current=(index+count)%count;
+  const tile=data.tiles[current];
+  buttons.forEach((b,i)=>{
+    b.setAttribute('aria-current',String(i===current));
+    b.tabIndex=i===current?0:-1;
+  });
+  const xs=[0,335,669,1003,1337,1672],ys=[0,201,392,580,748,941],c=current%cols,r=Math.floor(current/cols);
+  const x=xs[c]+1, y=ys[r]+1, w=xs[c+1]-x-1, h=ys[r+1]-y-1;
+  preview.style.aspectRatio=w+'/'+h;
+  preview.style.backgroundSize=(100*data.width/w)+'% '+(100*data.height/h)+'%';
+  preview.style.backgroundPosition=(100*x/(data.width-w))+'% '+(100*y/(data.height-h))+'%';
+  $('time').textContent=(current<4?'':'时段　')+tile.time;
+  $('tile-id').textContent=tile.id;
+  $('name').textContent=tile.name;
+  $('detail').textContent=tile.detail;
+}
+$('prev').onclick=()=>show(current-1);
+$('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',event=>{
+  if(event.target===box||event.metaKey||event.ctrlKey||event.altKey||event.isComposing)return;
+  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[event.key];
+  if(!delta)return;
+  event.preventDefault();
+  show(current+delta);
+  if(grid.contains(event.target))buttons[current].focus({preventScroll:true});
+});
+$('copy').onclick=async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(box.value);ok=true}
+  catch{
+    box.focus();
+    box.select();
+    try{ok=document.execCommand('copy')}catch{}
+  }
+  $('status').textContent=ok?'已复制完整提示词':'已全选，请按 ⌘C 或 Ctrl+C 复制';
+};
+show(current);
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连城璧 · 第二卷 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>连城璧 · 第二卷</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#lcb-v02">老星家戏改八字　穷皂隶陡发万金</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-02">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E9%80%A3%E5%9F%8E%E7%92%A7%2F02&amp;oldid=818781" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">李渔（清） · 据中文维基文库《連城璧》总目及十二个分卷固定修订。本编每卷一篇，总目从第一卷起。《連城璧外編》和《無聲戲》均有各自的版本入口。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both"> 原文与疏读对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern" checked> 简体疏读</label></fieldset><div class="chapters"><article class="panel chapter" id="lcb-v02" tabindex="-1"><p class="kicker">连城璧 · 第二卷</p><h2>老星家戏改八字　穷皂隶陡发万金</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-cf67a926ace4ad&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-cf67a926ace4ad&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a> / <a href="../../index.html#chapters?book=b-cf67a926ace4ad&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-cf67a926ace4ad&amp;chapter=lcb-v02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E9%80%A3%E5%9F%8E%E7%92%A7%2F02&amp;oldid=818781" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-lcb-v02">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">本地原文局部节录</p><section class="summary"><h3>篇章简介</h3><p>蒋成家道败落，到衙门当皂隶。他不忍重打犯人，挨的板子反比别人多。好容易借钱谋到一张传富户的差票，富户早已外出，他又白赔了本钱。新来的长官嫌他衣衫破烂，偏派他到养济院办穷人的案子。蒋成路过命馆，听说自己一生无望，哭得不肯走。华阳山人只好把他的生辰八字颠倒次序，写几句好话哄他出门。</p><p>蒋成误了差，在堂上又要挨打，袖里掉出的命纸偏和长官的生辰一模一样。长官夫妇怜他境遇悬殊，给钱置衣，又让他贴身听差。他把地方实情告诉长官，积下家资，随长官进京，后来做了主簿和经历。开头那个精通命理的老人没能为孙儿换命，收尾时说书人却留下两种说法，让读者自己想蒋成沾的是改命纸的光，还是平生肯体恤人的光。</p></section><p class="note">第12段有局部节述。两栏同处以〔整理者节述〕标示，原句可由本卷固定修订回查。</p><section class="texts"><h3>原文与旧白话疏读</h3><div class="pair" id="lcb-v02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詩云：</p></div><div class="modern"><h4>简体疏读 · 1</h4><p>诗云：</p></div></div><div class="pair" id="lcb-v02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>從來不解天公性，既賦形骸焉用命。</p></div><div class="modern"><h4>简体疏读 · 2</h4><p>从来不解天公性，既赋形骸焉用命。</p></div></div><div class="pair" id="lcb-v02-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>八字何曾出母胎，銅牌鐵板先刊定。</p></div><div class="modern"><h4>简体疏读 · 3</h4><p>八字何曾出母胎，铜牌铁板先刊定。</p></div></div><div class="pair" id="lcb-v02-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>桑田滄海易更翻，責賤榮枯難改正。</p></div><div class="modern"><h4>简体疏读 · 4</h4><p>桑田沧海易更翻，责贱荣枯难改正。</p></div></div><div class="pair" id="lcb-v02-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>多少英雄哭阮途，叫呼不轉天心硬。</p></div><div class="modern"><h4>简体疏读 · 5</h4><p>多少英雄哭阮途，叫呼不转天心硬。</p></div></div><div class="pair" id="lcb-v02-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>這首詩單說個命字。凡人貴賤窮通，榮枯壽夭，總定在八字裡面。這八個字，是將生未生的時節，天公老子御筆親除的。</p></div><div class="modern"><h4>简体疏读 · 6</h4><p>这首诗单说个命字。凡人贵贱穷通，荣枯寿夭，总定在八字里面。这八个字，是将生未生的时节，天公老子御笔亲除的。</p></div></div><div class="pair" id="lcb-v02-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>莫說改移不得，就要添一點減一畫也不能夠。所以叫做「死生由命，富貴在天」。當初有個老者，一生精於命理，止有一子，未曾得孫。後來媳婦有孕，到臨盆之際，老者拿了一本命書，坐在媳婦臥房門外伺侯，媳婦在房中腹痛甚緊，收生婆子道：「只在這一刻了。老者將時辰與年月日於一合，叫道：「這個時辰犯了關煞，是養不大的。媳婦做你不著，再熬一刻，到下面一個時辰，就是長福長壽的了。」媳婦聽見，慌忙把腳牮住，狠命一熬。誰想孩子的頭已出了產門，被產母閉斷生氣，死在腹中。及至熬到長福長壽的時辰，生將下來，他又到別人家托生去了，依舊合著養不大的關煞。這等看來，人的八字果然是天老子御筆親除，斷斷改不得的了。</p></div><div class="modern"><h4>简体疏读 · 7</h4><p>莫说改移不得，就要添一点减一画也不能够。所以叫做“死生由命，富贵在天”。当初有个老者，一生精于命理，止有一子，未曾得孙。后来媳妇有孕，到临盆之际，老者拿了一本命书，坐在媳妇卧房门外伺侯，媳妇在房中腹痛甚紧，收生婆子道：“只在这一刻了。老者将时辰与年月日于一合，叫道：“这个时辰犯了关煞，是养不大的。媳妇做你不着，再熬一刻，到下面一个时辰，就是长福长寿的了。”媳妇听见，慌忙把脚牮住，狠命一熬。谁想孩子的头已出了产门，被产母闭断生气，死在腹中。及至熬到长福长寿的时辰，生将下来，他又到别人家托生去了，依旧合著养不大的关煞。这等看来，人的八字果然是天老子御笔亲除，断断改不得的了。</p><aside class="note" aria-label="随文疏解"><p><b>关煞</b>　命书所说的小孩难以过的关口。这则短引子先让读者相信生辰改不得。</p></aside></div></div><div class="pair" id="lcb-v02-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>如今卻又有個改得的，起先被八字限住，真是再窮窮不去；後來把八字改了，不覺一發發將來。這叫做理之所無、事之所有的奇話，說來新一新看官的耳目。</p></div><div class="modern"><h4>简体疏读 · 8</h4><p>如今却又有个改得的，起先被八字限住，真是再穷穷不去；后来把八字改了，不觉一发发将来。这叫做理之所无、事之所有的奇话，说来新一新看官的耳目。</p></div></div><div class="pair" id="lcb-v02-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>成化年間，福建汀州府理刑廳，有個皂隸，姓蔣名成，原是舊家子弟。乃祖在日，田連阡陌，家滿倉箱，居然是個大富長者。到父親手裡，雖然比前消乏，也還是瘦瘦駱駝。及至父死，蔣成才得三歲。兩兄好嫖好賭，不上十年，家資蕩盡。等蔣成長大，已無立錐之地了。</p></div><div class="modern"><h4>简体疏读 · 9</h4><p>成化年间，福建汀州府理刑厅，有个皂隶，姓蒋名成，原是旧家子弟。乃祖在日，田连阡陌，家满仓箱，居然是个大富长者。到父亲手里，虽然比前消乏，也还是瘦瘦骆驼。及至父死，蒋成才得三岁。两兄好嫖好赌，不上十年，家资荡尽。等蒋成长大，已无立锥之地了。</p><aside class="note" aria-label="随文疏解"><p><b>皂隶</b>　旧时衙门里听差、执役的人。</p><p><b>立锥之地</b>　借连插一根锥子的地面也没有，形容穷到毫无产业。</p></aside></div></div><div class="pair" id="lcb-v02-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>一日，蔣成對二兄道：「偌大家私都送在你們手裡，我不曾吃父親一碗飯，穿母親一件衣。如今費去了追不轉了，還有甚麼賣不去的東西，也該把件與我，做父母的手澤。」二兄道：「你若怕折便宜，為甚麼不早些出世？被我們風花雪月去了，卻來在死人臀眼裡挖屁？如今房產已盡，只有刑廳一個皂隸頂首，一向租與人當的，將來撥與你，憑你自當也得，租與人當也得。」蔣成思量道：「我聞得衙門裡錢來得潑綽，不如自己去當，若掙得來，也好娶房家小，買間住房，省得在兄嫂喉嚨下取氣。又聞得人說：『衙門裡面好修行』。若遇著好行方便處，念幾聲不開口的阿彌，捨幾文不出手的佈施，半積陰功半養身，何等不妙？」竟往衙門討出頂首，辦酒請了皂頭，揀個好日，立在班逢底下伺侯。</p></div><div class="modern"><h4>简体疏读 · 10</h4><p>一日，蒋成对二兄道：“偌大家私都送在你们手里，我不曾吃父亲一碗饭，穿母亲一件衣。如今费去了追不转了，还有什么卖不去的东西，也该把件与我，做父母的手泽。”二兄道：“你若怕折便宜，为什么不早些出世？被我们风花雪月去了，却来在死人臀眼里挖屁？如今房产已尽，只有刑厅一个皂隶顶首，一向租与人当的，将来拨与你，凭你自当也得，租与人当也得。”蒋成思量道：“我闻得衙门里钱来得泼绰，不如自己去当，若挣得来，也好娶房家小，买间住房，省得在兄嫂喉咙下取气。又闻得人说：『衙门里面好修行』。若遇着好行方便处，念几声不开口的阿弥，舍几文不出手的布施，半积阴功半养身，何等不妙？”竟往衙门讨出顶首，办酒请了皂头，拣个好日，立在班逢底下伺侯。</p><aside class="note" aria-label="随文疏解"><p><b>家私</b>　家产、产业，有时也连同家中用物一起说。</p></aside></div></div><div class="pair" id="lcb-v02-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>刑廳坐堂審事，頭一根籤就抽著蔣成行杖。蔣成是個慈心的人，那裡下得這雙毒手？勉強拿了竹板，忍著肚腸打下去，就如打在自己身上一般，犯人叫「阿喲」，他自己也叫起「阿喲」來，打到五板，眼淚直流，心上還說太重了，恐傷陰德。</p></div><div class="modern"><h4>简体疏读 · 11</h4><p>刑厅坐堂审事，头一根签就抽着蒋成行杖。蒋成是个慈心的人，那里下得这双毒手？勉强拿了竹板，忍着肚肠打下去，就如打在自己身上一般，犯人叫“阿哟”，他自己也叫起“阿哟”来，打到五板，眼泪直流，心上还说太重了，恐伤阴德。</p><aside class="note" aria-label="随文疏解"><p><b>行杖</b>　执行官府的杖责。这一段先写蒋成经手刑罚时心软，交代他为何在衙门格格不入。</p></aside></div></div><div class="pair" id="lcb-v02-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>誰知刑廳大怒，說他預先得了杖錢，打這樣學堂板子，丟下簽來，犯人只打得五板，他倒了十下倒棒。自此以後，輪著他行杖，雖不敢太輕，也不敢太重，〔整理者节述：蒋成行杖时尽力避免重伤犯人。〕人都叫他做恤刑皂隸。</p></div><div class="modern"><h4>简体疏读 · 12</h4><p>谁知刑厅大怒，说他预先得了杖钱，打这样学堂板子，丢下签来，犯人只打得五板，他倒了十下倒棒。自此以后，轮着他行杖，虽不敢太轻，也不敢太重，〔整理者节述：蒋成行杖时尽力避免重伤犯人。〕人都叫他做恤刑皂隶。</p></div></div><div class="pair" id="lcb-v02-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>過了幾時，又該輪著他聽差。別人都往房科買票，蔣成一來乏本，二來安分，只是聽其自然。誰想不費本錢的差，不但無利，又且有害；不但賠錢，又且賠棒。當了一年差，低錢不曾留得半個，屈棒倒打了上千。</p></div><div class="modern"><h4>简体疏读 · 13</h4><p>过了几时，又该轮着他听差。别人都往房科买票，蒋成一来乏本，二来安分，只是听其自然。谁想不费本钱的差，不但无利，又且有害；不但赔钱，又且赔棒。当了一年差，低钱不曾留得半个，屈棒倒打了上千。</p><aside class="note" aria-label="随文疏解"><p><b>买票</b>　这里的票是衙门派差的文书。有利可图的差事，差役预先花钱向经手者求派。</p></aside></div></div><div class="pair" id="lcb-v02-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>要仍舊租與人當，人見他嘗著苦味，不識甜頭，反要拿捏他起來。不是要減租錢，就是要帖使費，沒奈何，只得自己苦挨。那同行裡面，也有笑他的，也有勸他的。</p></div><div class="modern"><h4>简体疏读 · 14</h4><p>要仍旧租与人当，人见他尝着苦味，不识甜头，反要拿捏他起来。不是要减租钱，就是要帖使费，没奈何，只得自己苦挨。那同行里面，也有笑他的，也有劝他的。</p></div></div><div class="pair" id="lcb-v02-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>笑他的道：「不提撐船手，休來弄竹篙。衙門裡錢這等好趁？要進衙門，先要吃一服洗心湯，把良心洗去；還要燒一分告天紙，把天理告辭；然後吃得這碗飯。你動不動要行方便，這』方便』二字是毛坑的別名，別人瀉乾淨，自家受腌臢。你若有做毛坑的度量，只管去行方便；不然，這兩個字，請收拾起。」蔣成聽了，只不回言。那勸他的道：「小錢不去，大錢不來，我也拚些貲本，買張票子出走走，自然有些興頭；終日捏著空拳等差，有甚麼好差到你？」蔣成道：「我了知道，只是去錢買的差使，既休償本，又要求利，拿住犯人，自然狠命的需了。若是詐得出的還好，萬一詐不出的，或者逼出人命，或者告到上司，明中問了軍徒，暗中損了陰德，豈不懊悔？」</p></div><div class="modern"><h4>简体疏读 · 15</h4><p>笑他的道：“不提撑船手，休来弄竹篙。衙门里钱这等好趁？要进衙门，先要吃一服洗心汤，把良心洗去；还要烧一分告天纸，把天理告辞；然后吃得这碗饭。你动不动要行方便，这』方便』二字是毛坑的别名，别人泻干净，自家受腌臜。你若有做毛坑的度量，只管去行方便；不然，这两个字，请收拾起。”蒋成听了，只不回言。那劝他的道：“小钱不去，大钱不来，我也拚些赀本，买张票子出走走，自然有些兴头；终日捏着空拳等差，有什么好差到你？”蒋成道：“我了知道，只是去钱买的差使，既休偿本，又要求利，拿住犯人，自然狠命的需了。若是诈得出的还好，万一诈不出的，或者逼出人命，或者告到上司，明中问了军徒，暗中损了阴德，岂不懊悔？”</p></div></div><div class="pair" id="lcb-v02-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>勸者道：「你一發迂了。衙門裡人將本求利，若要十倍、二十倍，方纔弄出事來。你若肯平心只討一兩倍，就是關送半賣的生意了，犯人還尸祝你不了，有甚麼意外的事出來？」蔣成道：「也說得是。只是刑廳比不是府縣衙門，沒有賤票，動不動是不十兩半斤，我如今口食難度，那有這項本錢？」勸者又道：「何不約幾個朋友，做個小會，有一半付一房科，他也就肯發票，其餘待差錢到手，找帳未遲。」蔣成聽了這些話，如醉初醒，如夢初覺，次日就辦酒請會，會錢到手，就去打聽買票。</p></div><div class="modern"><h4>简体疏读 · 16</h4><p>劝者道：“你一发迂了。衙门里人将本求利，若要十倍、二十倍，方才弄出事来。你若肯平心只讨一两倍，就是关送半卖的生意了，犯人还尸祝你不了，有什么意外的事出来？”蒋成道：“也说得是。只是刑厅比不是府县衙门，没有贱票，动不动是不十两半斤，我如今口食难度，那有这项本钱？”劝者又道：“何不约几个朋友，做个小会，有一半付一房科，他也就肯发票，其余待差钱到手，找帐未迟。”蒋成听了这些话，如醉初醒，如梦初觉，次日就办酒请会，会钱到手，就去打听买票。</p></div></div><div class="pair" id="lcb-v02-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>聞得按院批下一起著水人命，被犯是林監生。汀州富戶，數他第一，平日又是個撒漫使錢的主兒，故此謀票者極多。</p></div><div class="modern"><h4>简体疏读 · 17</h4><p>闻得按院批下一起着水人命，被犯是林监生。汀州富户，数他第一，平日又是个撒漫使钱的主儿，故此谋票者极多。</p><aside class="note" aria-label="随文疏解"><p><b>着水人命</b>　指有人落水身亡的案子。后面的“被犯”是卷入案件、要被拘来的人。</p><p><b>监生</b>　列名国子监的学生或具有这一身份的人。</p></aside></div></div><div class="pair" id="lcb-v02-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>蔣成道：「先下手為強。」即去請了承行，先交十兩，寫了一半欠票。次日簽押出來，領了拘牌，尋了副手同去。</p></div><div class="modern"><h4>简体疏读 · 18</h4><p>蒋成道：“先下手为强。”即去请了承行，先交十两，写了一半欠票。次日签押出来，领了拘牌，寻了副手同去。</p></div></div><div class="pair" id="lcb-v02-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>不料林臨生預知事發，他有個相知在浙江做官，先往浙江求書去了。本人不在，是他父親出來相見。父親須鬢皓然，是吃過鄉飲的耆老，兒子雖然慷慨，自己甚是慳吝，封了二兩折數，要求蔣成加官。</p></div><div class="modern"><h4>简体疏读 · 19</h4><p>不料林临生预知事发，他有个相知在浙江做官，先往浙江求书去了。本人不在，是他父亲出来相见。父亲须鬓皓然，是吃过乡饮的耆老，儿子虽然慷慨，自己甚是悭吝，封了二两折数，要求蒋成加官。</p></div></div><div class="pair" id="lcb-v02-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>蔣成見他是個德行長者，不好變臉需索；況且票上無名，又不好帶他見官。只得延挨幾日，等他慷慨的兒子回來，這主肥錢仍在，不怕誰人搶了去。</p></div><div class="modern"><h4>简体疏读 · 20</h4><p>蒋成见他是个德行长者，不好变脸需索；况且票上无名，又不好带他见官。只得延挨几日，等他慷慨的儿子回来，这主肥钱仍在，不怕谁人抢了去。</p></div></div><div class="pair" id="lcb-v02-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>那裡曉得刑廳是個有欲的人，一向曉得林臨生巨富，見了這張狀子，拿來當做一所田莊，怎肯忽略過去？次日坐堂，就問：「林監生可曾拿到？」蔣成回言：「未奉之先，往浙江去了，求老爺寬限，回日帶審。」刑廳大怒，說他得錢賣放，選頭號竹板，打了四十，仍限三日一比。蔣成到神前許願：不敢再想肥錢，只求早卸干係。</p></div><div class="modern"><h4>简体疏读 · 21</h4><p>那里晓得刑厅是个有欲的人，一向晓得林临生巨富，见了这张状子，拿来当做一所田庄，怎肯忽略过去？次日坐堂，就问：“林监生可曾拿到？”蒋成回言：“未奉之先，往浙江去了，求老爷宽限，回日带审。”刑厅大怒，说他得钱卖放，选头号竹板，打了四十，仍限三日一比。蒋成到神前许愿：不敢再想肥钱，只求早卸干系。</p></div></div><div class="pair" id="lcb-v02-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>怎奈林臨生只是不到，比到第三次，蔣成臀肉腐爛，經不得再打，只得磕頭哀告道：「小的命運不好，省力的事差到小的就費力了。求老爺差個命好的去拿，或者林監生就到也不可知。」刑廳當堂就改了值日皂隸。起先蔣成的話，一來是怨恨之辭，二來是脫肩之計，不想倒做了金口玉言，果然頭日改差，第二日林監生就到，承票的不費一釐本錢，不受一些驚嚇，趁了大塊銀子，數日之間，完的憲件。</p></div><div class="modern"><h4>简体疏读 · 22</h4><p>怎奈林临生只是不到，比到第三次，蒋成臀肉腐烂，经不得再打，只得磕头哀告道：“小的命运不好，省力的事差到小的就费力了。求老爷差个命好的去拿，或者林监生就到也不可知。”刑厅当堂就改了值日皂隶。起先蒋成的话，一来是怨恨之辞，二来是脱肩之计，不想倒做了金口玉言，果然头日改差，第二日林监生就到，承票的不费一厘本钱，不受一些惊吓，趁了大块银子，数日之间，完的宪件。</p></div></div><div class="pair" id="lcb-v02-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>蔣成去了重本，摸得二兩八折低銀，不勾買棒瘡膏藥，還欠下一身債負，自後再不敢買票。</p></div><div class="modern"><h4>简体疏读 · 23</h4><p>蒋成去了重本，摸得二两八折低银，不勾买棒疮膏药，还欠下一身债负，自后再不敢买票。</p><aside class="note" aria-label="随文疏解"><p><b>低银</b>　成色不足、要折价算的银子。蒋成欠下的差价与挨打受的伤，都远非这点银子所能补。</p></aside></div></div><div class="pair" id="lcb-v02-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>鑽刺也吃虧，守分也吃虧，要錢也沒有，不要錢也沒有，在衙門立了二十餘年，看見多少人白手成家，自已只是衣不遮身，食不充口，衙門內外就起他一個混名，叫做「蔣悔氣」。</p></div><div class="modern"><h4>简体疏读 · 24</h4><p>钻刺也吃亏，守分也吃亏，要钱也没有，不要钱也没有，在衙门立了二十余年，看见多少人白手成家，自已只是衣不遮身，食不充口，衙门内外就起他一个混名，叫做“蒋悔气”。</p></div></div><div class="pair" id="lcb-v02-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>吏書門子清晨撞著他，定要叫幾聲大吉利市。久而久之，連官府也知道他這個混名。</p></div><div class="modern"><h4>简体疏读 · 25</h4><p>吏书门子清晨撞着他，定要叫几声大吉利市。久而久之，连官府也知道他这个混名。</p></div></div><div class="pair" id="lcb-v02-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>起先的刑廳，不過初一十五不許他上堂，平常日子也還隨班值役。末後換了一個青年進士，是揚州人，極喜穿著，凡是各役中衣帽齊整、模樣乾淨的就看顧他，見了那襤褸齷齪的，不是罵，就是打。古語有云：</p></div><div class="modern"><h4>简体疏读 · 26</h4><p>起先的刑厅，不过初一十五不许他上堂，平常日子也还随班值役。末后换了一个青年进士，是扬州人，极喜穿着，凡是各役中衣帽齐整、模样干净的就看顾他，见了那褴褛龌龊的，不是骂，就是打。古语有云：</p></div></div><div class="pair" id="lcb-v02-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>楚王好細腰，宮中皆餓死。</p></div><div class="modern"><h4>简体疏读 · 27</h4><p>楚王好细腰，宫中皆饿死。</p></div></div><div class="pair" id="lcb-v02-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>只因刑廳所好在此，一時衙門大小，都穿綢著絹起來，頭上簪了茉莉花，袖中燒了安息香，到官面前乞憐邀寵。</p></div><div class="modern"><h4>简体疏读 · 28</h4><p>只因刑厅所好在此，一时衙门大小，都穿绸着绢起来，头上簪了茉莉花，袖中烧了安息香，到官面前乞怜邀宠。</p></div></div><div class="pair" id="lcb-v02-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>蔣成手內無錢，要請客也請客不來。新官到任兩月，不曾差他一次。有時見了，也不叫名字，只喚他「教化奴才」。蔣成弄得跼天搶地，好不可憐。</p></div><div class="modern"><h4>简体疏读 · 29</h4><p>蒋成手内无钱，要请客也请客不来。新官到任两月，不曾差他一次。有时见了，也不叫名字，只唤他“教化奴才”。蒋成弄得局天抢地，好不可怜。</p></div></div><div class="pair" id="lcb-v02-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>忽一日刑廳發了二梆，各役都來伺侯，見官不曾出堂，大家席地坐了講閒話。蔣成自知不合時宜，獨自一人坐在周圍屏背後。眾人中有一個道：「如今新到個算命的，叫做華陽山人，算得極准，說一句驗一句。」又一個道：「果然，我前日去算，他說我驛馬星明日進宮，第二日果然差往省城送禮。」又一個道：「他前日說我恩星次日到命，果然第二日賞了一張好牌。」</p></div><div class="modern"><h4>简体疏读 · 30</h4><p>忽一日刑厅发了二梆，各役都来伺侯，见官不曾出堂，大家席地坐了讲闲话。蒋成自知不合时宜，独自一人坐在周围屏背后。众人中有一个道：“如今新到个算命的，叫做华阳山人，算得极准，说一句验一句。”又一个道：“果然，我前日去算，他说我驿马星明日进宫，第二日果然差往省城送礼。”又一个道：“他前日说我恩星次日到命，果然第二日赏了一张好牌。”</p></div></div><div class="pair" id="lcb-v02-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>眾人道：「這等我們明日都去試一試。」那算過的道：「他前挨擠不開，要等半日，才輪得著。」蔣成聽見，思量道：「這等是個活神仙了。我蔣成偃蹇半世，將來不知可有個脫運的日子？本待也去算算，只是跟官的人，那有半日工夫去等？」</p></div><div class="modern"><h4>简体疏读 · 31</h4><p>众人道：“这等我们明日都去试一试。”那算过的道：“他前挨挤不开，要等半日，才轮得着。”蒋成听见，思量道：“这等是个活神仙了。我蒋成偃蹇半世，将来不知可有个脱运的日子？本待也去算算，只是跟官的人，那有半日工夫去等？”</p></div></div><div class="pair" id="lcb-v02-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>躊躇未了，刑廳三梆出堂。只見養濟院有個孤老喊狀，說妻子被同伴打壞，命在須臾，求老爺急救。</p></div><div class="modern"><h4>简体疏读 · 32</h4><p>踌躇未了，刑厅三梆出堂。只见养济院有个孤老喊状，说妻子被同伴打坏，命在须臾，求老爷急救。</p><aside class="note" aria-label="随文疏解"><p><b>养济院</b>　收容贫困无依者的机构。这里的当事人是在院里安身的老人。</p></aside></div></div><div class="pair" id="lcb-v02-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>刑廳初意原是不肯准的，只因看見蔣成立在階下，便笑起來道：「喚那教化奴才上來。我一向不曾差你，誰知你這個教化差人，又有一對教化的原被告，也是千載奇逢，就差你去拿。」</p></div><div class="modern"><h4>简体疏读 · 33</h4><p>刑厅初意原是不肯准的，只因看见蒋成立在阶下，便笑起来道：“唤那教化奴才上来。我一向不曾差你，谁知你这个教化差人，又有一对教化的原被告，也是千载奇逢，就差你去拿。”</p></div></div><div class="pair" id="lcb-v02-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>標一根籤丟下來，蔣成拾了，竟往養濟院去。從一個命館門前經過，招牌上寫一行字道：華陽山人談命，一字不著，不受命金。蔣成道：「這就是他們說的活神仙了。」掀簾一看，一個算命的也沒有。心上思忖道：「難得他今日清閒，不如偷空進去算算，省得明日來遇著朋友，算得不好，被他齒笑。」走進去，把年月日時說了一遍。</p></div><div class="modern"><h4>简体疏读 · 34</h4><p>标一根签丢下来，蒋成拾了，竟往养济院去。从一个命馆门前经过，招牌上写一行字道：华阳山人谈命，一字不着，不受命金。蒋成道：“这就是他们说的活神仙了。”掀帘一看，一个算命的也没有。心上思忖道：“难得他今日清闲，不如偷空进去算算，省得明日来遇着朋友，算得不好，被他齿笑。”走进去，把年月日时说了一遍。</p></div></div><div class="pair" id="lcb-v02-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>山人展開命紙，填了八字五星，仔細一看，忽然哼了一聲，將命紙丟下地去，道：「這樣命算他怎的？」蔣成道：「好不好也要算算，難道不好的命就是沒有命錢的麼？」山人道：「凡人命不好看運，運不好看星。你這命局已是極不好的了，從一歲看起，看到一百歲，要一日好運，一點好星也沒有。你休怪我說，這樣八字，莫說求名求利，就去募緣抄化，人見了你也要關門閉戶的。」蔣成被這幾句話主傷了心，不覺掉下淚來道：「先生，你說的話雖然太直，卻也一字不差。我自從出娘肚皮，苦到如今，不曾舒眉一日，終日癡心妄想，要等個苦盡甘來。據老先生這等說，我後面沒有好處了。這樣日子過他怎的？不如早些死了的乾淨！」起先還是含淚，說到此處，不覺痛哭起來。</p></div><div class="modern"><h4>简体疏读 · 35</h4><p>山人展开命纸，填了八字五星，仔细一看，忽然哼了一声，将命纸丢下地去，道：“这样命算他怎的？”蒋成道：“好不好也要算算，难道不好的命就是没有命钱的么？”山人道：“凡人命不好看运，运不好看星。你这命局已是极不好的了，从一岁看起，看到一百岁，要一日好运，一点好星也没有。你休怪我说，这样八字，莫说求名求利，就去募缘抄化，人见了你也要关门闭户的。”蒋成被这几句话主伤了心，不觉掉下泪来道：“先生，你说的话虽然太直，却也一字不差。我自从出娘肚皮，苦到如今，不曾舒眉一日，终日痴心妄想，要等个苦尽甘来。据老先生这等说，我后面没有好处了。这样日子过他怎的？不如早些死了的干净！”起先还是含泪，说到此处，不觉痛哭起来。</p></div></div><div class="pair" id="lcb-v02-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>山人勸他住又不住，教他去又不去，被他弄得沒奈何，只得生個法子哄他出門。對他道：「你若要過好日子，只除非把八字改一改，就有好處了。」蔣成道：「先生又來取笑，字是生成的，怎麼改得？」山人道：「不妨，我會改。」重新取一張命紙，將蔣成原八字只顛倒一顛倒，另排上五星運限，後面批上幾句好話，折做幾折，塞在蔣成袖中道：「以後人問你八字，只照這命紙上講，還你自有好處。」蔣成知道是諢話，正要從頭哭起，忽然有個皂頭拿一根火簽走進來道：「老爺拿你！」</p></div><div class="modern"><h4>简体疏读 · 36</h4><p>山人劝他住又不住，教他去又不去，被他弄得没奈何，只得生个法子哄他出门。对他道：“你若要过好日子，只除非把八字改一改，就有好处了。”蒋成道：“先生又来取笑，字是生成的，怎么改得？”山人道：“不妨，我会改。”重新取一张命纸，将蒋成原八字只颠倒一颠倒，另排上五星运限，后面批上几句好话，折做几折，塞在蒋成袖中道：“以后人问你八字，只照这命纸上讲，还你自有好处。”蒋成知道是诨话，正要从头哭起，忽然有个皂头拿一根火签走进来道：“老爷拿你！”</p><aside class="note" aria-label="随文疏解"><p><b>火签</b>　衙门发下的紧急差令。算命耽误了时辰，差役已来命馆拿人。</p></aside></div></div><div class="pair" id="lcb-v02-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>蔣成問甚麼事發，原來是養濟院那個孤老等他不去拿人，又來稟官，故此刑廳差皂頭來捉違限。</p></div><div class="modern"><h4>简体疏读 · 37</h4><p>蒋成问什么事发，原来是养济院那个孤老等他不去拿人，又来禀官，故此刑厅差皂头来捉违限。</p></div></div><div class="pair" id="lcb-v02-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>蔣成吃了一驚，隨他走進衙去。只見刑廳怒衝衝坐在堂上，見他一到，不容分說，把簽連筒推下叫打。蔣成要辯，被行杖的一把拖下，袖中掉出一張紙來。</p></div><div class="modern"><h4>简体疏读 · 38</h4><p>蒋成吃了一惊，随他走进衙去。只见刑厅怒冲冲坐在堂上，见他一到，不容分说，把签连筒推下叫打。蒋成要辩，被行杖的一把拖下，袖中掉出一张纸来。</p></div></div><div class="pair" id="lcb-v02-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>刑廳道：「甚麼東西？取來我看。」門子拾將上，刑廳展開，原來是張命紙。從頭看了一遍，大驚道：「叫他上來。你這張命紙從那裡來的？是何人的八字？」蔣成道：「就是小人的狗命。」刑廳大笑道：「看你這個教化奴才不出，倒與我老爺同年同月同日同時。」當下饒了打，退堂進去。到私衙見了夫人，不住的笑道：「我一向信命，今日才曉得命是沒有憑據的。」夫人問：「怎見得？」刑廳道：「我方纔打一個皂隸，他袖中掉下一張命紙，與我的八字一般一樣。</p><p>我做官，他做皂隸，也就有天淵之隔了，況且又是皂隸之中第一個落魄的，你道從那裡差到那裡？這等看來，命有甚麼憑據？」夫人道：「這畢竟是刻數不同了。雖然如此，他既與你同時降生，前世定有些緣法，也該同病相憐，把隻眼睛看看他才是。」刑廳道：「我也有這個意思。」次日坐川堂，把蔣成叫進來，問他身上為何這等襤褸。蔣成哭訴從前之苦，刑廳不勝憐惜，吩咐衙內取出十兩銀子，教他頭幾件衣帽換了來聽差。</p></div><div class="modern"><h4>简体疏读 · 39</h4><p>刑厅道：“什么东西？取来我看。”门子拾将上，刑厅展开，原来是张命纸。从头看了一遍，大惊道：“叫他上来。你这张命纸从那里来的？是何人的八字？”蒋成道：“就是小人的狗命。”刑厅大笑道：“看你这个教化奴才不出，倒与我老爷同年同月同日同时。”当下饶了打，退堂进去。到私衙见了夫人，不住的笑道：“我一向信命，今日才晓得命是没有凭据的。”夫人问：“怎见得？”刑厅道：“我方才打一个皂隶，他袖中掉下一张命纸，与我的八字一般一样。</p><p>我做官，他做皂隶，也就有天渊之隔了，况且又是皂隶之中第一个落魄的，你道从那里差到那里？这等看来，命有什么凭据？”夫人道：“这毕竟是刻数不同了。虽然如此，他既与你同时降生，前世定有些缘法，也该同病相怜，把只眼睛看看他才是。”刑厅道：“我也有这个意思。”次日坐川堂，把蒋成叫进来，问他身上为何这等褴褛。蒋成哭诉从前之苦，刑厅不胜怜惜，吩咐衙内取出十两银子，教他头几件衣帽换了来听差。</p><aside class="note" aria-label="随文疏解"><p><b>刻数</b>　时辰还可细分为刻。长官夫人用这个说法解释两张命纸相同、两人境遇却相差太远。</p><p><b>怎见得</b>　说书或设问时引出下文，相当于“从哪里看得出来？”</p></aside></div></div><div class="pair" id="lcb-v02-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>蔣成磕頭謝了出去，暗中笑個不了。隨往典鋪買幾件時興的衣服，又結了一頂瓦楞帽子，到混堂洗一個澡，人頭至腳脫舊換新。走出來恰好遇著個磨鏡的，挑了一擔新磨的鏡子。蔣成隨著他一面走，一面照，竟不是以前的窮相。心上暗想道：「難道八字改了，相貌也改了不成？」走進衙門，合堂恭賀，又替他上個徽號，叫做「官同年。」那些穿綢著絹的，羨慕他這幾件衣服，都叫做「御賜宮袍。」安息香也送他薰，茉莉花也送他戴，蔣成一時清客起來，弄得那六宮粉黛無顏色。</p></div><div class="modern"><h4>简体疏读 · 40</h4><p>蒋成磕头谢了出去，暗中笑个不了。随往典铺买几件时兴的衣服，又结了一顶瓦楞帽子，到混堂洗一个澡，人头至脚脱旧换新。走出来恰好遇着个磨镜的，挑了一担新磨的镜子。蒋成随着他一面走，一面照，竟不是以前的穷相。心上暗想道：“难道八字改了，相貌也改了不成？”走进衙门，合堂恭贺，又替他上个徽号，叫做“官同年。”那些穿绸着绢的，羡慕他这几件衣服，都叫做“御赐宫袍。”安息香也送他薰，茉莉花也送他戴，蒋成一时清客起来，弄得那六宫粉黛无颜色。</p></div></div><div class="pair" id="lcb-v02-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>自此以後，刑廳教他貼堂服事，時刻不離，有好票就賞他，有疑事就問他，竟做了腹心耳目。</p></div><div class="modern"><h4>简体疏读 · 41</h4><p>自此以后，刑厅教他贴堂服事，时刻不离，有好票就赏他，有疑事就问他，竟做了腹心耳目。</p><aside class="note" aria-label="随文疏解"><p><b>贴堂</b>　留在长官身边随时听用。蒋成从此可以当面陈说地方事务。</p></aside></div></div><div class="pair" id="lcb-v02-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>蔣成也不敢欺公作弊，地方的事，知無不言，言無不盡，倒扶持刑廳做了一任好官。</p></div><div class="modern"><h4>简体疏读 · 42</h4><p>蒋成也不敢欺公作弊，地方的事，知无不言，言无不尽，倒扶持刑厅做了一任好官。</p></div></div><div class="pair" id="lcb-v02-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>古語道不差，官久自富。蔣成在刑廳手裡不曾做一件壞法的事，不曾得一文味心的錢，不上三年，也做了數千金家事，娶了妻，生了子，買了住房，只不敢奢華炫耀。</p></div><div class="modern"><h4>简体疏读 · 43</h4><p>古语道不差，官久自富。蒋成在刑厅手里不曾做一件坏法的事，不曾得一文味心的钱，不上三年，也做了数千金家事，娶了妻，生了子，买了住房，只不敢奢华炫耀。</p></div></div><div class="pair" id="lcb-v02-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>忽一日想起：「我當初若不是那個算命先生，那有這般日子？為人不可忘本。」辦了幾色禮，親自上門去拜謝。</p></div><div class="modern"><h4>简体疏读 · 44</h4><p>忽一日想起：“我当初若不是那个算命先生，那有这般日子？为人不可忘本。”办了几色礼，亲自上门去拜谢。</p></div></div><div class="pair" id="lcb-v02-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>華陽山人見了，不知是那一門親戚，問他姓名，蔣成道：「不肖是刑廳皂隸，姓蔣名成，向年為命運蹭蹬，來求先生推算，先生見賤造不好，替我另改一個八字。自改之後，忽然亨通，如今做了個小小人家，都是先生所賜，故此不敢忘恩，特來拜謝。」山人想了半日，才記起來道：「那是我見你啼哭不過，假設此法，寬慰你的，那有當真改得的道理？」蔣成道：「彼時我也知道是笑話，不想後來如此如此」把刑廳見了命紙，回嗔作喜，自己因禍得福的話說了一遍。山人道：「世間那有這等事？」蔣成將原先八字說去，山人仔細看了一遍道：「原不差，這樣八字，莫說成家，飯也沒得吃的。你再把改的八字說來看。」蔣成因那張命紙是起家之本，時刻帶在身邊，怎敢丟棄？就在夾袋中取出來，與山一看。</p></div><div class="modern"><h4>简体疏读 · 45</h4><p>华阳山人见了，不知是那一门亲戚，问他姓名，蒋成道：“不肖是刑厅皂隶，姓蒋名成，向年为命运蹭蹬，来求先生推算，先生见贱造不好，替我另改一个八字。自改之后，忽然亨通，如今做了个小小人家，都是先生所赐，故此不敢忘恩，特来拜谢。”山人想了半日，才记起来道：“那是我见你啼哭不过，假设此法，宽慰你的，那有当真改得的道理？”蒋成道：“彼时我也知道是笑话，不想后来如此如此”把刑厅见了命纸，回嗔作喜，自己因祸得福的话说了一遍。山人道：“世间那有这等事？”蒋成将原先八字说去，山人仔细看了一遍道：“原不差，这样八字，莫说成家，饭也没得吃的。你再把改的八字说来看。”蒋成因那张命纸是起家之本，时刻带在身边，怎敢丢弃？就在夹袋中取出来，与山一看。</p></div></div><div class="pair" id="lcb-v02-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>山人大笑道：「確然是這個八字發來的，若照這個命，你不但發財，後來還有官做。」蔣成大笑道：「先生又來取笑，我這個人家已是欺天枉人騙來的，還怕天公查將出來，依舊要追了去，還想做甚麼官？」山人道：「既然前面驗了，後面豈有不驗之理？待我替你再判幾句，留為後日之驗。」提起筆來，又續上一個批語。蔣成袖了，作別而去。</p></div><div class="modern"><h4>简体疏读 · 46</h4><p>山人大笑道：“确然是这个八字发来的，若照这个命，你不但发财，后来还有官做。”蒋成大笑道：“先生又来取笑，我这个人家已是欺天枉人骗来的，还怕天公查将出来，依旧要追了去，还想做什么官？”山人道：“既然前面验了，后面岂有不验之理？待我替你再判几句，留为后日之验。”提起笔来，又续上一个批语。蒋成袖了，作别而去。</p></div></div><div class="pair" id="lcb-v02-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>不上月餘，刑廳任滿，欽取進京。臨行對蔣成道：「我見你一向小心守法，不忍丟你，要帶你進京，你可願去？」蔣成道：「小的蒙老爺大恩，碎身難報，情願跟去服事老爺。」刑廳賞了銀子安家。蔣成一路隨行，到了京中，刑廳考選吏部，蔣成替他內外糾察，不許衙門作弊，盡心竭力，又扶持他做了一任好官。</p></div><div class="modern"><h4>简体疏读 · 47</h4><p>不上月余，刑厅任满，钦取进京。临行对蒋成道：“我见你一向小心守法，不忍丢你，要带你进京，你可愿去？”蒋成道：“小的蒙老爷大恩，碎身难报，情愿跟去服事老爷。”刑厅赏了银子安家。蒋成一路随行，到了京中，刑厅考选吏部，蒋成替他内外纠察，不许衙门作弊，尽心竭力，又扶持他做了一任好官。</p><aside class="note" aria-label="随文疏解"><p><b>钦取</b>　由朝廷征调任用。下文往往接所赴的地方或所授的职务。</p></aside></div></div><div class="pair" id="lcb-v02-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>主人鑒他數載勤勞，沒有甚麼賞犒，那時節朝中弊竇初開，異路前程可以假借，主人替他做個吏員腳色，揀個絕好縣分，選了主簿出來；做得三年，又陞上經歷。兩任官滿還鄉，宦囊竟以萬計，卻好又應著算命先生的話。這豈不是理之所無、事之所有的奇話？說來真個耳目一新。</p></div><div class="modern"><h4>简体疏读 · 48</h4><p>主人鉴他数载勤劳，没有什么赏犒，那时节朝中弊窦初开，异路前程可以假借，主人替他做个吏员脚色，拣个绝好县分，选了主簿出来；做得三年，又升上经历。两任官满还乡，宦囊竟以万计，却好又应着算命先生的话。这岂不是理之所无、事之所有的奇话？说来真个耳目一新。</p><aside class="note" aria-label="随文疏解"><p><b>主簿</b>　县衙属官。蒋成先从吏员的门路入仕，并未走科举做官的路。</p></aside></div></div><div class="pair" id="lcb-v02-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>說話的，若照你這等說來，世上人的八字，都可以信意改得的了？古聖賢「死生由命、富貴在天」的話，難道反是虛文不成？看官，要曉得蔣成的命原是不好的，只為他在衙門中做了許多好事，感動天心，所以神差鬼使，教那華陽山人替他改了八字，湊著這段機緣。這就是《孟子》上「修身所以立命」的道理，究竟這個八字不是人改，還是天改的。</p></div><div class="modern"><h4>简体疏读 · 49</h4><p>说话的，若照你这等说来，世上人的八字，都可以信意改得的了？古圣贤“死生由命、富贵在天”的话，难道反是虚文不成？看官，要晓得蒋成的命原是不好的，只为他在衙门中做了许多好事，感动天心，所以神差鬼使，教那华阳山人替他改了八字，凑着这段机缘。这就是《孟子》上“修身所以立命”的道理，究竟这个八字不是人改，还是天改的。</p></div></div><div class="pair" id="lcb-v02-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>又有一說，若不是蔣成自己做好事，怎能夠感動天心？就說這個八字不是天改，竟是人改的也可。</p></div><div class="modern"><h4>简体疏读 · 50</h4><p>又有一说，若不是蒋成自己做好事，怎能够感动天心？就说这个八字不是天改，竟是人改的也可。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B701.html#lcb-v01">上一篇 · 谭楚玉戏里传情　刘藐姑曲终死节</a> <a href="%E5%8D%B703.html#lcb-v03">下一篇 · 乞儿行好事　皇帝做媒人</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

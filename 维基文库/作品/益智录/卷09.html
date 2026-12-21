@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>益智录 · 卷九 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>益智录 · 卷九</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#yz-v09-01">苏成</a></li><li><a href="#yz-v09-02">颜星丽</a></li><li><a href="#yz-v09-03">太原娼</a></li><li><a href="#yz-v09-04">贺梦龄</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-09">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/09&amp;oldid=821257" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">解鉴（清，字子镜） · 据中文维基文库《益智錄》十一卷及卷首，分卷固定修订见各篇。宋翘另删订为八卷《烟雨楼续聊斋志异》，经过见卷首《改本例言》。维基文库未标明录入所据纸本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="yz-v09-01" tabindex="-1"><p class="kicker">益智录 · 卷九 · 第1篇</p><h2>苏成</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v09-01">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/09&amp;oldid=821257#%E8%98%87%E6%88%90" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v09-01">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>苏成为了让过路人继续有树荫可歇，加钱买下一株将被砍倒的老柳。盲人提醒他当日遇事务必忍耐。他回家见妻子与一个少年同床，忍着怒气先开口问，这才认出少年是扮作儿子给母亲祝寿的亲生女儿，母女两人因此脱险。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v09-01-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>鄒平縣蘇成，好為方便事。其居西十里許，道旁有孤柳，甚巨，行人每休息其下。蘇盛夏自邑歸，炎熱似火，急至樹下，摘笠解襟，當風而立。忽東來一瞽者，其行之速，目瞭者未必過之。瞽至，自言：「幸得到此，可稍憩息。」曰：「時運不好，半日未得一文錢，茲得柳廕庇，試為柳占之。」既而曰：「喪氣！此柳將死，不啻為死人算命。」太息而去。蘇以為妄。未幾，來數人，各執攻木器，同止樹下。</p><p>蘇問之，一人曰：「將伐此樹。」蘇大駭，曰：「此樹生於路側，若去之，行旅出於是途者，幾無休息處。」曰：「樹主鬻之，奈何？」蘇問價於買者，一人指一人曰：「賣於是。」蘇因與言，曰：「吾欲加原價數千，轉買於子，俾無伐，以便行人，子願諸乎？」答曰：「願之。」曰：「若然，樹價容日奉交。」蘇思：瞽者何能預知，仙乎？仙乎！急蹤跡之，曰：「先生何所算之樹不准？」曰：「誠然。余算必有人買而植之。</p><p>然世間鮮有此等好人，故未決斷。」蘇聞之，更駭，曰：「買而植之者即僕。」瞽人喜曰：「此方便事，君必逢凶化吉。」蘇曰：「僕正欲請教，敢煩先生細為推詳。」瞽指其掌曰：「他事且不論，今日君有奇禍。以君有買樹陰功，或有救星，然必能忍人所不能忍，方可免。」蘇大驚，急歸家。見妻與一少男白晝同寢，大怒，欲覓刀手刃之。忽憶瞽言，搖妻醒，叱曰：「起！誰與汝同臥？」妻曰：「何怒為？</p><p>吾亦不知為誰。君意可寢此牀者為誰即是誰。」蘇曰：「可寢此者，唯吾與汝及吾女耳。」妻曰：「若然，君多此一問。」蘇察之，果其女。笑曰：「吾女何為男妝？」妻曰：「今吾生日，因無子，故戲令女男妝拜祝，以娛目前。」蘇曰：「汝母女二命，幾並喪吾手，幸緣吾一時之忍，實亦矇瞽仙之教。」乃歷言於其妻。蘇當年得子，卒時見曾孫焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>邹平县的苏成爱给人行方便。他家以西十来里，路边有棵大柳树，孤零零地立在那里，过路人常在树下歇脚。盛夏的一天，苏成从县城回来，天热得像火烤，他赶紧跑到树下，摘下斗笠，敞开衣襟，迎着风站着。忽然东边来了一位盲人，走得很快，眼睛好的人都未必赶得上。他到了树下，自言自语：“幸好走到了，可以歇一歇了。今天运气不好，半天没挣到一文钱。既然柳树给了我荫凉，我就替它算一卦。”</p><p>过了会儿他说：“扫兴！树快死了，简直是替死人算命。”叹了口气就走了。苏成觉得是瞎说。没多会儿，几个人带着木工家伙来树下停住。苏成一问，一个人说：“要砍这棵树。”苏成吃了一惊：“它长在路边，砍去以后，走这条道的人几乎连个歇脚的地方都没啦！”那人说：“树主人卖掉了，有什么办法？”苏成打听买价，一个人指着另一个说：“卖给这位了。”苏成便找买主商量：“我愿意在原价上多出几千钱，把树买过来，就让它长在这儿，好给路人行方便。</p><p>你愿意吗？”对方说愿意。苏成说：“那就容我改日把钱奉上。”他想到那盲人竟能预知，莫非是个神仙？赶紧追上去问：“先生，您怎么没算准那棵树的命呢？”盲人说：“的确如此。我还算到会有人买下来留着，可世上难得这样的好人，所以没下断语。”苏成愈发吃惊：“买树、留树的正是我。”盲人高兴地说：“这是给人行方便，您必定能逢凶化吉。”苏成说：“我正想请教，劳烦您替我细算一算。”</p><p>盲人指着他的手掌说：“别的且不谈，单是今天，您就有一场意外的大祸。幸亏买树积了阴德，或许还有救星，但得忍下常人忍不住的事，才躲得过去。”苏成惊得急忙赶回家，大白天竟看见妻子跟一个少年睡在一张床上。他勃然大怒，想找刀亲手杀了他们，猛地记起盲人的话，就先把妻子摇醒，喝道：“起来！谁跟你躺在一起？”妻子说：“生什么气？我也不知道是谁。你想想能睡这张床的是谁，那就是谁。”</p><p>苏成说：“能睡这儿的，只有你、我和咱们女儿。”妻子说：“既然如此，你又何必问？”苏成仔细看，果然是女儿，笑起来：“她怎么扮成男孩？”妻子说：“今天我过生日，膝下没儿子，就逗趣叫女儿穿上男装给我拜寿，让我也高兴一会儿。”苏成说：“你们母女两条命，差点都断送在我手里！幸好我忍了那么一下，还得多亏那位盲眼的神仙指教。”他把前情一一告诉妻子。当年苏家就得了个儿子。苏成临终时，连曾孙也见到了。</p></div></div><div class="pair" id="yz-v09-01-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>虛白道人曰：忍之不可忽也，如斯夫。若蘇成所遇，實人所不能忍。彼獨能忍之者，固以有仙人指點；而仙之所以教之，亦為其有此一念之善行耳。不然，禍生魯莽滅裂者，豈少也哉！</p></div><div class="modern"><h4>白话 · 2</h4><p>虚白道人说，遇事肯忍，有多要紧，从这儿就能看出来。苏成碰上的事，一般人实在忍不住。他独能忍，固然因为有仙人提醒，可仙人肯指点他，也就为了他一念善心，做了那件好事。要不然，只因行事鲁莽草率就惹下大祸的人，还少吗？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B708.html#yz-v08-11">上一篇 · 牛子良</a> <a href="#yz-v09-02">下一篇 · 颜星丽</a></nav></article><article class="panel chapter" id="yz-v09-02" tabindex="-1"><p class="kicker">益智录 · 卷九 · 第2篇</p><h2>颜星丽</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v09-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/09&amp;oldid=821257#%E9%A1%8F%E6%98%9F%E9%BA%97" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v09-02">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>科场失意的颜映远获得贡生资格后，一心游山玩水。他在山里讨饭，山姓人家愿以女相许，却因“野合”一词起疑。姑娘当面讲明词义，也问他何以只凭亲昵举止认定夫妻。颜映远回过神来，人已消失，从此怅然罢游。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v09-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>顏映遠，字奎辟，星麗其號，陝西西安籍。弱冠游郡泮食餼，躓於棘闈，裹於科歲，年四十未獲鄉薦，時鬱鬱不樂。忽以行優得貢，出學，喜曰：「今遂夙願矣。」爰是蒔花弄石，把酒吟詩，釣於溪忘返，奕於林忘飢。凡名山大川、勝地名區，心所欲游，近則攜友同往，遠則跨蹇獨行。一日，入一僻境，飢甚，四顧寥闊，渺無村墟。仰視塢上，炊煙幾縷從樹梢起，似有人居。既至，其人穴居而野處。丐而問之。</p><p>與以蔬食，自云山姓。有女外窺，清揚婉孌，顏眸凝焉。山曰：「此僕息女。君如見愛，請事巾櫛。」曰：「願聞其詳。」曰：「野合其可。」顏以為非雅人高致，又睹此形跡，轉疑生懼。欲行，女突從內出，牽衣而笑曰：「凡古人男女婚配，年不相若者謂之野合。郎君今已半百，何不達耶？且昔孔子郊游，遇程子班荊而賦《野有蔓草》。使君聞之，亦將鄙以為淫奔期會之辭也？既有老父之命，妾即為君妻，君即為妾夫，何必牀頭媟媟褻褻，提焉汲焉，始謂之有別也哉？」言已，俱失所在。顏亦悵然而返，不復出遊。</p></div><div class="modern"><h4>白话 · 1</h4><p>颜映远，字奎辟，号星丽，籍贯陕西西安。二十岁左右他就进了府学，领官给的伙食津贴，却屡次在乡试中受挫，又年年受科考、岁考拘束，到了四十岁还没中举，时常闷闷不乐。忽然因为品行好，被举为贡生，可以离开府学了。他高兴地说：“这下总算如愿了。”从此种花赏石，饮酒吟诗，在溪边垂钓便忘了回家，在林中下棋便忘了吃饭。凡是名山大川、风景好的地方，只要自己想去，近的约朋友，远的便独自骑着一头蹇驴去。</p><p>有一天他走到偏僻之处，饿得厉害，四下空旷，连个村子都看不见。抬头见山坞上有几缕炊烟从树梢升起，像是有人家。走到跟前，那里的人原来住在山野的洞穴里。他上前打听、讨饭，人家给了他粗饭蔬菜，自称姓山。有个姑娘从里面往外偷看，眉眼清秀，姿态柔美，颜映远看得目不转睛。姓山的说：“这是小女。您若喜欢，就让她嫁给您，照料您的起居。”颜说：“愿听听这婚事怎么办。”答道：“野合就行。”</p><p>颜觉得这话不像高雅之士所说，又看对方行迹古怪，起了疑心，害怕起来。正想走，姑娘忽从里头出来，拉住他的衣服笑道：“古人男女婚配，有把年岁不相当的称为‘野合’的。郎君如今已年近半百，怎么不明白？再说从前孔子到郊外，遇上程子，两人铺荆条坐下，吟起《野有蔓草》。让您听了，岂不也要鄙薄他们，拿它当男女私奔幽会的话？既然有我老父作主，我就是您的妻子，您就是我的丈夫。难道一定要在床头做那些亲热轻狎、牵牵扯扯的事，才算得上夫妇有别吗？”说罢，父女俩都不见了。颜映远怅然回家，从此再没出游。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yz-v09-01">上一篇 · 苏成</a> <a href="#yz-v09-03">下一篇 · 太原娼</a></nav></article><article class="panel chapter" id="yz-v09-03" tabindex="-1"><p class="kicker">益智录 · 卷九 · 第3篇</p><h2>太原娼</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E4%BE%A0%E4%B9%89%E6%81%A9%E4%BB%87">侠义恩仇</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v09-03">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/09&amp;oldid=821257#%E5%A4%AA%E5%8E%9F%E5%A8%BC" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v09-03">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>太原卖画的蔡莲芳认出旧日未婚夫封云。她曾卖身葬父，被辗转送入青楼，担心封云嫌弃自己的遭遇，先把他接来养病，直到两人有了孩子才问他肯不肯接纳当年的怀家姑娘。封云如今最放不下的正是眼前人，她才说出自己本姓怀。</p></section><p class="note">篇题下“稿本作封云”是底本已有的异名说明。两首七绝、雪美人题词和题柳扇诗均依句意译出。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v09-03-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>〈（稿本作「封雲」）〉</p></div><div class="modern"><h4>白话 · 1</h4><p>〔题下注〕稿本这一篇题为《封云》。</p></div></div><div class="pair" id="yz-v09-03-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>太原名妓蔡蓮芳，能詩善畫，其七絕云：「相呼同伴到簾闈，偷看新來客是誰。又恐被人先瞥見，卻從紈扇隙中窺。幾分春色上花枝，雲鬢慵梳睡起遲。鸚鵡簷前空學語，夢中情事自家知。」時值隆冬，雨雪婆娑，霽集尺餘，因塑一雪美人為戲。一士過之，援筆題云：「誰把輕盈妙手，妝成絕趣粉頭。闌桿穩坐不知羞，終日開張笑口。偶遇多情交好，遍身香汗通流。可憐化去無人收，隨著江兒水走。」女由是遂萌從良之願。從良後，畫柳於扇以寄舊好，並題句云：「曾向章台舞細腰，任君攀折嫩枝條。從今寫入丹青裡，不許東風再動搖。」無何，所從之人暴亡，女誓志不入青樓，因賣詩畫以為活。</p></div><div class="modern"><h4>白话 · 2</h4><p>太原的名妓蔡莲芳会写诗，也擅长画画。她写过两首七绝。第一首说，女伴相约来到帘边，悄看新客是谁，又怕先被人看见，就从团扇空隙里偷瞧。第二首说，枝头已有几分春色，美人贪睡晚起，懒得梳整云鬓；檐前的鹦鹉白白学着人说话，梦中的情事，只有自己知道。那年隆冬雪下得纷纷扬扬，放晴时积雪已一尺多厚，她玩着堆了个雪美人。一位读书人经过，提笔题词，大意是：“谁用那么灵巧的手，扮出这样有趣的粉头？她稳坐栏杆边不知羞，整天张嘴朝人笑。偶然遇着个多情相好，就浑身香汗淋漓。可怜到头来化了也没人收，顺着江水一道流走。”蔡莲芳由此动了从良的念头。嫁人后，她在扇上画了垂柳寄给旧日相好，还题诗说：“曾在章台舞着细腰，任你攀折嫩枝条。如今我把柳画进画里，再不许东风把它动摇。”没多久她所嫁的人突然去世，她发誓不再进妓院，卖诗画糊口。</p></div></div><div class="pair" id="yz-v09-03-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>一日，有購畫者一人來，聽其音保德人，問之，姓封名雲，似曾相識，笑語之曰：「依亦保德人，君能宿於此否？」其人素知蓮為妓女，曰：「能。」意以為技癢耳，未諳其有他故也。先是，女本姓懷，父籍保德，善丹青。女幼字姨弟封雲，十五歲時從父投親，未至，父卒於太原，女自鬻為婢，以葬其父。後主人以女他贈，凡三易主，流落煙花，幸能自贖得自由。其名蔡蓮芳者，從鴇兒姓而名之也。見封雲，知為字婿，但女知之而不敢言，而封則意料不及此。爰是女與封情意倍篤，封亦與女時相會。封為常隨，嗣上人惡其遊蕩，逐之。忽得時疫，甚重。女知之，往勸封就己醫治。女竭力護持，奉事湯藥，衣不解者累日。封病劇，日夜謾罵，稍拂意輒披女頰。女悉忍受，無怨言。封小愈，自悔，伏牀謝罪。女曰：「君病耳，依何敢介意？」封益感女德，將衣物俱交伊收管。年餘，生一子，封喜不自勝。</p></div><div class="modern"><h4>白话 · 3</h4><p>一天有个人来买画，她听口音像保德人。一打听，这人姓封名云，面貌也似曾相识。她笑着说：“我也是保德人，你能留在这里过夜吗？”他早知道莲芳做过妓女，答应了，以为她旧习难改，没想到另有缘由。原来她本姓怀，父亲是保德人，擅长绘画。她幼年已许配给姨表弟封云，十五岁随父亲投亲，还没到目的地，父亲就死在太原。她为葬父，自卖为婢。后来主人又把她送人，前后换了三次主人，沦落风尘，好容易才给自己赎了身。</p><p>“蔡莲芳”这名字，是跟着鸨母取的姓。见到封云，她知道是自己从前许配的人，却不敢说，封云则压根想不到这一层。她因此待他格外情深，封云也常来相会。封云本给官员做随从，后来主人嫌他游荡，将他赶走了。他又染上时疫，病得很重。莲芳闻讯赶去，劝他住到自己这里治病，竭力照料，端汤送药，一连许多天没脱衣休息。封云病重时日夜骂人，稍不合意就打她耳光。她都忍下，毫无怨言。他略有好转，就后悔地伏在床上谢罪。她说：“你是在病里，我怎么会放在心上？”封云越发感激，衣物都交给她保管。过了一年多，两人生下儿子，封云欢喜得不得了。</p></div></div><div class="pair" id="yz-v09-03-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>一夕，封與女抱子笑言，女曰：「聞君幼聘懷氏，有諸？」曰：「有之。」曰：「懷氏從父投親，父卒於路，後聞流落煙花。設今欲歸君，君納之乎？」曰：「納之。蓋妓之從良者恒多，人之納妓者亦復不少。今欲歸僕，是未忘媒定之義，較之無故納妓女猶愈也。」女笑曰：「若然，妾與君無媒定證，君納渠，必重渠輕妾。」封曰：「是何言也。僕與卿當別論，屢蒙巨惠，儼同再造，有卿在，理宜拒懷不納，況輕視卿乎？」女猶未信，封誓以皎日。女喜曰：「妾即懷氏。」遂歷述受聘以後之事。曰：「卿盍早言？」女曰：「妾失身院中，人悉不齒，不敢望君容納。然君無納妾之意，行將自盡以報君，決不復蹈故轍以重污辱。」封笑曰：「僕固疑卿閱人實多，何獨鍾情於我也？」氏秉性和順，待人卑恭，人未有知其嘗為娼者，即或有知之者，亦謹為諱。</p></div><div class="modern"><h4>白话 · 4</h4><p>一天晚上，两人抱着孩子说笑。莲芳问：“听说你小时候和怀家订过亲，有这回事？”封云说有。她说：“怀家姑娘跟父亲去投亲，父亲死在半路，后来听说她沦落风尘。如今她若想来找你，你肯收留她吗？”封云说：“肯。从良的妓女向来很多，娶她们的人也不少。她肯来，是还记着当年有媒为证的情义，比平白娶个妓女更有道理。”她笑道：“这么说，我和你又没有媒人作证，等你收了她，一定重她轻我。”</p><p>封云说：“这是哪里话？我和你得另说。你几次有大恩于我，就像重新给了我一条命。有你在，我按理该回绝怀氏，何况轻看你？”她还不信，他就指着太阳起誓。她高兴地说：“我就是怀氏。”便从当年受聘说起，把后来遭遇一一告诉他。封云说：“你怎么不早说？”她答：“我失身在妓院，谁都瞧不起，不敢指望你能容我。但若你实在不肯要我，我也打算一死来报答你，决不重操旧业，再受一回污辱。”</p><p>封云笑道：“我本来就纳闷，你见过那么多人，怎么偏偏钟情于我呢？”怀氏性情和顺，待人谦恭，人们大多不知道她曾做过妓女，偶有知情的，也替她守口如瓶。</p></div></div><div class="pair" id="yz-v09-03-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>虛白道人曰：懷氏即曾為娼矣，偶見字婿即漠然置之，人亦難以不義不仁律也。蓋其所為，已在不仁不義之列。乃知為婿而不言，暗從婦宜，明以身事，其事夫較常情而倍篤，其從夫同貞節之無他。於世俗中得一節婦為難，於煙花中得一義婦亦不易，豈可以其失身青樓而不仁其心、不義其事耶？</p></div><div class="modern"><h4>白话 · 5</h4><p>虚白道人说，怀氏既已沦为娼妓，即使偶然见到订过亲的丈夫，冷冷地不去理他，旁人也很难再用“不仁不义”责她，因为在世人眼里，她的行当早已被归进不仁不义的一类。她明知这是丈夫，却没有说破，私下守着做妻子的本分，明着亲身照料他。她侍奉丈夫比常人格外尽心，跟贞节女子一样一心相从。在寻常人家找个节妇已是难事，在风尘里找个义妇也不容易。岂能只因她曾沦落青楼，就抹煞她的一片仁心和所行的义事？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yz-v09-02">上一篇 · 颜星丽</a> <a href="#yz-v09-04">下一篇 · 贺梦龄</a></nav></article><article class="panel chapter" id="yz-v09-04" tabindex="-1"><p class="kicker">益智录 · 卷九 · 第4篇</p><h2>贺梦龄</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v09-04">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/09&amp;oldid=821257#%E8%B3%80%E5%A4%A2%E9%BD%A1" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v09-04">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>避居山寺的贺梦龄遇到一位酷似车家女儿的女子。兵乱时，她给他一柄能遮护难民的伞。贺生救下双亲、乡人、原配和真正的车家姑娘，原配愿意成全他与车女的婚事。那位像车女的狐仙在山寺道别，收伞而去。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v09-04-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>咸豐十一年辛酉，秋八月十四日，南匪自西南驟至。婦女逃難者扶老攜幼，哭聲載路。黃台以北，幸河水漫溢，賊未敢大肆蹂躪，而被害已不堪言。賊宿濼鎮；十六日，東竄。余時避難華不注。晚望烽煙四起，東北方尤甚。有賀夢齡者，他邑諸生，肄業山寺，實亦逃婦難者也。一日，登山游矚，見有女攜筐獨行，左右顧盼，似欲采采。睨之，絕佳，又肖鄰村富室車翁之女；轉念渠斷不為此。趨近之，見筐中無物，情不自禁，曰：「子捋菜耶？」</p><p>女曰：「採藥耳。」曰：「藥材此山盡有，子何竟無所得？」女曰：「吾所彩實難得。」曰：「何藥？」曰：「龍芝草。」生以為戲己，置若罔聞。女曰：「娶妻得悍婦，亦人生不多有之事。」生曰：「子誰謂？」女曰：「謂君耳。無故與游女接談，理合得悍婦以折輕薄之罪。」生戲之曰：「得悍婦固不幸，如得美婦如卿者，何幸如之？」女曰：「吾不美，得不得無關係。」生終以無故誘懷春之女為非禮，意欲遄歸。</p><p>女止之曰：「君之美妾，非欲妻妾乎？」生曰：「雖欲之，其如家有悍婦何？」女曰：「廟居其可。」曰：「廟有僧眾。」曰：「妾自能不令僧眾見。」生知其非人，問之。女曰：「何必問。吾色既似車氏之女，君即以吾為車也可。」遂與女同歸山墅。相處既久，亦無他異，惟每夕令生焚香一炷，拈香後，女以雨傘供其上。生問何為，女曰：「日後之備，君不知也。」二月中旬，天氣忽寒。生有狐皮外衣，因著之。</p><p>女曰：「君勿衣此。務折疊密藏，無令妾見，不惟惶恐，心實有不忍睹者。」生不欲拂女意，勉從之。生偶回家省親，妻惡其多日不歸，閉門不納，生自宿於他室。歸以語女，女曰：「八月後，悍意自化。」生亦不解所云。</p></div><div class="modern"><h4>白话 · 1</h4><p>咸丰十一年辛酉，秋八月十四，一支被原作者称作“南匪”的队伍从西南突然来到。逃难的妇女们扶老携幼，沿路一片哭声。黄台以北幸好河水漫出，对方没敢大举蹂躏，百姓遭的难却已说不尽。他们在泺镇住宿，十六日往东去了。我当时在华不注山避难，晚上看见四面烽烟升起，东北尤其厉害。有个叫贺梦龄的，是外县的生员，在山寺里读书，其实也是在躲避凶悍的妻子。一天他登山游览，看见一位姑娘独自提着筐，一路张望，像要采什么。</p><p>细看她很美，又像邻村富户车老翁的女儿，转念却想，那个姑娘断不会独自到这里来。走近看，她筐里还空着，他忍不住说：“你在采菜？”姑娘说：“采药。”他说：“这山里药材多得很，你怎么什么都没采到？”姑娘说：“我要的实在难得。”“什么药？”“龙芝草。”贺生以为她拿自己取笑，只当没听见。姑娘又说：“娶着个厉害妻子，也是人生难得碰上的事。”他问：“你说谁？”她说：“就说你啊。</p><p>没来由地找出来游玩的姑娘搭话，合该得个悍妇来抵这轻薄的罪。”他开玩笑说：“娶着悍妇当然不幸，若能娶到像你这样美的女子，还有什么比这更幸运？”她说：“我不美，得着得不着又有什么关系。”贺生终究觉得平白引诱一个正当春心萌动年纪的女子有失礼数，想赶快回去。她拦住他：“你既然觉得我美，不就是想娶我？”他说：“是想，可家里有悍妻怎么办？”她说：“住庙里就是。”“庙里有和尚。”</p><p>“我自有办法叫他们看不见我。”贺生知道她并非凡人，问她来历。她说：“何必问？既然我长得像车家姑娘，你就当我是她也行。”两人一起回山中住处。相处久了，也不见她有什么特别，只是每晚她总让他点一炷香，上过香，又把一柄雨伞供在香上方。他问为什么。她说：“是为日后作准备，你可不知道。”二月中旬忽然变冷，他穿起狐皮外衣。她说：“别穿这个，一定折好收严，别让我瞧见。我看了不光害怕，心里也实在不忍。”</p><p>他不愿违她的意，只好照办。贺生偶尔回家探望父母，妻子怪他多日不归，关门不纳，他只得独睡别屋。回山告诉姑娘，她说：“过了八月，她那股凶劲儿自然会消。”他还是不明白。</p></div></div><div class="pair" id="yz-v09-04-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>生有孝行，南匪到時，急欲回家，女慨然曰：「家有父母，不得不去，君固宜歸也。」遂撐所供傘示之，曰：「如遇賊，擇路旁閒地，撐舉此傘，無論人數多寡，令圍傘團坐，賊自不能見。傘內所繫紙卷若干，如見賊所擄掠之人欲救之，救一人可焚一卷。」乃閉傘授生。生歸，遇父母偕鄉人奔逃，急以女言語父母，謂鄉人曰：「從我來，可避劫。」生如女言安置，戒勿嘩。未幾，賊至，果如無所見者而過之。</p><p>被擄子女哭泣可憐，生乃焚紙一卷，而一人自來，遂連焚之，約救百餘人。後見一賊擁一女同乘，視之，車氏也，急焚紙卷，其賊釋女自乘去。復見二人追一少婦急行，鞭撻於後，是生悍妻。念夫婦之情，亦焚卷救之。婦至生前倒地不動，遍體青紫無完膚。多時，賊過盡，他人自歸，唯車女依生母不去。生送女歸，女家悉避難未回，女仍從生去。抵家，日已暮，父母早眠，妻傷重不欲起，惟生與女燈下默坐。</p><p>生意欲令女同妻眠，己可獨臥，以語妻。女聞之曰：「君憎妾也？活命之恩，欲以身報，恐歸家後，父母不從妾志。」生未及答，妻力疾起，曰：「女既有心，夫宜從之。吾讓臥榻。」攜袱竟去。生心喜曰：「吾妻之悍果化耶。」遂與女眠。女問及寶傘之由，生因以詳告，謂不知其何仙。女曰：「渠不欲君衣狐衣，渠必狐。」生豁然曰：「卿所臆是也。」車亦甚德狐女。次日，生執傘赴山寺，見女已俟廟外，迎謂曰：「君舉家無恙，復得妻如願，可喜可賀。」</p><p>生揖謝曰：「皆卿之力也。」女不隱身，僧見而問之，生偽以內子為眷屬未被賊傷，特來報答神庥。已，共入生齋。生問：「卿何以貌似車氏？」女曰：「非妾真容。所以化渠容顏者，知君必得之為妻。妾去後，見渠如見妾，省卻君無數相思。」僧人見女出，持傘前行。生從之不及，崎嶇過華山樹，忽不見。生亦自此歸家矣。</p></div><div class="modern"><h4>白话 · 2</h4><p>贺生孝顺，兵乱一起就急着回家。姑娘慨然说：“父母在家，哪能不去？你本来就该回去。”她撑开那把供过的伞给他看：“若遇到乱兵，择路边空地把伞撑起来，不管有多少人，只管让大家围伞坐下，他们自然看不见。伞里系着好些纸卷，你若想救那些被掳的人，救一个就烧一卷。”说完合起伞交给他。贺生回去，遇见父母和乡亲奔逃，赶紧把她的话告诉父母，又招呼乡亲：“跟我来，可以避过这场劫难。”</p><p>他依言安顿众人，嘱咐别作声。没多久乱兵过来，果真像什么也没瞧见，径直过去了。被掳的儿女哭得可怜，贺生烧了一卷纸，就有一人自行来到伞边。他接连烧纸，救了约一百多人。再看有个乱兵搂着一个女子同骑一匹马，正是车家的女儿。他赶紧烧纸，那人就放下她，独自骑走了。又见两人追着一个少妇，一路从后面鞭打，原来是他那凶悍的妻子。念着夫妻情分，贺生也烧纸救了她。她到他跟前就倒地不起，浑身青紫，没有一块好皮肤。</p><p>过了许久，乱兵走尽，别人各自回家，只有车女靠着贺母不走。他送她回去，车家人都在外避难，还没回来，她仍跟着他。到贺家时天已黑，父母早早睡了，妻子伤重不愿起身，只剩贺生和车女对灯默坐。贺生想让她与妻子同睡，自己另宿，便去告诉妻子。车女听了说：“你嫌弃我吗？你救过我，我想托身报答，就怕今后回了家，父母不依我的心意。”他还没来得及回答，妻子强撑着起来说：“姑娘既有这个心，你就该依她。</p><p>我让出床铺。”她拿起包袱就走。贺生暗喜，想：“我的妻子果然改了脾气？”于是和车女同宿。她问起宝伞的来历，他把经过详细说了，表示不知那位是什么仙。车女说：“她不愿你穿狐皮衣裳，那她一定是狐仙了。”贺生豁然明白：“你猜得有道理。”车女也非常感念狐女。第二天他带着伞去山寺，狐女已等在庙外，迎上来说：“你一家平安，又如愿娶了妻子，可喜可贺。”他作揖答谢：“都是靠你。”</p><p>她这回没有隐身。和尚见了来问，他只推说是妻子因一家人躲过兵祸，特来答谢神灵庇佑。随后两人进了贺生的书房。他问：“你为什么长得像车家女儿？”狐女答：“这不是我的真容。我知道你必会娶她，才变成她的模样。我走以后，你看到她就像看见我，省去许多相思。”和尚们见她走出来，持伞前行。贺生追赶不上，沿崎岖山路走过华山树间，她忽然消失了。贺生也就此回家。</p></div></div><div class="pair" id="yz-v09-04-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>虛白道人曰：茫茫大劫，唯孝弟忠義之人，每不但能免於難，並可轉禍為福。賀生之得狐助、化悍妻、獲嘉偶，夫豈偶然也哉？</p></div><div class="modern"><h4>白话 · 3</h4><p>虚白道人说，茫茫大劫中，孝顺父母、敬爱兄长、尽忠守义的人，常常既能逃过灾难，还能转祸为福。贺生得到狐仙相助，妻子的性情变了，又得佳偶，哪里是偶然的呢？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yz-v09-03">上一篇 · 太原娼</a> <a href="%E5%8D%B710.html#yz-v10-01">下一篇 · 耿如梅</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

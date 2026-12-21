@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剪灯新话 · 卷首 · 四序 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">传奇小说 / 世情小说</div><h1>剪灯新话 · 卷首 · 四序</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="卷首目录"><h2>卷首目录</h2><ol><li><a href="#jd-v00-01">序一（瞿佑）</a></li><li><a href="#jd-v00-02">序二（凌云翰）</a></li><li><a href="#jd-v00-03">序三（吴植）</a></li><li><a href="#jd-v00-04">序四（桂衡）</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-00">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/0&amp;oldid=2416407" target="_blank" rel="noopener noreferrer">核对卷首原文</a></div><p class="edition">瞿佑（明，字宗吉） · 依中文维基文库《剪燈新話》总目所连 /0 至 /5 六页。首列四序，卷一至四各有五篇，第五卷题作附录，收《秋香亭记》《寄梅记》。维基文库未注明这套录文所据的纸本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jd-v00-01" tabindex="-1"><p class="kicker">剪灯新话 · 卷首 · 四序 · 第1篇</p><h2>序一（瞿佑）</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%BA%8F%E8%B7%8B%E9%A2%98%E8%BE%9E">序跋题辞</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v00-01">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/0&amp;oldid=2416407#%E5%BA%8F%E4%B8%80" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v00-01">回本书目录</a> <a href="#contents">回卷首目录</a></div><section class="summary"><h3>篇章简介</h3><p>瞿佑说，四十卷《剪灯录》编好之后，朋友们还不断送来近百年的怪事，他便又写成此编。原想藏在书箱里，经不住客人求阅，这才引经书中的奇闻和乱事为例，说明自己写这些故事，是为劝善惩恶，也为困苦受屈的人说话。</p></section><p class="note">《剪灯录》四十卷指自序所记前作。此处保留瞿佑自述，以别于他接着编撰的《剪灯新话》。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v00-01-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>余既編輯古今怪奇之事。以為《剪燈錄》，凡四十卷矣。好事者每以近事相聞，遠不出百年，近止在數載，襞積於中，日新月盛，習氣所溺，欲罷不能，乃援筆為文以紀之。其事皆可喜可悲，可驚可怪者。所惜筆路荒蕪，詞源淺狹，無嵬目鴻耳之論以發揚之耳。既成，又自以為涉於語怪，近於誨淫，藏之書笥，不欲傳出。客聞而求觀者眾，不能盡卻之，則又自解曰：「《詩》、《書》、《易》、《春秋》，皆聖筆之所述作，以為萬世大經大法者也；然而《易》言龍戰於野，《書》載雉雊於鼎，《國風》取淫奔之詩，《春秋》紀亂賊之事，是又不可執一論也。」今余此編，雖於世教民彝，莫之或補，而勸善懲惡，哀窮悼屈，其亦庶乎言者無罪，聞者足以戒之一義云爾。客以余言有理，故書之卷首。</p></div><div class="modern"><h4>白话 · 1</h4><p>我从前把古今怪异的事编成一部《剪灯录》，共四十卷。爱谈奇事的人还时常告诉我一些近事，远的不出百年，近的就在这几年。故事在心里越积越多，我旧习难改，想停也停不下，就提笔把它们记了下来。其中有令人欢喜、伤悲、惊骇、诧异的事。只可惜我的笔力生疏，词句贫乏，写不出叫人耳目一新的议论，把这些事的意思充分表明。写完后，我又觉得书中谈了怪事，有些地方近乎教人纵欲，就把书藏进箱里，不想传出去。</p><p>可听说此书、想借来看的客人很多，我推辞不过，就这样自解：“《诗》《书》《易》《春秋》由圣人撰述，是后世永远遵循的经典和法则。可是《易》说龙在野外交战，《书》记野鸡在祭鼎上啼叫，《国风》选了写男女私奔的诗，《春秋》也记乱臣贼子的事，可见不能只拿一条规矩来衡量。”我编的这本书也许无补于世间教化和人伦常道，但它劝人行善，惩戒作恶，悲悯困苦的人，哀悼蒙受委屈的人，总还接近“说的人没有罪过，听的人可以引为警戒”的意思吧。客人觉得我的话有道理，我便把这番话写在卷首。</p></div></div><div class="pair" id="jd-v00-01-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>洪武十一年歲次戊午六月朔日，山陽瞿佑書於吳山大隱堂</p></div><div class="modern"><h4>白话 · 2</h4><p>洪武十一年戊午六月初一，山阳瞿佑写于吴山大隐堂。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v00-02">下一篇 · 序二（凌云翰）</a></nav></article><article class="panel chapter" id="jd-v00-02" tabindex="-1"><p class="kicker">剪灯新话 · 卷首 · 四序 · 第2篇</p><h2>序二（凌云翰）</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%BA%8F%E8%B7%8B%E9%A2%98%E8%BE%9E">序跋题辞</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v00-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/0&amp;oldid=2416407#%E5%BA%8F%E4%BA%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v00-02">回本书目录</a> <a href="#contents">回卷首目录</a></div><section class="summary"><h3>篇章简介</h3><p>凌云翰把同乡瞿佑的书和唐宋传奇放在一起读，既称道其构思、措辞和感人的力量，也看重故事中劝善惩恶的意思。结尾读出《秋香亭记》和元稹《莺莺传》的相似之处，把这份疑问留给作者本人。</p></section><p class="note">底本作“牛憎孺”“具才充而敏”。另见维基文库《剪灯新话／序》凌云翰序，分别作“牛僧孺”“其才充而敏”，白话据此释读。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v00-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>昔陳鴻作《長恨傳》並《東城老父傳》，時人稱其史才，咸推許之。及觀牛憎孺之《幽怪錄》，劉斧之《青瑣集》，則又述奇紀異，其事之有無不必論，而其製作之體，則亦工矣。鄉友瞿宗吉氏著《剪燈新話》，無乃類是乎？宗吉之志確而勤，故其學也博，具才充而敏，故其文也贍。是編雖稗官之流，而勸善懲惡，動存鑒戒，不可謂無補於世。矧夫造意之奇，措詞之妙，粲然自成一家言，讀之使人喜而手舞足蹈，悲而掩卷墮淚者，蓋亦有之。自非好古博雅，工於文而審於事，曷能臻此哉！至於《秋香亭記》之作，則猶元稹之《鶯鶯傳》也，余將質之宗吉，不知果然否？</p></div><div class="modern"><h4>白话 · 1</h4><p>从前陈鸿写《长恨传》和《东城老父传》，当时的人都称赞他有写史的才能。再看牛僧孺的《幽怪录》和刘斧的《青琐集》，记的又是奇异之事。究竟发生过没有，可以不论，文章的体裁和写法却确实讲究。我的同乡朋友瞿宗吉所写的《剪灯新话》，不也和这些作品相似吗？宗吉志向坚定，又肯下苦功，所以学识广博。他才力充沛、思路敏捷，所以文章丰富。这部书虽属记录街谈巷议的小说，却处处劝善惩恶，给人借鉴，不能说对世人没有好处。何况它构思奇特，措辞精妙，光彩鲜明，自成一家。有人读到高兴处会手舞足蹈，读到悲伤处也会合上书落泪。若不是爱好古书、学问广博，既擅长写文章又明察世事，哪能做到这样？至于《秋香亭记》，我读来觉得很像元稹的《莺莺传》。我还要问问宗吉，看究竟是不是这样。</p></div></div><div class="pair" id="jd-v00-02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>洪武三十年夏四月，錢塘凌雲翰序</p></div><div class="modern"><h4>白话 · 2</h4><p>洪武三十年夏历四月，钱塘凌云翰作序。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v00-01">上一篇 · 序一（瞿佑）</a> <a href="#jd-v00-03">下一篇 · 序三（吴植）</a></nav></article><article class="panel chapter" id="jd-v00-03" tabindex="-1"><p class="kicker">剪灯新话 · 卷首 · 四序 · 第3篇</p><h2>序三（吴植）</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%BA%8F%E8%B7%8B%E9%A2%98%E8%BE%9E">序跋题辞</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v00-03">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/0&amp;oldid=2416407#%E5%BA%8F%E4%B8%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v00-03">回本书目录</a> <a href="#contents">回卷首目录</a></div><section class="summary"><h3>篇章简介</h3><p>吴植曾听瞿佑论学，读过他的各种著述，认为读《剪灯新话》既可赏传奇的文辞，也能体会诸子寓言般的寄意。瞿佑为照料老母未应荐出仕，这部书只是他广博学问中的一件珍品。</p></section><p class="note">底本“武库、室坊”与本段上文不合。另一序页作“武库、宝坊”，白话从上下文释为宝坊。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v00-03-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>余觀宗吉先生《剪燈新話》，其詞則傳奇之流。其意則子氏之寓言也。宗吉家學淵源，博及群集，屢薦明經，母老不仕，得肆力於文學。余嘗接其論議，觀其著述，如開武庫，如遊寶坊，無非驚人之奇，希世之珍；是編特武庫、室坊中之一耳。然則觀是編者，於宗吉之學之博，尚有愆也。</p></div><div class="modern"><h4>白话 · 1</h4><p>我读宗吉先生的《剪灯新话》，看它的文辞，属于传奇一类，看它的用意，却像诸子借故事寄托道理的寓言。宗吉的学问有家传的渊源，又博览群书，曾多次因精通经书受人荐举。他因为母亲年老，没有出仕，能够把精力都用在文章学问上。我听过他的议论，读过他的著述，仿佛打开武库、走进宝坊，件件都是惊人的奇器、世上罕见的珍宝。这部书只是那武库、宝坊里的其中一件。凭它来估量宗吉学问有多广，所见仍然有限。</p></div></div><div class="pair" id="jd-v00-03-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>洪武十四年秋八月，吳植書於錢塘邑庠進德齋</p></div><div class="modern"><h4>白话 · 2</h4><p>洪武十四年秋八月，吴植写于钱塘县学进德斋。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v00-02">上一篇 · 序二（凌云翰）</a> <a href="#jd-v00-04">下一篇 · 序四（桂衡）</a></nav></article><article class="panel chapter" id="jd-v00-04" tabindex="-1"><p class="kicker">剪灯新话 · 卷首 · 四序 · 第4篇</p><h2>序四（桂衡）</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-575ad8d4fb8852&amp;theme=%E5%BA%8F%E8%B7%8B%E9%A2%98%E8%BE%9E">序跋题辞</a></p><div class="links"><a href="../../index.html#read?book=b-575ad8d4fb8852&amp;chapter=jd-v00-04">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%89%AA%E7%87%88%E6%96%B0%E8%A9%B1/0&amp;oldid=2416407#%E5%BA%8F%E5%9B%9B" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jd-v00-04">回本书目录</a> <a href="#contents">回卷首目录</a></div><section class="summary"><h3>篇章简介</h3><p>有人讥评瞿佑写怪异与男女情事，桂衡便以韩愈、柳宗元的作品作比，记述朋友从教书余暇的见闻中择取可感、可戒的故事。应瞿佑之请，他又作长诗：从窗前剪灯写到莺莺、燕燕，最后还书、举杯，在醉梦里乘车游南柯。</p></section><p class="note">底本“有歇”“余下敏”“一念才荫”“屏凤”“芳享述”，另见维基文库《剪灯新话／序》桂衡序，分别作“有歌”“余不敏”“一念才萌”“屏风”“芳草迷”，白话据以疏通。原段“下斩寻常花月妖”依本页译，另一序页作“不斩寻常花月妖”，两读句意不同。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jd-v00-04-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>余觀昌黎韓子作《毛穎傳》，柳子厚讀而奇之，謂若捕龍蛇，搏虎豹，急與之角，而力不敢暇；古之文人，其相推獎類若此。及子厚作《謫龍說》與《河間傳》等，後之人亦未聞有以妄且淫病子厚者，豈前輩所見，有不逮今耶？亦忠厚之志焉耳矣。余友瞿宗吉之為《剪燈新話》，其所志怪，有過於馬孺子所言，而淫則無若河間之甚者。而或者猶沾沾然置噱於其間，何俗之不古也如是！蓋宗吉以褒善貶惡之學，訓導之間，游其耳目於詞翰之場，聞見既多，積累益富。恐其久而記憶之或忘也，故取其事之尤可以感發、可以懲創者，匯次成編，藏之篋笥，以自恰悅，此宗吉之志也。余下敏，則既不知其是，亦不知其非，不知何者為可取，何者為可譏。伏而觀之，但見其有文、有詩、有歇、有詞、有可喜、有可悲、有可駭、有可嗤。信宗吉於文學而又有餘力於他著者也。宗吉索余題，故為賦古體一首以復之云。</p></div><div class="modern"><h4>白话 · 1</h4><p>昌黎韩愈作《毛颖传》，柳宗元读后称奇，说读起来像在捕龙蛇、斗虎豹，急切地和它较量，一刻也松懈不得。古代文人就是这样彼此推重的。等到柳宗元自己写《谪龙说》《河间传》等篇，也没听说后人拿荒诞、淫荡来指责他。难道前辈的见识赶不上今人吗？他们待人存心忠厚罢了。我的朋友瞿宗吉写《剪灯新话》，论怪诞，有的超过了马孺子讲的事，论涉男女私情，却没有一篇像《河间传》写得那样厉害。</p><p>偏有人还要自鸣得意地说些风凉话，今人的风气怎么跟古人差得这样远！宗吉素来主张褒善贬恶，在教书余暇，听到、看到许多文人间流传的故事，日积月累，越来越多。他怕日久遗忘，就选了其中特别能感动、启发人心或使人引为警戒的，依次编成一书，藏在书箱里自己欣赏。这就是宗吉的本意。我不聪明，说不出哪处对哪处错，也不知哪处可取、哪处可讥。埋头读下去，只见里面有文章，有诗歌，有词，有叫人欢喜的、悲伤的、惊骇的，也有惹人发笑的。宗吉专治文章学问，还有余力旁及别样著述，实在如此。他请我题词，我就作一首古体诗答他。</p></div></div><div class="pair" id="jd-v00-04-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>山陽才人儔與侶？開口為今闔為古！</p></div><div class="modern"><h4>白话 · 2</h4><p>山阳这位才子，谁能与他作伴？张口说的还是当今，合口已通到远古。</p></div></div><div class="pair" id="jd-v00-04-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>春以桃花染性情，秋將桂子薰言語。</p></div><div class="modern"><h4>白话 · 3</h4><p>春天用桃花染出他的性情，秋天用桂子熏香他的言语。</p></div></div><div class="pair" id="jd-v00-04-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>感離撫遇心怦怦，道是無憑還有憑。</p></div><div class="modern"><h4>白话 · 4</h4><p>感伤离别，回味相遇，心里怦怦地跳。你说这些事没有凭据，却又仿佛有凭据。</p></div></div><div class="pair" id="jd-v00-04-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>沉沉帳底晝吹笛。煦煦窗前宵剪燈。</p></div><div class="modern"><h4>白话 · 5</h4><p>白天在深深的帐里吹笛，夜晚在暖和的窗前剪去灯芯。</p></div></div><div class="pair" id="jd-v00-04-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>倏而晴兮忽而雨，悲欲啼兮喜欲舞，</p></div><div class="modern"><h4>白话 · 6</h4><p>忽然放晴，忽然落雨。悲伤得想放声哭，高兴得想起舞。</p></div></div><div class="pair" id="jd-v00-04-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>玉蕭倚月吹鳳凰，金柵和煙鎖鸚鵡。</p></div><div class="modern"><h4>白话 · 7</h4><p>对着月亮吹玉箫，像要引来凤凰。金栏笼罩着烟霭，把鹦鹉锁在里面。</p></div></div><div class="pair" id="jd-v00-04-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>造化有跡屍者誰？一念才蔭方寸移，</p></div><div class="modern"><h4>白话 · 8</h4><p>天地的变化留下种种踪迹，究竟是谁在主持？一个念头才刚萌生，人的内心就有了变化。</p></div></div><div class="pair" id="jd-v00-04-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>善善惡惡苟無失，怪怪奇奇將有之。</p></div><div class="modern"><h4>白话 · 9</h4><p>只要明白善应当赞赏、恶应当厌弃，那些稀奇古怪的事，书里尽可容得下。</p></div></div><div class="pair" id="jd-v00-04-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>丈夫未達虎為狗，濯足滄浪泥數斗，</p></div><div class="modern"><h4>白话 · 10</h4><p>大丈夫没能施展抱负，猛虎也被当成狗。在沧浪水中洗脚，却洗下好几斗泥。</p></div></div><div class="pair" id="jd-v00-04-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>氣寒骨聳錚有聲，脫幘目光如電走。</p></div><div class="modern"><h4>白话 · 11</h4><p>寒气逼人，一身傲骨铮铮作响，摘下头巾，两眼的光像闪电一样掠过。</p></div></div><div class="pair" id="jd-v00-04-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>道人青蛇天動搖，下斬尋常花月妖，</p></div><div class="modern"><h4>白话 · 12</h4><p>道人舞起青蛇般的宝剑，连天都为之震动，向下斩那寻常花月的妖魅。</p></div></div><div class="pair" id="jd-v00-04-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>茫茫塵海漚萬點，落落雲松酒半瓢。</p></div><div class="modern"><h4>白话 · 13</h4><p>茫茫尘世如海，泛着万点泡沫。高高云松之下，手边还有半瓢酒。</p></div></div><div class="pair" id="jd-v00-04-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>世間萬事幻泡耳，往往有情能不死，</p></div><div class="modern"><h4>白话 · 14</h4><p>世间万事不过如梦如泡，偏偏真情往往能够长存。</p></div></div><div class="pair" id="jd-v00-04-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>十二巫山誰道深，雲母屏鳳薄如紙。</p></div><div class="modern"><h4>白话 · 15</h4><p>谁说巫山十二峰深不可入？那扇云母屏风薄得像纸一般。</p></div></div><div class="pair" id="jd-v00-04-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>鶯鶯宅前芳享述，燕燕樓中明月低，</p></div><div class="modern"><h4>白话 · 16</h4><p>莺莺的宅前，芳草迷漫，燕燕的楼中，一轮明月低垂。</p></div></div><div class="pair" id="jd-v00-04-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>從來松柏有孤操，不獨鴛鴦能並棲。</p></div><div class="modern"><h4>白话 · 17</h4><p>松柏从来就有独立不改的节操，世间也非只有鸳鸯能相依而栖。</p></div></div><div class="pair" id="jd-v00-04-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>久在錢塘江上住，厭見潮來又潮去，</p></div><div class="modern"><h4>白话 · 18</h4><p>我在钱塘江边住了很久，已经看倦了潮来潮去。</p></div></div><div class="pair" id="jd-v00-04-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>燕子銜春幾度回？斷夢殘魂落何處？</p></div><div class="modern"><h4>白话 · 19</h4><p>燕子衔着春意回来几度了？那些断梦残魂，如今落在何处？</p></div></div><div class="pair" id="jd-v00-04-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>還君此編長嘯歌，便欲酌以金叵羅，</p></div><div class="modern"><h4>白话 · 20</h4><p>把这部书还给你，我放声唱一曲，还想把酒斟在金杯里敬你。</p></div></div><div class="pair" id="jd-v00-04-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>醉來呼枕睡一覺，高車駟馬游南柯。</p></div><div class="modern"><h4>白话 · 21</h4><p>醉了就唤人拿枕头来，痛睡一觉，梦里坐上四匹马拉的高车，去南柯国漫游。</p></div></div><div class="pair" id="jd-v00-04-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>洪武己巳六月六日，睦人桂衡書於紫薇深處</p></div><div class="modern"><h4>白话 · 22</h4><p>洪武己巳年六月初六，睦州人桂衡写于紫薇深处。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#jd-v00-03">上一篇 · 序三（吴植）</a> <a href="%E5%8D%B701.html#jd-v01-01">下一篇 · 水宫庆会录</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

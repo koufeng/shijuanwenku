@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜神记 · 卷二 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>搜神记 · 卷二</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ssj-02-001">寿光侯使鬼现形</a></li><li><a href="#ssj-02-002">樊英遥救成都火</a></li><li><a href="#ssj-02-003">徐登赵昺溪边斗法</a></li><li><a href="#ssj-02-004">赵昺乘帷盖渡水</a></li><li><a href="#ssj-02-005">徐登赵昺祭神</a></li><li><a href="#ssj-02-006">东海君赠陈节青襦</a></li><li><a href="#ssj-02-007">韩友夜辞边洪</a></li><li><a href="#ssj-02-008">东海黄公伏虎不成</a></li><li><a href="#ssj-02-009">谢纠井中取鲤</a></li><li><a href="#ssj-02-010">天竺幻人渡江</a></li><li><a href="#ssj-02-011">扶南国的审判</a></li><li><a href="#ssj-02-012">贾佩兰忆汉宫岁时</a></li><li><a href="#ssj-02-013">汉武帝夜见李夫人</a></li><li><a href="#ssj-02-014">营陵道士引人见亡妻</a></li><li><a href="#ssj-02-015">孙休以鹅试巫</a></li><li><a href="#ssj-02-016">寻朱主旧墓</a></li><li><a href="#ssj-02-017">夏侯弘见鬼与谢尚死马</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-02">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">干宝（东晋） · 中文维基文库所据为明万历年间胡震亨编刻《秘册汇函》二十卷本。晋人原书旧载三十卷；传本有后人辑入、改动之处，卷次依此阅读本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ssj-02-001" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第1则</p><h2>寿光侯使鬼现形</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-001">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E5%A3%BD%E5%85%89%E4%BE%AF%E8%80%85%EF%BC%8C%E6%BC%A2%E7%AB%A0%E5%B8%9D%E6%99%82%E4%BA%BA%E4%B9%9F%E3%80%82%E8%83%BD%E5%8A%BE%E7%99%BE%E9%AC%BC" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-001">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>寿光侯能让作祟的东西现形。汉章帝找人假扮夜间举火的怪物试他，三个人应声倒下，皇帝只得说明实情，请他解法。篇末另录一个发生在汉武帝时的说法。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“壽光侯者，漢章帝時人也”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-001-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>壽光侯者，漢章帝時人也。能劾百鬼眾魅，令自縛見形。其鄉人有婦為魅所病，侯為劾之，得大蛇數丈，死於門外，婦因以安。又有大樹，樹有精，人止其下者死，鳥過之亦墜。侯劾之，樹盛夏枯落，有大蛇，長七八丈，懸死樹間。章帝聞之，徵問。對曰：「有之。」帝曰：「殿下有怪，夜半後，常有數人，絳衣，披髮，持火相隨。豈能劾之？」侯曰：「此小怪，易消耳。」帝偽使三人為之。侯乃設法，三人登時仆地，無氣。帝驚曰：「非魅也，朕相試耳。」即使解之。或云：「漢武帝時，殿下有怪常見，朱衣，披髮，相隨，持燭而走。帝謂劉憑曰：『卿可除此否？』憑曰：『可。』乃以青符擲之，見數鬼傾地。帝驚曰：『以相試耳。』解之而蘇。」</p></div><div class="modern"><h4>白话 · 1</h4><p>寿光侯是汉章帝时的人，据说他能用法术追究各种鬼魅，让它们自己受缚，显出本相。同乡有个妇人被精怪缠得病了，他替她施法，门外发现一条几丈长的死蛇，妇人从此安好。又有一棵大树成了精，人歇在树下就会死，鸟飞过去也会掉下。他施法之后，树在盛夏枯落，一条七八丈长的大蛇吊死在枝间。章帝听说，召他来问。他答道：“确有这回事。”皇帝说：“我殿下闹怪，每到半夜过后，总有几个人穿深红衣裳，披散头发，举着火一个跟一个走。</p><p>你能治他们吗？”他说：“这只是些小怪，很容易消除。”皇帝暗地里让三个人装扮起来。寿光侯一施法，三人当场倒地，没了气息。皇帝大惊：“他们不是妖怪，是朕拿他们来试你！”连忙叫他解除法术。另一个说法是，汉武帝时殿下常有披发红衣的怪物，拿着蜡烛相随奔走。武帝问刘凭能不能除去，他答应了，投出青符，只见那几个“鬼”倒在地上。皇帝吃惊地说：“我只是试试你。”刘凭解了法，他们就苏醒了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B701.html#ssj-01-031">上一篇 · 弦超与天上神女</a> <a href="#ssj-02-002">下一篇 · 樊英遥救成都火</a></nav></article><article class="panel chapter" id="ssj-02-002" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第2则</p><h2>樊英遥救成都火</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%88%98%E4%B9%B1%E7%81%BE%E5%BC%82">战乱灾异</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-002">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E6%A8%8A%E8%8B%B1%EF%BC%8C%E9%9A%B1%E6%96%BC%E5%A3%BA%E5%B1%B1%E3%80%82%E5%98%97%E6%9C%89%E6%9A%B4%E9%A2%A8%E5%BE%9E%E8%A5%BF%E5%8D%97%E8%B5%B7" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-002">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>樊英在壶山遇到西南来的大风，说是成都失火，便朝那个方向喷水。后来从蜀地来的人说，那天成都果然起火，一场骤雨把火浇灭了。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“樊英，隱於壺山”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-002-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>樊英，隱於壺山。嘗有暴風從西南起，英謂學者曰：「成都市火甚盛。」因含水嗽之。乃命計其時日，後有從蜀來者，云：「是日大火，有雲從東起，須臾大雨火遂滅。」</p></div><div class="modern"><h4>白话 · 1</h4><p>樊英隐居在壶山。一次，一阵狂风从西南吹来，他对跟随他学习的人说：“成都街市上正烧着大火。”说着就含了一口水喷出去，又叫大家记下日期和时刻。后来有人从蜀地来，说：“那天起了大火，东方飘来一片云，转眼间大雨倾盆，火就灭了。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-001">上一篇 · 寿光侯使鬼现形</a> <a href="#ssj-02-003">下一篇 · 徐登赵昺溪边斗法</a></nav></article><article class="panel chapter" id="ssj-02-003" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第3则</p><h2>徐登赵昺溪边斗法</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-003">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E9%96%A9%E4%B8%AD%E6%9C%89%E5%BE%90%E7%99%BB%E8%80%85%EF%BC%8C%E5%A5%B3%E5%AD%90%E5%8C%96%E7%82%BA%E4%B8%88%E5%A4%AB%EF%BC%8C%E8%88%87%E6%9D%B1" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="https://zh.wikisource.org/wiki/後漢書/卷82下#徐登" target="_blank" rel="noopener noreferrer">关联卷篇 · 《后汉书》卷八十二下《徐登》</a> <a href="index.html#summary-ssj-02-003">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>徐登和赵昺在战乱中相遇，一个让溪水停流，一个让杨柳冒芽。赵昺拜年长的徐登为师。徐登死后，赵昺又在长安的茅屋顶上生火做饭，屋顶竟然完好。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“閩中有徐登者，女子化為丈夫，與東陽趙昺，並善方術”。 先记徐登与赵昺相识，再写徐登死后赵昺入长安，与下两段人物相关。 《后汉书·方术列传》所叙同一对师徒，把赵昺写作赵炳，把他向东所到的地方写作章安。下篇的县令与此为同一地点。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-003-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>閩中有徐登者，女子化為丈夫，與東陽趙昺，並善方術。時遭兵亂，相遇於溪，各矜其所能。登先禁溪水為不流，昺次禁楊柳為生稊。二人相視而笑。登年長，昺師事之。後登身故，昺東入長安，百姓未知，昺乃升茅屋，據鼎而爨。主人驚怪，昺笑而不應，屋亦不損。</p></div><div class="modern"><h4>白话 · 1</h4><p>闽中有个叫徐登的人，本是女子，后来变成男子。他和东阳的赵昺都擅长方术。那时正逢战乱，两人在溪边相遇，都自负有本领。徐登先施法让溪水停住不流，赵昺接着施法让杨柳生出嫩芽。两人相视而笑。徐登年长，赵昺便以老师的礼节对待他。后来徐登去世，赵昺向东到了底本所称的“长安”，当地百姓还不认得他。他爬上茅屋，架起鼎来生火做饭。主人又惊又奇，赵昺只笑不答，屋子也一点没受损。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-002">上一篇 · 樊英遥救成都火</a> <a href="#ssj-02-004">下一篇 · 赵昺乘帷盖渡水</a></nav></article><article class="panel chapter" id="ssj-02-004" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第4则</p><h2>赵昺乘帷盖渡水</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-004">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E8%B6%99%E6%98%BA%E5%98%97%E8%87%A8%E6%B0%B4%E6%B1%82%E6%B8%A1%EF%BC%8C%E8%88%B9%E4%BA%BA%E4%B8%8D%E8%A8%B1%E3%80%82%E6%98%BA%E4%B9%83%E5%BC%B5" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="https://zh.wikisource.org/wiki/後漢書/卷82下#徐登" target="_blank" rel="noopener noreferrer">关联卷篇 · 《后汉书》卷八十二下《徐登》</a> <a href="index.html#summary-ssj-02-004">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>船家不肯渡赵昺过水，他便乘帷盖横渡，百姓纷纷追随。长安县令以惑众为由杀了他，永康人仍给他立祠。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“趙昺嘗臨水求渡，船人不許”。 赵昺求渡、渡水、遇害及立祠自成始末。 本卷作“长安令”。《后汉书》同一故事把人名写作赵炳，前文写他到了章安，随后说是县令将他收捕。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-004-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>趙昺嘗臨水求渡，船人不許。昺乃張帷蓋，坐其中，長嘯呼風，亂流而濟。於是百姓敬服，從者如歸。長安令惡其惑眾，收殺之。民為立祠於永康，至今蚊蚋不能入。</p></div><div class="modern"><h4>白话 · 1</h4><p>赵昺曾到水边求渡，船家不肯载他。他就撑开带帷子的车盖，坐在里面，长啸招风，横渡急流。百姓从此敬服，投奔他的人好像回家一样。当地县令厌恶他迷惑众人，把他逮捕杀了。人们在永康为他立祠，据说直到写书时，连蚊子、小飞虫也进不去。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-003">上一篇 · 徐登赵昺溪边斗法</a> <a href="#ssj-02-005">下一篇 · 徐登赵昺祭神</a></nav></article><article class="panel chapter" id="ssj-02-005" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第5则</p><h2>徐登赵昺祭神</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%96%87%E7%8C%AE%E6%8E%8C%E6%95%85">文献掌故</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-005">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E5%BE%90%E7%99%BB%E3%80%81%E8%B6%99%E6%98%BA%EF%BC%8C%E8%B2%B4%E5%B0%9A%E6%B8%85%E5%84%89%EF%BC%8C%E7%A5%80%E7%A5%9E%E4%BB%A5%E6%9D%B1%E6%B5%81" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-005">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>徐登和赵昺祭神只用东流的水和桑皮，篇中把这两样祭品举作他们崇尚清俭的例子。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“徐登、趙昺，貴尚清儉，祀神以東流水，削桑皮以為脯”。 两人的祭祀风习附记，回顾前两段，原卷为单独一行。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-005-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>徐登、趙昺，貴尚清儉，祀神以東流水，削桑皮以為脯。</p></div><div class="modern"><h4>白话 · 1</h4><p>徐登和赵昺都看重清简节俭。祭神时，就取向东流的水来供奉，削下桑树皮，当作肉干供上。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-004">上一篇 · 赵昺乘帷盖渡水</a> <a href="#ssj-02-006">下一篇 · 东海君赠陈节青襦</a></nav></article><article class="panel chapter" id="ssj-02-006" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第6则</p><h2>东海君赠陈节青襦</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A5%87%E7%89%A9%E5%BC%82%E5%A2%83">奇物异境</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-006">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E9%99%B3%E7%AF%80%E8%A8%AA%E8%AB%B8%E7%A5%9E%EF%BC%8C%E6%9D%B1%E6%B5%B7%E5%90%9B%E4%BB%A5%E7%B9%94%E6%88%90%E9%9D%92%E8%A5%A6%E4%B8%80%E9%A0%98" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-006">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>陈节拜访诸神，东海君送他一件青色短衣。原文只记这次赠衣。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“陳節訪諸神，東海君以織成青襦一領遺之”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-006-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>陳節訪諸神，東海君以織成青襦一領遺之。</p></div><div class="modern"><h4>白话 · 1</h4><p>陈节去拜访各位神灵，东海君送给他一件织成花纹的青色短袄。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-005">上一篇 · 徐登赵昺祭神</a> <a href="#ssj-02-007">下一篇 · 韩友夜辞边洪</a></nav></article><article class="panel chapter" id="ssj-02-007" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第7则</p><h2>韩友夜辞边洪</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-007">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E5%AE%A3%E5%9F%8E%E9%82%8A%E6%B4%AA%EF%BC%8C%E7%82%BA%E5%BB%A3%E9%99%BD%E9%A0%98%E6%A0%A1%EF%BC%8C%E6%AF%8D%E5%96%AA%E6%AD%B8%E5%AE%B6%E3%80%82" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-007">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>韩友投宿边洪家，预感要出血案，天黑仍坚持走。当天夜里，边洪杀死妻儿、伤了两名婢女，几天后人们在他家门外的树林里发现了他的尸体。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“宣城邊洪，為廣陽領校，母喪歸家”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-007-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>宣城邊洪，為廣陽領校，母喪歸家。韓友往投之，時日已暮，出告從者：「速裝束，吾當夜去。」從者曰：「今日已暝，數十里草行，何急復去？」友曰：「此間血覆地，寧可復住。」苦留之，不得。其夜，洪欻發狂，絞殺兩子，并殺婦。又斲父婢二人，皆被創，因走亡，數日，乃於宅前林中得之，已自經死。</p></div><div class="modern"><h4>白话 · 1</h4><p>宣城人边洪担任广阳领校，因母亲去世回家守丧。韩友去投宿，到的时候天已经晚了，他却出来吩咐随从：“赶快收拾，我要连夜走。”随从说：“天都黑了，还要穿过几十里的荒草地，为什么这么急着走？”韩友说：“这里血都要盖满地面了，还能再住吗？”边家人苦留，也留不住他。当夜边洪突然发狂，杀死了两个儿子和自己的妻子，又砍伤了父亲的两名婢女，随后逃走。过了几天，人们在他宅前的树林里找到了他，他已经上吊身亡。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-006">上一篇 · 东海君赠陈节青襦</a> <a href="#ssj-02-008">下一篇 · 东海黄公伏虎不成</a></nav></article><article class="panel chapter" id="ssj-02-008" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第8则</p><h2>东海黄公伏虎不成</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-008">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E9%9E%A0%E9%81%93%E9%BE%8D%EF%BC%8C%E5%96%84%E7%82%BA%E5%B9%BB%E8%A1%93%E3%80%82%E5%98%97%E4%BA%91%EF%BC%9A%E3%80%8C%E6%9D%B1%E6%B5%B7%E4%BA%BA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-008">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>幻术师鞠道龙说，黄公年轻时能制服蛇虎，年老后又饮酒无度。秦末官府派他去压服白虎，他的法术失灵，反被虎杀死。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“鞠道龍，善為幻術”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-008-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>鞠道龍，善為幻術。嘗云：「東海人黃公，善為幻，制蛇，御虎。常佩赤金刀。及衰老，飲酒過度。秦末，有白虎見於東海，詔遣黃公以赤刀往厭之；術既不行，遂為虎所殺。」</p></div><div class="modern"><h4>白话 · 1</h4><p>鞠道龙擅长幻术。他曾说：“东海人黄公精于幻术，能够制服蛇，驾驭虎，常佩一把赤金刀。后来他年纪大了，又饮酒过量。秦朝末年，东海出现一只白虎，朝廷下诏，派黄公带着那把赤刀去镇服它。他的法术已经不灵，结果被虎杀了。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-007">上一篇 · 韩友夜辞边洪</a> <a href="#ssj-02-009">下一篇 · 谢纠井中取鲤</a></nav></article><article class="panel chapter" id="ssj-02-009" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第9则</p><h2>谢纠井中取鲤</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-009">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E8%AC%9D%E7%B3%BE%EF%BC%8C%E5%9A%90%E9%A3%9F%E5%AE%A2%EF%BC%8C%E4%BB%A5%E6%9C%B1%E6%9B%B8%E7%AC%A6%E6%8A%95%E4%BA%95%E4%B8%AD%EF%BC%8C%E6%9C%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-009">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>谢纠请人吃饭时，井里跃出一对鲤鱼。他叫人把鱼切好，席上人人都分到一份。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“謝糾，嚐食客，以朱書符投井中，有一雙鯉魚跳出，即命作膾”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-009-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>謝糾，嚐食客，以朱書符投井中，有一雙鯉魚跳出，即命作膾。一坐皆得遍。</p></div><div class="modern"><h4>白话 · 1</h4><p>谢纠有一次宴请客人，用朱砂写了道符，投进井里。一对鲤鱼从井中跳出来，他就吩咐把鱼切成薄片，在座的人个个都吃到了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-008">上一篇 · 东海黄公伏虎不成</a> <a href="#ssj-02-010">下一篇 · 天竺幻人渡江</a></nav></article><article class="panel chapter" id="ssj-02-010" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第10则</p><h2>天竺幻人渡江</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%A5%9E%E4%BB%99%E6%B3%95%E6%9C%AF">神仙法术</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A5%87%E7%89%A9%E5%BC%82%E5%A2%83">奇物异境</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-010">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E6%99%89%E6%B0%B8%E5%98%89%E4%B8%AD%EF%BC%8C%E6%9C%89%E5%A4%A9%E7%AB%BA%E8%83%A1%E4%BA%BA%EF%BC%8C%E4%BE%86%E6%B8%A1%E6%B1%9F%E5%8D%97%E3%80%82" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-010">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>一位天竺来的艺人在江南当众表演，能把断绢接起来、让烧尽的纸绳复原。观众偷偷验过绢确实被剪断，却始终弄不清他的舌头是否真断过。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“晉永嘉中，有天竺胡人，來渡江南”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-010-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>晉永嘉中，有天竺胡人，來渡江南。其人有數術：能斷舌復續，吐火。所在人士聚觀。將斷時，先以舌吐示賓客，然後刀截，血流覆地，乃取置器中，傳以示人，視之舌頭，半舌猶在，既而還取含續之。坐有頃，坐人見舌則如故，不知其實斷否。其續斷，取絹布，與人合執一頭，對翦中斷之；已而取兩斷合視，絹布還連續，無異故體。時人多疑以為幻，陰乃試之，真斷絹也。其吐火，先有藥在器中，取火一片，與黍餹合之，再三吹呼，已而張口，火滿口中，因就爇取以炊，則火也。又取書紙及繩縷之屬，投火中，眾共視之，見其燒爇了盡；乃撥灰中，舉而出之，故向物也。</p></div><div class="modern"><h4>白话 · 1</h4><p>晋朝永嘉年间，有个天竺人渡江来到江南，会几种异术，能表演断舌后再接上，也能吐火。他到哪里，当地人就聚在哪里观看。表演断舌时，他先伸舌给客人看，接着用刀切下，血流了一地。切下的那一截放在器皿中，传给众人看。他口中还剩半截，随即取回切下的那一截，含在嘴里接上。过了一会儿，再让观众看时，舌头已和原来一样，没人知道究竟是真断还是假断。他也能把剪断的东西接起来。他取一匹绢布，和旁人各执一端，当面把绢剪断，随即把两截放到一起给大家看，绢布已经连成一体，和原样毫无分别。</p><p>大家怀疑是障眼法，暗地查验，发现绢确实剪断过。他表演吐火时，器皿里预先装着药料，他拿过一点火，又用了黍糖，吹了几下，张口便见满嘴都是火，人们还能从那里引火做饭，确实是真火。他又把写字的纸和绳线之类扔进火中，大伙亲眼看见东西烧个精光。他拨开灰，把东西举出来，却仍是刚才扔进去的那些。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-009">上一篇 · 谢纠井中取鲤</a> <a href="#ssj-02-011">下一篇 · 扶南国的审判</a></nav></article><article class="panel chapter" id="ssj-02-011" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第11则</p><h2>扶南国的审判</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-011">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E6%89%B6%E5%8D%97%E7%8E%8B%E8%8C%83%E5%B0%8B%E9%A4%8A%E8%99%8E%E6%96%BC%E5%B1%B1%EF%BC%8C%E6%9C%89%E7%8A%AF%E7%BD%AA%E8%80%85%EF%BC%8C%E6%8A%95" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-011">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>扶南王范寻的传说记有三种断罪的考验。被投入虎圈、鳄鱼池而未遭咬噬的人可以获赦，探沸水后手是否受伤也被当作判断曲直的依据。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“扶南王范尋養虎於山，有犯罪者，投與虎，不噬，乃宥之”。 同段叙扶南用不同方式判断讼狱的风俗。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-011-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>扶南王范尋養虎於山，有犯罪者，投與虎，不噬，乃宥之。故山名大蟲，亦名大靈。又養鱷魚十頭，若犯罪者，投與鱷魚，不噬，乃赦之，無罪者皆不噬。故有鱷魚池。又嘗煮水令沸，以金指環投湯中，然後以手探湯：其直者，手不爛，有罪者，入湯即焦。</p></div><div class="modern"><h4>白话 · 1</h4><p>扶南王范寻把虎养在山里，有人被指有罪，就把他送到虎前，虎不咬就宽免。所以那座山叫大虫山，也叫大灵山。他还养了十条鳄鱼，被指有罪的人送到鳄鱼面前，没被咬就能获赦。传说无罪的人鳄鱼一概不咬，于是当地有了鳄鱼池。还有一次，把金指环丢进沸水，让人伸手下去取。按这段传说，占理的人手没有烫伤，有罪的人手一入水就被烫坏。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-010">上一篇 · 天竺幻人渡江</a> <a href="#ssj-02-012">下一篇 · 贾佩兰忆汉宫岁时</a></nav></article><article class="panel chapter" id="ssj-02-012" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第12则</p><h2>贾佩兰忆汉宫岁时</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%96%87%E7%8C%AE%E6%8E%8C%E6%95%85">文献掌故</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%BA%BA%E6%83%85%E4%B8%96%E6%80%81">人情世态</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-012">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E6%88%9A%E5%A4%AB%E4%BA%BA%E4%BE%8D%E5%85%92%E8%B3%88%E4%BD%A9%E8%98%AD%EF%BC%8C%E5%BE%8C%E5%87%BA%E7%82%BA%E6%89%B6%E9%A2%A8%E4%BA%BA%E6%AE%B5" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-012">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>戚夫人的旧侍女贾佩兰回忆宫中一年的节俗。七夕在百子池演奏、系彩线，八月下棋占福，九月喝上一年酿的菊花酒，十月还有灵女庙的歌舞。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“戚夫人侍兒賈佩蘭，後出為扶風人段儒妻，說：「在宮內時，嘗以弦管歌舞相歡娛，競為妖服以趨良時”。 贾佩兰追记宫中多项岁时风俗。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-012-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>戚夫人侍兒賈佩蘭，後出為扶風人段儒妻，說：「在宮內時，嘗以弦管歌舞相歡娛，競為妖服以趨良時。十月十五日，共入靈女廟，以豚黍樂神，吹笛，擊筑，歌上靈之曲。既而相與連臂踏地為節，歌赤鳳皇來，乃巫俗也。至七月七日，臨百子池，作於闐樂，樂畢，以五色縷相羈，謂之『相連綬』。八月四日，出雕房北戶，竹下圍棋。勝者，終年有福；負者，終年疾病。取絲縷，就北辰星求長命，乃免。九月，佩茱萸，食蓬餌，飲菊花酒，令人長命。菊花舒時，并採莖葉，雜黍米饟之，至來年九月九日始熟，就飲焉，故謂之『菊花酒』。正月上辰，出池邊盥濯，食蓬餌，以祓妖邪。三月上已，張樂於流水。如此終歲焉。」</p></div><div class="modern"><h4>白话 · 1</h4><p>戚夫人的侍女贾佩兰后来出宫，嫁给扶风人段儒。她说：“我们在宫里的时候，常用弦乐、管乐和歌舞取乐，逢好日子，争着穿新奇鲜艳的衣服。十月十五，大家一起进灵女庙，拿猪肉和黍米祭神，吹笛、击筑，唱《上灵》曲。接着彼此挽臂，踏地打拍子，唱《赤凤凰来》，这是巫家的习俗。七月初七，到百子池边演奏于阗乐，奏完用五色丝线彼此系住，叫作‘相连绶’。八月初四，从彩饰宫房的北门出去，在竹子底下下围棋。赢的人全年有福，输的人怕一整年生病，得拿丝线向北极星求长寿，才可免灾。九月佩茱萸，吃蓬饵，喝菊花酒，说是能长寿。菊花开时，连茎带叶一起采来，混进黍米里酿，到来年九月初九才熟，那天取出来喝，所以叫菊花酒。正月头一个辰日，到池边洗濯，吃蓬饵，驱除妖邪。三月上巳，在流水边奏乐。我们就这样过完一年。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-011">上一篇 · 扶南国的审判</a> <a href="#ssj-02-013">下一篇 · 汉武帝夜见李夫人</a></nav></article><article class="panel chapter" id="ssj-02-013" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第13则</p><h2>汉武帝夜见李夫人</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-013">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E6%BC%A2%E6%AD%A6%E5%B8%9D%E6%99%82%EF%BC%8C%E5%B9%B8%E6%9D%8E%E5%A4%AB%E4%BA%BA%EF%BC%8C%E5%A4%AB%E4%BA%BA%E5%8D%92%E5%BE%8C%EF%BC%8C%E5%B8%9D" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-013">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>汉武帝想再见李夫人。方士李少翁安排他隔帐看见一个熟悉的身影，却不许他走近。武帝更加伤感，把辨不清真假的心情写成诗，让乐府的人唱。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢武帝時，幸李夫人，夫人卒後，帝思念不已”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-013-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢武帝時，幸李夫人，夫人卒後，帝思念不已。方士齊人李少翁，言能致其神。乃夜施帷帳，明燈燭，而令帝居他帳遙望之。見美女居帳中，如李夫人之狀，還幄坐而步，又不得就視。帝愈益悲感，為作詩曰：「是耶？非耶？立而望之，偏婀娜，何冉冉其來遲！」令樂府諸音家弦歌之。</p></div><div class="modern"><h4>白话 · 1</h4><p>汉武帝曾宠爱李夫人，她去世后，他一直想念她。齐地方士李少翁说能招来她的魂。于是夜里设下帷帐，点亮灯烛，让武帝待在另一顶帐子里，远远望过去。他看见帐中有个美人，形貌仿佛就是李夫人，回到帐里坐下，又起身走动。他却不能走近细看。武帝更加悲伤，写了一首诗：“是她吗？不是她吗？我站着望她，身姿那样婀娜，为什么这么缓缓地、姗姗来迟！”又让乐府的乐师用弦乐伴奏，把诗唱出来。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-012">上一篇 · 贾佩兰忆汉宫岁时</a> <a href="#ssj-02-014">下一篇 · 营陵道士引人见亡妻</a></nav></article><article class="panel chapter" id="ssj-02-014" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第14则</p><h2>营陵道士引人见亡妻</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-014">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E6%BC%A2%E5%8C%97%E6%B5%B7%E7%87%9F%E9%99%B5%E6%9C%89%E9%81%93%E4%BA%BA%EF%BC%8C%E8%83%BD%E4%BB%A4%E4%BA%BA%E8%88%87%E5%B7%B2%E6%AD%BB%E4%BA%BA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-014">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>营陵一名男子请道人让他再见亡妻，听见鼓声才依约告别，衣襟却被门夹断。一年多后他死去，家人打开旧墓，看见那片衣襟就在亡妻棺盖底下。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢北海營陵有道人，能令人與已死人相見”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-014-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢北海營陵有道人，能令人與已死人相見。其同郡人婦死已數年，聞而往見之，曰：「願令我一見亡婦，死不恨矣。」道人曰：「卿可往見之。若聞鼓聲，即出，勿留。」乃語其相見之術。俄而得見之；於是與婦言語，悲喜恩情如生。良久，聞鼓聲，恨恨不能得住，當出戶時，忽掩其衣裾戶間，掣絕而去。至後歲餘，此人身亡。家葬之，開冢，見婦棺蓋下有衣裾。</p></div><div class="modern"><h4>白话 · 1</h4><p>汉代，北海营陵有个道人，能让活人见到死者。同郡有个人，妻子已经死了好几年，听说后去找道人：“只盼让我再见亡妻一面，我死也没有遗憾了。”道人说：“你可以去见她。但一听见鼓响，马上出来，不要留下。”说罢告诉他相见的法子。不一会儿，他果然见到妻子，两人说话，悲喜交集，恩爱如同生前。过了好久，鼓声响了，他遗憾自己留不下来。出门时，衣服下摆忽然被夹在门缝里，他用力一扯，扯断衣襟才出来。又过了一年多，这个人也去世了。家人为他下葬，打开墓穴，竟看见一片衣襟夹在妻子的棺盖下面。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-013">上一篇 · 汉武帝夜见李夫人</a> <a href="#ssj-02-015">下一篇 · 孙休以鹅试巫</a></nav></article><article class="panel chapter" id="ssj-02-015" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第15则</p><h2>孙休以鹅试巫</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-015">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E5%90%B3%E5%AD%AB%E4%BC%91%E6%9C%89%E7%96%BE%EF%BC%8C%E6%B1%82%E8%A6%A1%E8%A6%96%E8%80%85%EF%BC%8C%E5%BE%97%E4%B8%80%E4%BA%BA%EF%BC%8C%E6%AC%B2" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-015">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>孙休要试巫者，埋一只鹅，却在坟上摆女装，悬赏请他说出女鬼的模样。巫者观察了一天，终于照实禀告自己始终只看见一只白头鹅。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳孫休有疾，求覡視者，得一人，欲試之”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-015-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳孫休有疾，求覡視者，得一人，欲試之。乃殺鵝而埋於苑中，架小屋，施牀几，以婦人屐履服物著其上。使覡視之，告曰：「若能說此冢中鬼婦人形狀者，當加厚賞，而即信矣。」竟日無言。帝推問之急，乃曰：「實不見有鬼，但見一白頭鵝立墓上，所以不即白之。疑是鬼神變化作此相，當候其真形而定。不復移易，不知何故，敢以實上。」</p></div><div class="modern"><h4>白话 · 1</h4><p>吴国的孙休生病，求人找个能见鬼的男巫来，找到了一个，又想试试他。他让人杀一只鹅，埋在苑中，上面搭小屋，摆上床和几案，把女人穿的鞋、衣裳和用具放在那里。叫男巫来察看，对他说：“你要是说得出墓中女鬼的模样，我就重赏，也会马上相信你。”一整天过去，男巫一言不发。孙休催问得紧，他才说：“我确实没看见鬼，只看见一只白头鹅站在墓上。我没马上禀告，是疑心有鬼神变化成这模样，想等它露出本相再作定论。结果它始终没变，我也不知道为什么，只好大胆地照实告诉陛下。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-014">上一篇 · 营陵道士引人见亡妻</a> <a href="#ssj-02-016">下一篇 · 寻朱主旧墓</a></nav></article><article class="panel chapter" id="ssj-02-016" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第16则</p><h2>寻朱主旧墓</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-016">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E5%90%B3%E5%AD%AB%E5%B3%BB%E6%AE%BA%E6%9C%B1%E4%B8%BB%EF%BC%8C%E5%9F%8B%E6%96%BC%E7%9F%B3%E5%AD%90%E5%B2%A1%E3%80%82%E6%AD%B8%E5%91%BD%E5%8D%B3" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="https://zh.wikisource.org/wiki/三國志/卷50" target="_blank" rel="noopener noreferrer">关联卷篇 · 《三国志》卷五十《步夫人》《朱夫人》</a> <a href="https://zh.wikisource.org/wiki/三國志/卷48" target="_blank" rel="noopener noreferrer">关联卷篇 · 《三国志》卷四十八《孙皓传》</a> <a href="index.html#summary-ssj-02-016">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>孙皓想改葬被孙峻杀害的朱公主，旧坟太多，辨认不出。两名巫者分开察看，报出的女子衣着和停留之处相同，开墓所见衣服也与描述相符。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“吳孫峻殺朱主，埋於石子岡”。 孙鲁育先嫁朱据，故称朱公主。篇首“归命”用的是孙皓降晋后所得的封号，不是他在吴国即位时的头衔。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-016-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>吳孫峻殺朱主，埋於石子岡。歸命即位，將欲改葬之，冢墓相亞，不可識別。而宮人頗識主亡時所著衣服，乃使兩巫各住一處，以伺其靈，使察鑒之，不得相近。久時，二人俱白見一女人，年可三十餘，上著青錦束頭，紫白袷裳，丹綈絲履，從石子岡上半岡，而以手抑膝長太息，小住須臾，更進一冢上，便止，徘徊良久，奄然不見。二人之言，不謀而合。於是開冢，衣服如之。</p></div><div class="modern"><h4>白话 · 1</h4><p>吴国孙峻杀了朱公主孙鲁育，把她埋在石子冈。后来孙皓即位，打算为她改葬，但冈上坟墓相邻，很难辨认。宫中有人还大致记得公主死时的穿戴，于是叫两个巫者分别守在一处，等候公主显灵，察看她的样貌，不许两人接近。等了好久，两人都来报告看见一名三十来岁的女子，头束青色锦带，穿紫白色夹裙、红色绨丝鞋。从石子冈走到半冈，她用手按着膝盖，长长叹气，稍停片刻，又走到一座坟上，在那里徘徊良久，忽然消失。两个人没有商量，说的却一样。于是打开那座坟，死者的穿戴果然和他们说的一样。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-015">上一篇 · 孙休以鹅试巫</a> <a href="#ssj-02-017">下一篇 · 夏侯弘见鬼与谢尚死马</a></nav></article><article class="panel chapter" id="ssj-02-017" tabindex="-1"><p class="kicker">搜神记 · 卷二 · 第17则</p><h2>夏侯弘见鬼与谢尚死马</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8C%BB%E8%8D%AF%E7%96%BE%E7%97%85">医药疾病</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-02-017">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC02%E5%8D%B7&amp;oldid=2411950#:~:text=%E5%A4%8F%E4%BE%AF%E5%BC%98%E8%87%AA%E4%BA%91%E8%A6%8B%E9%AC%BC%EF%BC%8C%E8%88%87%E5%85%B6%E8%A8%80%E8%AA%9E%E3%80%82%E9%8E%AE%E8%A5%BF%E8%AC%9D" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-02-017">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>夏侯弘说自己能与鬼说话，先替谢尚问回被庙神取走的马，又从车中鬼口中得知他无子的缘由。篇末还记他在江陵遇鬼、询问当时流行的心腹病。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“夏侯弘自云見鬼，與其言語”。 先记谢尚死马，再载夏侯弘另与众鬼交谈。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-02-017-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>夏侯弘自云見鬼，與其言語。鎮西謝尚所乘馬忽死，憂惱甚至。謝曰：「卿若能令此馬生者，卿真為見鬼也。」弘去良久，還曰：「廟神樂君馬，故取之。今當活。」尚對死馬坐，須臾，馬忽自門外走還，至馬屍間，便滅，應時能動，起行。謝曰：「我無嗣，是我一身之罰。」弘經時無所告。曰：「頃所見，小鬼耳，必不能辨此源由。」後忽逢一鬼，乘新車，從十許人，著青絲布袍。弘前提牛鼻，車中人謂弘曰：「何以見阻？」</p><p>弘曰：「欲有所問。鎮西將軍謝尚無兒。此君風流令望，不可使之絕祀。」車中人動容曰：「君所道正是僕兒。年少時，與家中婢通誓約不再婚，而違約；今此婢死，在天訴之，是故無兒。」弘具以告。謝曰：「吾少時誠有此事。」弘於江陵，見一大鬼，提矛戟，有隨從小鬼數人。弘畏懼，下路避之。大鬼過後，捉得一小鬼，問：「此何物？」曰：「殺人以此矛戟，若中心腹者，無不輒死。」弘曰：「治此病有方否？」</p><p>鬼曰：「以烏雞薄之，即差。」弘曰：「今欲何行？」鬼曰：「當至荊、揚二州爾。」時比日行心腹病，無有不死者，弘乃教人殺烏雞以薄之，十不失八九。今治中惡輒用烏雞薄之者，弘之由也。</p></div><div class="modern"><h4>白话 · 1</h4><p>夏侯弘自称能看见鬼，还能同鬼说话。镇西将军谢尚的坐骑忽然死了，他伤心得厉害，说：“你若能使这匹马活过来，才真算能见鬼。”夏侯弘离开好久，回来告诉他：“庙神喜欢你的马，把它取走了，现在它该活过来了。”谢尚对着死马坐着。不久，忽见一匹马从门外跑回，到了马尸旁就消失了，地上的马随即动起来，站起身走了。谢尚又说：“我没有后代，这是我自己一人所受的惩罚。”过了相当一段时间，夏侯弘仍没有消息，只说：“我近来见的都是小鬼，准弄不清这件事的来由。”</p><p>后来他忽然遇见一个鬼，乘着新车，穿青色丝布袍，有十来个人跟随。夏侯弘上前拉住驾车的牛，车里人问：“为什么拦我？”他说：“我想问件事。镇西将军谢尚没有儿子，他这样有风度、受人景仰的人，不能让他家绝了祭祀的后人。”车中人脸色一变：“你说的正是我儿子。他年轻时同家中一名婢女相好，发誓不再娶亲，后来却违了约。现在婢女死了，到天上告他，所以他没有儿子。”夏侯弘把这些话一一转告，谢尚说：“我年轻时确有这件事。”</p><p>夏侯弘在江陵还见过一个大鬼，手提矛戟，身边跟着几个小鬼。他害怕，离开道路让它过去，然后逮住一个小鬼问：“这是什么？”小鬼说：“它用矛戟杀人，凡是刺中心腹的，没有不马上死的。”夏侯弘问这病有无法子治，小鬼说，用黑鸡敷贴就会好。又问它们现在去哪里，小鬼说：“只去荆、扬二州。”那阵子心腹疼痛的病连日流行，得病的人无一生还。书中说夏侯弘把所谓黑鸡敷贴的办法告诉别人，十人中倒有八九人见好。作者又说，当时民间用这个办法对付所谓“中恶”，习俗就起于夏侯弘。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-02-016">上一篇 · 寻朱主旧墓</a> <a href="%E5%8D%B703.html#ssj-03-001">下一篇 · 钟离意查出第七璧</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

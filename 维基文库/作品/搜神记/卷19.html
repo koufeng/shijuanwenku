@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜神记 · 卷十九 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>搜神记 · 卷十九</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ssj-19-001">李寄斩蛇</a></li><li><a href="#ssj-19-002">魏舒府中两条大蛇</a></li><li><a href="#ssj-19-003">张宽断二蛇争山案</a></li><li><a href="#ssj-19-004">张福船上遇鼍</a></li><li><a href="#ssj-19-005">谢非夜宿龟鼍庙</a></li><li><a href="#ssj-19-006">子路与陈地大鱼</a></li><li><a href="#ssj-19-007">豫章灶下鼠妇送葬</a></li><li><a href="#ssj-19-008">刘玄石醉千日</a></li><li><a href="#ssj-19-009">陈仲举闻黄申之子寿数</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-19">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">干宝（东晋） · 中文维基文库所据为明万历年间胡震亨编刻《秘册汇函》二十卷本。晋人原书旧载三十卷；传本有后人辑入、改动之处，卷次依此阅读本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ssj-19-001" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第1则</p><h2>李寄斩蛇</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%B0%91%E5%A5%B3%E8%8B%B1%E9%9B%84">少女英雄</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9C%B0%E6%96%B9%E7%A5%AD%E7%A5%80">地方祭祀</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-001">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E6%9D%B1%E8%B6%8A%E9%96%A9%E4%B8%AD%EF%BC%8C%E6%9C%89%E5%BA%B8%E5%B6%BA%EF%BC%8C%E9%AB%98%E6%95%B8%E5%8D%81%E9%87%8C%EF%BC%8C%E5%85%B6%E8%A5%BF" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-001">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>闽中庸岭的大蛇连续九年吞下用来献祭的女孩。李寄背着父母应募，带着狗和剑到了蛇穴，杀死大蛇，又把先前遇害女孩的遗骨带了出来。当地从此免受蛇患，仍传唱她的歌谣。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“東越閩中，有庸嶺，高數十里，其西北隙中，有大蛇，長七八丈大十餘圍，土俗常懼”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-001-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>東越閩中，有庸嶺，高數十里，其西北隙中，有大蛇，長七八丈大十餘圍，土俗常懼。東治都尉及屬城長吏，多有死者。祭以牛羊，故不得福，或與人夢，或下諭巫祝，欲得啖童女年十二三者。都尉令長並共患之，然氣厲不息，共請求人家生婢子，兼有罪家女養之，至八月朝，祭送蛇穴口，蛇出吞齧之。累年如此，已用九女。爾時預復募索，未得其女。將樂縣李誕家有六女。無男，其小女名寄，應募欲行。</p><p>父母不聽。寄曰：「父母無相，惟生六女，無有一男。雖有如無。女無緹縈濟父母之功，既不能供養，徒費衣食，生無所益，不如早死；賣寄之身，可得少錢，以供父母，豈不善耶！」父母慈憐，終不聽去。寄自潛行，不可禁止。寄乃告請好劍及咋蛇犬，至八月朝，便詣廟中坐，懷劍，將犬，先將數石米餈，用蜜麨灌之，以置穴口，蛇便出。頭大如囷，目如二尺鏡，聞瓷香氣，先啖食之。寄便放犬，犬就齧咋，寄從後研得數創，瘡痛急，蛇因踴出，至庭而死。</p><p>寄入視穴，得其九女髑髏，悉舉出，咤言曰：「汝曹怯弱，為蛇所食，甚可哀愍。」於是寄女緩步而歸。越王聞之，聘寄女為後，指其父為將樂令，母及姊皆有賞賜。自是東治無復妖邪之物。其歌謠至今存焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>东越闽中有座庸岭，高达数十里。岭的西北一处山隙里住着大蛇，长七八丈，粗有十几围，当地人一直怕它，东治的都尉和所属各城的长官也死了不少。人们用牛羊祭它，还是得不到庇佑。它有时托梦给人，有时借巫祝传话，说要吃十二三岁的女孩。都尉和县令、县长都为此忧虑，可那股凶厉之气始终不退。他们合力寻求人家的婢女，也收养获罪人家的女儿，等到八月初一祭祀，把女孩送到蛇洞口，大蛇就出来吞下。</p><p>年年如此，已经送出了九个女孩。这一年又预先招募人选，还没找到。将乐县李诞家只有六个女儿，没有儿子。最小的女儿名叫寄，应募要去，父母不准。李寄说：“爹娘没福气，只生了六个女儿，一个儿子也没有，有跟没有一样。我又没有缇萦救父母那样的功劳，既不能供养你们，只白费衣食，活着没益处，还不如早点死。卖了我尚能得几个钱，给父母用，难道不好吗？”父母心疼她，始终不肯。李寄偷偷走了，没能拦住。</p><p>她请求给自己一把好剑和一条能咬蛇的狗。八月初一，她带上剑和狗，进了庙。她在洞口放了几石拌着蜜和炒米粉的米糍。大蛇出来了，头大得像圆粮仓，眼睛像直径两尺的镜子，闻见米糍的香气就吃起来。狗扑上去同蛇撕咬，李寄也持剑迎斗。大蛇受了几处伤，痛得猛蹿出来，死在庙庭。李寄进洞，看见往年九个女孩的头骨，一个个拿出来，叹道：“你们胆怯软弱，被蛇吃了，真叫人怜惜！”随后她从容地步行回家。</p><p>越王听说后迎娶她为王后，任命她父亲做将乐县令，母亲和姐姐们也都得到赏赐。从此东治再没有这种妖邪。作者说，歌唱她的歌谣到他那个时候还在流传。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B718.html#ssj-18-027">上一篇 · 庐陵都亭楼中二怪</a> <a href="#ssj-19-002">下一篇 · 魏舒府中两条大蛇</a></nav></article><article class="panel chapter" id="ssj-19-002" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第2则</p><h2>魏舒府中两条大蛇</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E7%BD%B2%E5%BC%82%E9%97%BB">官署异闻</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-002">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E6%99%89%E6%AD%A6%E5%B8%9D%E5%92%B8%E5%AF%A7%E4%B8%AD%EF%BC%8C%E9%AD%8F%E8%88%92%E7%82%BA%E5%8F%B8%E5%BE%92%EF%BC%8C%E5%BA%9C%E4%B8%AD%E6%9C%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-002">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>魏舒府中多年不明不白地丢失小孩、鸡和狗。直到一条大蛇受伤爬不回梁上，人们才发现厅屋里藏着两条大蛇，住处堆满了骨骸。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“晉武帝咸寧中，魏舒為司徒，府中有二大蛇，長十許丈，居廳事平橑上，止之數年，而人不知，但怪府中數失小兒，及雞犬之屬”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-002-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>晉武帝咸寧中，魏舒為司徒，府中有二大蛇，長十許丈，居廳事平橑上，止之數年，而人不知，但怪府中數失小兒，及雞犬之屬。後有一蛇夜出，經柱側傷於刃，病不能登於是覺之。發徒數百，攻擊移時，然然殺之。視所居，骨骼盈宇之間。於是毀府舍更立之。</p></div><div class="modern"><h4>白话 · 1</h4><p>晋武帝咸宁年间，魏舒任司徒。他的府中有两条大蛇，长约十丈，就盘踞在厅堂的屋梁上。几年都没人知道，只觉得府里屡屡丢失小孩和鸡狗，实在奇怪。后来一条蛇夜间出来，在柱旁被利刃划伤，伤重爬不上去，人们这才发觉。府里调集数百人，围攻了好一阵子，终于杀死了蛇。去它们栖身的地方一看，屋宇之间堆满骨骸。于是把府舍拆了，另行重建。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-001">上一篇 · 李寄斩蛇</a> <a href="#ssj-19-003">下一篇 · 张宽断二蛇争山案</a></nav></article><article class="panel chapter" id="ssj-19-003" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第3则</p><h2>张宽断二蛇争山案</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%85%AC%E6%A1%88">公案</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%B2%BE%E6%80%AA%E5%8C%96%E5%BD%A2">精怪化形</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-003">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E6%BC%A2%E6%AD%A6%E5%B8%9D%E6%99%82%E5%BC%B5%E5%AF%AC%E7%82%BA%E6%8F%9A%E5%B7%9E%E5%88%BA%E5%8F%B2%E3%80%82%E5%85%88%E6%98%AF%EF%BC%8C%E6%9C%89" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-003">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>两个老翁为山地的界线争讼多年。新任刺史张宽看出他们不像常人，一问是什么精怪，两人便逃，拦住他们时现出了两条蛇的原形。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢武帝時張寬為揚州刺史”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-003-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢武帝時張寬為揚州刺史。先是，有二老翁爭山地，詣州，訟疆界，連年不決，寬視事，復來。寬窺二翁，形狀非人，令卒持杖戟將入問：「汝等何精？」翁走。寬呵格之，化為二蛇。</p></div><div class="modern"><h4>白话 · 1</h4><p>汉武帝时，张宽任扬州刺史。此前有两个老翁为了山地起争执，到州里控告对方，要求划清界线，接连几年都断不下来。张宽到任，他们又来。他暗自观察，见两个老翁的形貌不像人，便命士卒带着兵器领他们进来，问：“你们是什么精怪？”两人转身就逃。张宽喝令士卒把他们拦下，他们就变作了两条蛇。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-002">上一篇 · 魏舒府中两条大蛇</a> <a href="#ssj-19-004">下一篇 · 张福船上遇鼍</a></nav></article><article class="panel chapter" id="ssj-19-004" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第4则</p><h2>张福船上遇鼍</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%B0%B4%E8%BE%B9%E5%BC%82%E9%97%BB">水边异闻</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%B2%BE%E6%80%AA%E5%8C%96%E5%BD%A2">精怪化形</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E8%A1%8C%E6%97%85">行旅</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-004">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E6%BB%8E%E9%99%BD%E4%BA%BA%E5%BC%B5%E7%A6%8F%E8%88%B9%E8%A1%8C%EF%BC%8C%E9%82%84%E9%87%8E%E6%B0%B4%E9%82%8A%EF%BC%8C%E5%A4%9C%E6%9C%89%E4%B8%80" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-004">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>张福在船上留宿一名怕虎避雨的女子。半夜雨停，他借月光看见枕着自己手臂的是条大鼍，先前那只小船也只剩一截枯木。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“滎陽人張福船行，還野水邊，夜有一女子，容色甚美，自乘小船來投福，云：「日暮，畏虎，不敢夜行”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-004-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>滎陽人張福船行，還野水邊，夜有一女子，容色甚美，自乘小船來投福，云：「日暮，畏虎，不敢夜行。」福曰：「汝何姓？作此輕行。無笠，雨駛，可入船就避雨。」因共相調，遂入就福船寢。以所乘小舟，繫福船邊，三更許，雨晴，月照，福視婦人，乃是一大鼉枕臂而臥福驚起，欲執之，遽走入水。向小舟是一枯槎段，長丈餘。</p></div><div class="modern"><h4>白话 · 1</h4><p>荥阳人张福坐船，来到野外水边。夜里有个十分美貌的女子独自驾小船来投，说：“天晚了，我怕有老虎，不敢再走夜路。”张福问：“你姓什么？怎么这样轻装出门，连斗笠也没有？雨下得急，到我的船上避避吧。”两人相互调笑，女子便上了张福的船安寝，把来时的小船系在他船边。三更左右，雨过天晴，月光照来，张福一看，枕着自己手臂躺下的竟是一条大鼍，也就是鳄类的水兽。他惊得跳起来，想捉住它，它却飞快地逃进水里去了。至于先前那只小船，原来是一截一丈多长的枯木。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-003">上一篇 · 张宽断二蛇争山案</a> <a href="#ssj-19-005">下一篇 · 谢非夜宿龟鼍庙</a></nav></article><article class="panel chapter" id="ssj-19-005" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第5则</p><h2>谢非夜宿龟鼍庙</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9C%B0%E6%96%B9%E7%A5%AD%E7%A5%80">地方祭祀</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%B2%BE%E6%80%AA%E5%8C%96%E5%BD%A2">精怪化形</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E8%A1%8C%E6%97%85">行旅</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-005">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E4%B8%B9%E9%99%BD%E9%81%93%E5%A3%AB%E8%AC%9D%E9%9D%9E%E5%BE%80%E7%9F%B3%E5%9F%8E%E8%B2%B7%E5%8F%B0%E9%87%9C%EF%BC%8C%E9%82%84%EF%BC%8C%E6%97%A5" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-005">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>谢非夜宿溪边山庙，听见有东西几次来问庙里是谁。待问明答话的是龟，来访的是白鼍，他便告诉居民祭食所奉何物。众人掘出两兽后拆庙停祭。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“丹陽道士謝非往石城買台釜，還，日暮，不及至家”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-005-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>丹陽道士謝非往石城買台釜，還，日暮，不及至家；山中廟舍於溪水上，入中，宿，大聲語曰：「吾是天帝使者，停此宿，猶畏人劫奪其釜，意苦搔搔不安。」二更中，有來至廟門者，呼曰：「何銅？」銅應喏。曰：「廟中有人氣，是誰？」銅云：「有人。言是天帝使者。」少頃便還。須臾又有來者，呼銅問之，如前。銅答如故。復歎息而去。非驚擾不得眠。遂起，呼銅問之：「先來者誰？」答言：「是水邊穴中白鼉。」「汝是何等物？」答言：「是廟北岩嵌中龜也。」非皆陰識之。天明，便告居人言：「此廟中無神，但是龜鼉之輩，徒費酒食祀之。急具鍤來，共往伐之。」諸人亦頗疑之，於是並會伐掘，皆殺之。遂壞廟，絕祀。自後安靜。</p></div><div class="modern"><h4>白话 · 1</h4><p>丹阳道士谢非到石城买一口釜，回来时天已晚，赶不及到家。山中溪水旁有一座庙屋，他便进去住下，高声说：“我是天帝的使者，停在这里过夜。”他其实还怕有人抢那口釜，一直心神不宁。二更时，有东西来到庙门口，喊了一声“何铜”，铜应了。来者问：“庙里有人的气味，是谁？”铜说：“是有人，说自己是天帝的使者。”来者过了一会儿就回去了。又过片刻，又有来者喊铜，照样发问，铜也照样回答，对方叹着气走了。谢非被惊扰得睡不着，就起来喊铜问：“先前来的是谁？”答：“是水边洞里的白鼍。”他又问：“那你是什么？”答：“我是庙北面岩缝里的乌龟。”谢非把这些话暗暗记住。天一亮便告诉当地居民：“这庙里没有神，只有龟和鼍，你们白费酒食来祭它们。快拿铁锹来，一起去找。”大家先前也有些疑心，于是聚众去挖，把它们都杀了，拆掉庙宇，从此断了祭祀。地方从此安静。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-004">上一篇 · 张福船上遇鼍</a> <a href="#ssj-19-006">下一篇 · 子路与陈地大鱼</a></nav></article><article class="panel chapter" id="ssj-19-006" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第6则</p><h2>子路与陈地大鱼</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%85%88%E8%B4%A4%E4%BC%A0%E8%AF%B4">先贤传说</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%B2%BE%E6%80%AA%E5%8C%96%E5%BD%A2">精怪化形</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9B%B0%E5%A2%83%E8%84%B1%E9%99%A9">困境脱险</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-006">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E5%AD%94%E5%AD%90%E5%8E%84%E6%96%BC%E9%99%B3%EF%BC%8C%E5%BC%A6%E6%AD%8C%E6%96%BC%E9%A4%A8%EF%BC%8C%E4%B8%AD%E5%A4%9C%EF%BC%8C%E6%9C%89%E4%B8%80" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-006">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>孔子一行困在陈国断了粮。一名黑衣高冠的怪客深夜闹馆，子路与它相斗，才发现是一条九尺多长的大鱼。孔子借此讲“五酉”之说，众人食鱼恢复体力，次日上路。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“孔子厄於陳，弦歌於館，中夜，有一人長九尺餘，著皁衣，高冠，大咤，聲動左右”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-006-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>孔子厄於陳，弦歌於館，中夜，有一人長九尺餘，著皁衣，高冠，大咤，聲動左右。子貢進問：「何人耶？」便提子貢而挾之。子路引出與戰於庭，有頃，未勝，孔子察之，見其甲車間時時開如掌，孔子曰：「何不探其甲車，引而奮登？」子路引之，沒手仆於地。乃是大鯷魚也。長九尺餘。孔子曰：「此物也，何為來哉？吾聞物老。則群精依之。因衰而至此。其來也，豈以吾遇厄，絕糧，從者病乎！夫六畜之物，及龜蛇魚鱉草木之屬，久者神皆憑依，能為妖怪，故謂之『五酉』。『五酉』者，五行之方，皆有其物，酉者，老也，物老則為怪，殺之則已，夫何患焉。或者天之未喪斯文，以是繫予之命乎！不然，何為至於斯也。」弦歌不輟。子路烹之，其味滋。病者興，明日，遂行。</p></div><div class="modern"><h4>白话 · 1</h4><p>孔子困在陈国，在客馆里弹琴唱歌。夜半来了个人，身高九尺多，穿黑衣、戴高帽，大声怒喝，惊动了身边众人。子贡上前问：“你是什么人？”来客一下提起子贡，把他夹住。子路将怪客引到庭中相斗，斗了一会儿分不出胜负。孔子留神看它，见它两颊之间不时张开一块约手掌大的地方，便指点子路抓住那里，顺势把它扳倒。子路按他的指点一拉，手竟陷了进去，那东西倒在地上，原来是条大鲇鱼，长九尺多。</p><p>孔子说：“这东西为什么来呢？我听说，物类年岁长了，就会有各种精灵依附。它趁我们衰弱来到这里，莫不是因为我遇到困厄，断了粮，跟随我的人都病了？六畜和龟、蛇、鱼、鳖乃至草木，活得久了，都可能有神灵凭依，成为妖怪，所以有‘五酉’的说法。‘五’说的是五行各方都有这样的物类，‘酉’就是老。东西老了就成怪，除掉也就罢了，有什么可担心的？也许上天还不想让斯文断绝，特意用它接续我的性命吧？不然它为什么偏偏到这里来？”说完依旧奏琴歌唱。子路把鱼煮熟，味道鲜美，病倒的人吃了也能起身，第二天，一行人就启程了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-005">上一篇 · 谢非夜宿龟鼍庙</a> <a href="#ssj-19-007">下一篇 · 豫章灶下鼠妇送葬</a></nav></article><article class="panel chapter" id="ssj-19-007" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第7则</p><h2>豫章灶下鼠妇送葬</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%B2%BE%E6%80%AA%E5%8C%96%E5%BD%A2">精怪化形</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%B8%A7%E8%91%AC%E9%A3%8E%E4%BF%97">丧葬风俗</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-007">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E8%B1%AB%E7%AB%A0%E6%9C%89%E4%B8%80%E5%AE%B6%EF%BC%8C%E5%A9%A2%E5%9C%A8%E7%81%B6%E4%B8%8B%EF%BC%8C%E5%BF%BD%E6%9C%89%E4%BA%BA%E9%95%B7%E6%95%B8" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-007">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>豫章一名婢女在灶边误踩死一个小人。不一会儿，几百个披麻戴孝的小人抬棺来迎丧。她跟去一看，才发现它们是一群鼠妇。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“豫章有一家，婢在灶下，忽有人長數寸，來灶間壁，婢誤以履踐之，殺一人”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-007-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>豫章有一家，婢在灶下，忽有人長數寸，來灶間壁，婢誤以履踐之，殺一人；須臾，遂有數百人，著衰麻服，持棺迎喪，凶儀皆備，出東門，入園中覆船下。就視之，皆是鼠婦。婢作湯灌殺，遂絕。</p></div><div class="modern"><h4>白话 · 1</h4><p>豫章有户人家的婢女在灶边做事，忽见身高只有几寸的小人来到灶边墙下。她不小心一脚踩下，踩死了一个。不多时来了几百个小人，个个披麻戴孝，抬着棺材来迎丧，丧礼的仪仗一应俱全。他们从东门出去，进了园中一条倒扣着的船底下。走近细看，原来全是鼠妇这种小虫。婢女用热水把它们烫死，此后再也没有了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-006">上一篇 · 子路与陈地大鱼</a> <a href="#ssj-19-008">下一篇 · 刘玄石醉千日</a></nav></article><article class="panel chapter" id="ssj-19-008" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第8则</p><h2>刘玄石醉千日</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%A5%AE%E9%A3%9F%E8%B5%B7%E5%B1%85">饮食起居</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A5%87%E7%89%A9%E5%BC%82%E5%A2%83">奇物异境</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%B8%82%E4%BA%95%E4%BC%A0%E9%97%BB">市井传闻</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-008">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E7%8B%84%E5%B8%8C%EF%BC%8C%E4%B8%AD%E5%B1%B1%E4%BA%BA%E4%B9%9F%EF%BC%8C%E8%83%BD%E9%80%A0%E5%8D%83%E6%97%A5%E9%85%92%E9%A3%B2%E4%B9%8B%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-008">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>狄希只肯让刘玄石喝一杯千日酒。刘玄石回家倒下，家人以为他已死，将他安葬。三年后狄希赶来启棺，他醒来竟还问太阳有多高，旁人闻了酒气也醉倒三个月。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“狄希，中山人也，能造千日酒飲之，千日醉”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-008-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>狄希，中山人也，能造千日酒飲之，千日醉；時有州人，姓劉，名玄石，好飲酒，往求之。希曰：「我酒發來未定，不敢飲君。」石曰：「縱未熟，且與一杯，得否？」希聞此語，不免飲之。復索，曰：「美哉！可更與之。」希曰：「且歸。別日當來。只此一杯，可眠千日也。」石別，似有怍色。至家，醉死。家人不之疑，哭而葬之。經三年，希曰：「玄石必應酒醒，宜往問之。」既往石家，語曰：「石在家否？」家人皆怪之曰：「玄石亡來，服以闋矣。」希驚曰：「酒之美矣，而致醉眠千日，今合醒矣。」乃命其家人鑿冢，破棺，看之。冢上汗氣徹天。遂命發冢，方見開目，張口，引聲而言曰：「快者醉我也！」因問希曰：「爾作何物也？令我一杯大醉，今日方醒，日高幾許？」墓上人皆笑之。被石酒氣衝入鼻中，亦各醉臥三月。</p></div><div class="modern"><h4>白话 · 1</h4><p>中山人狄希能酿千日酒，传说喝了会醉上一千天。当时本州有个叫刘玄石的人，爱喝酒，特地来讨。狄希说：“我的酒刚发起来，还没有定，不敢拿给你喝。”玄石说：“就算没熟，先给我一杯行不行？”狄希听他这样说，推辞不过，便让他喝了。玄石又要，说：“真美！再给我一点吧。”狄希说：“你先回去，改天再来。只这一杯就够你睡一千天了。”玄石临走似乎还有点难为情。回家后他烂醉，像死了一样。</p><p>家人毫不怀疑，哭着把他埋葬了。过了三年，狄希说：“玄石的酒大概该醒了，我应该去看看他。”到了刘家，问玄石在不在，家里人都觉得这话怪，说：“玄石死了很久，丧期都满了。”狄希大惊，说：“是这酒太好了，他醉睡一千天，如今该醒了。”便叫家人掘墓开棺察看。墓上汗气蒸腾，直冲天际。他叫人打开，只见玄石正睁开眼、张开嘴，拉长声音说：“痛快！这酒把我醉倒了！”又问狄希：“你酿的是什么东西？我喝一杯就酩酊大醉，到今天才醒。太阳有多高了？”坟上的人都笑他，不料玄石呼出的酒气冲进他们鼻里，一个个也醉倒了三个月。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-007">上一篇 · 豫章灶下鼠妇送葬</a> <a href="#ssj-19-009">下一篇 · 陈仲举闻黄申之子寿数</a></nav></article><article class="panel chapter" id="ssj-19-009" tabindex="-1"><p class="kicker">搜神记 · 卷十九 · 第9则</p><h2>陈仲举闻黄申之子寿数</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%91%BD%E8%BF%90%E9%A2%84%E8%A8%80">命运预言</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E4%BA%B2%E5%AD%90%E5%85%B3%E7%B3%BB">亲子关系</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%91%98%E4%BC%A0%E8%AF%B4">官员传说</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-19-009">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC19%E5%8D%B7&amp;oldid=2395799#:~:text=%E9%99%B3%E4%BB%B2%E8%88%89%E5%BE%AE%E6%99%82%EF%BC%8C%E5%B8%B8%E5%AE%BF%E9%BB%83%E7%94%B3%E5%AE%B6%EF%BC%8C%E7%94%B3%E5%A9%A6%E6%96%B9%E7%94%A2" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-19-009">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>陈仲举借宿黄申家，听见门外来者商定新生儿只能活十五岁，会因兵刃而死。父母从不让他碰刀，孩子却意外死于一把从梁上落下的凿子。陈仲举多年后得知此事，感叹这是命。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“陳仲舉微時，常宿黃申家，申婦方產，有扣申門者，家人咸不知，久久方聞屋裡有人言：「賓堂下有人，不可進”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-19-009-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>陳仲舉微時，常宿黃申家，申婦方產，有扣申門者，家人咸不知，久久方聞屋裡有人言：「賓堂下有人，不可進。」扣門者相告曰：「今當從後門往。」其人便往。有頃，還，留者問之：「是何等？名為何？當與幾歲？」往者曰：「男也。名為奴。當與十五歲。」「後應以何死？」答曰：「應以兵死。」仲舉告其家曰：「吾能相此兒當以兵死。」父母驚之，寸刃不使得執也。至年十五，有置鑿於樑上者，其末出，奴以為木也，自下鉤之，鑿從梁落，陷腦而死，後仲舉為豫章太守，故遣吏往餉之申家，并問奴所在；其家以此具告。仲舉聞之，歎曰：「此謂命也。」</p></div><div class="modern"><h4>白话 · 1</h4><p>陈仲举还没显达时，曾住在黄申家里。黄申的妻子正要生产，有人敲门，家里谁也没察觉。过了好久，才听见屋里有人说：“客堂下有人，不可从这里进。”敲门的人相互告道：“那就从后门去。”有一个便去了。不一会儿他回来，留下的问：“是什么孩子？叫什么？给他多少岁数？”去的人说：“是男孩，名叫奴，给十五岁。”“以后会怎样死？”答：“会死于兵刃。”仲举告诉黄家：“我看得出这孩子将来会死在利器上。”父母十分惊惧，连一寸长的刀刃都不让他拿。到了十五岁，有人把一把凿子放在屋梁上，一头露了出来。阿奴当那是木头，在下边钩它，凿子从梁上掉下来，伤及头部，他便死了。后来陈仲举做了豫章太守，特意派吏员给黄申家送东西，顺便问问阿奴在哪里。黄家把经过一一告知。仲举听后叹道：“这就叫命啊！”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-19-008">上一篇 · 刘玄石醉千日</a> <a href="%E5%8D%B720.html#ssj-20-001">下一篇 · 孙登与病龙报恩</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

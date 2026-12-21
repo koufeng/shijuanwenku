@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>益智录 · 卷十 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>益智录 · 卷十</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#yz-v10-01">耿如梅</a></li><li><a href="#yz-v10-02">林芳</a></li><li><a href="#yz-v10-03">李司训</a></li><li><a href="#yz-v10-04">鸦片烟</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-10">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/10&amp;oldid=821258" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">解鉴（清，字子镜） · 据中文维基文库《益智錄》十一卷及卷首，分卷固定修订见各篇。宋翘另删订为八卷《烟雨楼续聊斋志异》，经过见卷首《改本例言》。维基文库未标明录入所据纸本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="yz-v10-01" tabindex="-1"><p class="kicker">益智录 · 卷十 · 第1篇</p><h2>耿如梅</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v10-01">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/10&amp;oldid=821258#%E8%80%BF%E5%A6%82%E6%A2%85" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v10-01">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>武举人耿如梅从小抚养异母弟弟如桂，为了给他治病，求到山中狐、獐、猿三位异人。狐女和獐女先后嫁给如桂，又跟他约定，考到哪一等功名，就能相聚多久。如桂落第回来，两位妻子果真不见了。他转而用功，终于考取功名，与妻儿团圆。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v10-01-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>武舉耿如梅，世居嵩山太室之陽。繼母弟如桂，週歲時，繼母卒，傭婦代乳。夜恐乳婦不好撫嬰，懷之同己眠。蓋妻丁氏亦生子，不能兼育也。少長，延師教之，桂亦聽從。至十五六歲時，忽廢讀，日從無知之童遊戲。梅善為誘掖獎勸，曲為提撕警覺，桂悉若罔聞。後漸從無賴者局戲，恒數日不歸，亦不家食，唯梅尋呼之始來。梅欲為桂謀室，桂苛責，屢方兄命。</p></div><div class="modern"><h4>白话 · 1</h4><p>武举人耿如梅世代住在嵩山太室山南面。同父异母的弟弟如桂刚满周岁，继母就去世了，家里雇人喂奶。如梅怕乳母夜间照看不好，每晚都把孩子抱到自己怀里睡。他的妻子丁氏也生了孩子，照料不过来。等弟弟稍大，如梅请老师教他读书，如桂起初也听话。到了十五六岁，他忽然丢下书本，成天跟不懂事的孩子在外玩。如梅拿好话引导、鼓励他，想方设法提醒他，他全当没听见。后来渐渐跟着无赖聚赌，常常好几天不回家，也不回来吃饭，只有哥哥出去找、亲口叫他，他才肯回来。如梅想替弟弟娶妻，如桂百般挑剔，几次顶撞哥哥。</p></div></div><div class="pair" id="yz-v10-01-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>一日患頭風，醫藥不效。梅憂之，至廢寢食。聞有人善治此疾，相違少遠，早起遄臻，遍訪無其人。日已夕，見三人在岡上籍地飲。將問之，三人俱起。一人曰：「好哥哥來矣。」梅不知所謂，其人曰：「以德化頑弟，又為跋涉尋醫，非篤於友者不能。然近聞令弟手足已涼，固非凡手所能治。」梅聞之泣下，哀求方術。一人向二人曰：「胡兄，此症非章兄之妹不為功。」章不豫，謂：「袁兄是何言？」梅因跪章前不起。</p><p>袁又謂：「二兄常言曾蒙口惠於耿兄。夫惠出於口，究亦惠也。耿兄有急難之憂，似不宜袖手。」胡謂章曰：「令妹道術已成，盍煩醫治？」章曰：「小妹獨居煉修，恒不見人，豈肯覿醫少年書生？」袁曰：「兄命之，或不敢違。」胡且力勸，章慍曰：「君亦有妹，能陪吾妹同往，則惟命是從。」胡曰：「能。」耿急起謝。共謂梅曰：「明日二妹自去。」梅歸，語妻，丁氏以為妄。翌日將午，果有二女降於庭，皆國色。</p><p>丁請二女入室，聞胡女謂章女曰：「姊道貌若是，何遽為他人作嫁？」章女曰：「長兄跪邀，不得不來。姊胡為乎？」胡女曰：「妹兄言，妹不來，姊亦不來。妹以為，妹來實無謂。妹兄兩揖妹，妹不忍故違也。」丁歎美不已，請章醫病。章曰：「以紅綾蒙病者首。」丁以章言語桂，桂疑之。章請胡陪醫。桂覺醫以中指按其額角，大氣吹天庭，奇香透腦，痛立止。知醫係女子，突將紅綾扯去，乃天人，不違顏咫尺。</p><p>二美俱羞甚，瞬息已杳。未幾，桂飲食漸減，閱月黑瘦如鬼。梅問之，曰：「身無痛癢，何病之有？」但心如有事，每日戚戚。丁氏曰：「日昨之病也，幸有章女醫之立愈。」言未終，桂即曰：「昔日之病，固賴渠而愈；今日之病，實因渠而得。」丁驚問：「叔之病，以渠得耶？若然何不聰，渠殆仙人也。」桂不語，梅以為深憂。次日，袁至，梅謝之，且告以憂，並問前日口惠之說，何以毫不記憶？袁曰：「君與同年某入山射獵，某善射，君曾戲喊：『山中之物，務各避之！』</p><p>某果終日不獲，志諸乎？」梅始恍然，始知胡為狐、章為獐。曰：「然則君與為友，得無猿乎？」袁笑曰：「君真智慧過人。但令弟雖因病得病，僕縱竭力玉成，欲分君憂，章女方懷恨，媒之必不諧。胡妹其可？」梅又恐胡氏亦不從，祈善為說辭。曰：「斷不負托。」去而復返曰：「明日胡即送妹至。」曰：「何其速也？」袁曰：「令弟病不宜遲。」桂得胡女，心願已足，不日已瘥。梅擇日為弟成禮。屆期，袁又自至，曰：「世事不測，信然矣。</p><p>章兄言其妹醫令弟時，受飽看之辱，歸尤章，日夜啜泣，以為江漢難濯其恥。章慰之：妹得嫁之，此辱不足言矣。其妹始不泣。今煩僕作伐。」梅慮弟幼，不宜有二妻。袁曰：「然。然醫弟之德不可沒也。」梅難之，因語妻。妻往商於胡女，女曰：「有妹在，自無妨。」梅許之。二女同日合婚。</p></div><div class="modern"><h4>白话 · 2</h4><p>一天如桂患了头风，求医服药全没见效。如梅担心得寝食不安，听说稍远的地方有人擅长治这毛病，大清早就赶去，四处打听也没找到。天色已晚，他看见三个人坐在山冈上就地饮酒，正要上前问，三人全站起来了。一人说：“好哥哥来了！”他不懂这话的意思。那人说：“拿自己的德行感化顽劣的弟弟，又为他跋山涉水求医，只有真心疼爱兄弟的人做得到。可刚听说令弟手脚已经发凉，普通的大夫可没法治。”</p><p>如梅听得直流泪，哀求他们想个办法。有一位对另外两位说：“胡兄，这病除非请章兄的妹妹出手。”姓章的不高兴：“袁兄这是什么话？”如梅就跪在章面前不肯起来。袁又说：“两位老说，以前承过耿兄一句话的情。一句话给的好处也还是好处啊。他这么着急，咱们好像不该袖手旁观。”胡也对章说：“令妹道术已成，何不劳她医治？”章说：“小妹独自修炼，一向不见人，哪里肯当面给年轻书生治病？”</p><p>袁说：“兄长有命，她或许不敢违。”胡也再三劝。章生气了：“你也有妹妹。你能让她陪我妹妹一块去，我就依你。”胡说：“能。”耿如梅赶紧起身道谢。几个人告诉他：“明天两个妹妹自然会上门。”他回家告诉妻子，丁氏只当胡说。第二天快到中午，果有两个女子降到院中，都是绝色。丁氏请她们进屋，听得胡女对章女说：“姐姐一副修道人的模样，怎么忽然肯为别人张罗？”章女说：“人家的大哥都跪下来求了，不得不来。</p><p>姐姐你又为什么来？”胡女说：“我哥哥说我要是不来，你也不来。我原觉得自己来没什么用，可哥哥给我作了两回揖，我实在不忍驳他。”丁氏赞叹不已，请章女治病。章女说：“拿红绫把病人的头蒙上。”丁氏传话给如桂，如桂心里狐疑。章女让胡女陪着上前。如桂只觉大夫用中指按住他额角，对着额头吹了口气，一阵奇香直透脑中，头痛立刻止了。他知道大夫是个女子，猛地扯掉红绫，眼前美得像天仙的人与他脸对着脸，相隔不过咫尺。</p><p>两位姑娘都羞得厉害，转眼没了踪影。不久如桂吃得越来越少，一个月后黑瘦得像鬼。哥哥问起来，他只说：“身上不痛不痒，有什么病？”可心里像藏着事，天天不快活。丁氏说：“前些天生病，幸亏章姑娘一治就好。”话没说完，如桂便说：“上回的病，多亏她才好。这回的病，实在是为她才得上的。”丁氏惊问：“小叔是为了她才病的？怎么这样不明白，她多半是仙人哪！”如桂不作声。如梅愁得很。</p><p>第二天姓袁的来了，如梅谢了他，又说出自己的烦恼，还问前番提到的“一句话的恩惠”是怎么回事，自己怎么一点也不记得。袁说：“你曾和一位同科的人进山打猎，那人善射。你闹着玩，高喊了一句‘山里的生灵，各自躲开！’他果然整天没有猎获。还记得吗？”如梅恍然大悟，这才知道胡是狐，章是獐。他问：“那你跟他们交朋友，莫非是只猿？”袁笑道：“你真是聪明过人。令弟本来因病见了她，如今又因她得病。</p><p>我纵想尽力成全，替你分忧，可章姑娘还在气头上，说亲一定不成。胡家妹妹，或许可以？”如梅怕胡女也不答应，请他说些好话。他答：“一定不负所托。”去而复返，说：“老胡明天就把妹妹送来。”如梅说：“怎么这么快？”袁说：“令弟的病拖不得。”如桂得了胡家姑娘，心满意足，没几天便痊愈。如梅择日为弟弟行婚礼。等到了那天，袁又主动上门了：“世事难料，果真不假。章兄说他妹妹为令弟治病，当面被瞧够了，受了羞辱，回家来就怨哥哥，日夜啜泣，说这羞耻拿长江汉水也洗不清。</p><p>章兄劝她，只要嫁给人家，先前那件事就不值得一提了。她这才不哭，如今托我来作媒。”如梅担心弟弟还小，不宜娶两个妻子。袁说：“是啊，可救了令弟的恩情，也不能抹掉。”如梅左右为难，便告诉丁氏。丁氏去同胡姑娘商量，她说：“有妹妹在，自然没什么妨碍。”如梅答应了，两位姑娘同日与如桂成婚。</p></div></div><div class="pair" id="yz-v10-01-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>桂由是改行，折節讀書，唯試輒不售。梅望之綦切。胡、章謂桂曰：「君不成名，負伯伯苦心矣，吾二人者亦難辭其責。今與君約：若獲一衿，可奉事兩月；中式，願團聚二年；惟會殿後，白首無他說。」桂以為兒戲，院試仍不錄。及歸，二妻渺然，慚甚。次年入郡庠，窺其室，胡氏在焉，問：「章何不來？」曰：「鬮拈下月矣。」嗣胡去章來，比六旬，桂謂章：「明朝卿果去耶？」曰：「然。胡姊之命不敢違。」曰：「卿等何忍也？」女曰：「非妾等忍，實恐負伯伯之情。君務苦讀，明年登賢書，契闊無多日。不然，三年仳離，情何以堪？」次年，桂落孫山，讀益力。梅欲為另娶，桂不可。下科中經魁，二妻偕歸。桂戲之曰：「卿等若在家，生子將若大矣。」二女笑曰：「幸未誤事，妾等早生子矣。」各呼子至，桂更喜。捷聯南宮。二女不見老，後為子娶婦，不知者每以姑媳為妯娌焉。</p></div><div class="modern"><h4>白话 · 3</h4><p>如桂从此改了旧习，定下心来读书，只是每次应考都不中。如梅盼望得很恳切。胡、章二人对如桂说：“你若不能成名，就辜负了大哥的一片苦心，我们二人也难辞其咎。如今和你约定，若做了秀才，我们可以陪你两个月。中了举人，愿意团聚两年。等考过会试、殿试，才说得上白头偕老。”如桂以为只是玩笑，那回院试又没被录取。等到家，两位妻子都不见踪影，他羞愧极了。第二年进了府学，回去朝房里一看，胡氏在，就问：“章氏怎么没来？”</p><p>胡氏说：“她拈阄拈到了下个月。”后来胡氏去了，章氏果然来了。两个月快满时，如桂问章氏：“明早你果真要走？”她说：“是啊，我不敢违胡姐姐的话。”他问：“你们怎么忍得下心？”她说：“实在是怕负了大哥那片情。你一定得用功，明年要是中了举人，咱们就没多少天分离了。否则还得再分开三年，情何以堪？”第二年如桂榜上无名，更加勤读。如梅想为弟弟另娶，如桂不肯。下一科乡试，他名列前茅，两位妻子一道回来。</p><p>他开玩笑：“要是你们一直在家，孩子都该长这么大了。”她们笑道：“幸好没误事，我们早就生了儿子啦。”各自叫了儿子来，他更加欢喜。接下来他又会试报捷。两位妻子一直不显老，后来给儿子们娶了媳妇，不知情的人常把婆媳错认作妯娌。</p></div></div><div class="pair" id="yz-v10-01-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>虛白道人曰：惠而在口，非實惠也，異類猶言念不置。今之蒙人實惠者，勢盛則利其餘潤，勢衰則掉臂去，甚至為操戈，為下石，其羞此狐、獐也實甚。</p></div><div class="modern"><h4>白话 · 4</h4><p>虚白道人说，只说了一句话施惠，算不得什么实实在在的恩惠，异类尚且一直记挂在心。如今有人受过人家真正的恩惠，人家显达，他就图着沾光；人家失势，他就甩手走了，甚至反戈相向、落井下石。同这一狐一獐相比，这样的人该何等惭愧！</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B709.html#yz-v09-04">上一篇 · 贺梦龄</a> <a href="#yz-v10-02">下一篇 · 林芳</a></nav></article><article class="panel chapter" id="yz-v10-02" tabindex="-1"><p class="kicker">益智录 · 卷十 · 第2篇</p><h2>林芳</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v10-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/10&amp;oldid=821258#%E6%9E%97%E8%8A%B3" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v10-02">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>花氏请善于画梅的林芳画八十一朵花苞，每天拿朱笔涂一朵。数九过尽，白梅看起来像红杏。花氏离去以后，林芳在科场接连得中，人们回头才把墙上那幅画当成赴杏宴的预兆。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v10-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>林芳，名士也，善畫梅。冬至前，忽有豔女過牆來。問其母姓，答以花氏。樂與好合。晨起，花倩林畫梅一株，上點綴八十一蕊，黏壁間。花日以硃筆涂一蕊，九盡涂遍，儼然紅杏矣。是年逢閏，花曰：「舊聞一聯，迄無確對，今對之矣。」林問何聯。曰：「丁香花百頭千頭萬頭，可對益節藕一腳半腳兩腳。」林嘉許之。花去後，林聯捷，人以為杏宴之兆。</p></div><div class="modern"><h4>白话 · 1</h4><p>林芳是位名士，擅长画梅花。冬至前，忽有一位美貌女子越墙而来。他问她娘家姓什么，她答姓花，两人欢欢喜喜结为伴侣。清晨起来，花氏请林芳画一株梅树，树上点出八十一朵花苞，贴在墙上。她每天用朱笔涂红一朵，等到冬至后九个九天过尽，花朵也全涂完了，那树活像一树红杏。这一年逢闰。花氏说：“从前听过一副对子，一直没想到贴切的下联，现在对出来了。”林芳问她是什么。她说：“‘丁香花百头千头万头’，可以对‘益节藕一脚半脚两脚’。”她用花名对藕名，拿“头”对“脚”，数字也相对。林芳称好。花氏走后，林芳在科举中接连得中，人们说那红杏正是赴新科进士杏园宴的预兆。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yz-v10-01">上一篇 · 耿如梅</a> <a href="#yz-v10-03">下一篇 · 李司训</a></nav></article><article class="panel chapter" id="yz-v10-03" tabindex="-1"><p class="kicker">益智录 · 卷十 · 第3篇</p><h2>李司训</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%A7%91%E4%B8%BE%E6%96%87%E5%A3%AB">科举文士</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v10-03">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/10&amp;oldid=821258#%E6%9D%8E%E5%8F%B8%E8%A8%93" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v10-03">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>李向荣在三名候补训导中排在最后，意外得了平原的缺。知情人讲出父亲替弟弟担罪、叔父出资栽培侄子的旧事，又说起另一位李姓绅士如何替塾师之子治病、护学。两则故事都追问了子侄显达以前，家中谁曾出过力。</p></section><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v10-03-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>蒲台李公向榮，以附生報捐訓導。同班三人，而公為殿。平原出缺，渠二人俱係濟南，因部選歸公。固官運之通也，然其中則有別故。先是，公父亦秀才，昆仲二人，友於甚篤。其弟殺人，公父以仲尚無後，願代仲自首；弟爭之，終不可。下囹圄多年，後遇恩赦，軍而得歸。公之讀書成名及捐納訓導，皆其叔之力，亦借以報兄德耳。齊東宋雨田先生，與李公通家，偶為言及，乃知天似有意於其間。</p></div><div class="modern"><h4>白话 · 1</h4><p>蒲台的李向荣先生原是附生，按例捐纳，候补地方学官训导。同班候选的有三个人，他排最后。平原出了个缺，另两位都是济南府本地人，于是经部里铨选，这个职位归了李先生。固然是官运顺当，其中却还有一段前因。他父亲也是秀才，兄弟两人情分极好。弟弟杀了人，做哥哥的想到弟弟还没后代，情愿替他去投案。弟弟坚持要自己承担，哥哥始终不答应。他坐了多年牢，后来碰上恩赦，原有充军之罪也得以回家。李向荣读书取得功名，后来捐纳训导，都靠叔父出力，也算叔父报答兄长的恩情。齐东的宋雨田先生和李家世代相交，偶然谈到这件事，我才觉得老天似乎也有意作了这番安排。</p></div></div><div class="pair" id="yz-v10-03-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>先生又言：一紳士李公，原其致貴之由，蓋因待塾師甚厚，其他可置弗論。公有五子，從北直張孝廉讀。一日，張公之子俊至。孝廉大怒，曰：「歷年所寄束贄，除家中日用，應有贏餘。汝母來信，言家中苦寒異常。汝不浮蕩，何至如是？」明晨促之歸，曰：「睹汝情形，必有病，可速去，勿死於此。」李公並不挽留，偽送之，而實引俊別墅居。視其身，風流瘡將結，急為延醫治之，月餘始瘥。李曲言於張，使從在塾讀。張不可，李勸之，張感李意而始允。李令與先生同饌。及課期，張以「戒之在色」命題，俊文有云：「人本愚也，一篤於色，則無人而不智；人本智也，一迷於色，則無人而不愚。」張公見之，又大怒曰：「下流人則作下流語。」將夏楚之。李聞知，謂張公曰：「文情活潑，意到筆隨，翰苑才也。穎悟若是，福命正未可量。」張始為之色解。後公五子俱顯達。俊亦得兩榜，榜下以知縣用。</p></div><div class="modern"><h4>白话 · 2</h4><p>宋先生又说起另一位姓李的绅士，说起他家为何显贵，别的姑且不论，单说他待私塾先生就十分优厚。他有五个儿子，跟北直隶的张举人读书。一天张先生的儿子张俊来了，张先生大怒：“我这些年把教书所得的钱寄回去，除去家里日常花用，理当有余。你母亲来信却说家里窘迫得不得了。你若没有胡混，何至于此？”第二天一早就催他走，说：“看你这个样子，一定有病，赶紧走，别死在这儿。”李先生也不挽留，装作送行，却把张俊领到自家另一处宅子住下。</p><p>查看身体，见他染上的花柳疮快要结成了，赶紧为他延医，过了一个多月才好。李先生委婉地劝张先生，让儿子跟着在塾里读书。张先生不肯，李先生又劝，张先生感念他一番好意才点头。李先生让张俊和父亲吃一样的饭菜。到了课试那天，张先生出了“戒之在色”的题目。张俊写道：“人本来愚笨，可一旦痴心追逐美色，就没有一个不变聪明的。人本来聪明，可一旦让美色迷住，就没有一个不变愚笨的。”</p><p>张先生看了又大发脾气：“下流人才说下流话！”要拿戒尺责打。李先生听说，对他说：“文章写得活泼，意思到了，笔下随即就能写出来，这是翰林院的才具。孩子这样聪颖，往后的福分前程还真难估量。”张先生这才缓了脸色。后来李家五个儿子都做了显官，张俊也相继中了举人、进士，发榜后被录用为知县。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yz-v10-02">上一篇 · 林芳</a> <a href="#yz-v10-04">下一篇 · 鸦片烟</a></nav></article><article class="panel chapter" id="yz-v10-04" tabindex="-1"><p class="kicker">益智录 · 卷十 · 第4篇</p><h2>鸦片烟</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E7%8B%90%E9%AC%BC%E7%B2%BE%E6%80%AA">狐鬼精怪</a> / <a href="../../index.html#chapters?book=b-33851754b2785e&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-33851754b2785e&amp;chapter=yz-v10-04">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9B%8A%E6%99%BA%E9%8C%84/10&amp;oldid=821258#%E9%B4%89%E7%89%87%E7%85%99" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yz-v10-04">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>一对夫妇对着烟灯抽到半夜，想到身体衰败、家产荡尽，又害怕烟瘾发作，不知如何是好。烟鬼现身，把他们自相矛盾的念头说成一番“劝告”，吹灭灯便走，只留下两人面对自己的处境。</p></section><p class="note">末段引语是篇中“烟鬼”的说辞。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="yz-v10-04-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>鴉片煙，嗜食者其害無窮，誠古今未有之奇劫也。有某夫婦對燈而眠，吸至夜半，天良發現，太息曰：「吾二人形消骨立，蕩產破家，覆宗絕祀，皆累於煙。斷煙則上癮，忌煙則喪生，為之奈何？」忽有聲喘喘然，仰視，一人倚牀立，形容古怪，面黧瘦萎黃，肩聳沒頂，頭垂注胸，嚇而問之。曰：「煙鬼也。吾於此道閱歷深矣，有言相勸：無癮不必吸，有癮不必忌。若云節食，則唯聖賢能之，而聖賢又必不癮於茲。」吹燈而去。</p></div><div class="modern"><h4>白话 · 1</h4><p>吸鸦片成瘾，为害无穷，实在是古今少见的一场大劫。有一对夫妇躺在烟灯旁，一直抽到半夜，忽然良心发现，长叹道：“我们两个瘦得只剩下骨头，家业也败光了，连宗族香火都要断送，全是被烟害的。一停烟，瘾就犯了，又怕戒烟会把命丢了，这可怎么办？”忽听呼哧呼哧的喘息声，抬头一看，一个人倚着床站在那里，模样古怪，脸又黑又瘦、黄得没有血色，双肩耸起，像要淹过头顶，脑袋一直垂向胸口。他们吓得问是谁。那人说：“我是烟鬼。在这上头，我可是老手了，有句话劝你们：没瘾的用不着抽，有瘾的用不着戒。要说少抽一点，那只有圣贤办得到，可圣贤压根儿就不会沾上这个瘾。”说罢，吹灭灯便走了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yz-v10-03">上一篇 · 李司训</a> <a href="%E5%8D%B711.html#yz-v11-01">下一篇 · 蒋廉</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

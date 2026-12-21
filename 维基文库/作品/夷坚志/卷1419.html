@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夷坚志 · 夷坚志补卷十九 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>夷坚志 · 夷坚志补卷十九</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#yjz-bu-19-9bc8cfe5b5">谢石拆字</a></li><li><a href="#yjz-bu-19-30ecccd106">蓬州樵夫</a></li><li><a href="#yjz-bu-19-b64e9e6e59">朱安国相字</a></li><li><a href="#yjz-bu-19-b3023535eb">李侍郎龟精</a></li><li><a href="#yjz-bu-19-e0329776a5">皇甫世通</a></li><li><a href="#yjz-bu-19-c02e100b89">蔡州小道人</a></li><li><a href="#yjz-bu-19-9f80aff579">刘幻接花</a></li><li><a href="#yjz-bu-19-0e02067e1f">李鼻涕</a></li><li><a href="#yjz-bu-19-53443ecdc8">猪嘴道人</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-1419">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">洪迈（南宋） · 宋代书目录有420卷。今天这个阅读本按初志80卷、支志70卷、三志30卷及后人辑补27卷编排，合计207卷。其中有残叶、缺篇，也有同一件事在不同卷出现的情形。《四库全书》所收50卷是支志的一部分。</p><p class="meta" lang="zh-Hant">底本卷题　夷堅志補卷第十九(九事)</p></div><div class="chapters"><article class="panel chapter" id="yjz-bu-19-9bc8cfe5b5" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 谢石拆字</p><h2>谢石拆字</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-9bc8cfe5b5">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E8%AC%9D%E7%9F%B3%E6%8B%86%E5%AD%97" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-9bc8cfe5b5">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-9bc8cfe5b5-p1"><p>蜀人謝石，紹興八年來臨安，一時占驗尤異。文惠公方赴調，目擊兩事：士人樊將仕妻失真珠冠，書失字，命厥夫(明鈔本多一「持」字。)詣肆。石曰：「盛門姻戚豈有朱氏乎？」樊曰：「吾妻，朱女也。」「有第二十八者乎？」曰：「不然，必因與之交爾誤持去，其物固在，可得也。倘得之，當以十千錢謝我。」樊歸語妻，妻怒曰：「何為妄議！吾兄豈若人也！」(明鈔本無上四字。)詢之侍婢，云：「數日前二十八舅到此，曾借物否？」婢云：「但昨欲出謁，曾借帽子，既而不用就還，原未嘗開匣也。」謾啟視之，冠在帽下，蓋曩因晒帽，誤置其中，久而忘之矣。同邸一選人病，書「申」字以問，中帶燥筆，石對之伸舌，但云：「亦好。」客退，謂坐者云：「丹田既燥，其人必死。」或曰：「應在幾日？」曰：「不過明日申時。」果然。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B71418.html#yjz-bu-18-9551470234">上一篇 · 曹仁杰卜术</a> <a href="#yjz-bu-19-30ecccd106">下一篇 · 蓬州樵夫</a></nav></article><article class="panel chapter" id="yjz-bu-19-30ecccd106" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 蓬州樵夫</p><h2>蓬州樵夫</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-30ecccd106">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E8%93%AC%E5%B7%9E%E6%A8%B5%E5%A4%AB" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-30ecccd106">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-30ecccd106-p1"><p>謝石既以相著名，嘗遊丹陽，見道姑行市中，執巨扇，其上大書「拆字如神」。石笑曰：「此術豈有勝我者？何物老媪敢爾！」呼之入室，書「石」字示之。姑曰：「為名不成，得召却退，逢皮則破，遇卒則碎。」石視之不樂，然心服其言。明日，訪所在，無識之者，蓋異人也。建炎中，石為利路一尉，武將王進邀之飲，使拆其名，石曰：「家欲走，若圖事必敗。」時進以謀叛結黨欲發，不以其語為然。將起亂之夕，乳媪踰垣告官，逮捕下獄，始嘆息曰：「悔不用謝石之言。」</p><p>郡守疑石同謀，而知反不告，亦逮治，坐削籍黥配蓬州。後詢王進鄉里，乃滄州南皮，且起於卒伍，悉如道姑言。洎至蓬，因過天慶觀，逢樵夫負薪憩門左，石兼能相術，熟視之曰：「神清、骨清、氣清，得非神仙乎？」樵徑前，挽髮(上二字明鈔本作「其鬚」。)罵曰：「汝正緣口多壞了，今日尚敢妄説？」批其頰至再，乃去。旁人相驚，争拂石面，石問何為，則黥文已滅矣。郡卽給據俾自便。《春渚紀聞》録云：「石初入京師，以拆朝字(明鈔本多一「為」字。</p><p>)十月十日大貴人之故得官。」別一說云：徽宗書「問」字，命一隸持往，石密批(葉本無「批」字，從明鈔本補。)于側，緘封(明鈔本作「付」。)之，戒其到家方可發封。隸歸奏，上啓讀，乃曰：「左為君，右為君，聖人萬歲。」遂補承信郎。有道士聞其事，亦以「問」字占，石曰：「門雖大，只有一口。」道士愕然。蓋所住觀，無他黃冠，唯童僕數輩。猶未以為奇，復書「器」字，倩俗人往占，曰：「人口空多，皆在户外。」於是大服之。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-9bc8cfe5b5">上一篇 · 谢石拆字</a> <a href="#yjz-bu-19-b64e9e6e59">下一篇 · 朱安国相字</a></nav></article><article class="panel chapter" id="yjz-bu-19-b64e9e6e59" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 朱安国相字</p><h2>朱安国相字</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-b64e9e6e59">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E6%9C%B1%E5%AE%89%E5%9C%8B%E7%9B%B8%E5%AD%97" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-b64e9e6e59">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-b64e9e6e59-p1"><p>新安術士朱安國，善相字，其源亦出於謝石。紹興三十二年六月至鄱陽，是歲壬午，當舉場開。士人多在州學，從之占問，巧發奇中，聽者忘疲。段毅夫示以「飛」字，朱書其側曰「二九而升」。扣其説，對曰：「飛之為字，從二從九得升，但據筆畫言之，不能知其義，未可便決禍福。」及秋試，以第十九名薦送。朋友賀之曰：「十九者，第二九也，君必正遇。」已而省試失利。乾道元年乙酉再舉，復中十九名，遂登第。</p><p>始悟二九而升者，兩次九方成耳。是時有老齋僕王明者，少日亦讀書，為貧所苦，棄業為隸，試書「慶」字示之。笑曰：「此雖小人，中心作文而不遂，又恨其必字勢偏左，主左脚跛躄之疾，且夕却招婚姻之喜。」坐者云：「所説極切當，其人三十歲中風涇，故左脚不良。但今已(上二字明鈔本作「春秋」。)七十，自有妻，安得如後一轉語。」後旬日，(明鈔本多一「妻」字。)為人家作媒嫁女，頗獲禮謝。</p><p>趙哲彦通以《周易》應乙酉舉，遭黜，謀改習賦，朱適再來，因書「易」字求相。朱曰：「得非有更易之意乎？此字從且從勿，當且勿易，終必得。」遂仍舊經，獲預貢。此三事聞之焦書有。文惠公為參知政事，上章丐去未諧，朱訪予，予曰：「用書信中字可占否？」曰：「可。」卽指書中「去」字使觀之。其體帶草，朱捧玩咨嘆曰：「此尊官已是貴人，今所占何事？」予曰：「見任兩府，方力求去。」朱曰：「正鑽頭出天上，將位冠百僚，無庸詢休逸之請也。」後兩月拜相。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-30ecccd106">上一篇 · 蓬州樵夫</a> <a href="#yjz-bu-19-b3023535eb">下一篇 · 李侍郎龟精</a></nav></article><article class="panel chapter" id="yjz-bu-19-b3023535eb" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 李侍郎龟精</p><h2>李侍郎龟精</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-b3023535eb">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E6%9D%8E%E4%BE%8D%E9%83%8E%E9%BE%9C%E7%B2%BE" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-b3023535eb">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-b3023535eb-p1"><p>李椿年仲永為士人時，於浮梁縣學值善相者，曰：「君容狀真龜形，非直(明鈔本作「只」。)肖似而已，蓋龜精也。在相法得其真者極貴。然有一説，最忌為人窺見，萬一如是，則未來福禄一切消滅矣。」李異而志之。平時不好潔淨，或經歲不沐浴，衣裳垢膩，面目黧黑，常若在泥塗中。為左司郎中，忽命具浴。一小妾隨直，令伺於外，不許入室。越兩時許，全不聞水聲，妾疑焉，揭簾窺視，不見主人。徐入索之，乃一龜媻姍桶內，妾驚走，徧告家人。李旋出浴，怒其掩己不備，又妄誕惑眾，遂斥還鄉。猶畏其語泄，隕諸中道。後自户部筲郎罷歸，繼守宣城，所用小吏方澤者，本邑廳之隸，李以為幹僕，從往宣。及奉祠返故里，過縣，縣令永嘉薛季益治具延款，因如廁頗久，澤候望之，與向來小妾所見同。李極不樂，呼之前，告以區處家務，至纖至悉，始道相者之語，未幾而卒。(張子理説。)</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-b64e9e6e59">上一篇 · 朱安国相字</a> <a href="#yjz-bu-19-e0329776a5">下一篇 · 皇甫世通</a></nav></article><article class="panel chapter" id="yjz-bu-19-e0329776a5" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 皇甫世通</p><h2>皇甫世通</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-e0329776a5">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E7%9A%87%E7%94%AB%E4%B8%96%E9%80%9A" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-e0329776a5">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-e0329776a5-p1"><p>皇甫世通，衢州人。言與王廷親昆弟也，起相術略等，予識之久，未嘗親睹其驗。而劉共甫、尤延之、王齊賢稱其絕倫。隆興元年，予家文惠公以司農少卿總餉鎮江，世通往謁，一再見，卽反衢。劉公為守，每延入書院，留坐從容。適邸報湯歧公拜左揆，張魏公右揆，劉曰：「二公歸舊廳，從此福禄應未艾。」世通曰：「近屢於馬上覘之，色枯而促，豈宜進步，未必能一年，必(明鈔本作「懼」。)有不可諱者。」</p><p>劉曰：「陳魯公何如？」曰：「亦數短，正使再入，仍不佳。」劉曰：「若是，則誰可為？」曰：「有一官員必為之，但地位尚遠，言之公當弗信。然觀之已熟，公欲知乎？今鎮江洪總領是也。」劉大不以為然，力詆其妄，曰：「執政侍從甚眾，寧無一人作相，顧反在外一使者邪！」世通拱手曰：「與公立約，自今日以往，捨故相之外，或他貴人先洪公(明鈔本作「卿」。)登庸，吾不復相士。」既而歧魏皆以次年去位，不旋踵云亡，魯公再當國。</p><p>纔二月，文惠以乾道乙酉季冬大用，距其説恰二年。張安國帥潭，劉公以書薦(明鈔本作「俾」。)往見，陣待之尤厚，數餽緡錢，留累月。世通不能謹語，輒議其府州事，致掇盛怒，逮繫獄。王齊賢為長沙宰，因訪獄保，(明鈔本作□□)入唁之，且加寬譬，曰：「府主特相苦爾，毋深憂。」世通借鏡自照，喟然曰：「視此形色，如何少得面上五大字。」未幾，張徙鎮荆渚，行有日，齊賢又造囚室，告之故。</p><p>世通喜，再求鏡以驗，一覽卽擲于地，曰：「塵糟如故，吾定不免。」明日，張呼入府，杖脊黥隸青州，畢，乃解印。尤延之提舉江東時，陳彦存損為轉運副使，陳希顏待次鄱陽守，楊子静再臨江陵，延之詢諸人休諮，皆言其將入鬼録，悉如其言。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-b3023535eb">上一篇 · 李侍郎龟精</a> <a href="#yjz-bu-19-c02e100b89">下一篇 · 蔡州小道人</a></nav></article><article class="panel chapter" id="yjz-bu-19-c02e100b89" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 蔡州小道人</p><h2>蔡州小道人</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-c02e100b89">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E8%94%A1%E5%B7%9E%E5%B0%8F%E9%81%93%E4%BA%BA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-c02e100b89">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-c02e100b89-p1"><p>蔡州有村童，能棋，里中無敵。父母將為娶婦，力辭曰：「吾門户卑微，所取不過農家女，非所願也。兒當挾藝出遊，庶幾有美遇，以償平生之志。」遂著野人服，自稱小道人，適汴京。過太原真定，每密行棋覘視，自知無出其右者，奮然至燕。燕為虜都，而棋國手乃一女子妙觀道人，童連日訪其肆，見有誤處，必指示。妙觀懼為眾哂，戒他少年遮闌于外，不使入視。童憤憤，卽彼肆相對僦屋，標一牌曰「汝南小道人手談，奉饒天下最高手一先。」</p><p>妙觀益不平，然揣其能出己上，未敢與校勝負。擇(葉本無「擇」字，從明鈔本補。)弟子之最者張生往試之，張受童一子，不可敵。連增至三，歸語妙觀曰：「客藝甚高，恐師亦須避席。」未幾，好事者聞之，欲鬬兩人，共率錢二百千，約某日會戰於僧舍。妙觀陰使人禱童曰：「法當三局兩勝，幸少下我，自約外奉五十千以酬。」童曰：「吾行藝元不乏錢，非所望，然切慕其顏色，能容我通袵席之歡乃可。」</p><p>女不得已許之。及對局，童果兩敗，妙觀但酬錢而不從其請。(上四字明鈔本作「不肯從寢」。)適虜之宗王貴公子宴集，呼童弈戲，詢其與妙觀優劣。(上二字明鈔本作「品格低昂」。)童曰：「此女棋本劣，向者故下之耳。」於是亦呼至前，令賭百千。童探懷出金五兩曰：「可賭此。」妙觀以無金辭，童拱白座上曰：「如彼勝則得金，某勝乞得妻。」(上二句明鈔本作「如此女勝，則得金與錢，某若幸勝，則欲乞此女為妻」。</p><p>)坐客皆大笑，同聲贊之曰：「好！」妙觀慚窘失措，(明鈔本多「色如死灰」四字。)遂連敗。既退，復背約。童以詞訴于燕風，引諸王為證，卒得女為妻，竟如初志。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-e0329776a5">上一篇 · 皇甫世通</a> <a href="#yjz-bu-19-9f80aff579">下一篇 · 刘幻接花</a></nav></article><article class="panel chapter" id="yjz-bu-19-9f80aff579" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 刘幻接花</p><h2>刘幻接花</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-9f80aff579">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E5%8A%89%E5%B9%BB%E6%8E%A5%E8%8A%B1" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-9f80aff579">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-9f80aff579-p1"><p>宣和初，京師大興園圃，蜀道進一接花人曰劉幻，言其術與常人異。徽宗召赴御苑，居數月，中使詣苑檢校，則花木枝幹，十已截去七八。驚詰之，劉所為也。呼而詰責，將加杖，笑曰：「官無憂，今十一月矣，少須(明鈔本「須」作「頃」。)正月，奇花當盛開。苟不然，甘當極典。」中使入奏，上曰：「遠方伎藝，必有過人者，姑少待之。」至正月十二日，劉白中使，請觀花，則已半開，枝萼晶瑩，品色迥絕。(上八字明鈔本作「枝間小雪晶熒」。)酴醿一本五色，芍藥牡丹，變態百(明鈔本作「千」。)種，一叢數品花，一花數品色。池冰未消，而金蓮重臺，繁香芳郁，光景粲絢，不可勝述。事聞，韶用上元節張燈花下，召戚里宗王連夕宴賞。嘆其人術(「術」字明鈔本作「力能」。)奪造化，厚賜而遣之。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-c02e100b89">上一篇 · 蔡州小道人</a> <a href="#yjz-bu-19-0e02067e1f">下一篇 · 李鼻涕</a></nav></article><article class="panel chapter" id="yjz-bu-19-0e02067e1f" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 李鼻涕</p><h2>李鼻涕</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-0e02067e1f">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E6%9D%8E%E9%BC%BB%E6%B6%95" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-0e02067e1f">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-0e02067e1f-p1"><p>紹興初，劉延仲寓居秀州香華橋下，常見道人過門，丫髻垢衣，或從求藥，則以鼻涕和垢膩為丸與之，因目為李鼻涕。劉疑其異人，(明鈔本無「人」字。)延(明鈔本多一「與」字。)坐良久，曰：「今日適無酒可以為樂，(明鈔本作「禮」。)奈何？」道人笑曰：「床頭真珠泉一尊，何吝也？」(上三字明鈔本作「何不出待客」。)劉大笑，呼童開尊。道人曰：「不必，但將一空瓶來。」(明鈔本多「亦得瓶至」四字。</p><p>)索紙覆之，少頃，香溢于外，成美酒矣。坐者皆醉。明日，劉有他客，乃出所謂真珠泉者，啓之，印泥儼然，而中空而無滴矣。(上三字明鈔本作「無涓滴」。)劉氏諸妾每見其來，各與錢，悉納于肘後皮篋中，伸手拍十下，更無一錢。得市人錢，卽掘土窟，瘞之路旁。小兒伺其去，發土探之，無有矣。一日，詣劉言別，(明鈔本多「問所需祇」四字。)覓鞋一雙，云：「後二十年某月某日，當於真州相會。」至期，劉死於真州。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-9f80aff579">上一篇 · 刘幻接花</a> <a href="#yjz-bu-19-53443ecdc8">下一篇 · 猪嘴道人</a></nav></article><article class="panel chapter" id="yjz-bu-19-53443ecdc8" tabindex="-1"><p class="kicker">夷坚志 · 夷坚志补卷十九 · 猪嘴道人</p><h2>猪嘴道人</h2><div class="links"><a href="../../index.html#read?book=b-c72f9d343d03b1&amp;chapter=yjz-bu-19-53443ecdc8">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%A4%B7%E5%A0%85%E5%BF%97/%E5%BF%97%E8%A3%9C19&amp;oldid=2263644#%E7%8C%AA%E5%98%B4%E9%81%93%E4%BA%BA" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-yjz-bu-19-53443ecdc8">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>本篇简介待整理。</p></section><h3>本地原文</h3><p class="note">本篇逐段白话待整理。</p><div class="original" lang="zh-Hant"><div id="yjz-bu-19-53443ecdc8-p1"><p>洛陽李巘，少年豪邁，以財雄一鄉。常薄遊阡陌間，遇心愜目適，雖買一笑，擲錢百萬不靳。(上二句明鈔本作「雖銷錢百萬，為一笑費，非所靳」。)宣和間，某太守自南郡解印還洛，家富(明鈔本多一「盛」字。)聲樂，列屋一寵姬，最姝秀夭麗。西都人家，伎妾以百數，名倡千人，莫能出其右。嘗以暮春(明鈔本作「佳時」二字。)遊名園，玩賞牡丹，偕侶相攜穿花徑。巘望見，兀兀如癡，寄目不暫瞬。</p><p>姬亦窺其容狀，口雖笑叱，而心頗慕之。兩人遥相注意，俱不能(上三字明鈔本作「懼不敢」。)出言，恨恨而去。明日，又邂逅於別圃，度無由得狎，(明鈔本多「歸而」二字。)方寸憒亂，摇摇若風中懸旌。思得暫促膝，成須臾歡，罄百計不就。時有猪嘴道人者，售異術于塵市，能顛倒四時生物，人莫能識，巘獨厚遇。忽造門求醉，巘欣然接納，深思扣以其事，(按：此句疑有脱誤。)或能副所欲，乃設盛饌延款，具以誠告。</p><p>客初難之，請至再四，乃笑曰：「姑試為之。」巘拜曰：「果遂願，(明鈔本作「果蒙公恩」。)不敢忘報。」明日，招往城外社壇，(明鈔本多「亭上」二字。)四顧無人，拈一片瓦，呵祝移時，以付巘曰：「吾去矣，爾持此於庭(明鈔本作「亭」。)壁間上下劃之，當如願矣。善藏此瓦，每念至則懷以來。」巘謹受教劃壁，未幾，剨然中開，竦身而入，徑趨曲室內，斗帳畫屏，極為華美。婦卧其中，宿酲未醒，見人驚起，臞顏微怒曰：「誰家兒郎，強暴至此？</p><p>輒入(明鈔本多一「人」字。)房院，誰引汝來？」巘卻立凝笑，不敢言，熟視良久，蓋真所願慕者。婦人亦悟而笑。略道曩事，卽登榻共卧，相與極懽，既而曰：「太守且至，郎宜引避疾回，後會可期(上二字明鈔本作「不難」。)也。」遂循故道而出，壁合如初。瓦故在手，攜還家，珍秘于櫝。過三日，率一遊，每見愈款昵。經累月，杳無人知。會其密友賈生者，訝巘久不相過，意其有奇遇，潛伺所向，跡伺社壇側，巘覺而捨去，賈隨詰問，不能隱，具以始末告之。</p><p>(明鈔本無「之」字。)賈不信，曰：「果爾，吾豈不可往邪？如不吾同，當發其(上二字明鈔本作「以」字。)妖幻，首于官，且白某太守。」巘甚懼，曰：「今日已暮矣，(明鈔本作「今已日暮，去亦不濟」。)俟明日，同詣道人謀之。」拂旦往，道人不悦曰：「機已泄，恐不能神，當作別計。城西某家有園池之勝，能從吾飲乎？」皆曰：「幸甚！」卽具酒殽，偕往小飲。一亭前有大假山，道人酒酣，振衣起，舉手指劃山石，一峰中分。</p><p>兩人就視，見樓臺山水，花木靚麗，漁舟從溪上來，碧桃紅杏(明鈔本無「紅杏」二字。)繽紛。(明鈔本多「飄彿縈棹」。)方注目間，道人登舟，其去如飛。賈引神力挽，石縫遽合，傷其指。道人杳無踪矣。它日，兩人復至社壇，用原瓦施之，已無所効，惘然怨悔而歸。後訪乳醫嘗出入太守家者，使密扣姬，云夢中恍惚與一男子燕私，今久不復然矣。</p></div></div><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#yjz-bu-19-0e02067e1f">上一篇 · 李鼻涕</a> <a href="%E5%8D%B71420.html#yjz-bu-20-5e386e11b8">下一篇 · 桂林秀才</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

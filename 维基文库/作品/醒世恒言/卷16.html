@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醒世恒言 · 第十六卷 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>醒世恒言 · 第十六卷</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#xshy-v16">陆五汉硬留合色鞋</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-16">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC16%E5%8D%B7&amp;oldid=13405382" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">冯梦龙编纂（明）。卷首序署陇西可一居士 · 据中文维基文库《醒世恆言》总目、序及四十个分卷录文，每卷留固定修订。正文保留入话、正话、穿插的诗词书信及篇末评语。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both"> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern" checked> 只读白话</label><label><input type="radio" name="mode" value="study"> 只读疏读</label><label><input type="radio" name="mode" value="parallelStudy"> 原文与疏读对照</label></fieldset><div class="chapters"><article class="panel chapter" id="xshy-v16" tabindex="-1"><p class="kicker">醒世恒言 · 第十六卷</p><h2>陆五汉硬留合色鞋</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a></p><div class="links"><a href="../../index.html#read?book=b-e1eb45bad2afa4&amp;chapter=xshy-v16">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC16%E5%8D%B7&amp;oldid=13405382" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-xshy-v16">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">本地原文局部节录 · 白话含局部节译</p><section class="summary"><h3>篇章简介</h3><p>开场说强得利硬要夺下别人捡来的两锭银子，拿碎银补偿人家，又做东请酒。银锭一凿开，里头全是铅铁。他还被当作造假银的犯人，卖田赔了县库的亏空。</p><p>杭州富家子张荩与楼上姑娘潘寿儿以咳嗽为号，月下互赠汗巾和一只合色鞋。张荩托卖花的陆婆传信。寿儿把另一只鞋也交给她，约好来人带回一双鞋作凭据。陆婆的儿子陆五汉私扣了鞋和银子，冒名上楼。半年后，寿儿父母起疑，跟女儿换了房。五汉摸黑听见床上两个人打鼾，以为寿儿另有情人，杀死的却是潘家夫妇。</p><p>寿儿供出张荩，张荩受刑不过，照着她的话认了死罪。两人在狱中对质，寿儿发现张荩的声音、身量都不对，左腰也没有铜钱大的疮疤。太守追问鞋的去向，传来陆五汉，寿儿听声指认，验疤后五汉认罪。太守仍拟判寿儿斩刑，寿儿当堂撞阶而死。陆婆获徒刑，张荩纳银赎罪，此后长斋，为潘家三口超度。</p></section><p class="note">依中文维基文库卷十六固定修订 13405382 的本地录文。第3段强得利说“買生日”，第5段叙述作“買生口”，分译为置办寿礼、买牲口。第17段诗首作“出外青山”，随上下句译意。第21段邻人称寿儿十六岁，第70段本人答十七岁。第22段寿儿已收红汗巾，下文又有张荩用汗巾系鞋，照录不补。第39、40段“齲”据文意作取。第45段保留单列问号。第52、84段各有一处“陳五漢”，按人物关系译作陆五汉。第53至55段三栏保留整理者节略、节述标记，计局部节译。第61段“開閉窗~+”末有杂符。第55段叙述雨夜、月明时不来，第80段寿儿说夜夜来，各从原话。刑名及死因按本篇叙述。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="xshy-v16-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>得便宜處笑嘻嘻，不遂心時暗自悲。
+誰識天公顛倒用，得便宜處失便宜。</p></div><div class="modern plain"><h4>白话 · 1</h4><p>占了便宜就笑嘻嘻，不合心意便暗自伤悲。
+谁知道老天偏爱把事儿倒过来办，才占了便宜，就在这上头吃了亏。</p></div><div class="modern study"><h4>简体疏读 · 1</h4><p>得便宜处笑嘻嘻，不遂心时暗自悲。
+谁识天公颠倒用，得便宜处失便宜。</p><aside class="note" aria-label="随文疏解"><p><b>得便宜处失便宜</b>　入话和正话共用的反讽。强占别人的好处，到头来反倒自己受损。</p></aside></div></div><div class="pair" id="xshy-v16-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>近時有一人，姓強，平日好佔便宜，倚強凌弱，里中都懼怕他，熬出一個渾名，叫做強得利。一日，偶出街市行走，看見前邊一個單身客人，在地下撿了一個兜肚兒，提起頗重，想來其中有物，慌忙趕上前攔住客人，說道：「這兜肚是我腰間脫下來的，好好還我。」客人道：「我在前面走，你在後面來，如何到是你腰間脫下來的？好不通理！」強得利見客人不從，就擘手去搶，早扯住兜肚上一根帶子。兩下你不松，我不放，街坊人都走攏來，問其緣故。</p><p>二人各爭執是自己的兜肚兒。眾人不能剖判。其中一個老者開言道：「你二人口說無憑，且說兜肚中什麼東西，合得著便是他的。」強得利道：「誰耐煩與你猜謎道白！我只認得自己的兜肚，還我便休；若不還時，與你並個死活。」只這句話，眾人已知不是強得利的兜肚了。多有懼怕強得利的，有心幫襯他，便上前解勸道：「客人，你不識此位強大哥麼？是本地有名的豪傑。這兜肚，你是地下撿的，料非己物，就把來結識了這位大哥，也是理所當然。」</p><p>客人被勸不過，便道：「這兜肚果然不是小人的。只是財可義取，不可力奪。既然列位好言相勸，小人情願將兜肚打開，看是何物。若果有些採頭，分作三股：小人與強大哥各得一股，那一股送與列位們做個利市，店中共飲三杯，以當酬勞。」那老者道：「客官最說得是。強大哥且放手，都交付與老漢手裏。」</p></div><div class="modern plain"><h4>白话 · 2</h4><p>前不久有个人姓强，平日最爱占便宜，仗着自己强横，专欺负软弱的人。街坊们都怕他，日子久了，给他起了个外号，叫“强得利”。
+一天，他偶然上街，看见前面一个独自赶路的客人从地上捡起个兜肚，提起来沉甸甸的，猜想里头有东西，赶忙追上去拦住人家，说：“这兜肚是从我腰里掉下来的，趁早还我。”
+客人说：“我在前面走，你打后面来，怎么倒是从你腰里掉下来的？好没道理！”
+强得利见客人不肯，伸手就抢，一把扯住了兜肚上的一根带子。</p><p>两人你不松，我不放，街坊们都围过来问怎么回事。两人都争说兜肚是自己的，大家断不出个是非来。
+其中一个老头儿开口说：“你们两个空口说了不算。倒说说兜肚里装着什么，谁说得对就是谁的。”
+强得利说：“谁耐烦跟你猜谜斗嘴！我只认得自家的兜肚，还给我就罢了。要不还，我跟你拼个死活！”
+单凭这句话，大家就知道兜肚不是强得利的了。可在场有不少人怕强得利，存心帮他，便上前劝道：“客人，你不认识这位强大哥吗？</p><p>他是本地有名的豪杰。这兜肚是你在地上捡的，想来你也不是失主。就拿它结交了这位大哥，也在情理之中。”
+客人架不住众人劝，说：“兜肚的确不是我的。只是取财得合乎道义，不能仗着力气抢。既然各位好言相劝，我愿意把兜肚打开，看看里头有什么。真要有点彩头，就分成三份。我跟强大哥各拿一份，另一份送给各位，大家沾沾喜气，找家酒店一块儿喝几杯，算我酬谢各位。”
+老头儿说：“客官说得再好不过了。强大哥先松手，交给老汉我拿着。”</p></div><div class="modern study"><h4>简体疏读 · 2</h4><p>近时有一人，姓强，平日好占便宜，倚强凌弱，里中都惧怕他，熬出一个浑名，叫做强得利。一日，偶出街市行走，看见前边一个单身客人，在地下捡了一个兜肚儿，提起颇重，想来其中有物，慌忙赶上前拦住客人，说道：“这兜肚是我腰间脱下来的，好好还我。”客人道：“我在前面走，你在后面来，如何到是你腰间脱下来的？好不通理！”强得利见客人不从，就擘手去抢，早扯住兜肚上一根带子。两下你不松，我不放，街坊人都走拢来，问其缘故。</p><p>二人各争执是自己的兜肚儿。众人不能剖判。其中一个老者开言道：“你二人口说无凭，且说兜肚中什么东西，合得着便是他的。”强得利道：“谁耐烦与你猜谜道白！我只认得自己的兜肚，还我便休；若不还时，与你并个死活。”只这句话，众人已知不是强得利的兜肚了。多有惧怕强得利的，有心帮衬他，便上前解劝道：“客人，你不识此位强大哥么？是本地有名的豪杰。这兜肚，你是地下捡的，料非己物，就把来结识了这位大哥，也是理所当然。”</p><p>客人被劝不过，便道：“这兜肚果然不是小人的。只是财可义取，不可力夺。既然列位好言相劝，小人情愿将兜肚打开，看是何物。若果有些采头，分作三股：小人与强大哥各得一股，那一股送与列位们做个利市，店中共饮三杯，以当酬劳。”那老者道：“客官最说得是。强大哥且放手，都交付与老汉手里。”</p></div></div><div class="pair" id="xshy-v16-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>老者取兜肚打開看時，中間一個大布包，包中又有三四層紙，裹著光光兩錠雪花樣的大銀，每錠有十兩重。強得利見了這銀子，愛不可言，就使欺心起來，便道：「論起三股分開，可惜鏨壞了這兩個錁兒。我身邊有幾兩散碎銀子，要去買生日的，把來送與客人，留下這錁兒與我罷。」一頭說，一頭在腰裏摸將出來三四個零碎包兒，湊起還稱不上四兩銀子，連眾人吃酒東道都在其內。客人如何肯收？兩下又爭嚷起來，又有人點撥客人道：「這位強大哥不是好惹的！你多少得些採去罷。」老者也勸道：「客官，這四兩銀子，都把與你，我們眾人這一股不要了。那一日不吃酒，省了這東道奉承你二位罷。」口裏說時，那兩錠銀子在老者手中，已被強得利擘手搶去了。那客人沒奈何，只得留了這四兩銀子。</p></div><div class="modern plain"><h4>白话 · 3</h4><p>老头儿接过兜肚打开一看，里头有个大布包，布包里又有三四层纸，裹着两锭明晃晃、白花花的大银子，每锭足有十两重。强得利一看，喜欢得了不得，立刻起了昧良心的念头，说：“要分成三份，少不得把这两个银锭子凿坏了，怪可惜的。我身边有几两碎银子，原打算去置办寿礼的，就都给这位客人，把银锭子留给我吧。”
+一边说，一边从腰里摸出三四个零碎小包，凑起来还称不到四两，连请大家喝酒的钱也算在内了。客人怎么肯收？两下又吵嚷起来。又有人给客人递话：“这位强大哥可不好惹！你多少得点好处，走吧。”
+老头儿也劝道：“客官，这四两银子全归你，咱们那一份不要了。哪天没酒喝？省下这一顿，算给二位做个人情吧。”
+话还没说完，老头儿手里那两锭大银子早给强得利硬抢了去。客人没法子，只得收下这四两银子。</p></div><div class="modern study"><h4>简体疏读 · 3</h4><p>老者取兜肚打开看时，中间一个大布包，包中又有三四层纸，裹着光光两锭雪花样的大银，每锭有十两重。强得利见了这银子，爱不可言，就使欺心起来，便道：“论起三股分开，可惜錾坏了这两个锞儿。我身边有几两散碎银子，要去买生日的，把来送与客人，留下这锞儿与我罢。”一头说，一头在腰里摸将出来三四个零碎包儿，凑起还称不上四两银子，连众人吃酒东道都在其内。客人如何肯收？两下又争嚷起来，又有人点拨客人道：“这位强大哥不是好惹的！你多少得些采去罢。”老者也劝道：“客官，这四两银子，都把与你，我们众人这一股不要了。那一日不吃酒，省了这东道奉承你二位罢。”口里说时，那两锭银子在老者手中，已被强得利擘手抢去了。那客人没奈何，只得留了这四两银子。</p></div></div><div class="pair" id="xshy-v16-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>強得利道：「雖然我身邊沒有碎銀，前街有個酒店，是我舅子開的。有勞眾位多時，少不得同去一坐。」眾人笑道：「恁地時，連客官也去吃三杯。今後就做個相識。」一行十四五人，同走到前街朱三郎酒店裏大樓上坐下。強得利一來白白裏得了這兩錠大銀，心中歡喜，二來感謝眾人幫襯，三來討了客人的便宜，又賴了眾人一股利市，心上也未免有些不安。況且是自己舅子開張的酒店，越要賣弄，好酒好食，只顧教搬來，吃得個不亦樂乎。眾人個個醉飽，方才撒手。共吃了三兩多銀子。強得利教記在自家帳上。眾人出門作別，各自散訖。客人乾淨得了四兩銀子，也自歸家去了。</p></div><div class="modern plain"><h4>白话 · 4</h4><p>强得利说：“我身上虽没了碎银子，前街倒有家酒店是我内兄弟开的。劳动各位这许多时候，少不得一同去坐坐。”
+众人笑道：“既这么着，连这位客官也去喝几杯。往后大家就算认识了。”
+一行十四五个人，来到前街朱三郎的酒店，上了大楼坐下。强得利一来白捡了两锭大银子，心里高兴，二来感激众人帮忙，三来占了客人的便宜，又赖掉众人那一份彩头，心里也多少有些过意不去。何况是自己内兄弟开的店，越发要摆摆阔气，只管叫人上好酒好菜，吃喝得好不痛快。直等人人酒足饭饱，才肯罢休。
+这一顿共吃了三两多银子，强得利叫记在自己账上。众人出了店门，互相道别，各自散去。那客人净得了四两银子，也回家去了。</p></div><div class="modern study"><h4>简体疏读 · 4</h4><p>强得利道：“虽然我身边没有碎银，前街有个酒店，是我舅子开的。有劳众位多时，少不得同去一坐。”众人笑道：“恁地时，连客官也去吃三杯。今后就做个相识。”一行十四五人，同走到前街朱三郎酒店里大楼上坐下。强得利一来白白里得了这两锭大银，心中欢喜，二来感谢众人帮衬，三来讨了客人的便宜，又赖了众人一股利市，心上也未免有些不安。况且是自己舅子开张的酒店，越要卖弄，好酒好食，只顾教搬来，吃得个不亦乐乎。众人个个醉饱，方才撒手。共吃了三两多银子。强得利教记在自家帐上。众人出门作别，各自散讫。客人干净得了四两银子，也自归家去了。</p><aside class="note" aria-label="随文疏解"><p><b>恁地</b>　这样，这么着。</p></aside></div></div><div class="pair" id="xshy-v16-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>過了兩日，強得利要買生口，舅子店裏又來取酒錢，家中別無銀兩，只得把那兩錠雪白樣的大銀，在一個傾銀舖裏去傾銷，指望加出些銀水。那銀匠接銀在手，翻覆看了一回，手內顛上幾顛，問道：「這銀子那裏來的？」強得利道：「是交易上來的。」銀匠道：「大郎被人哄了。這是鐵胎假銀，外邊是細絲，只薄薄一層皮兒，裏頭都是鉛鐵。」強得利不信，只要鏨開。銀匠道：「鏨壞時，大郎莫怪。」銀匠動了手，乒乒乓乓鏨開一個口子，那銀皮裂開，裏面露出假貨。強得利看了，自也不信：一生不曾做這折本的交易，自作自受，埋怨不得別人，坐在櫃卓邊，呆呆的對著這兩錠銀子只顧看。引下許多人進店，都來認那鐵胎銀的，說長說短。</p></div><div class="modern plain"><h4>白话 · 5</h4><p>过了两天，强得利要买牲口，内兄弟店里又来收酒钱，家里没有别的银子，只得拿那两锭雪白的大银子到熔银铺里去熔，指望成色好，还能多折出些银子来。
+银匠接在手里，翻来覆去看了一阵，又掂了几掂，问：“这银子打哪儿来的？”
+强得利说：“做买卖收来的。”
+银匠说：“大郎，你上人家的当了。这是铁胎假银，外头虽是上好的银子，却只有薄薄一层皮，里头全是铅和铁。”
+强得利不信，非要凿开看。银匠说：“凿坏了，大郎可别怪我。”说着动起手来，乒乒乓乓凿出个口子，银皮一裂，里头的假货就露了出来。
+强得利亲眼看见，自己还不敢相信。这辈子哪做过这样赔本的买卖！偏偏自作自受，怨不得别人。他坐在柜台边，呆呆地对着那两锭银子看个没完。惹得好多人进店来，都来见识这铁胎银，你一言我一语地议论。</p></div><div class="modern study"><h4>简体疏读 · 5</h4><p>过了两日，强得利要买生口，舅子店里又来取酒钱，家中别无银两，只得把那两锭雪白样的大银，在一个倾银铺里去倾销，指望加出些银水。那银匠接银在手，翻覆看了一回，手内颠上几颠，问道：“这银子那里来的？”强得利道：“是交易上来的。”银匠道：“大郎被人哄了。这是铁胎假银，外边是细丝，只薄薄一层皮儿，里头都是铅铁。”强得利不信，只要錾开。银匠道：“錾坏时，大郎莫怪。”银匠动了手，乒乒乓乓錾开一个口子，那银皮裂开，里面露出假货。强得利看了，自也不信：一生不曾做这折本的交易，自作自受，埋怨不得别人，坐在柜卓边，呆呆的对着这两锭银子只顾看。引下许多人进店，都来认那铁胎银的，说长说短。</p><aside class="note" aria-label="随文疏解"><p><b>倾银铺</b>　把银熔化、浇铸的铺子。假银送到这里才被识破。</p><p><b>铁胎银</b>　内里是铅铁、外面薄薄包银的假银锭。强得利以为得了好处，竟连累自己吃官司。</p></aside></div></div><div class="pair" id="xshy-v16-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>強得利心中越氣，正待尋事發作，只見門外兩個公差走入，大喝一聲，不由分說，將鏈子扣了強得利的頸，連這兩錠銀子，都解到一個去處來。原來本縣庫上錢糧收了幾錠假銀，知縣相公暗差做公的在外緝訪。這兜肚裏銀子，不知是何人掉下的，那錠樣正與庫上的相同，因此被做公的拿了，解上縣堂。知縣相公一見了這錠樣，認定是造假銀的光棍，不容分訴，一上打了三十毛板，將強得利送入監裏，要他賠補庫上這幾錠銀子。三日一比較。強得利無可奈何，只得將田產變價上庫，又央人情在知縣相公處說明這兩錠銀子的來歷。</p></div><div class="modern plain"><h4>白话 · 6</h4><p>强得利越听越气，正要找碴儿发作，只见门外进来两个公差，大喝一声，不由分说，拿铁链锁了他的脖子，连人带那两锭银子，一起押到一个地方去。
+原来本县库房征收钱粮时收进了几锭假银，知县暗中派了差人在外查访。兜肚里的银子不知是谁掉的，锭子的式样偏跟县库里那几锭一模一样，所以差人拿住了他，押上县衙大堂。
+知县一见银锭的式样，就认定他是造假银的恶棍，半句也不容他分辩，上来先打了三十板，送进监牢，要他赔补库里那几锭银子。每隔三天就提他出来一次，逼他缴清赔款。强得利无可奈何，只得变卖田产，拿钱缴进县库，又托人到知县跟前说情，把两锭银子的来历讲明白。</p></div><div class="modern study"><h4>简体疏读 · 6</h4><p>强得利心中越气，正待寻事发作，只见门外两个公差走入，大喝一声，不由分说，将链子扣了强得利的颈，连这两锭银子，都解到一个去处来。原来本县库上钱粮收了几锭假银，知县相公暗差做公的在外缉访。这兜肚里银子，不知是何人掉下的，那锭样正与库上的相同，因此被做公的拿了，解上县堂。知县相公一见了这锭样，认定是造假银的光棍，不容分诉，一上打了三十毛板，将强得利送入监里，要他赔补库上这几锭银子。三日一比较。强得利无可奈何，只得将田产变价上库，又央人情在知县相公处说明这两锭银子的来历。</p></div></div><div class="pair" id="xshy-v16-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>知縣相公聽了分上，饒了他罪名，釋放寧家，共破費了百外銀子。一個小小家當，弄得七零八落，被里中做下幾句口號，傳做笑話，道是：強得利，強得利，做事全不濟。得了兩錠寡鐵，破了百金家計。公堂上毛板是我打來，酒店上東道別人吃去。似此折本生涯，下次莫要淘氣。從今改強為弱，得利喚做失利。再來嚇裏欺鄰，只怕縮不上鼻涕。</p></div><div class="modern plain"><h4>白话 · 7</h4><p>知县看在说情人的面子上，免了他的罪，放他回家。这一来，总共破费了一百多两银子，一份小家当弄得七零八落。街坊们编了几句顺口溜，当笑话传开了，唱的是，
+强得利呀强得利，办起事来真没出息。
+到手两锭烂铁，赔光百两家底。
+公堂上挨板子的是我，酒店里吃席的是人家。
+这样赔本的买卖，下回可别再瞎闹啦！
+从今把“强”改作“弱”，“得利”改叫“失利”。
+还想来吓唬街坊、欺负邻里？只怕哭得抽不回鼻涕！</p></div><div class="modern study"><h4>简体疏读 · 7</h4><p>知县相公听了分上，饶了他罪名，释放宁家，共破费了百外银子。一个小小家当，弄得七零八落，被里中做下几句口号，传做笑话，道是：强得利，强得利，做事全不济。得了两锭寡铁，破了百金家计。公堂上毛板是我打来，酒店上东道别人吃去。似此折本生涯，下次莫要淘气。从今改强为弱，得利唤做失利。再来吓里欺邻，只怕缩不上鼻涕。</p></div></div><div class="pair" id="xshy-v16-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>這段話叫做《強得利貪財失採》。正是：</p></div><div class="modern plain"><h4>白话 · 8</h4><p>这一段故事叫《强得利贪财失采》。正应了那句话，</p></div><div class="modern study"><h4>简体疏读 · 8</h4><p>这段话叫做《强得利贪财失采》。正是：</p></div></div><div class="pair" id="xshy-v16-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>得便宜處失便宜。</p></div><div class="modern plain"><h4>白话 · 9</h4><p>占便宜的地方，恰是吃亏的地方。</p></div><div class="modern study"><h4>简体疏读 · 9</h4><p>得便宜处失便宜。</p></div></div><div class="pair" id="xshy-v16-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>如今再講一個故事，叫做《陸五漢硬留合色鞋》，也是為討別人的便宜，後來弄出天大的禍來。正是：</p></div><div class="modern plain"><h4>白话 · 10</h4><p>现在再讲个故事，叫《陆五汉硬留合色鞋》。也是因为想占别人的便宜，后来闯下天大的祸。正是，</p></div><div class="modern study"><h4>简体疏读 · 10</h4><p>如今再讲一个故事，叫做《陆五汉硬留合色鞋》，也是为讨别人的便宜，后来弄出天大的祸来。正是：</p></div></div><div class="pair" id="xshy-v16-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>爽口食多應損胃，快心事過必為殃。</p></div><div class="modern plain"><h4>白话 · 11</h4><p>合口的东西吃多了也会伤胃，称心的事做过了头准会招灾。</p></div><div class="modern study"><h4>简体疏读 · 11</h4><p>爽口食多应损胃，快心事过必为殃。</p><aside class="note" aria-label="随文疏解"><p><b>爽口食多应损胃</b>　好吃的东西贪多也伤胃，得意的事过了分也会招祸。下文从贪图假银的小故事，转讲一只鞋引出的人命案。</p></aside></div></div><div class="pair" id="xshy-v16-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>話說國朝弘治年間，浙江杭州府城，有一少年子弟，姓張名藎，積祖是大富之家。幼年也曾上學攻書，只因父母早喪，沒人拘管，把書本拋開，專與那些浮浪子弟往來，學就一身吹彈蹴踘，慣在風月場中賣弄，煙花陣裏鑽研。因他生得風流俊俏，多情知趣，又有錢鈔使費，小娘們多有愛他的，奉得神魂顛倒，連家裏也不思想。妻子累諫不止，只索由他。</p></div><div class="modern plain"><h4>白话 · 12</h4><p>话说本朝弘治年间，浙江杭州府城里有个年轻人，姓张名荩，祖祖辈辈都是大富人家。他小时候也曾上学读书，只因父母死得早，没人管束，便扔开书本，专跟些游手好闲的公子哥儿来往，学了一身吹拉弹奏、踢球的本事，惯爱到风月场上卖弄，往烟花巷里钻营。他长得风流俊俏，又多情识趣，手里还有钱花，妓女们喜欢他的很多，把他捧得神魂颠倒，连家也不想了。妻子劝了他多少回，总也劝不住，只好随他去。</p></div><div class="modern study"><h4>简体疏读 · 12</h4><p>话说国朝弘治年间，浙江杭州府城，有一少年子弟，姓张名荩，积祖是大富之家。幼年也曾上学攻书，只因父母早丧，没人拘管，把书本抛开，专与那些浮浪子弟往来，学就一身吹弹蹴踘，惯在风月场中卖弄，烟花阵里钻研。因他生得风流俊俏，多情知趣，又有钱钞使费，小娘们多有爱他的，奉得神魂颠倒，连家里也不思想。妻子累谏不止，只索由他。</p></div></div><div class="pair" id="xshy-v16-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>一日正值春間，西湖上桃花盛開。隔夜請了兩個名妓，一個喚做嬌嬌，一個喚著倩倩，又約了一般幾個子弟，教人喚下湖船，要去遊玩。自己打扮起來，頭戴一頂時樣縐紗巾，身穿著銀紅吳綾道袍，裏邊繡花白綾襖兒，腳下白綾襪，大紅鞋，手中執一柄書畫扇子。後面跟一個垂髫標致小廝，叫做清琴，是他的寵童。左臂上掛著一件披風，右手拿著一張弦子，一管紫簫，都是蜀錦製成囊兒盛裹。離了家中，望錢塘門搖擺而來。卻打從十官子巷中經過，忽然抬頭，看見一家臨街樓上，有個女子揭開簾兒，潑那梳妝殘水。那女子生得甚是嬌艷。怎見得？有《清江引》為證：誰家女兒，委實的好，賽過西施貌。面如白粉團，鬢似烏雲繞。</p></div><div class="modern plain"><h4>白话 · 13</h4><p>一天，正值春天，西湖边桃花盛开。张荩头天晚上就请好了两位名妓，一个叫娇娇，一个叫倩倩，又约了几个跟自己一路的公子哥儿，叫人雇下游船，准备到湖上游玩。
+他自己也打扮起来，头戴一顶时新的绉纱巾，身穿银红色吴绫道袍，里头是绣花白绫小袄，脚上白绫袜、大红鞋，手里拿着一把有字有画的扇子。后头跟着个头发还垂在两边的俊俏小厮，名叫清琴，是他最宠爱的一个。清琴左臂搭着一件披风，右手提着一把弦子、一管紫箫，都装在蜀锦做的套子里。
+张荩出了门，摇摇摆摆往钱塘门走。路过十官子巷，忽一抬头，见临街一户人家的楼上，有个姑娘掀起帘子，往外泼梳洗剩下的水。那姑娘生得十分娇艳。怎么个好看法？有支《清江引》为证，
+谁家的姑娘，真个长得好，容貌赛过西施。脸蛋儿像个白粉团，两鬓乌云绕。</p></div><div class="modern study"><h4>简体疏读 · 13</h4><p>一日正值春间，西湖上桃花盛开。隔夜请了两个名妓，一个唤做娇娇，一个唤着倩倩，又约了一般几个子弟，教人唤下湖船，要去游玩。自己打扮起来，头戴一顶时样绉纱巾，身穿着银红吴绫道袍，里边绣花白绫袄儿，脚下白绫袜，大红鞋，手中执一柄书画扇子。后面跟一个垂髫标致小厮，叫做清琴，是他的宠童。左臂上挂着一件披风，右手拿着一张弦子，一管紫箫，都是蜀锦制成囊儿盛裹。离了家中，望钱塘门摇摆而来。却打从十官子巷中经过，忽然抬头，看见一家临街楼上，有个女子揭开帘儿，泼那梳妆残水。那女子生得甚是娇艳。怎见得？有《清江引》为证：谁家女儿，委实的好，赛过西施貌。面如白粉团，鬓似乌云绕。</p><aside class="note" aria-label="随文疏解"><p><b>怎见得</b>　说书或设问时引出下文，相当于“从哪里看得出来？”</p></aside></div></div><div class="pair" id="xshy-v16-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>若得他近身時，魂靈兒都掉了。</p></div><div class="modern plain"><h4>白话 · 14</h4><p>要能挨到她身旁，只怕魂儿都要丢掉。</p></div><div class="modern study"><h4>简体疏读 · 14</h4><p>若得他近身时，魂灵儿都掉了。</p></div></div><div class="pair" id="xshy-v16-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>張藎一見，身子就酥了半邊，便立住腳，不肯轉身，假意咳嗽一聲。那女子潑了水，正待下簾，忽聽得咳嗽聲響，望下觀看，一眼瞧見個美貌少年，人物風流，打扮喬畫，也凝眸流盼。兩面對覷，四目相視，那女子不覺微微而笑。張藎一發魂不附體。只是上下相隔，不能通話。正看間，門裏忽走出個中年人來，張藎慌忙迴避。等那人去遠，又復走轉看時，女子已下簾進去。站立一回，不見蹤影。教清琴記了門面，明日再來打探。臨行時，還回頭幾次。那西湖上，平常是他的腳邊路，偏這日見了那女子，行一步，懶一步，就如走幾百里山路一般，甚是厭煩。</p></div><div class="modern plain"><h4>白话 · 15</h4><p>张荩一见，半边身子就酥了，站定了脚，不肯转身，故意咳嗽一声。姑娘泼完水，正要放下帘子，忽听见咳嗽声，往下一望，一眼瞧见个美少年，模样风流，打扮得又俏，也就眼波流转，盯住他看。楼上楼下，四目相对，姑娘忍不住微微一笑。张荩越发魂不附体。可惜隔着一层楼，说不上话。
+正看着，门里忽然走出个中年人，张荩慌忙避开。等那人走远了，再转回来看，姑娘已经放下帘子进去了。他站了好一会儿，再不见人影，便叫清琴记住这家门脸，明天再来打听。临走时还回了好几次头。
+去西湖那条路，平日他抬脚就到，偏偏今天见了那姑娘，走一步，懒一步，简直像要走几百里山路，心里烦透了。</p></div><div class="modern study"><h4>简体疏读 · 15</h4><p>张荩一见，身子就酥了半边，便立住脚，不肯转身，假意咳嗽一声。那女子泼了水，正待下帘，忽听得咳嗽声响，望下观看，一眼瞧见个美貌少年，人物风流，打扮乔画，也凝眸流盼。两面对觑，四目相视，那女子不觉微微而笑。张荩一发魂不附体。只是上下相隔，不能通话。正看间，门里忽走出个中年人来，张荩慌忙回避。等那人去远，又复走转看时，女子已下帘进去。站立一回，不见踪影。教清琴记了门面，明日再来打探。临行时，还回头几次。那西湖上，平常是他的脚边路，偏这日见了那女子，行一步，懒一步，就如走几百里山路一般，甚是厌烦。</p></div></div><div class="pair" id="xshy-v16-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>出了錢塘門，來到湖船上。那時兩個妓女和著一班子弟，都已先到。見張藎上船，俱走出船頭相迎。張藎下了船，清琴把衣服弦子、簫兒放下。稍子開船，向湖心中去。那一日天色晴明，堤上桃花含笑，柳葉舒眉，往來踏青士女，攜酒挈食，紛紛如蟻。有詩為證：</p></div><div class="modern plain"><h4>白话 · 16</h4><p>出了钱塘门，来到湖边船上。两位妓女和那班公子哥儿早都到了，见张荩来，一齐走到船头迎接。张荩上了船，清琴放下衣裳、弦子和箫，船家便开船往湖心驶去。
+那天天气晴朗，堤上桃花含笑，柳叶舒眉，来来往往踏青的男男女女，带着酒食，密密麻麻，像一群群蚂蚁。有诗为证，</p></div><div class="modern study"><h4>简体疏读 · 16</h4><p>出了钱塘门，来到湖船上。那时两个妓女和着一班子弟，都已先到。见张荩上船，俱走出船头相迎。张荩下了船，清琴把衣服弦子、箫儿放下。稍子开船，向湖心中去。那一日天色晴明，堤上桃花含笑，柳叶舒眉，往来踏青士女，携酒挈食，纷纷如蚁。有诗为证：</p></div></div><div class="pair" id="xshy-v16-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>出外青山樓外樓，西湖歌舞幾時休？
+暖風燻得遊人醉，錯把杭州作汴州。</p></div><div class="modern plain"><h4>白话 · 17</h4><p>青山之外还有青山，楼阁之外还有楼阁，西湖上的歌舞，要到几时才肯罢休？
+暖风把游人熏得醉醺醺，竟错把杭州当成了旧都汴州。</p></div><div class="modern study"><h4>简体疏读 · 17</h4><p>出外青山楼外楼，西湖歌舞几时休？
+暖风熏得游人醉，错把杭州作汴州。</p></div></div><div class="pair" id="xshy-v16-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>且說張藎船中這班子弟們，一個個吹彈歌唱，施逞技藝。</p></div><div class="modern plain"><h4>白话 · 18</h4><p>再说张荩这条船上的公子哥儿们，吹的吹，弹的弹，唱的唱，一个个都在显本事。</p></div><div class="modern study"><h4>简体疏读 · 18</h4><p>且说张荩船中这班子弟们，一个个吹弹歌唱，施逞技艺。</p></div></div><div class="pair" id="xshy-v16-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>偏有張藎一意牽掛那樓上女子，無心歡笑，托腮呆想。他也不像遊春，到似傷秋光景。眾人都道：「張大爺平昔不是恁般，今日為何如此不樂？必定有甚緣故。」張藎含糊答應，不言所以。眾人又道：「大爺不要敗興，且開懷吃酒，有甚事等我眾弟兄與你去解紛。」又對嬌嬌、倩倩道：「想是大爺怪你們不來幫襯，故此著惱，還不快奉杯酒兒下禮？」嬌嬌、倩倩，真個篩過酒來相勸。</p></div><div class="modern plain"><h4>白话 · 19</h4><p>偏只有张荩一心惦记着楼上那姑娘，没心思说笑，手托着腮，想得出了神。看他这副模样，哪里像在游春，倒像是在悲秋。
+众人都说：“张大爷平时可不这样，今天怎么这般闷闷不乐？一定有缘故。”
+张荩含含糊糊应了几声，也不说是为什么。众人又说：“大爷别扫兴，只管敞开了喝酒。有什么为难的事，等我们弟兄几个替你去排解。”又对娇娇、倩倩说：“想是大爷怪你们不来凑趣，这才恼了。还不快敬杯酒，赔个礼？”
+娇娇、倩倩果真斟了酒来劝他喝。</p></div><div class="modern study"><h4>简体疏读 · 19</h4><p>偏有张荩一意牵挂那楼上女子，无心欢笑，托腮呆想。他也不像游春，到似伤秋光景。众人都道：“张大爷平昔不是恁般，今日为何如此不乐？必定有甚缘故。”张荩含糊答应，不言所以。众人又道：“大爷不要败兴，且开怀吃酒，有甚事等我众弟兄与你去解纷。”又对娇娇、倩倩道：“想是大爷怪你们不来帮衬，故此着恼，还不快奉杯酒儿下礼？”娇娇、倩倩，真个筛过酒来相劝。</p><aside class="note" aria-label="随文疏解"><p><b>恁般</b>　这样，这般。</p></aside></div></div><div class="pair" id="xshy-v16-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>張藎被眾人鬼諢，勉強酬酢，心不在焉，未到晚，就先起身，眾人亦不強留。上了岸，進錢塘門，原打十官子巷經過。到女子門首，復咳嗽一聲，不見樓上動靜。走出巷口，又踅轉來，一連數次，都無音響。清琴道：「大爺，明日再來罷。</p></div><div class="modern plain"><h4>白话 · 20</h4><p>张荩让众人这么一通打趣，只好勉强应酬，心思却全在别处。天还没黑就先起身告辞，众人也没硬留。上了岸，进了钱塘门，仍旧从十官子巷走。到了姑娘家门前，又咳嗽一声，楼上一点动静也没有。走出巷口，又折回来，接连走了好几趟，还是声息全无。
+清琴说：“大爷，明天再来吧。</p></div><div class="modern study"><h4>简体疏读 · 20</h4><p>张荩被众人鬼诨，勉强酬酢，心不在焉，未到晚，就先起身，众人亦不强留。上了岸，进钱塘门，原打十官子巷经过。到女子门首，复咳嗽一声，不见楼上动静。走出巷口，又踅转来，一连数次，都无音响。清琴道：“大爷，明日再来罢。</p></div></div><div class="pair" id="xshy-v16-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>若只管往來，被人疑惑。」張藎依言，只得回家。明日到他家左近訪問，是何等人家。有人說：「他家有名叫做潘殺星潘用，夫妻兩個，止生一女，年才十六，喚做壽兒。那老兒與一官宦人家薄薄裏有些瓜葛，冒著他的勢頭，專在地方上嚇詐人的錢財，騙人酒食。地方上無一家不怕他，無一個不恨他。是個賴皮刁鑽主兒。」張藎聽了，記在肚裏，慢慢的在他門首踱過。恰好那女子開簾遠望，兩下又復相見。彼此以目送情，轉加親熱。自此之後，張藎不時往來其下探聽，以咳嗽為號。有時看見，有時不見。眉來眼去，兩情甚濃，只是無門得到樓上。</p></div><div class="modern plain"><h4>白话 · 21</h4><p>“老这么来来回回，人家要起疑心了。”
+张荩听了，只得回家。第二天到那家左近去打听，问是户什么人家。有人告诉他：“这家主人出了名的，叫潘用，外号潘杀星。两口子只生了一个女儿，才十六岁，叫寿儿。那老头儿跟一户当官的人家沾着那么一点儿边，就冒用人家的势力，专在这一带吓唬人，讹诈钱财，骗吃骗喝。街坊里没一家不怕他，没一个不恨他，是个又赖皮又刁钻的主儿。”
+张荩听了，记在心里，慢慢踱过她家门前。恰好那姑娘掀开帘子朝远处望，两人又见了面。彼此用眼神传情，比上回更亲热了。从那以后，张荩时常在楼下来回走动，探听动静，拿咳嗽当暗号。有时见得着，有时见不着。两人眉来眼去，情意越来越浓，只苦于找不到上楼的门路。</p></div><div class="modern study"><h4>简体疏读 · 21</h4><p>若只管往来，被人疑惑。”张荩依言，只得回家。明日到他家左近访问，是何等人家。有人说：“他家有名叫做潘杀星潘用，夫妻两个，止生一女，年才十六，唤做寿儿。那老儿与一官宦人家薄薄里有些瓜葛，冒着他的势头，专在地方上吓诈人的钱财，骗人酒食。地方上无一家不怕他，无一个不恨他。是个赖皮刁钻主儿。”张荩听了，记在肚里，慢慢的在他门首踱过。恰好那女子开帘远望，两下又复相见。彼此以目送情，转加亲热。自此之后，张荩不时往来其下探听，以咳嗽为号。有时看见，有时不见。眉来眼去，两情甚浓，只是无门得到楼上。</p></div></div><div class="pair" id="xshy-v16-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>一夜，正是二月十五，皓月當天，渾如白晝。張藎在家坐立不住，吃了夜飯，趁著月色，獨步到潘用門首，並無一個人來往。見那女子正捲起簾兒，倚窗望月。張藎在下看見，輕輕咳嗽一聲。上面女子會意，彼此微笑。張藎袖中摸出一條紅綾汗巾，結個同心方勝，團做一塊，望上擲來。那女子雙手來接，恰好正中。就月底下仔細看了一看，把來袖過，就脫下一隻鞋兒投下。張藎雙手承受，看時是一隻合色鞋兒。將指頭量摸，剛剛一折，把來繋在汗巾頭上，納在袖裏，望上唱個肥喏。女子還了個萬福。正在熱鬧處，那女子被父母呼喚，只得將窗兒閉上，自下樓去。張藎也興盡而返。歸到家裏，自在書房中宿歇，又解下這只鞋兒，在燈前細玩，果是金蓮一瓣，且又做得甚精細。怎見得？也有《清江引》為證：覷鞋兒三寸，輕羅軟窄，勝蕖花片。若還繡滿花，只費分毫線。怪他香噴噴不沾泥，只在樓上轉。</p></div><div class="modern plain"><h4>白话 · 22</h4><p>这天夜里正是二月十五，一轮明月当空，照得跟白天一样。张荩在家里坐立不安，吃了晚饭，趁着月色独自走到潘用家门前。街上一个行人也没有。只见那姑娘正卷起帘子，靠着窗看月亮。张荩在底下轻轻咳了一声，楼上姑娘会了意，两人相视一笑。
+张荩从袖里摸出一条红绫汗巾，打个同心方胜结，团成一团，照着楼上扔去。姑娘伸出双手来接，恰好扔进手里。她就着月光细细看了看，藏进袖里，随即脱下一只鞋，往楼下抛去。</p><p>张荩双手接住，一看是只几种颜色拼成的合色鞋。用手指一比量，刚好一折长，便把它系在汗巾一头，揣进袖里，朝楼上深深作了个揖。姑娘回了个万福。两人正在兴头上，姑娘听见父母叫她，只得关好窗子，下楼去了。
+张荩也尽兴而归。到家后独自歇在书房里，又解下那只鞋来，就着灯光细细赏玩，果然小得像一瓣金莲，针线又做得极精细。怎么见得？也有支《清江引》为证，
+瞧这小鞋不过三寸长，轻罗做的，又软又窄，胜过一瓣荷花。就算满鞋绣遍花儿，也只费一丁点儿线。难怪它香喷喷的不沾泥，原来只在楼上转。</p></div><div class="modern study"><h4>简体疏读 · 22</h4><p>一夜，正是二月十五，皓月当天，浑如白昼。张荩在家坐立不住，吃了夜饭，趁着月色，独步到潘用门首，并无一个人来往。见那女子正卷起帘儿，倚窗望月。张荩在下看见，轻轻咳嗽一声。上面女子会意，彼此微笑。张荩袖中摸出一条红绫汗巾，结个同心方胜，团做一块，望上掷来。那女子双手来接，恰好正中。就月底下仔细看了一看，把来袖过，就脱下一只鞋儿投下。张荩双手承受，看时是一只合色鞋儿。将指头量摸，刚刚一折，把来繋在汗巾头上，纳在袖里，望上唱个肥喏。女子还了个万福。正在热闹处，那女子被父母呼唤，只得将窗儿闭上，自下楼去。张荩也兴尽而返。归到家里，自在书房中宿歇，又解下这只鞋儿，在灯前细玩，果是金莲一瓣，且又做得甚精细。怎见得？也有《清江引》为证：觑鞋儿三寸，轻罗软窄，胜蕖花片。若还绣满花，只费分毫线。怪他香喷喷不沾泥，只在楼上转。</p><aside class="note" aria-label="随文疏解"><p><b>合色鞋</b>　寿儿送给张荩的小鞋。谁拿它来原可证明身份，后来偏偏让冒名的人有了凭据。</p></aside></div></div><div class="pair" id="xshy-v16-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>張藎看了一回，依舊包在汗巾頭上，心中想道：「須尋個人兒通信與他，怎生設法上得樓去方好。若只如此空砑光，眼飽肚饑，有何用處！」左思右算，除非如此，方能到手。明日午前，袖了些銀子，走至潘家門首，望樓上不見可人，便遠遠的借個人家坐下，看有甚人來往。</p></div><div class="modern plain"><h4>白话 · 23</h4><p>张荩看了一阵，仍把鞋包在汗巾的一头，心想：“得找个人给她捎个信，商量个法子，让我上得楼去才好。要是老这么白白地眉来眼去，眼睛饱了，肚子还饿着，有什么用！”
+他左思右想，只有这么个办法，才有指望。第二天午前，袖里揣了些银子，走到潘家门口。往楼上一望，没看见心上人，便远远找了户人家，借个地方坐下，看都有些什么人进出。</p></div><div class="modern study"><h4>简体疏读 · 23</h4><p>张荩看了一回，依旧包在汗巾头上，心中想道：“须寻个人儿通信与他，怎生设法上得楼去方好。若只如此空砑光，眼饱肚饥，有何用处！”左思右算，除非如此，方能到手。明日午前，袖了些银子，走至潘家门首，望楼上不见可人，便远远的借个人家坐下，看有甚人来往。</p><aside class="note" aria-label="随文疏解"><p><b>怎生</b>　怎么，怎样。</p></aside></div></div><div class="pair" id="xshy-v16-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>事有湊巧，坐不多時，只見一個賣婆，手提著個小竹撞，進他家去。約有一個時辰，依原提著竹撞出來，從舊路而去。</p></div><div class="modern plain"><h4>白话 · 24</h4><p>事情凑巧，坐下没多久，就见一个走街串巷卖货的婆子，手提一只小竹篮，进了潘家。约莫过了一个时辰，又提着竹篮出来，顺着原路回去了。</p></div><div class="modern study"><h4>简体疏读 · 24</h4><p>事有凑巧，坐不多时，只见一个卖婆，手提着个小竹撞，进他家去。约有一个时辰，依原提着竹撞出来，从旧路而去。</p></div></div><div class="pair" id="xshy-v16-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>張藎急趕上一步，看時不是別人，卻是慣走大家賣花粉的陸婆，就在十官子巷口居住。那婆子以賣花粉為名，專一做媒作保，做馬泊六，正是他的專門，故此家中甚是活動。兒子陸五漢在門前殺豬賣酒，平昔酗酒撒潑，是個兇徒，連那婆子時常要教訓幾拳的。婆子怕打，每事到都依著他，不敢一毫違拗。當下張藎叫聲陸媽媽。陸婆回頭認得，便道：「呀，張大爺何來？連日少會。」張藎道：「適才去尋個朋友不遇，便道在此經過。</p><p>你怎一向不到我家走走？那些丫頭們，都望你的花哩。」陸婆道：「老身日日要來拜望大娘，偏有這些沒正經事，絆住身子，不曾來得。」一頭說，已到了陸婆門首。只見陸五漢在店中賣肉賣酒，十分熱鬧。陸婆道：「大爺吃茶去便好。只是家間齷齪，不好屈得貴人。」張藎道：「茶到不消，還要借幾步路說話。」陸婆道：「少待。」連忙進去，放了竹撞出來道：「大爺有甚事作成老媳婦？」張藎道：「這裏不是說話之處，且隨我來。」直引到一個酒樓上，揀個小閣兒中坐下。</p></div><div class="modern plain"><h4>白话 · 25</h4><p>张荩赶紧追上几步，一看不是别人，正是常进大户人家卖头花、脂粉的陆婆，就住在十官子巷口。这婆子借着卖花粉的名头，专替人说媒作保。做个“马泊六”，给男女私下牵线，更是她的拿手好戏，家里因此很有几个活钱。儿子陆五汉在家门口杀猪卖酒，平时喝醉了酒就撒泼，是个凶徒，连亲娘也常要挨他几拳。婆子怕打，倒是事事都依着他，一点也不敢违拗。
+当下张荩叫了声“陆妈妈”。陆婆回头认出他，便说：“呀，张大爷，打哪儿来？</p><p>好些日子没见了。”
+张荩说：“刚才去找个朋友，没碰上，顺路从这里过。你怎么老不到我家走走？那些丫头都盼着你的花儿呢。”
+陆婆说：“我天天想着来拜望大娘，偏有这些没要紧的事绊住了脚，一直没能来。”
+说着已经到了陆婆家门口。只见陆五汉在店里卖肉卖酒，生意十分热闹。陆婆说：“该请大爷进去喝杯茶。只是家里脏乱，不好委屈贵人。”
+张荩说：“茶倒不用喝，还想请你挪几步，说几句话。”</p><p>
+陆婆说：“稍等。”忙进去放下竹篮，出来问：“大爷有什么好买卖照顾我老婆子？”
+张荩说：“这里说话不方便，且跟我来。”一直把她领上酒楼，挑了个小隔间坐下。</p></div><div class="modern study"><h4>简体疏读 · 25</h4><p>张荩急赶上一步，看时不是别人，却是惯走大家卖花粉的陆婆，就在十官子巷口居住。那婆子以卖花粉为名，专一做媒作保，做马泊六，正是他的专门，故此家中甚是活动。儿子陆五汉在门前杀猪卖酒，平昔酗酒撒泼，是个凶徒，连那婆子时常要教训几拳的。婆子怕打，每事到都依着他，不敢一毫违拗。当下张荩叫声陆妈妈。陆婆回头认得，便道：“呀，张大爷何来？连日少会。”张荩道：“适才去寻个朋友不遇，便道在此经过。</p><p>你怎一向不到我家走走？那些丫头们，都望你的花哩。”陆婆道：“老身日日要来拜望大娘，偏有这些没正经事，绊住身子，不曾来得。”一头说，已到了陆婆门首。只见陆五汉在店中卖肉卖酒，十分热闹。陆婆道：“大爷吃茶去便好。只是家间龌龊，不好屈得贵人。”张荩道：“茶到不消，还要借几步路说话。”陆婆道：“少待。”连忙进去，放了竹撞出来道：“大爷有甚事作成老媳妇？”张荩道：“这里不是说话之处，且随我来。”直引到一个酒楼上，拣个小阁儿中坐下。</p></div></div><div class="pair" id="xshy-v16-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>酒保放下杯箸，問道：「可還有別客麼？」張藎道：「只我二人。</p></div><div class="modern plain"><h4>白话 · 26</h4><p>伙计摆下杯筷，问道：“还有别的客人吗？”
+张荩说：“就我们俩。</p></div><div class="modern study"><h4>简体疏读 · 26</h4><p>酒保放下杯箸，问道：“可还有别客么？”张荩道：“只我二人。</p></div></div><div class="pair" id="xshy-v16-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>上好酒暖兩瓶來，時新果子，先將來案酒，好嗄飯只消三四味就勾了。」</p></div><div class="modern plain"><h4>白话 · 27</h4><p>“挑上好的酒烫两壶来。先拿些时鲜果子下酒，再拣几样好菜，三四样就够了。”</p></div><div class="modern study"><h4>简体疏读 · 27</h4><p>上好酒暖两瓶来，时新果子，先将来案酒，好嗄饭只消三四味就勾了。”</p></div></div><div class="pair" id="xshy-v16-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>酒保答應下去。不一時，都已取到，擺做一卓子。斟過酒來，吃了數杯。張藎打發酒保下去，把閣子門閉了，對陸婆道：「有一事要相煩媽媽，只怕你做不來。」那婆子笑道：「不是老身誇口，憑你天大樣疑難事體，經著老身，一了百當。</p></div><div class="modern plain"><h4>白话 · 28</h4><p>伙计答应一声，下楼去了。不多时，东西全送上来，摆了一桌。斟上酒，喝过几杯，张荩便打发伙计下去，关上隔间的门，对陆婆说：“有件事想麻烦妈妈，只怕你办不来。”
+婆子笑道：“不是我老婆子夸口，任凭多大的难事，只要经了我的手，保管给你办得妥妥帖帖。</p></div><div class="modern study"><h4>简体疏读 · 28</h4><p>酒保答应下去。不一时，都已取到，摆做一卓子。斟过酒来，吃了数杯。张荩打发酒保下去，把阁子门闭了，对陆婆道：“有一事要相烦妈妈，只怕你做不来。”那婆子笑道：“不是老身夸口，凭你天大样疑难事体，经着老身，一了百当。</p></div></div><div class="pair" id="xshy-v16-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>大爺有甚事，只管分付來，包在我身上與你完成。」張藎道：「只要如此便好。」當下把兩臂靠在卓上，舒著頸，向婆子低低說道：「有個女子，要與我勾搭，只是沒有做腳的，難得到手。曉得你與他家最熟，特來相求，去通個信兒。若設法得與我一會，決不忘恩。今日先有十兩白物在此，送你開手。事成之後，還有十兩。」便去袖裏摸出兩個大錠，放在卓上。陸婆道：「銀子是小事，你且說是那一家的雌兒？」張藎道：「十官子巷潘家壽姐，可是你極熟的麼？」陸婆道：「原來是這個小鬼頭兒。我常時見他端端正正，還是黃花女兒，不像要尋野食吃的，怎生著了你的道兒？」張藎把前後遇見，並夜來贈鞋的事，細細與婆子說知。</p></div><div class="modern plain"><h4>白话 · 29</h4><p>“大爷有什么事只管吩咐，包在我身上，准给你办成。”
+张荩说：“能这样就好。”当下把两条胳膊往桌上一靠，探着脖子，压低声音对婆子说：“有个姑娘想跟我好，只苦于没个人在中间跑腿，难成好事。知道你跟她家最熟，特地来求你传个信。要是能想个法子，让我跟她见上一面，决不忘你的恩情。今天先有十两白银，给你做个开头。事成之后，另有十两。”说着从袖里摸出两锭大银子，放在桌上。
+陆婆说：“银子是小事。你先说，是哪家的姑娘？”
+张荩说：“十官子巷潘家的寿姐儿，你跟她很熟吧？”
+陆婆说：“原来是这个小鬼头。我平常见她规规矩矩的，还是个没出阁的闺女，瞧着也不像要在外头找相好的，怎么就着了你的道儿？”
+张荩便把前后几次相遇和昨夜赠鞋的事，细细说给婆子听。</p></div><div class="modern study"><h4>简体疏读 · 29</h4><p>大爷有甚事，只管分付来，包在我身上与你完成。”张荩道：“只要如此便好。”当下把两臂靠在卓上，舒着颈，向婆子低低说道：“有个女子，要与我勾搭，只是没有做脚的，难得到手。晓得你与他家最熟，特来相求，去通个信儿。若设法得与我一会，决不忘恩。今日先有十两白物在此，送你开手。事成之后，还有十两。”便去袖里摸出两个大锭，放在卓上。陆婆道：“银子是小事，你且说是那一家的雌儿？”张荩道：“十官子巷潘家寿姐，可是你极熟的么？”陆婆道：“原来是这个小鬼头儿。我常时见他端端正正，还是黄花女儿，不像要寻野食吃的，怎生着了你的道儿？”张荩把前后遇见，并夜来赠鞋的事，细细与婆子说知。</p><aside class="note" aria-label="随文疏解"><p><b>做脚</b>　在两人中间跑腿传话、促成私会。张荩把鞋交给陆婆，是想要她作中间人。</p></aside></div></div><div class="pair" id="xshy-v16-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>陸婆道：「這事到也有些難處哩。」張藎道：「有甚難處？」</p></div><div class="modern plain"><h4>白话 · 30</h4><p>陆婆说：“这事倒也有些难处呢。”
+张荩问：“有什么难处？”</p></div><div class="modern study"><h4>简体疏读 · 30</h4><p>陆婆道：“这事到也有些难处哩。”张荩道：“有甚难处？”</p></div></div><div class="pair" id="xshy-v16-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>陸婆道：「他家的老子利害，家中並無一個雜人，止有嫡親三口，寸步不離。況兼門戶謹慎，早閉晏開，如何進得他家？這個老身不敢應承。」張藎道：「媽媽，你適才說天大極難的事，經了你就成。這些小事，如何便推故不肯與我周全？想必嫌謝禮微薄，故意作難麼？我也不管，是必要在你身上完成。我便再加十兩銀子，兩匹段頭，與你老人家做壽衣何如？」</p></div><div class="modern plain"><h4>白话 · 31</h4><p>陆婆说：“她爹厉害，家里一个外人也没有，就他们一家三口，寸步不离。再加上门户看得紧，晚上关门早，早晨开门晚，你怎么进得去？这个我可不敢答应。”
+张荩说：“妈妈，你刚才还说，天大的难事，经了你的手就能成。怎么这么点小事，倒找起借口来，不肯成全我？莫非嫌谢礼太薄，故意给我出难题？我可不管，这事非得你替我办成不可。我再加十两银子、两匹缎子，给你老人家做寿衣，怎么样？”</p></div><div class="modern study"><h4>简体疏读 · 31</h4><p>陆婆道：“他家的老子利害，家中并无一个杂人，止有嫡亲三口，寸步不离。况兼门户谨慎，早闭晏开，如何进得他家？这个老身不敢应承。”张荩道：“妈妈，你适才说天大极难的事，经了你就成。这些小事，如何便推故不肯与我周全？想必嫌谢礼微薄，故意作难么？我也不管，是必要在你身上完成。我便再加十两银子，两匹段头，与你老人家做寿衣何如？”</p></div></div><div class="pair" id="xshy-v16-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>陸婆見著雪白兩錠大銀，眼中已是出火，卻又貪他後手找帳，心中不捨，想了一回，道：「既大爺恁般堅心，若老身執意推託，只道我不知敬重了。待老身竭力去圖，看你二人緣分何如。倘圖得成，是你造化了；若圖不成，也勉強不得，休得歸罪老身。這銀子且留在大爺處，待有些效驗，然後來領。他與你這只鞋兒，到要把來與我，好去做個話頭。」張藎道：「你若不收銀子，我怎放心！」陸婆道：「既如此，權且收下，若事不諧，依舊璧還。」把銀揣在袖裏。張藎摸出汗巾，解下這只合色鞋兒，遞與陸婆。陸婆接在手中，細細看了一看，喝采道：「果然做得好！」將來藏過。兩個又吃了一回酒食，起身下樓，算還酒錢，一齊出門。臨別時，陸婆又道：「大爺，這事須緩緩而圖，性急不得的。若限期限日，老身就不敢奉命了。」張藎道：「只求媽媽用心，就遲幾日也不大緊。</p></div><div class="modern plain"><h4>白话 · 32</h4><p>陆婆看见那两锭雪白的大银子，眼睛里早冒出火来，又贪图事成之后那笔酬谢，心里割舍不下。想了一会儿，说：“既然大爷这样铁了心，我要是一味推托，倒显得不把你放在眼里了。且等我尽力去试试看，就看你们俩的缘分怎么样。成了呢，是你的福气。成不了呢，也勉强不得，可别怪我。银子暂且留在大爷这儿，等有点眉目，我再来领。她给你的那只鞋儿倒得交给我，我好拿它打开话头。”
+张荩说：“你不收银子，我怎么放得下心！”</p><p>
+陆婆说：“既这么着，我且收下，事情不成，原数奉还。”说完便把银子往袖里一揣。
+张荩摸出汗巾，解下那只合色鞋递给陆婆。陆婆接过来仔细看了一遍，喝声彩道：“果然做得好！”便藏了起来。两人又吃喝了一阵，起身下楼，结清酒钱，一同出了门。
+临别时陆婆又说：“大爷，这事得慢慢想办法，急不得。要是限死了哪一天办成，我可就不敢领命了。”
+张荩说：“只求妈妈多费心，迟几天也没什么要紧。</p></div><div class="modern study"><h4>简体疏读 · 32</h4><p>陆婆见着雪白两锭大银，眼中已是出火，却又贪他后手找帐，心中不舍，想了一回，道：“既大爷恁般坚心，若老身执意推托，只道我不知敬重了。待老身竭力去图，看你二人缘分何如。倘图得成，是你造化了；若图不成，也勉强不得，休得归罪老身。这银子且留在大爷处，待有些效验，然后来领。他与你这只鞋儿，到要把来与我，好去做个话头。”张荩道：“你若不收银子，我怎放心！”陆婆道：“既如此，权且收下，若事不谐，依旧璧还。”把银揣在袖里。张荩摸出汗巾，解下这只合色鞋儿，递与陆婆。陆婆接在手中，细细看了一看，喝采道：“果然做得好！”将来藏过。两个又吃了一回酒食，起身下楼，算还酒钱，一齐出门。临别时，陆婆又道：“大爷，这事须缓缓而图，性急不得的。若限期限日，老身就不敢奉命了。”张荩道：“只求妈妈用心，就迟几日也不大紧。</p></div></div><div class="pair" id="xshy-v16-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>倘有些好消息，竟到我家中來會。」道罷，各自分別而去。正是：</p></div><div class="modern plain"><h4>白话 · 33</h4><p>“有了好消息，直接到我家来找我。”
+说完，两人分头走了。正是，</p></div><div class="modern study"><h4>简体疏读 · 33</h4><p>倘有些好消息，竟到我家中来会。”道罢，各自分别而去。正是：</p></div></div><div class="pair" id="xshy-v16-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>要將撮合三杯酒，結就歡娛百歲緣。</p></div><div class="modern plain"><h4>白话 · 34</h4><p>只想借撮合的三杯酒，结下一段百年好姻缘。</p></div><div class="modern study"><h4>简体疏读 · 34</h4><p>要将撮合三杯酒，结就欢娱百岁缘。</p><aside class="note" aria-label="随文疏解"><p><b>要将撮合三杯酒</b>　字面说用三杯酒撮合姻缘。张荩请陆婆饮酒，托她传话，酒席散后信物却落到了旁人手中。</p></aside></div></div><div class="pair" id="xshy-v16-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>且說潘壽兒自從見了張藎之後，精神恍惚，茶飯懶沾，心中想道：「我若嫁得這個人兒，也不枉為人一世！但不知住在那裏？姓甚名誰？」那月夜見了張藎，恨不得生出兩個翅兒，飛下樓來，隨他同去。得了那條紅汗巾，就當做情人一般，抱在身邊而臥。睡到明日午牌時分，還痴迷不醒。直待潘婆來喚，方才起身。</p></div><div class="modern plain"><h4>白话 · 35</h4><p>再说潘寿儿。自打见了张荩，整天恍恍惚惚，茶也懒得喝，饭也懒得吃，心里想着：“我要能嫁给这个人，这一辈子才没白活！只不知他住在哪儿，姓什么，叫什么？”
+那天月夜见了张荩，恨不能生出一双翅膀，飞下楼去，跟他一块儿走。得了那条红汗巾，就拿它当心上人一样，抱在怀里睡下。一直睡到第二天中午，还迷迷糊糊不肯醒，直等潘婆来叫，才起了床。</p></div><div class="modern study"><h4>简体疏读 · 35</h4><p>且说潘寿儿自从见了张荩之后，精神恍惚，茶饭懒沾，心中想道：“我若嫁得这个人儿，也不枉为人一世！但不知住在那里？姓甚名谁？”那月夜见了张荩，恨不得生出两个翅儿，飞下楼来，随他同去。得了那条红汗巾，就当做情人一般，抱在身边而卧。睡到明日午牌时分，还痴迷不醒。直待潘婆来唤，方才起身。</p></div></div><div class="pair" id="xshy-v16-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>又過兩日，早飯已後，潘用出門去了，壽兒在樓上，又玩弄那條汗巾，只聽得下面有人說話響，卻又走上樓來。壽兒連忙把汗巾藏過。走到胡梯邊看時，不是別人，卻是賣花粉的陸婆。手內提著竹撞，同潘婆上來。到了樓上，陸婆道：「壽姐，我昨日得了幾般新樣好花，特地送來與你。」連忙開了竹撞，取出一朵來道：「壽姐，你看如何？可像真的一般麼？」</p></div><div class="modern plain"><h4>白话 · 36</h4><p>又过了两天，吃过早饭，潘用出了门。寿儿在楼上又拿着那条汗巾把玩，忽听楼下有人说话，接着就听见上楼的脚步声。寿儿忙把汗巾藏好，走到楼梯口一看，来的正是卖花粉的陆婆，手里提着竹篮，跟潘婆一同上楼来。
+到了楼上，陆婆说：“寿姐儿，我昨天得了几样新式的好花，特地给你送来。”忙打开竹篮，取出一朵来说：“寿姐儿，你看怎么样？像不像真的？”</p></div><div class="modern study"><h4>简体疏读 · 36</h4><p>又过两日，早饭已后，潘用出门去了，寿儿在楼上，又玩弄那条汗巾，只听得下面有人说话响，却又走上楼来。寿儿连忙把汗巾藏过。走到胡梯边看时，不是别人，却是卖花粉的陆婆。手内提着竹撞，同潘婆上来。到了楼上，陆婆道：“寿姐，我昨日得了几般新样好花，特地送来与你。”连忙开了竹撞，取出一朵来道：“寿姐，你看如何？可像真的一般么？”</p></div></div><div class="pair" id="xshy-v16-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>壽兒接過手來道：「果然做得好！」陸婆又取出一朵來，遞與潘婆道：「大娘，你也看看，只怕後生時，從不曾見恁樣花樣哩。」潘婆道：「真個我幼時只戴得那樣粗花兒，不像如今做得這樣細巧。」陸婆道：「這個只算中等，還有上上號的。若看了眼，盲的就亮起來，老的便少起來，連壽還要增上幾年哩。」壽兒道：「你一發拿出來與我瞧瞧。」陸婆道：「只怕你不識貨，出不得這樣貴價錢。」壽兒道：「若買你的不起，看是看得起的。」陸婆陪笑道：「老身是取笑話兒，壽姐怎認真起來？就連我這籃兒都要了，也值得幾何！待我取出來與你看。只揀好的，任憑取擇。」又取出幾朵來，比前更加巧妙。</p></div><div class="modern plain"><h4>白话 · 37</h4><p>寿儿接过来说：“果然做得好！”
+陆婆又拿出一朵，递给潘婆，说：“大娘，你也瞧瞧。只怕你年轻的时候，从没见过这样的花样儿呢。”
+潘婆说：“可不是，我小时候也只戴得上那些粗做的花，哪像如今做得这样精巧。”
+陆婆说：“这还只算中等，我还有上上等的呢。看上一眼，瞎子的眼睛也亮了，老的也变年轻了，连寿数还得添上几年哩。”
+寿儿说：“你一并拿出来给我瞧瞧。”
+陆婆说：“只怕你不识货，出不起这么贵的价钱。”
+寿儿说：“就算买不起你的，看总看得起吧。”
+陆婆赔笑说：“我老婆子说句玩笑话，寿姐儿怎么当起真来？就把我这一篮子全要了，又值几个钱！等我拿给你看，只管挑好的，随你拣。”又取出几朵来，比先前的还精巧。</p></div><div class="modern study"><h4>简体疏读 · 37</h4><p>寿儿接过手来道：“果然做得好！”陆婆又取出一朵来，递与潘婆道：“大娘，你也看看，只怕后生时，从不曾见恁样花样哩。”潘婆道：“真个我幼时只戴得那样粗花儿，不像如今做得这样细巧。”陆婆道：“这个只算中等，还有上上号的。若看了眼，盲的就亮起来，老的便少起来，连寿还要增上几年哩。”寿儿道：“你一发拿出来与我瞧瞧。”陆婆道：“只怕你不识货，出不得这样贵价钱。”寿儿道：“若买你的不起，看是看得起的。”陆婆陪笑道：“老身是取笑话儿，寿姐怎认真起来？就连我这篮儿都要了，也值得几何！待我取出来与你看。只拣好的，任凭取择。”又取出几朵来，比前更加巧妙。</p></div></div><div class="pair" id="xshy-v16-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>壽兒揀好的取了數朵，道：「這花怎麼樣賣？」陸婆道：「呀！</p></div><div class="modern plain"><h4>白话 · 38</h4><p>寿儿挑了几朵好的，问：“这花怎么卖？”
+陆婆说：“哎呀！</p></div><div class="modern study"><h4>简体疏读 · 38</h4><p>寿儿拣好的取了数朵，道：“这花怎么样卖？”陆婆道：“呀！</p></div></div><div class="pair" id="xshy-v16-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>老身每常何曾與你爭慣價錢，卻要問價起來？但憑你分付罷了。」又道：「大娘，有熱茶便相求一碗。」潘婆道：「看花興了，連茶都忘記去齲你要熱的，待我另燒起來。」說罷，往樓下而去。</p></div><div class="modern plain"><h4>白话 · 39</h4><p>“平常我几时跟你争过价钱，今天倒问起价来了？你说给多少就多少吧。”又说：“大娘，有热茶的话，想跟你讨一碗喝。”
+潘婆说：“看花看得起劲，连茶都忘了去拿。你要喝热的，等我重新烧水去。”说完就下楼去了。</p></div><div class="modern study"><h4>简体疏读 · 39</h4><p>老身每常何曾与你争惯价钱，却要问价起来？但凭你分付罢了。”又道：“大娘，有热茶便相求一碗。”潘婆道：“看花兴了，连茶都忘记去龋你要热的，待我另烧起来。”说罢，往楼下而去。</p></div></div><div class="pair" id="xshy-v16-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>陸婆見潘婆轉了身，把竹撞內花朵整頓好了，卻又從袖中摸出一個紅綢包兒，也放在裏邊。壽兒問道：「這包的是什麼東西？」陸婆道：「是一件要緊物事，你看不得的。」壽兒道：「怎麼看不得？我偏要看。」把手便去齲陸婆口中便說：「決不與你看！」卻放個空讓他一手拈起，連叫「阿呀」，假意來奪時，被壽兒搶過那邊去。打開看時，卻是他前夜贈與那生的這只合色鞋兒。壽兒一見，滿面通紅。陸婆便劈手奪去道：「別人的東西，只管亂搶！」壽兒道：「媽媽，只這一隻鞋兒，甚麼好東西，恁般尊重！把綢兒包著，卻又人看不得。」陸婆笑道：「你便這樣說不值錢！卻不道有個官人，把這只鞋兒當似性命一般，教我遍處尋訪那對兒哩。」</p></div><div class="modern plain"><h4>白话 · 40</h4><p>陆婆见潘婆一转身，便把竹篮里的花朵理好，又从袖里摸出个红绸包儿，也放进篮子里。寿儿问：“这里头包着什么？”
+陆婆说：“一件要紧东西，你看不得。”
+寿儿说：“怎么就看不得？我偏要看。”伸手便去拿。陆婆嘴里说着“决不给你看”，却偏留了个空儿，让她一把拈了起来。又连声叫“哎呀”，装着要抢，寿儿早夺了过去，闪到一旁。
+打开一看，竟是前夜她送给那少年的合色鞋！寿儿顿时满脸通红。陆婆劈手夺回去，说：“人家的东西，你倒只管乱抢！”
+寿儿说：“妈妈，单这么一只鞋，算什么好东西，值得这样宝贝！又要拿绸子包着，又不许人看。”
+陆婆笑道：“你倒说它不值钱！可有位官人拿这只鞋当命根子一般，叫我到处找跟它配对的那一只呢。”</p></div><div class="modern study"><h4>简体疏读 · 40</h4><p>陆婆见潘婆转了身，把竹撞内花朵整顿好了，却又从袖中摸出一个红绸包儿，也放在里边。寿儿问道：“这包的是什么东西？”陆婆道：“是一件要紧物事，你看不得的。”寿儿道：“怎么看不得？我偏要看。”把手便去龋陆婆口中便说：“决不与你看！”却放个空让他一手拈起，连叫“阿呀”，假意来夺时，被寿儿抢过那边去。打开看时，却是他前夜赠与那生的这只合色鞋儿。寿儿一见，满面通红。陆婆便劈手夺去道：“别人的东西，只管乱抢！”寿儿道：“妈妈，只这一只鞋儿，什么好东西，恁般尊重！把绸儿包着，却又人看不得。”陆婆笑道：“你便这样说不值钱！却不道有个官人，把这只鞋儿当似性命一般，教我遍处寻访那对儿哩。”</p></div></div><div class="pair" id="xshy-v16-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>壽兒心中明白是那人教他來通信，好生歡喜，便去取出那一隻來，笑道：「媽媽，我到有一隻在此，正好與他恰是對兒。」陸婆道：「鞋便對著了，你卻怎麼發付那生？」壽兒低低道：「這事媽媽總是曉得的了，我也不消瞞得，索性問個明白罷！那生端的是何等之人？姓甚名誰？平昔做人何如？」婆子道：「他姓張名藎，家中有百萬傢俬，做人極是溫存多情。為了你，日夜牽腸掛肚，廢寢忘餐，曉得我在你家相熟，特央我來與你討信。</p><p>可有個法兒放他進來麼？」壽兒道：「你是曉得我家爹爹又利害，門戶甚是緊急，夜間等我吹息燈火睡過了，還要把火來照過一遍，方才下去歇息。怎麼得個策兒與他相會？媽媽，你有什麼計策，成就了我二人之事，奴家自有重謝。」陸婆相了一相道：「不打緊，有計在此。」壽兒連忙問道：「有何計策？」陸婆道：「你夜間早些睡了，等爹媽上來照過，然後起來，只聽下邊咳嗽為號，把幾匹布接長垂下樓來，待他從布上攀緣而上。</p><p>到五更時分，原如此而下。就往來百年，也沒有那個知覺。任憑你兩個取樂，可不好麼？」壽兒聽說，心中歡喜道：「多謝媽媽玉成。還是幾時方來？」陸婆道：「今日天晚已來不及，明日侵早去約了他，到晚來便可成事。只是再得一件信物與他，方見老身做事的當。」壽兒道：「你就把這對鞋兒，一總拿去為信。他明晚來時，依舊帶還我。」</p></div><div class="modern plain"><h4>白话 · 41</h4><p>寿儿心里明白，是那人托她来送信了，喜得不得了，便把另一只鞋取来，笑道：“妈妈，我这儿倒有一只，正好跟它凑成一对。”
+陆婆说：“鞋倒配上对了，那位公子，你打算怎么打发他呢？”
+寿儿轻声说：“这事妈妈全知道了，我也不必瞒你，索性问个明白吧！那位公子究竟是什么人？姓什么，叫什么？平日为人怎么样？”
+婆子说：“他姓张名荩，家里有百万家财，为人最是温柔多情。为了你，日夜牵肠挂肚，觉也不睡，饭也忘了吃。</p><p>知道我跟你家熟，特地托我来问你讨个回音。你可有法子放他进来？”
+寿儿说：“你也知道我爹厉害，门户看得严。夜里等我吹了灯睡下，他还得拿灯来照一遍，才肯下楼歇息。我有什么法子跟他见面？妈妈，你要有个主意，成全了我们俩，我自会重重谢你。”
+陆婆四下打量了一番，说：“不打紧，我有个办法。”
+寿儿忙问：“什么办法？”
+陆婆说：“你晚上早些睡，等爹妈上楼照过了再起来。只听楼下咳嗽一声为号，就把几匹布接起来，从楼上垂下去，让他攀着布爬上来。</p><p>到五更天，再照样下去。就是这样来往一百年，也没人发觉。随你们两个怎么快活，岂不好？”
+寿儿听了，心里高兴，说：“多谢妈妈成全。他什么时候才来呢？”
+陆婆说：“今天晚了，已经来不及。明儿一早我去约他，晚上来就能成事。只消再给他一件信物，才显得我老婆子办事牢靠。”
+寿儿说：“你就把这一双鞋全拿去做信物，叫他明儿晚上来的时候，照旧带来还我。”</p></div><div class="modern study"><h4>简体疏读 · 41</h4><p>寿儿心中明白是那人教他来通信，好生欢喜，便去取出那一只来，笑道：“妈妈，我到有一只在此，正好与他恰是对儿。”陆婆道：“鞋便对着了，你却怎么发付那生？”寿儿低低道：“这事妈妈总是晓得的了，我也不消瞒得，索性问个明白罢！那生端的是何等之人？姓甚名谁？平昔做人何如？”婆子道：“他姓张名荩，家中有百万家私，做人极是温存多情。为了你，日夜牵肠挂肚，废寝忘餐，晓得我在你家相熟，特央我来与你讨信。</p><p>可有个法儿放他进来么？”寿儿道：“你是晓得我家爹爹又利害，门户甚是紧急，夜间等我吹息灯火睡过了，还要把火来照过一遍，方才下去歇息。怎么得个策儿与他相会？妈妈，你有什么计策，成就了我二人之事，奴家自有重谢。”陆婆相了一相道：“不打紧，有计在此。”寿儿连忙问道：“有何计策？”陆婆道：“你夜间早些睡了，等爹妈上来照过，然后起来，只听下边咳嗽为号，把几匹布接长垂下楼来，待他从布上攀缘而上。</p><p>到五更时分，原如此而下。就往来百年，也没有那个知觉。任凭你两个取乐，可不好么？”寿儿听说，心中欢喜道：“多谢妈妈玉成。还是几时方来？”陆婆道：“今日天晚已来不及，明日侵早去约了他，到晚来便可成事。只是再得一件信物与他，方见老身做事的当。”寿儿道：“你就把这对鞋儿，一总拿去为信。他明晚来时，依旧带还我。”</p></div></div><div class="pair" id="xshy-v16-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>說猶未了，潘婆將茶上來。陸婆慌忙把鞋藏於袖中，啜了兩杯茶。壽兒道：「陸媽媽，花錢今日不便，改日奉還罷。」</p></div><div class="modern plain"><h4>白话 · 42</h4><p>话还没说完，潘婆端着茶上楼来了。陆婆连忙把鞋藏在袖子里，喝了两杯茶。寿儿说：“陆妈妈，今天手头不方便，买花的钱改天再给你吧。”</p></div><div class="modern study"><h4>简体疏读 · 42</h4><p>说犹未了，潘婆将茶上来。陆婆慌忙把鞋藏于袖中，啜了两杯茶。寿儿道：“陆妈妈，花钱今日不便，改日奉还罢。”</p></div></div><div class="pair" id="xshy-v16-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>陸婆道：「就遲幾日不妨得。老身不是這瑣碎的。」取了竹撞，作別起身。潘婆母子直送到中門口。壽兒道：「媽媽，明日若空，走來話話。」陸婆道：「曉得。」這是兩個意會的說話，潘婆那裏知道？正是：</p></div><div class="modern plain"><h4>白话 · 43</h4><p>陆婆说：“迟几天也没关系。我老婆子可没那么小气。”提起竹篮，起身告辞。潘婆母女一直送到二门口。寿儿说：“妈妈，明天有空，过来聊聊。”
+陆婆说：“知道了。”
+这话只有她两个心里明白，潘婆哪里知道？正是，</p></div><div class="modern study"><h4>简体疏读 · 43</h4><p>陆婆道：“就迟几日不妨得。老身不是这琐碎的。”取了竹撞，作别起身。潘婆母子直送到中门口。寿儿道：“妈妈，明日若空，走来话话。”陆婆道：“晓得。”这是两个意会的说话，潘婆那里知道？正是：</p></div></div><div class="pair" id="xshy-v16-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>浪子心，佳人意，不禁眉來和眼去。雖然色膽大如天，中間還要人傳會。
+伎倆熟，口舌利，握雨攜雲多巧計。虎婆綽號馬泊六，多少良家受他累。</p></div><div class="modern plain"><h4>白话 · 44</h4><p>浪子的心，佳人的意，忍不住眉眼传情。纵然色胆大过天，中间还得有人传消息。
+手段熟，嘴巴利，撮合男女私会，巧计多得很。母老虎般的婆子，人称“马泊六”，多少好人家受了她的累。</p></div><div class="modern study"><h4>简体疏读 · 44</h4><p>浪子心，佳人意，不禁眉来和眼去。虽然色胆大如天，中间还要人传会。
+伎俩熟，口舌利，握雨携云多巧计。虎婆绰号马泊六，多少良家受他累。</p></div></div><div class="pair" id="xshy-v16-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>?</p></div><div class="modern plain"><h4>白话 · 45</h4><p>?</p></div><div class="modern study"><h4>简体疏读 · 45</h4><p>?</p></div></div><div class="pair" id="xshy-v16-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>不怕天，不怕地，不怕傍人閒放屁。只須瞞卻父和娘，暗中撮就鴛鴦對。朝相對，暮相對，想得人如痴與醉。不是冤家不聚頭，殺卻虔婆方出氣。</p></div><div class="modern plain"><h4>白话 · 46</h4><p>不怕天，不怕地，不怕旁人在背后胡放屁。只要瞒过爹和娘，暗地里就配成一对鸳鸯。
+早也想相对，晚也想相对，想得人如痴如醉。不是冤家不聚头，非得杀了这贼婆子才出得了气。</p></div><div class="modern study"><h4>简体疏读 · 46</h4><p>不怕天，不怕地，不怕傍人闲放屁。只须瞒却父和娘，暗中撮就鸳鸯对。朝相对，暮相对，想得人如痴与醉。不是冤家不聚头，杀却虔婆方出气。</p></div></div><div class="pair" id="xshy-v16-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>且說陸婆也不回家，徑望張藎家來。見了他渾家，只說賣花，問張藎時，卻不在家。張藎閤家那些婦女，把他這些花都搶一個乾淨，也有現，也有賒，混了一回。等他不及，作別起身。明日絕早，袖了那雙鞋兒，又到張家問時，說：「昨夜沒有回來，不知住在那裏。」陸婆依舊回到家中。恰好陸五漢要殺一口豬，因副手出去了，在那裏焦躁，見陸婆歸家，道：「來得極好！且相幫我縛一縛豬兒。」那婆子平昔懼怕兒子，不敢不依，道：「待我脫了衣服幫你。」望裏邊進去。</p></div><div class="modern plain"><h4>白话 · 47</h4><p>再说陆婆，连家也没回，直奔张荩家去。见了他妻子，只说是来卖花的，问起张荩，偏不在家。张家上上下下的女人把她的花抢购一空，有付现钱的，也有赊账的，这么混了一阵，等不到张荩，只好起身告辞。第二天天刚亮，她袖里揣着那双鞋，又到张家去问。人家说：“昨儿夜里没回来，不知歇在哪儿了。”
+陆婆只得又回了家。正碰上陆五汉要杀一口猪，帮手又出去了，正在那儿着急，一见陆婆回来，便说：“来得正好！先来帮我把猪捆一捆。”
+婆子平日怕儿子，不敢不依，说：“等我脱了外衣来帮你。”说着就往里走。</p></div><div class="modern study"><h4>简体疏读 · 47</h4><p>且说陆婆也不回家，径望张荩家来。见了他浑家，只说卖花，问张荩时，却不在家。张荩閤家那些妇女，把他这些花都抢一个干净，也有现，也有赊，混了一回。等他不及，作别起身。明日绝早，袖了那双鞋儿，又到张家问时，说：“昨夜没有回来，不知住在那里。”陆婆依旧回到家中。恰好陆五汉要杀一口猪，因副手出去了，在那里焦躁，见陆婆归家，道：“来得极好！且相帮我缚一缚猪儿。”那婆子平昔惧怕儿子，不敢不依，道：“待我脱了衣服帮你。”望里边进去。</p><aside class="note" aria-label="随文疏解"><p><b>浑家</b>　明代白话中常指妻子。</p></aside></div></div><div class="pair" id="xshy-v16-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>陸五漢就隨他進來，見婆子脫衣時，落下一個紅綢包兒。</p></div><div class="modern plain"><h4>白话 · 48</h4><p>陆五汉跟着她进来，只见婆子脱衣裳时，掉下来一个红绸包儿。</p></div><div class="modern study"><h4>简体疏读 · 48</h4><p>陆五汉就随他进来，见婆子脱衣时，落下一个红绸包儿。</p></div></div><div class="pair" id="xshy-v16-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>陸五漢只道是包銀子，拾起來，走到外邊，解開看時，卻是一雙合色女鞋，喝采道：「誰家女子，有恁般小腳！」相了一會，又道：「這個小腳女子，必定是有顏色的，若得抱在身邊睡一夜，也不枉此一生！」又想道：「這鞋如何在母親身邊？卻又是穿舊的，有恁般珍重，把綢兒包著，其中必有緣故。待他尋時，把話兒嚇他，必有實信。」原把來包好，揣在懷裏。</p></div><div class="modern plain"><h4>白话 · 49</h4><p>陆五汉只当包的是银子，捡起来走到外边，解开一看，却是一双合色女鞋，喝了声彩：“谁家的姑娘，脚竟这样小！”端详了一阵，又说：“这小脚姑娘，准是个美人。要能搂着她睡上一夜，这辈子也不算白活了！”
+转念又想：“这双鞋怎么会在我娘身上？明明是穿旧了的，还这么宝贝，拿绸子包着，里头一定有缘故。等她来找，我拿话一吓她，准能问出个究竟。”就照原样包好，揣在怀里。</p></div><div class="modern study"><h4>简体疏读 · 49</h4><p>陆五汉只道是包银子，拾起来，走到外边，解开看时，却是一双合色女鞋，喝采道：“谁家女子，有恁般小脚！”相了一会，又道：“这个小脚女子，必定是有颜色的，若得抱在身边睡一夜，也不枉此一生！”又想道：“这鞋如何在母亲身边？却又是穿旧的，有恁般珍重，把绸儿包着，其中必有缘故。待他寻时，把话儿吓他，必有实信。”原把来包好，揣在怀里。</p></div></div><div class="pair" id="xshy-v16-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>婆子脫過衣裳，相幫兒子縛豬來殺了，淨過手，穿了衣服，卻又要去尋張藎。臨出門，把手摸袖中時，那雙鞋兒卻不見了。</p></div><div class="modern plain"><h4>白话 · 50</h4><p>婆子脱了外衣，帮儿子把猪捆好杀了，洗净手，穿上衣裳，又打算去找张荩。临出门时，伸手往袖里一摸，那双鞋不见了。</p></div><div class="modern study"><h4>简体疏读 · 50</h4><p>婆子脱过衣裳，相帮儿子缚猪来杀了，净过手，穿了衣服，却又要去寻张荩。临出门，把手摸袖中时，那双鞋儿却不见了。</p></div></div><div class="pair" id="xshy-v16-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>連忙復轉身尋時，影也不見，急得那婆子叫天叫地。陸五漢冷眼看母親恁般著急，由他尋個氣歎，方才來問道：「不見了什麼東西？這樣著急！」婆子道：「是一件要緊物事，說不得的。」陸五漢道：「若說個影兒，或者你老人家目力不濟，待我與你尋看。如說不得的，你自去尋，不干我事。」</p></div><div class="modern plain"><h4>白话 · 51</h4><p>她赶紧回身去找，连个影儿也没有，急得叫天叫地。陆五汉冷眼看着母亲急成这样，由她找了个够，直等她唉声叹气了，才过来问：“丢了什么东西，这么着急？”
+婆子说：“一件要紧东西，说不得。”
+陆五汉说：“你要肯说个大概，兴许你老人家眼力不好，我还可以替你找找。既然说不得，你只管自己找去，不关我的事。”</p></div><div class="modern study"><h4>简体疏读 · 51</h4><p>连忙复转身寻时，影也不见，急得那婆子叫天叫地。陆五汉冷眼看母亲恁般着急，由他寻个气叹，方才来问道：“不见了什么东西？这样着急！”婆子道：“是一件要紧物事，说不得的。”陆五汉道：“若说个影儿，或者你老人家目力不济，待我与你寻看。如说不得的，你自去寻，不干我事。”</p></div></div><div class="pair" id="xshy-v16-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>婆子見兒子說話蹺蹊，便道：「你若拾得，還了我，有許多銀子在上，勾你做本錢哩。」陸五漢見說有銀子，動了火，問道：「拾到是我拾得，你說那根由與我，方才還你。」婆子叫到裏邊去，一五一十，把那兩個前後的事，細細說與。陳五漢探了婆子消息，心中歡喜，假意驚道：「早是與我說知，不然，幾乎做出事來。」婆子道：「卻是為何？」陸五漢道：「自古說得好，若要不知，除非莫為。這樣事，怎掩得人的耳目！</p><p>況且潘用那個老強盜，可是惹得他的麼？倘或事露，曉得你賺了銀兩，與他做腳，那時不要說把我做本錢，只怕連我的店底都倒在他手裏，還不像意哩。」陸婆被兒子一嚇，心中老大驚慌，道：「兒說得有理！如今我把這銀子和鞋兒還了他，只說事體不諧，不管他閒帳罷了。」陸五漢笑道：「這銀子在那裏？」陸婆便去取出來與兒子看。五漢把來袖了道：「母親，這銀子和鞋兒，留在這裏。萬一後日他們從別處弄出事來，連累你時，把他做個證見。</p><p>若不到這田地，那銀子落得用的，他敢來討麼？」陸婆道：「倘張大老來問迴音，卻怎麼處？」五漢道：「只說他家門戶緊急，一時不能。若有機會，便來通報。回他數次，自然不來了。」那婆子銀子鞋兒都被五漢拿去，又不敢討，手中沒了把柄，又怕弄出事來，也不敢去約張藎。</p></div><div class="modern plain"><h4>白话 · 52</h4><p>婆子听出儿子话里有话，便说：“你要是捡到了，还给我。这上头有好些银子可赚，够你做本钱呢。”
+陆五汉一听有银子，来了劲，说：“捡倒是我捡着了。你把来龙去脉告诉我，我才还你。”
+婆子把他叫到里间，将那两人前前后后的事，一五一十全告诉了他。陆五汉从母亲嘴里套出消息，心里欢喜，脸上却装出吃惊的样子，说：“亏你早告诉了我，要不然差点闯出祸来。”
+婆子问：“这话怎么说？”</p><p>
+陆五汉说：“老话说得好，要想人不知，除非自己不做。这种事怎么瞒得过人家的耳目！何况潘用那老强盗，是你惹得起的吗？万一事情败露，叫他知道你收了银子，给他俩跑腿传话，到时候别说拿钱给我做本钱，只怕连我店里的老本全赔给他，他还不满意呢。”
+陆婆给儿子一吓，心里好生惊慌，说：“儿啊，你说得有理！如今我把银子和鞋都还给他，只说事情办不成，不去管他这笔闲账就是。”
+陆五汉笑道：“银子在哪儿？”</p><p>
+陆婆便去取来给儿子看。五汉往袖里一揣，说：“娘，银子和鞋都留在我这儿。万一日后他们从别的门路闹出事来，牵连到你，还能拿出来做个凭据。要是没到那一步，这银子咱们落得花用，他敢来讨吗？”
+陆婆问：“万一张大爷来问回音，怎么办？”
+五汉说：“只说她家门户看得紧，一时没法子，有机会就来报信。回绝他几次，自然就不来了。”
+婆子眼看银子和鞋都叫五汉拿去，又不敢讨回来，手里没了凭据，心里又怕闹出事，也就不敢去约张荩了。</p></div><div class="modern study"><h4>简体疏读 · 52</h4><p>婆子见儿子说话跷蹊，便道：“你若拾得，还了我，有许多银子在上，勾你做本钱哩。”陆五汉见说有银子，动了火，问道：“拾到是我拾得，你说那根由与我，方才还你。”婆子叫到里边去，一五一十，把那两个前后的事，细细说与。陈五汉探了婆子消息，心中欢喜，假意惊道：“早是与我说知，不然，几乎做出事来。”婆子道：“却是为何？”陆五汉道：“自古说得好，若要不知，除非莫为。这样事，怎掩得人的耳目！</p><p>况且潘用那个老强盗，可是惹得他的么？倘或事露，晓得你赚了银两，与他做脚，那时不要说把我做本钱，只怕连我的店底都倒在他手里，还不像意哩。”陆婆被儿子一吓，心中老大惊慌，道：“儿说得有理！如今我把这银子和鞋儿还了他，只说事体不谐，不管他闲帐罢了。”陆五汉笑道：“这银子在那里？”陆婆便去取出来与儿子看。五汉把来袖了道：“母亲，这银子和鞋儿，留在这里。万一后日他们从别处弄出事来，连累你时，把他做个证见。</p><p>若不到这田地，那银子落得用的，他敢来讨么？”陆婆道：“倘张大老来问回音，却怎么处？”五汉道：“只说他家门户紧急，一时不能。若有机会，便来通报。回他数次，自然不来了。”那婆子银子鞋儿都被五汉拿去，又不敢讨，手中没了把柄，又怕弄出事来，也不敢去约张荩。</p></div></div><div class="pair" id="xshy-v16-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>且說陸五漢把這十兩銀子，辦起幾件華麗衣服，也買一頂縐紗巾兒。到晚上等陸婆睡了，約莫一更時分，將行頭打扮起來，把鞋兒藏在袖裏，取鎖反鎖了大門，一徑到潘家門首。其夜微雲籠月，不甚分明，且喜夜深人靜。陸五漢在樓牆下，輕輕咳嗽一聲。上面壽兒聽得，連忙開窗。那窗臼裏，呀的有聲。壽兒恐怕驚醒爹媽，即卓上取過茶壺來，灑些茶在裏邊，開時卻就不響。把布一頭緊緊的縛在柱上，一頭便垂下來。陸五漢見布垂下，滿心歡喜，撩衣拔步上前，雙手挽住布兒，兩腳挺在牆上，逐步捱將上去，頃刻已到樓窗邊，輕輕跨下。壽兒把布收起，將窗兒掩上。〔整理者节略。寿儿把陆五汉当作张荩，受他欺骗，与他发生了关系。〕</p></div><div class="modern plain"><h4>白话 · 53</h4><p>再说陆五汉，拿那十两银子置办了几件华丽衣裳，又买了顶绉纱巾。到了晚上，等陆婆睡下，约莫一更时分，便穿戴起这身行头，把鞋藏在袖里，出门拿锁从外面锁了大门，直奔潘家门前。
+那夜薄云遮月，看不大分明，倒正好夜深人静。陆五汉在楼下墙根轻轻咳了一声。楼上寿儿一听，连忙去开窗。窗轴底下的窝儿里呀地响了一声。寿儿怕惊醒爹娘，赶紧拿过桌上的茶壶，往里头洒了点茶水，再开就不响了。她把布的一头牢牢绑在柱子上，另一头垂下楼去。
+陆五汉见布垂下来，满心欢喜，撩起衣襟，抢上一步，两手攥住布，两脚蹬着墙，一步步往上挪，不一会儿就到了楼窗边，轻轻跨进屋里。寿儿收起布，把窗子掩上。〔整理者节略。寿儿把陆五汉当作张荩，受他欺骗，与他发生了关系。〕</p></div><div class="modern study"><h4>简体疏读 · 53</h4><p>且说陆五汉把这十两银子，办起几件华丽衣服，也买一顶绉纱巾儿。到晚上等陆婆睡了，约莫一更时分，将行头打扮起来，把鞋儿藏在袖里，取锁反锁了大门，一径到潘家门首。其夜微云笼月，不甚分明，且喜夜深人静。陆五汉在楼墙下，轻轻咳嗽一声。上面寿儿听得，连忙开窗。那窗臼里，呀的有声。寿儿恐怕惊醒爹妈，即卓上取过茶壶来，洒些茶在里边，开时却就不响。把布一头紧紧的缚在柱上，一头便垂下来。陆五汉见布垂下，满心欢喜，撩衣拔步上前，双手挽住布儿，两脚挺在墙上，逐步捱将上去，顷刻已到楼窗边，轻轻跨下。寿儿把布收起，将窗儿掩上。〔整理者节略。寿儿把陆五汉当作张荩，受他欺骗，与他发生了关系。〕</p></div></div><div class="pair" id="xshy-v16-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>〔整理者略去说书人铺写上一段情景的骈语。〕</p></div><div class="modern plain"><h4>白话 · 54</h4><p>〔整理者略去说书人铺写上一段情景的骈语。〕</p></div><div class="modern study"><h4>简体疏读 · 54</h4><p>〔整理者略去说书人铺写上一段情景的骈语。〕</p></div></div><div class="pair" id="xshy-v16-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>〔整理者节述：二人事后〕方才敘闊。五漢將出那雙鞋兒，細述向來情款。壽兒也訴想念之由。〔整理者节述：中略二人亲密情形。〕到了四更，即便起身。開了窗，依舊把布放下。五漢攀援下去，急奔回家。壽兒把布收起藏過，輕輕閉上窗兒，原復睡下。自此之後，但是雨下月明，陸五漢就不來，餘則無夜不會。</p></div><div class="modern plain"><h4>白话 · 55</h4><p>〔整理者节述：二人事后〕才说起分别以来的情形。五汉拿出那双鞋，把先前来往的情形细细说了一遍。寿儿也诉说自己怎样想念他。〔整理者节述：中略二人亲密情形。〕到了四更，两人便起身开窗，照旧放下布去。五汉攀着布下楼，急忙跑回家。寿儿收起布藏好，轻轻关上窗，回去睡下。打这以后，逢着下雨或是月光明亮的晚上，陆五汉就不来，其余的日子，夜夜都来相会。</p></div><div class="modern study"><h4>简体疏读 · 55</h4><p>〔整理者节述：二人事后〕方才叙阔。五汉将出那双鞋儿，细述向来情款。寿儿也诉想念之由。〔整理者节述：中略二人亲密情形。〕到了四更，即便起身。开了窗，依旧把布放下。五汉攀援下去，急奔回家。寿儿把布收起藏过，轻轻闭上窗儿，原复睡下。自此之后，但是雨下月明，陆五汉就不来，余则无夜不会。</p></div></div><div class="pair" id="xshy-v16-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>往來約有半年，十分綢繆。那壽兒不覺面目語言，非復舊時。潘用夫妻，心中疑惑，幾遍將女兒盤問，壽兒只是咬定牙根，一字不吐。那晚五漢又來，壽兒對他說道：「爹媽不知怎麼有些知覺，不時盤問。雖然再四白賴過了，兩夜防謹愈嚴。倘然候著，大家不好。今後你且勿來。待他懶怠些兒，再圖歡會。」五漢口中答道：「說得是！」心內甚是不然。到四更時，又下樓去了。</p></div><div class="modern plain"><h4>白话 · 56</h4><p>两人来往了约莫半年，十分亲密。寿儿不知不觉间，神色、谈吐都跟过去不一样了。潘用夫妇心里起疑，盘问了女儿好几回，寿儿只咬紧牙关，一个字也不吐露。
+那天晚上五汉又来，寿儿对他说：“爹娘不知怎么察觉了些动静，时不时就来盘问。我虽再三抵赖过去，这两个晚上他们却防得更紧了。万一叫他们逮着，大家都不好看。往后你暂且别来，等他们松懈些，咱们再想法子相会。”
+五汉嘴上答应说：“你说得对！”心里却很不以为然。到了四更，又下楼去了。</p></div><div class="modern study"><h4>简体疏读 · 56</h4><p>往来约有半年，十分绸缪。那寿儿不觉面目语言，非复旧时。潘用夫妻，心中疑惑，几遍将女儿盘问，寿儿只是咬定牙根，一字不吐。那晚五汉又来，寿儿对他说道：“爹妈不知怎么有些知觉，不时盘问。虽然再四白赖过了，两夜防谨愈严。倘然候着，大家不好。今后你且勿来。待他懒怠些儿，再图欢会。”五汉口中答道：“说得是！”心内甚是不然。到四更时，又下楼去了。</p></div></div><div class="pair" id="xshy-v16-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>當夜潘用朦朧中，覺道樓上有些唧唧噥噥，側著耳要聽個仔細，然後起來捉姦。不想聽了一回，忽地睡去，天明方醒，對潘婆道：「阿壽這賤人，做下不明白的勾當是真了，他卻還要口硬。我昨夜明明裏聽得樓上有人說話。欲待再聽幾句，起身去捉他，不想卻睡著去。」潘婆道：「便是我也有些疑心。但算來這樓上沒個路道兒通得外邊。難道是神仙鬼怪，來無跡，去無蹤？」潘用道：「如今少不得打他一頓，拷問他真情出來。」</p><p>潘婆道：「不好！常言道：『家醜不可外揚。』若還一打，鄰里都要曉得了，傳說開去，誰肯來娶他？如今也莫論有這事沒這事，只把女兒臥房遷在樓下，臨臥時將他房門上落了鎖，萬無他虞。你我兩口搬在他樓上去睡，看夜間有何動靜，便知就裏。」潘用道：「說得有理。」到晚間吃晚飯時，潘用對壽兒道：「今後你在我房中睡罷，我老夫婦要在樓上做房了。」壽兒心中明白，不敢不依，只暗暗地叫苦。</p><p>當夜互相更換。潘用把女兒房門鎖了，對老婆道：「今夜有人上樓時，拿住了，只做賊論，結果了他，方出我這氣。」把窗兒也不扣上，準候拿人。</p></div><div class="modern plain"><h4>白话 · 57</h4><p>这天夜里，潘用睡得迷迷糊糊，隐约觉得楼上有人嘀嘀咕咕，便侧耳想听个真切，再起身去捉奸。不料听了一会儿，忽又睡过去，天亮才醒。他对潘婆说：“阿寿这小贱人，果真干下了见不得人的事，还要嘴硬。我昨夜听得明明白白，楼上有人说话。本想再听几句，就起来去捉她，谁知竟睡着了。”
+潘婆说：“我也有些疑心。可想来想去，楼上没一条道儿通到外面。难道是神仙鬼怪，来无影去无踪？”
+潘用说：“如今少不得打她一顿，拷问出实情来。”</p><p>
+潘婆说：“不好！常言道，家丑不可外扬。你这一打，街坊们就都知道了。传扬出去，谁还肯娶她？眼下先别管有这回事没有，只把女儿的卧房挪到楼下，临睡前把她房门一锁，保准没事。咱们老两口搬到她楼上去睡，看看夜里有什么动静，就知道底细了。”
+潘用说：“有道理。”
+到晚上吃饭时，潘用对寿儿说：“往后你睡我们屋吧，我们老两口要搬到楼上住。”
+寿儿心里明白，不敢不依，只暗暗叫苦。</p><p>当晚就互换了房间。潘用锁好女儿的房门，对妻子说：“今夜要是有人上楼，捉住了，只当是贼，把他结果了，才出得了我这口气。”连窗子也不扣上，专等着拿人。</p></div><div class="modern study"><h4>简体疏读 · 57</h4><p>当夜潘用朦胧中，觉道楼上有些唧唧哝哝，侧着耳要听个仔细，然后起来捉奸。不想听了一回，忽地睡去，天明方醒，对潘婆道：“阿寿这贱人，做下不明白的勾当是真了，他却还要口硬。我昨夜明明里听得楼上有人说话。欲待再听几句，起身去捉他，不想却睡着去。”潘婆道：“便是我也有些疑心。但算来这楼上没个路道儿通得外边。难道是神仙鬼怪，来无迹，去无踪？”潘用道：“如今少不得打他一顿，拷问他真情出来。”</p><p>潘婆道：“不好！常言道：『家丑不可外扬。』若还一打，邻里都要晓得了，传说开去，谁肯来娶他？如今也莫论有这事没这事，只把女儿卧房迁在楼下，临卧时将他房门上落了锁，万无他虞。你我两口搬在他楼上去睡，看夜间有何动静，便知就里。”潘用道：“说得有理。”到晚间吃晚饭时，潘用对寿儿道：“今后你在我房中睡罢，我老夫妇要在楼上做房了。”寿儿心中明白，不敢不依，只暗暗地叫苦。</p><p>当夜互相更换。潘用把女儿房门锁了，对老婆道：“今夜有人上楼时，拿住了，只做贼论，结果了他，方出我这气。”把窗儿也不扣上，准候拿人。</p></div></div><div class="pair" id="xshy-v16-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>不題潘用夫妻商議。且說陸五漢當夜壽兒叮囑他且緩幾時來，心上不悅，卻也熬定了數晚，果然不去。過了十餘日，忽一晚淫心蕩漾，按納不住，又想要與壽兒取樂。恐怕潘用來捉姦，身邊帶著一把殺豬的尖刀防備。出了大門，把門反鎖好了，直到潘家門首，依前咳嗽。等候一回，樓上毫無動靜，只道壽兒不聽見，又咳嗽兩聲，更無音響，疑是壽兒睡著了。如此三四番，看看等至四鼓，事已不諧，只得回家，心中想道：「他見我好幾夜不去，如何知道我今番在此？這也不要怪他。」到次夜又去，依原不見動靜。等得不耐煩，心下早有三分忿怒。到第三夜，自己在家中吃個半酣，等到更闌，掮了一張梯子，直到潘家樓下。也不打暗號，一徑上到樓窗邊，把窗輕輕一拽，那窗呀的開了。五漢跳身入去，抽起梯子，閉上窗兒，摸至床上來。正是：</p></div><div class="modern plain"><h4>白话 · 58</h4><p>潘用两口子如何商量，暂且不说。再说陆五汉。那晚寿儿叮嘱他隔些日子再来，他心里虽不痛快，倒也忍了好几晚，果然没去。过了十来天，忽然一晚欲念又起，按捺不住，又想去找寿儿寻欢。怕潘用来捉奸，身边带了把杀猪的尖刀防身。
+他出了大门，从外头把门锁好，一直来到潘家门前，照旧咳嗽。等了一会儿，楼上一点动静也没有，只当寿儿没听见，又咳了两声，仍旧没个回音，疑心她睡着了。这样试了三四回，眼看等到了四更，今晚的事成不了，只得回家。</p><p>心里想：“她见我好几夜没去，哪知道我这回在底下呢？这也怪不得她。”
+到了第二夜又去，照旧没动静。等得不耐烦，心里已有三分火气。到了第三夜，他自己在家喝得半醉，等到夜深，扛了一架梯子，直奔潘家楼下。暗号也不打，径直爬到窗边，伸手轻轻一拉，那窗子呀的一声开了。五汉跳进屋里，把梯子抽上来，关好窗子，摸黑朝床边走去。正是，</p></div><div class="modern study"><h4>简体疏读 · 58</h4><p>不题潘用夫妻商议。且说陆五汉当夜寿儿叮嘱他且缓几时来，心上不悦，却也熬定了数晚，果然不去。过了十余日，忽一晚淫心荡漾，按纳不住，又想要与寿儿取乐。恐怕潘用来捉奸，身边带着一把杀猪的尖刀防备。出了大门，把门反锁好了，直到潘家门首，依前咳嗽。等候一回，楼上毫无动静，只道寿儿不听见，又咳嗽两声，更无音响，疑是寿儿睡着了。如此三四番，看看等至四鼓，事已不谐，只得回家，心中想道：“他见我好几夜不去，如何知道我今番在此？这也不要怪他。”到次夜又去，依原不见动静。等得不耐烦，心下早有三分忿怒。到第三夜，自己在家中吃个半酣，等到更阑，掮了一张梯子，直到潘家楼下。也不打暗号，一径上到楼窗边，把窗轻轻一拽，那窗呀的开了。五汉跳身入去，抽起梯子，闭上窗儿，摸至床上来。正是：</p></div></div><div class="pair" id="xshy-v16-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>一念願邀雲雨夢，片時飛過鳳凰樓。</p></div><div class="modern plain"><h4>白话 · 59</h4><p>一心只想去赴一场欢会，转眼便飞上了佳人的绣楼。</p></div><div class="modern study"><h4>简体疏读 · 59</h4><p>一念愿邀云雨梦，片时飞过凤凰楼。</p></div></div><div class="pair" id="xshy-v16-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>卻說潘用夫妻初到樓上這兩夜，有心採聽風聲，不敢熟睡。一連十餘夜，靜悄悄地老鼠也不聽得叫一聲，心中已疑女兒沒有此事，提防便懈怠了。事有偶然，恰好這一夜壽兒房門上的搭鈕斷了，下不得鎖。潘婆道：「只把前後門鎖斷，房門上用個封條封記，這一夜料沒甚事。」潘用依了他說話。</p></div><div class="modern plain"><h4>白话 · 60</h4><p>再说潘用夫妻，刚搬上楼的头两夜，留心要听动静，不敢睡熟。一连十多个晚上，静悄悄的，连老鼠叫都没听见一声。渐渐觉得女儿也许压根儿就没这回事，防备也就松了。偏巧这天夜里，寿儿房门上挂锁的搭扣断了，没法上锁。潘婆说：“只把前后大门锁牢，房门贴张封条做个记号，单这一夜，想来也不会有什么事。”潘用就依了她的话。</p></div><div class="modern study"><h4>简体疏读 · 60</h4><p>却说潘用夫妻初到楼上这两夜，有心采听风声，不敢熟睡。一连十余夜，静悄悄地老鼠也不听得叫一声，心中已疑女儿没有此事，提防便懈怠了。事有偶然，恰好这一夜寿儿房门上的搭钮断了，下不得锁。潘婆道：“只把前后门锁断，房门上用个封条封记，这一夜料没甚事。”潘用依了他说话。</p></div></div><div class="pair" id="xshy-v16-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>其夜老夫妻也用了幾杯酒，帶著酒興，兩口兒一頭睡了，做了些不三不四沒正經的生活，身子睏倦，緊緊抱住睡熟。故此五漢上來，開閉窗~+，分毫不知。</p></div><div class="modern plain"><h4>白话 · 61</h4><p>那晚老两口也喝了几杯，借着酒兴，两个人睡到床的一头，亲热胡闹了一番，身子累了，紧紧搂着睡熟了。所以五汉爬上楼来，又开窗又关窗，他们一点也不知道。</p></div><div class="modern study"><h4>简体疏读 · 61</h4><p>其夜老夫妻也用了几杯酒，带着酒兴，两口儿一头睡了，做了些不三不四没正经的生活，身子困倦，紧紧抱住睡熟。故此五汉上来，开闭窗~+，分毫不知。</p></div></div><div class="pair" id="xshy-v16-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>且說五漢摸到床邊，正要解衣就寢，卻聽得床上兩個人在一頭打齁，心中大怒道：「怪道兩夜咳嗽，他只做睡著不瞅採我！原來這淫婦又勾搭上了別人，卻假意措說父母盤問，教我且不要來，明明斷絕我了！這般無恩淫婦，要他怎的！」身邊取出尖刀，把手摸著二人頸項，輕輕透入，尖刀一勒，先將潘婆殺死。還怕咽喉未斷，把刀在內三四卷，眼見不能活了。復刀轉來，也將潘用殺死。揩抹了手上血汙，將刀藏過。</p></div><div class="modern plain"><h4>白话 · 62</h4><p>五汉摸到床边，正要脱衣睡觉，忽听床上有两个人挨在一头打呼噜，心中大怒，想道：“怪不得这两夜我咳嗽，她只装睡着了不理我！原来这淫妇又勾搭上了别人，拿父母盘问当借口，叫我暂且别来，分明是要跟我断绝了！这样没恩情的淫妇，还要她干什么！”
+他从身边抽出尖刀，伸手摸到两人的脖子，悄悄把刀刺进去，用力一割，先杀了潘婆。还怕喉咙没断，又在里头转了三四下刀，眼看她活不成了。这才掉转刀来，又杀了潘用。他擦净手上的血，把刀藏好。</p></div><div class="modern study"><h4>简体疏读 · 62</h4><p>且说五汉摸到床边，正要解衣就寝，却听得床上两个人在一头打齁，心中大怒道：“怪道两夜咳嗽，他只做睡着不瞅采我！原来这淫妇又勾搭上了别人，却假意措说父母盘问，教我且不要来，明明断绝我了！这般无恩淫妇，要他怎的！”身边取出尖刀，把手摸着二人颈项，轻轻透入，尖刀一勒，先将潘婆杀死。还怕咽喉未断，把刀在内三四卷，眼见不能活了。复刀转来，也将潘用杀死。揩抹了手上血污，将刀藏过。</p></div></div><div class="pair" id="xshy-v16-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>推開窗子，把梯兒墜下，跨出樓窗，把窗依舊閉好。輕輕溜將下來，擔起梯子，飛奔回家去了。</p></div><div class="modern plain"><h4>白话 · 63</h4><p>他推开窗子，放下梯子，跨出楼窗，照旧把窗关好。轻手轻脚溜下楼来，扛起梯子，飞奔回家去了。</p></div><div class="modern study"><h4>简体疏读 · 63</h4><p>推开窗子，把梯儿坠下，跨出楼窗，把窗依旧闭好。轻轻溜将下来，担起梯子，飞奔回家去了。</p></div></div><div class="pair" id="xshy-v16-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>且說壽兒自換了臥房，恐怕情人又來打暗號，露出馬腳，放心不下。到早上不見父母說起，那一日方才放心。到十餘日後，全然沒事了。這一日睡醒了，守到已牌時分，還不見父母下樓，心中奇怪。曉得門上有封記，又不敢自開，只在房中聲喚道：「爹媽起身罷！天色晏了，如何還睡？」叫喚多時，並不答應，只得開了房門，走上樓來。揭開帳子看時，但見滿床流血，血泊裏挺著兩個屍首。壽兒驚倒在地，半晌方蘇，撫床大哭，不知何人殺害。哭了一回，想道：「此事非同小可！若不報知鄰里，必要累及自己。」即便取了鑰匙，開門出來，卻又怕羞，立在門內喊道：「列位高鄰，不好了！我家爹媽不知被甚人殺死？乞與奴家作主！」連喊數聲。</p></div><div class="modern plain"><h4>白话 · 64</h4><p>再说寿儿，自从换了卧房，只怕心上人又来打暗号，露了马脚，心里总不踏实。每天早晨没听父母提起，那一天心里才安稳。过了十来天，见始终没事，才全放下心来。
+这天她醒了，一直等到巳时，还不见父母下楼，心里奇怪。知道门上贴着封条，又不敢自己开门，只在房里喊：“爹，妈，起床吧！天这么晚了，怎么还在睡呀？”
+喊了好一阵，没人答应，只得自己开了房门，走上楼去。掀开帐子一看，只见满床是血，血泊里直挺挺躺着两具尸首。寿儿吓得昏倒在地，好半天才醒过来，扶着床大哭，不知是谁下的毒手。哭了一阵，想道：“这事非同小可！要是不赶紧告诉街坊，准会牵连到我自己。”
+她赶紧拿了钥匙，开门想往外走，却又害羞，只站在门里喊道：“各位高邻，不好了！我爹妈不知叫谁杀死了，求各位替我做主！”一连喊了好几声。</p></div><div class="modern study"><h4>简体疏读 · 64</h4><p>且说寿儿自换了卧房，恐怕情人又来打暗号，露出马脚，放心不下。到早上不见父母说起，那一日方才放心。到十余日后，全然没事了。这一日睡醒了，守到已牌时分，还不见父母下楼，心中奇怪。晓得门上有封记，又不敢自开，只在房中声唤道：“爹妈起身罢！天色晏了，如何还睡？”叫唤多时，并不答应，只得开了房门，走上楼来。揭开帐子看时，但见满床流血，血泊里挺着两个尸首。寿儿惊倒在地，半晌方苏，抚床大哭，不知何人杀害。哭了一回，想道：“此事非同小可！若不报知邻里，必要累及自己。”即便取了钥匙，开门出来，却又怕羞，立在门内喊道：“列位高邻，不好了！我家爹妈不知被甚人杀死？乞与奴家作主！”连喊数声。</p><aside class="note" aria-label="随文疏解"><p><b>非同小可</b>　事情重大，不能等闲看待。寿儿担心不及时报知邻里，自己会受牵连。</p></aside></div></div><div class="pair" id="xshy-v16-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>那些對門間壁，並街上過往的人聽見，一齊擁進，把壽兒到擠在後邊，都問道：「你爹媽睡在那裏？」壽兒哭道：「昨夜好好的上樓，今早門戶不開。不知何人，把來雙雙殺死。」</p></div><div class="modern plain"><h4>白话 · 65</h4><p>对门的、隔壁的，连街上来往的行人听见了，一齐拥进来，倒把寿儿挤到了后面。大家都问：“你爹妈睡在哪儿？”
+寿儿哭道：“昨晚还好好儿地上楼去睡，今早门也没开。不知什么人，把他们两个都杀了。”</p></div><div class="modern study"><h4>简体疏读 · 65</h4><p>那些对门间壁，并街上过往的人听见，一齐拥进，把寿儿到挤在后边，都问道：“你爹妈睡在那里？”寿儿哭道：“昨夜好好的上楼，今早门户不开。不知何人，把来双双杀死。”</p></div></div><div class="pair" id="xshy-v16-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>眾人見說在樓上，都趕上樓。揭開帳子看時，老夫妻果然殺死在床。眾人相看這樓，又臨著街道，上面雖有樓窗，下面卻是包簷牆，無處攀援上來。壽兒又說門戶都是鎖好的，適才方開，家中卻又無別人。都道：「此事甚是蹺蹊，不是當耍的！」即時報地方總甲來看了，同著四鄰，引壽兒去報官。可憐壽兒從不曾出門，今日事在無奈，只得把包頭齊眉兜了，鎖上大門，隨眾人望杭州府來。那時哄動半個杭城，都傳說這事。陸五漢已曉得殺錯了，心中懊悔不及，失張失智，顛倒在家中尋鬧。陸婆向來也曉得兒子些來蹤去跡，今番殺人一事，定有干涉，只是不敢問他，卻也懷著鬼胎，不敢出門。正是：</p></div><div class="modern plain"><h4>白话 · 66</h4><p>众人听说在楼上，都赶上楼去，掀开帐子一看，老夫妻果然死在床上，都是给人杀的。大伙儿打量这座楼，紧挨着街道，上头虽有窗户，底下却是一整面包檐墙，没处攀爬。寿儿又说门都锁得好好的，刚刚才打开，家里也没有旁人。大家都说：“这事太蹊跷了，可不是闹着玩的！”
+当即报给当地总甲。总甲来看过，便和四邻一道，领着寿儿去报官。可怜寿儿平日连门都没出过，今天实在没办法，只好把包头巾一直裹到眉毛，锁好大门，跟众人往杭州府衙去。
+这件事轰动了半个杭州城，到处都在传说。陆五汉这才知道杀错了人，后悔也来不及，慌得六神无主，在家里颠三倒四地瞎闹。陆婆对儿子这一向的行踪也知道几分，料想这回的人命案肯定跟他有关，却不敢问他。自己心里也有鬼，连门都不敢出了。正是，</p></div><div class="modern study"><h4>简体疏读 · 66</h4><p>众人见说在楼上，都赶上楼。揭开帐子看时，老夫妻果然杀死在床。众人相看这楼，又临着街道，上面虽有楼窗，下面却是包檐墙，无处攀援上来。寿儿又说门户都是锁好的，适才方开，家中却又无别人。都道：“此事甚是跷蹊，不是当耍的！”即时报地方总甲来看了，同着四邻，引寿儿去报官。可怜寿儿从不曾出门，今日事在无奈，只得把包头齐眉兜了，锁上大门，随众人望杭州府来。那时哄动半个杭城，都传说这事。陆五汉已晓得杀错了，心中懊悔不及，失张失智，颠倒在家中寻闹。陆婆向来也晓得儿子些来踪去迹，今番杀人一事，定有干涉，只是不敢问他，却也怀着鬼胎，不敢出门。正是：</p></div></div><div class="pair" id="xshy-v16-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>理直千人必往，心虧寸步難移。</p></div><div class="modern plain"><h4>白话 · 67</h4><p>占着理，千万人挡在前面也敢往前走，
+心里有亏，连一步都难迈出去。</p></div><div class="modern study"><h4>简体疏读 · 67</h4><p>理直千人必往，心亏寸步难移。</p><aside class="note" aria-label="随文疏解"><p><b>理直千人必往</b>　有理时千人阻拦也敢往前，心中有亏一步也难走。诗前写无辜的寿儿由邻里领着去报官，犯案的陆五汉和猜到实情的陆婆却只敢待在家里。</p></aside></div></div><div class="pair" id="xshy-v16-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>且說眾人來到杭州府前，正值太守坐堂，一齊進去稟道：「今有十官子巷潘用家，夜來門戶未開，夫妻俱被殺死，同伊女壽兒特來稟知。」太守喚上壽兒問道：「你且細說父母那時睡的？睡在何處？」壽兒道：「昨夜黃昏時，吃了夜飯，把門戶鎖好，雙雙上樓睡的。今早已牌時分，不見起身。上樓看時，已殺在被中。樓上窗隔依舊關閉，下邊門戶一毫不動，封鎖依然。」太守又問道：「可曾失甚東西？」壽兒道：「件件俱在。」太守道：「豈有門戶不開，卻殺了人？東西又一件不失。</p></div><div class="modern plain"><h4>白话 · 68</h4><p>众人来到杭州府衙前，正赶上太守坐堂，一齐进去禀报：“十官子巷潘用家，昨夜门都没开，夫妻俩却全给人杀死了。小人们特地陪他女儿寿儿来报案。”
+太守叫寿儿上前，问：“你细说说，你爹娘什么时候睡的？睡在哪儿？”
+寿儿说：“昨晚黄昏，吃过晚饭，锁好了门户，两个人就上楼去睡了。今早到了巳时，还没见他们起身。我上楼一看，两人已经给杀死在被窝里了。楼上窗扇照旧关着，楼下的门一点也没动过，封条、门锁都好好的。”
+太守又问：“可丢了什么东西？”
+寿儿说：“样样都在。”
+太守说：“哪有门没开，人倒给杀了的道理？东西又一件也不丢。</p></div><div class="modern study"><h4>简体疏读 · 68</h4><p>且说众人来到杭州府前，正值太守坐堂，一齐进去禀道：“今有十官子巷潘用家，夜来门户未开，夫妻俱被杀死，同伊女寿儿特来禀知。”太守唤上寿儿问道：“你且细说父母那时睡的？睡在何处？”寿儿道：“昨夜黄昏时，吃了夜饭，把门户锁好，双双上楼睡的。今早已牌时分，不见起身。上楼看时，已杀在被中。楼上窗隔依旧关闭，下边门户一毫不动，封锁依然。”太守又问道：“可曾失甚东西？”寿儿道：“件件俱在。”太守道：“岂有门户不开，却杀了人？东西又一件不失。</p><aside class="note" aria-label="随文疏解"><p><b>门户不开</b>　官府起疑的缘由。大门照旧锁着，又没有失去财物，一开始大家都把目光转向女儿。</p></aside></div></div><div class="pair" id="xshy-v16-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>事有可疑。」想了一想，又問道：「你家中還有何人？」壽兒道：「止有嫡親三口，並無別人。」太守道：「你父親平昔可有仇家麼？」壽兒道：「並沒有甚仇家。」太守道：「這事卻也作怪。」</p></div><div class="modern plain"><h4>白话 · 69</h4><p>“这里头有疑点。”想了想，又问：“你家里还有谁？”
+寿儿说：“就我和亲爹亲娘三口人，再没别人。”
+太守问：“你父亲平时可有什么仇家？”
+寿儿说：“并没什么仇家。”
+太守说：“这事倒也奇怪。”</p></div><div class="modern study"><h4>简体疏读 · 69</h4><p>事有可疑。”想了一想，又问道：“你家中还有何人？”寿儿道：“止有嫡亲三口，并无别人。”太守道：“你父亲平昔可有仇家么？”寿儿道：“并没有甚仇家。”太守道：“这事却也作怪。”</p></div></div><div class="pair" id="xshy-v16-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>沉吟了半晌，心中忽然明白，教壽兒抬起頭來，見包頭蓋著半面。太守令左右揭開看時，生得非常艷麗。太守道：「你今年幾歲了？」壽兒道：「十七歲了。」太守道：「可曾許配人家麼？」壽兒低低道：「未曾。」太守道：「你的睡處在那裏？」壽兒道：「睡在樓下。」太守道：「怎麼你到住在下邊，父母反居樓上？」壽兒道：「一向是奴睡在樓上，半月前換下來的。」太守道：「為甚換了下來？」壽兒對答不來，道：「不知爹媽為甚要換。」</p><p>太守喝道：「這父母是你殺的！」壽兒著了急，哭道：「爺爺，生身父母，奴家敢做這事！」太守道：「我曉得不是你殺的，一定是你心上人殺的，快些說他名字上來！」壽兒聽說，心中慌張，賴道：「奴家足跡不出中門，那有此等勾當！若有時，鄰里一定曉得。爺爺問鄰里，便知奴家平昔為人了。」太守笑道：「殺了人，鄰里尚不曉得，這等事鄰里如何曉得？此是明明你與姦夫往來，父母知覺了，故此半月前換你下邊去睡，絕了姦夫的門路。他便忿怒殺了。不然，為甚換你在樓下去睡？」</p></div><div class="modern plain"><h4>白话 · 70</h4><p>太守沉吟了好一会儿，忽然心里有了个想法，叫寿儿抬起头来。见包头巾遮着半边脸，便叫左右揭开一看，原来生得十分美貌。
+太守问：“你今年几岁？”
+寿儿说：“十七岁。”
+太守问：“许了人家没有？”
+寿儿轻声说：“还没有。”
+太守问：“你睡在哪儿？”
+寿儿说：“睡在楼下。”
+太守问：“怎么你倒住楼下，父母反住楼上？”
+寿儿说：“从前一直是我睡楼上，半个月前才换下来的。”</p><p>
+太守问：“为什么换下来？”
+寿儿答不上来，只说：“不知爹妈为什么要换。”
+太守大喝一声：“你爹妈就是你杀的！”
+寿儿急了，哭道：“大老爷，那是我亲爹亲妈，我怎么敢做这种事！”
+太守说：“我知道不是你杀的，一定是你心上人杀的。快报上他的名字来！”
+寿儿听了心里慌乱，抵赖道：“我连家里二门都不出，哪有这种事！真有的话，邻里一定知道。大老爷问问邻里，就知道我平时是什么样的人了。”</p><p>
+太守笑道：“连杀了人，邻里都不知道，这种事邻里怎么会知道？分明是你跟奸夫来往，叫父母发觉了，所以半个月前换你到楼下睡，断了奸夫进门的路。他一气之下就把人杀了。要不然，为什么偏要换你到楼下去睡？”</p></div><div class="modern study"><h4>简体疏读 · 70</h4><p>沉吟了半晌，心中忽然明白，教寿儿抬起头来，见包头盖着半面。太守令左右揭开看时，生得非常艳丽。太守道：“你今年几岁了？”寿儿道：“十七岁了。”太守道：“可曾许配人家么？”寿儿低低道：“未曾。”太守道：“你的睡处在那里？”寿儿道：“睡在楼下。”太守道：“怎么你到住在下边，父母反居楼上？”寿儿道：“一向是奴睡在楼上，半月前换下来的。”太守道：“为甚换了下来？”寿儿对答不来，道：“不知爹妈为甚要换。”</p><p>太守喝道：“这父母是你杀的！”寿儿着了急，哭道：“爷爷，生身父母，奴家敢做这事！”太守道：“我晓得不是你杀的，一定是你心上人杀的，快些说他名字上来！”寿儿听说，心中慌张，赖道：“奴家足迹不出中门，那有此等勾当！若有时，邻里一定晓得。爷爷问邻里，便知奴家平昔为人了。”太守笑道：“杀了人，邻里尚不晓得，这等事邻里如何晓得？此是明明你与奸夫往来，父母知觉了，故此半月前换你下边去睡，绝了奸夫的门路。他便忿怒杀了。不然，为甚换你在楼下去睡？”</p></div></div><div class="pair" id="xshy-v16-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>俗語道：「賊人心虛。」壽兒被太守句句道著心事，不覺面上一回紅，一回白，口內如吃子一般，半個字也說不清潔。</p></div><div class="modern plain"><h4>白话 · 71</h4><p>俗话说，做贼的心虚。太守句句都说中了寿儿的心事，她脸上一阵红一阵白，嘴里像结了巴，半个字也说不清楚。</p></div><div class="modern study"><h4>简体疏读 · 71</h4><p>俗语道：“贼人心虚。”寿儿被太守句句道着心事，不觉面上一回红，一回白，口内如吃子一般，半个字也说不清洁。</p></div></div><div class="pair" id="xshy-v16-p72"><div class="original" lang="zh-Hant"><h4>原文 · 72</h4><p>太守見他這個光景，一發是了，喝教左右拶起。那些皂隸飛奔上前，扯出壽兒手來，如玉相似，那禁得恁般苦楚。拶子才套得指頭上，疼痛難忍，即忙招道：「爺爺，有，有，有個姦夫！」太守道：「叫甚名字？」壽兒道：「叫做張藎。」太守道：「他怎麼樣上你樓來？」壽兒道：「每夜等我爹媽睡著，他在樓下咳嗽為號。奴家把布接長，繋一頭在拄上垂下，他從布上攀引上樓。未到天明，即便下去。如此往來，約有半年。爹媽有些知覺，幾次將奴盤問，被奴賴過。奴家囑付張藎，今後莫來，省得出醜。張藎應允而去。自此爹媽把奴換在樓下來睡，又將門戶盡皆下鎖。奴家也要隱惡揚善，情願住在下邊，與他斷絕。只此便是實情。其爹媽被殺，委果不知情由。」</p></div><div class="modern plain"><h4>白话 · 72</h4><p>太守见她这副模样，越发认定自己猜对了，喝令左右给她上拶子。衙役们飞奔上来，拉出寿儿一双手，白玉似的，哪经得起这样的苦楚。拶子才套上手指，她就疼得受不了，忙招道：“大老爷，有，有，有个奸夫！”
+太守问：“叫什么名字？”
+寿儿说：“叫张荩。”
+太守问：“他是怎么上你家楼的？”
+寿儿说：“每天夜里，等我爹妈睡着了，他就在楼下咳嗽一声做暗号。我把布接长，一头系在柱子上，垂下楼去，他就攀着布上楼。天还没亮就下去了。这样来往了约有半年。爹妈有点察觉，盘问我好几次，都叫我抵赖过去了。我嘱咐张荩往后别来，省得出丑。张荩答应了就走了。打那以后，爹妈就把我换到楼下睡，又给各道门都上了锁。我也想把这件丑事遮掩过去，从此学好，情愿住在楼下，跟他断绝。这就是实情。至于爹妈是怎么被杀的，我确实一点也不知道。”</p></div><div class="modern study"><h4>简体疏读 · 72</h4><p>太守见他这个光景，一发是了，喝教左右拶起。那些皂隶飞奔上前，扯出寿儿手来，如玉相似，那禁得恁般苦楚。拶子才套得指头上，疼痛难忍，即忙招道：“爷爷，有，有，有个奸夫！”太守道：“叫甚名字？”寿儿道：“叫做张荩。”太守道：“他怎么样上你楼来？”寿儿道：“每夜等我爹妈睡着，他在楼下咳嗽为号。奴家把布接长，繋一头在拄上垂下，他从布上攀引上楼。未到天明，即便下去。如此往来，约有半年。爹妈有些知觉，几次将奴盘问，被奴赖过。奴家嘱付张荩，今后莫来，省得出丑。张荩应允而去。自此爹妈把奴换在楼下来睡，又将门户尽皆下锁。奴家也要隐恶扬善，情愿住在下边，与他断绝。只此便是实情。其爹妈被杀，委果不知情由。”</p><aside class="note" aria-label="随文疏解"><p><b>皂隶</b>　旧时衙门里听差、执役的人。</p></aside></div></div><div class="pair" id="xshy-v16-p73"><div class="original" lang="zh-Hant"><h4>原文 · 73</h4><p>太守見他招了，喝教放了拶子，起簽差四個皂隸速拿張藎來審。那四個皂隸，飛也似去了。這是：閉門家裏坐，禍從天上來。</p></div><div class="modern plain"><h4>白话 · 73</h4><p>太守见她招了，喝令松开拶子，发下签来，差四个衙役赶快去捉张荩来审。四个衙役飞也似的去了。正是，
+关起门来家中坐，祸事忽从天上来。</p></div><div class="modern study"><h4>简体疏读 · 73</h4><p>太守见他招了，喝教放了拶子，起签差四个皂隶速拿张荩来审。那四个皂隶，飞也似去了。这是：闭门家里坐，祸从天上来。</p></div></div><div class="pair" id="xshy-v16-p74"><div class="original" lang="zh-Hant"><h4>原文 · 74</h4><p>且說張藎自從與陸婆在酒店中別後，即到一個妓家住了三夜。回家知陸婆來尋過兩遍，急去回信時，陸婆因兒子把話嚇住，且又沒了鞋子，假意說道：「鞋子是壽姐收了，教多多拜上，如今他父親利害，門戶緊急，無處可入。再過幾時，父親即要出去，約有半年方才回來。待他起身後，那時可放膽來會。」張藎只道是真話，不時探問消息。落後又見壽兒幾遭，相對微笑。兩下都是錯認。壽兒認做夜間來的即是此人，故見了喜笑。張藎認做要調戲他上手，時常現在他眼前賣俏。</p></div><div class="modern plain"><h4>白话 · 74</h4><p>原来张荩自从在酒店跟陆婆分手，就到一家妓院里连住了三夜。回到家，知道陆婆找过他两回，赶紧去问回音。陆婆给儿子那番话吓住，手里又没了鞋，便骗他说：“鞋子寿姐儿收了，叫我多多问候你。眼下她父亲厉害，门户看得紧，没法进去。再过些日子，她父亲就要出门，约莫半年才回来。等他动身走了，你就可以放心来相会了。”
+张荩只当是真话，时常去打听消息。后来又碰见寿儿几回，两个人相视微笑。两边的意思可全会错了。寿儿认定夜里来的就是眼前这个人，所以见他就欢喜地笑。张荩呢，只当寿儿有心引他上钩，才常在他眼前露面卖俏。</p></div><div class="modern study"><h4>简体疏读 · 74</h4><p>且说张荩自从与陆婆在酒店中别后，即到一个妓家住了三夜。回家知陆婆来寻过两遍，急去回信时，陆婆因儿子把话吓住，且又没了鞋子，假意说道：“鞋子是寿姐收了，教多多拜上，如今他父亲利害，门户紧急，无处可入。再过几时，父亲即要出去，约有半年方才回来。待他起身后，那时可放胆来会。”张荩只道是真话，不时探问消息。落后又见寿儿几遭，相对微笑。两下都是错认。寿儿认做夜间来的即是此人，故见了喜笑。张荩认做要调戏他上手，时常现在他眼前卖俏。</p></div></div><div class="pair" id="xshy-v16-p75"><div class="original" lang="zh-Hant"><h4>原文 · 75</h4><p>日復一日，並無確信。張藎漸漸憶想成病，在家服藥調治。</p></div><div class="modern plain"><h4>白话 · 75</h4><p>一天又一天，始终没有准信。张荩渐渐想出了病，只好在家里吃药调养。</p></div><div class="modern study"><h4>简体疏读 · 75</h4><p>日复一日，并无确信。张荩渐渐忆想成病，在家服药调治。</p></div></div><div class="pair" id="xshy-v16-p76"><div class="original" lang="zh-Hant"><h4>原文 · 76</h4><p>那日正在書房中悶坐，只見家人來說，有四個公差在外面，問大爺什麼說話。張藎見說，吃了一驚，想道：「除非妓弟傢什麼事故？」不免出廳相見，問其來意。公差答道：「想是為什麼錢糧裏役事情，到彼自知。」張藎便放下了心，討件衣服換了，又打發些錢鈔，隨著皂隸望府中而來。後面許多家人跟著。一路有人傳說潘壽兒同姦夫殺了爹媽。張藎聽了，甚是驚駭。心下想道：「這丫頭弄出恁樣事來？早是我不曾與他成就！原來也是個不成才的爛貨！險些把我也纏在是非之中。」</p></div><div class="modern plain"><h4>白话 · 76</h4><p>那天他正在书房里闷坐，忽有家人来报，说外面来了四个公差，有话要问大爷。张荩一听，吃了一惊，心想：“莫非哪家妓院出了什么事？”少不得走到厅里相见，问他们来做什么。
+公差说：“想来是为钱粮差役之类的事，去了就知道。”
+张荩这才放心，叫人拿件衣服来换了，又给了差人些钱，跟着他们往府衙去。后面跟了一大群家人。一路上听人传说潘寿儿跟奸夫杀了爹妈，张荩好生惊骇，心想：“这丫头竟闹出这样的事来？亏得我没跟她成了好事！原来也是个不成器的烂货，险些把我也卷进这场是非里头。”</p></div><div class="modern study"><h4>简体疏读 · 76</h4><p>那日正在书房中闷坐，只见家人来说，有四个公差在外面，问大爷什么说话。张荩见说，吃了一惊，想道：“除非妓弟家什么事故？”不免出厅相见，问其来意。公差答道：“想是为什么钱粮里役事情，到彼自知。”张荩便放下了心，讨件衣服换了，又打发些钱钞，随着皂隶望府中而来。后面许多家人跟着。一路有人传说潘寿儿同奸夫杀了爹妈。张荩听了，甚是惊骇。心下想道：“这丫头弄出恁样事来？早是我不曾与他成就！原来也是个不成才的烂货！险些把我也缠在是非之中。”</p></div></div><div class="pair" id="xshy-v16-p77"><div class="original" lang="zh-Hant"><h4>原文 · 77</h4><p>不一時，來到公廳。太守舉目觀看張藎，卻是個標致少年，不像個殺人兇徒，心下有些疑惑，乃問道：「張藎，你如何奸騙了潘用女兒，又將他夫妻殺死？」那張藎乃風流子弟，只曉得三瓦兩舍，行奸賣俏，是他的本等，何曾看見官府的威嚴。一拿到時，已是膽戰心驚，如今聽說把潘壽兒殺人的事，坐在他身上，就是青天裏打下一個霹靂，嚇得半個字也說不出，掙了半日，方才道：「小人與潘壽兒雖然有意，卻未曾成奸。莫說殺他父母，就是樓上從不曾到。」太守喝道：「潘壽兒已招與你通姦半年，如何尚敢抵賴！」張藎對潘壽兒道：「我何嘗與你成奸，卻來害我？」起初潘壽兒還道不是張藎所殺，這時見他不認姦情，連殺人事到疑心是真了，一口咬住，哭哭啼啼。張藎分辯不清。太守喝教夾起來。只聽得兩傍皂隸一聲吆喝，蜂擁上前，扯腳拽腿。</p></div><div class="modern plain"><h4>白话 · 77</h4><p>不多时，到了大堂。太守抬眼打量张荩，见是个俊俏少年，不像杀人的凶徒，心里有些疑惑，便问：“张荩，你怎么骗奸了潘用的女儿，又杀了他们夫妻俩？”
+张荩是个风流公子，平日只知道往勾栏瓦舍里钻，勾引人、卖弄风情是他的拿手好戏，几时见识过官府的威严？一押上堂就已吓得心惊胆战，如今听说潘寿儿这桩人命案竟算在自己头上，简直像晴天里打下个霹雳，吓得半个字也说不出。挣扎了好半天，才说：“小人跟潘寿儿虽说彼此有意，可从没私通过。</p><p>别说杀她爹娘，连她家的楼我都没上过。”
+太守喝道：“潘寿儿已经招认跟你私通了半年，你还敢抵赖！”
+张荩对潘寿儿说：“我几时跟你私通过，你却来害我？”
+起初寿儿还以为父母不会是张荩杀的，这会儿见他连私情都不认，反倒疑心杀人的事也是真的了，便一口咬定是他，哭哭啼啼。张荩再也分辩不清。太守喝令上夹棍，只听两边衙役齐声吆喝，蜂拥上前，拖的拖脚，拽的拽腿。</p></div><div class="modern study"><h4>简体疏读 · 77</h4><p>不一时，来到公厅。太守举目观看张荩，却是个标致少年，不像个杀人凶徒，心下有些疑惑，乃问道：“张荩，你如何奸骗了潘用女儿，又将他夫妻杀死？”那张荩乃风流子弟，只晓得三瓦两舍，行奸卖俏，是他的本等，何曾看见官府的威严。一拿到时，已是胆战心惊，如今听说把潘寿儿杀人的事，坐在他身上，就是青天里打下一个霹雳，吓得半个字也说不出，挣了半日，方才道：“小人与潘寿儿虽然有意，却未曾成奸。莫说杀他父母，就是楼上从不曾到。”太守喝道：“潘寿儿已招与你通奸半年，如何尚敢抵赖！”张荩对潘寿儿道：“我何尝与你成奸，却来害我？”起初潘寿儿还道不是张荩所杀，这时见他不认奸情，连杀人事到疑心是真了，一口咬住，哭哭啼啼。张荩分辩不清。太守喝教夹起来。只听得两傍皂隶一声吆喝，蜂拥上前，扯脚拽腿。</p></div></div><div class="pair" id="xshy-v16-p78"><div class="original" lang="zh-Hant"><h4>原文 · 78</h4><p>可憐張藎從小在綾羅堆裏滾大的，就捱著線結也還過不去，如何受得這等刑罰。夾棍剛套上腳，就殺豬般喊叫，連連叩頭道：「小人願招。」太守教放了夾棍，快寫供狀上來。張藎只是啼哭道：「我並不知情，卻教我寫甚麼來！」又向潘壽兒說道：「你不知被那個奸騙了，卻扯我抵當！如今也不消說起，但憑你怎麼樣說來，我只依你的口招承便了。」潘壽兒道：「你自作自受，怕你不招承！難道你不曾在樓下調戲我？你不曾把汗巾丟上來與我？你不曾接受我的合色鞋？」張藎道：「這都是了，只是我沒有上樓與你相處。」太守喝道：「一事真，百事真。還要多說！快快供招！」張藎低頭。只聽潘壽兒說一句，便寫一句，輕輕裏把個死罪認在身上。畫供已畢，呈與太守看了，將張藎問實斬罪。壽兒雖不知情，因奸傷害父母，亦擬斬罪。各責三十，上了長板。張藎押付死囚牢裏，潘壽自入女監收管，不在話下。</p></div><div class="modern plain"><h4>白话 · 78</h4><p>可怜张荩从小在绫罗堆里滚大，衣服上有个线疙瘩硌着了都受不了，哪里经得住这种刑罚。夹棍刚套上脚，他就杀猪似的喊叫起来，连连磕头说：“小人愿招！”
+太守叫人松了夹棍，命他赶快写份供状呈上来。张荩只管哭道：“我一点也不知情，叫我写什么呀！”又对寿儿说：“你不知叫谁骗了，倒拉我来顶罪！如今也不用再说了，随你怎么说，我照着你的话认下来就是。”
+寿儿说：“你自作自受，还怕你不招！</p><p>难道你没在楼下挑逗过我？你没把汗巾扔上楼来给我？你没接过我的合色鞋？”
+张荩说：“这些事都有，可我没上楼跟你在一起过。”
+太守喝道：“一件是真，件件都真。还啰唆什么！快快招供！”
+张荩低着头，只听潘寿儿说一句，他就写一句，轻轻易易把个死罪认到了自己身上。画过押，呈给太守看了，便给张荩定了斩罪。寿儿虽对杀人的事并不知情，却因私情害死父母，也拟判斩刑。两人各打三十板，戴上长板枷。张荩押进死囚牢，潘寿儿关进女监。暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 78</h4><p>可怜张荩从小在绫罗堆里滚大的，就捱着线结也还过不去，如何受得这等刑罚。夹棍刚套上脚，就杀猪般喊叫，连连叩头道：“小人愿招。”太守教放了夹棍，快写供状上来。张荩只是啼哭道：“我并不知情，却教我写什么来！”又向潘寿儿说道：“你不知被那个奸骗了，却扯我抵当！如今也不消说起，但凭你怎么样说来，我只依你的口招承便了。”潘寿儿道：“你自作自受，怕你不招承！难道你不曾在楼下调戏我？你不曾把汗巾丢上来与我？你不曾接受我的合色鞋？”张荩道：“这都是了，只是我没有上楼与你相处。”太守喝道：“一事真，百事真。还要多说！快快供招！”张荩低头。只听潘寿儿说一句，便写一句，轻轻里把个死罪认在身上。画供已毕，呈与太守看了，将张荩问实斩罪。寿儿虽不知情，因奸伤害父母，亦拟斩罪。各责三十，上了长板。张荩押付死囚牢里，潘寿自入女监收管，不在话下。</p><aside class="note" aria-label="随文疏解"><p><b>招承</b>　受审人在堂上承认所问之事，记下的供词还须辨其真假。</p></aside></div></div><div class="pair" id="xshy-v16-p79"><div class="original" lang="zh-Hant"><h4>原文 · 79</h4><p>且說張藎幸喜皂隸們知他是有鈔主兒，還打個出頭棒子，不致十分傷損。來到牢裏叫屈連聲，無門可訴。這些獄卒分明是挑一擔銀子進監，那個不歡喜，那個不把他奉承？都來問道：「張大爺，你怎麼做恁般勾當？」張藎道：「列位大哥，不瞞你說，當初其實與那潘壽姐曾見過一面。兩下雖然有意，卻從不曾與他一會。不知被甚人騙了，卻把我來頂缸！你道我這樣一個人，可是個殺人的麼？」眾人道：「既如此，適才你怎麼就招了？」</p><p>張藎道：「我這瘦怯怯的身子可是熬得刑的麼？況且新病了數日，剛剛起來，正是雪上加霜一般。若招了，還活得幾日；若不招，這條性命今夜就要送了。這也是前世冤業，不消說起。但潘壽姐適才說話，歷歷有據，其中必有緣故。我如今願送十兩銀子與列位買杯酒吃，引我去與潘壽姐一見，細細問明這事，我死亦瞑目。」內中一個獄卒頭兒道：「張大爺要看見潘壽兒也不難，只是十兩太少。」張藎道：「再加五兩罷。」禁子頭道：「我們人眾，分不來，極少也得二十兩。」</p></div><div class="modern plain"><h4>白话 · 79</h4><p>好在衙役们知道张荩是个有钱的主儿，打板子时把杖头往外让了让，没叫他伤得太重。一到了牢里，张荩连声喊冤，却没处诉说。在狱卒眼里，这分明是挑了一担银子进牢来，谁不欢喜？谁不来巴结他？都凑过来问：“张大爷，你怎么干出这种事来？”
+张荩说：“各位大哥，不瞒你们说，我当初的确跟潘家寿姐儿见过面。两下虽说有意，却从没私下相会过。也不知她让哪个骗了，倒把我拉来顶缸！你们看我这么个人，像是会杀人的吗？”</p><p>
+众人说：“既然这样，刚才你怎么就招了？”
+张荩说：“我这瘦弱的身子，熬得过用刑吗？况且刚病了几天，才下得了床，正是雪上加霜。招了，还能活几天。要是不招，今晚这条命就得送掉。这也是前世欠下的冤孽，不提它了。可寿姐儿刚才说的话，一件件都有凭有据，里头一定有缘故。我愿出十两银子给各位买杯酒喝，领我去跟寿姐儿见一面，细细问明白这件事，我就是死也能闭眼了。”
+一个狱卒头儿说：“张大爷想见潘寿儿倒不难，只是十两太少。”
+张荩说：“再加五两吧。”
+牢头说：“我们人多，不够分，最少也得二十两。”</p></div><div class="modern study"><h4>简体疏读 · 79</h4><p>且说张荩幸喜皂隶们知他是有钞主儿，还打个出头棒子，不致十分伤损。来到牢里叫屈连声，无门可诉。这些狱卒分明是挑一担银子进监，那个不欢喜，那个不把他奉承？都来问道：“张大爷，你怎么做恁般勾当？”张荩道：“列位大哥，不瞒你说，当初其实与那潘寿姐曾见过一面。两下虽然有意，却从不曾与他一会。不知被甚人骗了，却把我来顶缸！你道我这样一个人，可是个杀人的么？”众人道：“既如此，适才你怎么就招了？”</p><p>张荩道：“我这瘦怯怯的身子可是熬得刑的么？况且新病了数日，刚刚起来，正是雪上加霜一般。若招了，还活得几日；若不招，这条性命今夜就要送了。这也是前世冤业，不消说起。但潘寿姐适才说话，历历有据，其中必有缘故。我如今愿送十两银子与列位买杯酒吃，引我去与潘寿姐一见，细细问明这事，我死亦瞑目。”内中一个狱卒头儿道：“张大爷要看见潘寿儿也不难，只是十两太少。”张荩道：“再加五两罢。”禁子头道：“我们人众，分不来，极少也得二十两。”</p></div></div><div class="pair" id="xshy-v16-p80"><div class="original" lang="zh-Hant"><h4>原文 · 80</h4><p>張藎依允。兩個禁子扶著兩腋，直到女監柵門外。潘壽兒正在裏面啼哭。獄卒扶他到柵門口，見了張藎，便一頭哭，一頭罵道：「你這無恩無義的賊！我一時迷惑，被你奸騙，有甚虧了你，下這樣毒手，殺我爹媽，害我性命！」張藎道：「你且不要嚷，如今待我細細說與你詳察：起初見你時，多承顧盻留心，彼此有心。以後月夜我將汗巾贈你，你將合色鞋來酬我。我因無由相會，打聽賣花的陸婆在你家走動。</p><p>先送他十兩銀子，將那鞋兒來討信，他來回說：鞋便你收了，只因父親利害，門戶緊急，目下要出去幾個月。待起身後，即來相約。是從那日為始，朝三暮四，約了無數日子，已及半年，並無實耗。及至有時見你，卻又微笑。教我日夜牽掛，成了思憶之病，在家服藥，何嘗到你樓上，卻來誣害我至此地位！」壽兒哭道：「負心賊！你還要賴哩！那日你教陸婆將鞋來約會了，定下計策，教我等爹媽睡著，聽下邊咳嗽為號，把布接長，垂下來與你為梯。</p><p>到次夜，你果然在下邊咳嗽。我依法用布引你上樓，你出鞋為信。此後每夜必來。不想爹媽有些知覺，將我盤問幾次。我對你說：此後且莫來，恐防事露，大家壞了名聲。等爹媽不提防了，再圖相會。那知你這狠心賊，就銜恨我爹媽。昨夜不知怎生上樓，把來殺了。如今到還抵賴，連前面的事，都不肯承認！」</p></div><div class="modern plain"><h4>白话 · 80</h4><p>张荩答应了。两个狱卒一人搀着他一边胳膊，直送到女监栅栏门外。潘寿儿正在里面哭，狱卒扶她到栅栏门口。一见张荩，她就边哭边骂：“你这没情没义的贼！我一时糊涂，上了你的当。我哪一点亏待了你，叫你下这样的毒手，杀我爹妈，还要害我的性命！”
+张荩说：“你先别嚷，等我细细说给你听，你自己想想。起先见着你，承你多看了我几眼，彼此都有心。后来那天月夜，我送了你条汗巾，你拿合色鞋回赠我。</p><p>我没办法跟你相会，打听到卖花的陆婆常到你家走动，就先送了她十两银子，叫她拿着那只鞋去问你的回音。她回来告诉我，鞋你收了，只因父亲厉害，门户看得严，眼下他要出门几个月，等他一走，就来约我。从那天起，今天推明天，明天推后天，约过不知多少日子，到如今都半年了，一直没个准信。偶尔碰到你，你却又冲我微笑。弄得我日夜牵挂，想你想出了病，在家里吃药。我什么时候上过你家的楼？</p><p>你却这样冤枉我，把我害到这个地步！”
+寿儿哭道：“负心贼！你还要抵赖！那天你叫陆婆拿鞋来约我，定下办法，叫我等爹妈睡着，听楼下咳嗽为号，就把布接长了垂下去给你当梯子。第二天夜里，你果然在下面咳嗽。我照说好的法子，用布把你引上楼，你还拿出鞋来做凭据。往后你夜夜都来。谁知爹妈有些察觉，盘问了我几次。我跟你说，往后暂且别来，怕事情败露，坏了大家的名声。等爹妈不防备了，再想法子相会。哪知你这狠心贼，就这样恨上了我爹妈！昨夜不知你怎么上了楼，把他们杀了。如今倒还抵赖，连先前的事都不肯认！”</p></div><div class="modern study"><h4>简体疏读 · 80</h4><p>张荩依允。两个禁子扶着两腋，直到女监栅门外。潘寿儿正在里面啼哭。狱卒扶他到栅门口，见了张荩，便一头哭，一头骂道：“你这无恩无义的贼！我一时迷惑，被你奸骗，有甚亏了你，下这样毒手，杀我爹妈，害我性命！”张荩道：“你且不要嚷，如今待我细细说与你详察：起初见你时，多承顾盻留心，彼此有心。以后月夜我将汗巾赠你，你将合色鞋来酬我。我因无由相会，打听卖花的陆婆在你家走动。</p><p>先送他十两银子，将那鞋儿来讨信，他来回说：鞋便你收了，只因父亲利害，门户紧急，目下要出去几个月。待起身后，即来相约。是从那日为始，朝三暮四，约了无数日子，已及半年，并无实耗。及至有时见你，却又微笑。教我日夜牵挂，成了思忆之病，在家服药，何尝到你楼上，却来诬害我至此地位！”寿儿哭道：“负心贼！你还要赖哩！那日你教陆婆将鞋来约会了，定下计策，教我等爹妈睡着，听下边咳嗽为号，把布接长，垂下来与你为梯。</p><p>到次夜，你果然在下边咳嗽。我依法用布引你上楼，你出鞋为信。此后每夜必来。不想爹妈有些知觉，将我盘问几次。我对你说：此后且莫来，恐防事露，大家坏了名声。等爹妈不提防了，再图相会。那知你这狠心贼，就衔恨我爹妈。昨夜不知怎生上楼，把来杀了。如今到还抵赖，连前面的事，都不肯承认！”</p></div></div><div class="pair" id="xshy-v16-p81"><div class="original" lang="zh-Hant"><h4>原文 · 81</h4><p>張藎想了一想道：「既是我與你相處半年，那形體聲音，料必識熟。你且細細審視，可不差麼？」眾人道：「張大爺這話說得極是。若果然不差，你也須不是人了。不要說問斬罪，就問凌遲也不為過。」壽兒見說，躊躇了半晌，又睜目把他細細觀看。張藎連問道：「是不是？快些說出，不要遲疑。」壽兒道：「聲音甚是不同，身子也覺大似你。向來都是黑暗中，不能詳察。止記得你左腰間有個瘡痕腫起，大如銅錢。只這個便是色認。」眾人道：「這個一發容易明白。張大爺，你且脫下衣來看，若果然沒有，明日稟知太爺，我眾人為證，出你罪名。」於是張藎滿心歡喜道：「多謝列位。」連忙把衣服褪下。眾人看時，遍身如玉，腰間那有瘡痕？壽兒看了，啞口無言。張藎道：「小娘子，如今可知不是我麼？」眾人道：「不消說了，這便真正冤枉。明日與你稟官。」當下依舊扶到一個房頭，住了一宵。</p></div><div class="modern plain"><h4>白话 · 81</h4><p>张荩想了想，说：“既然我跟你相处了半年，我的身形、声音，你想必再熟悉不过了。你仔细认一认，当真一点也不差吗？”
+众人说：“张大爷这话说得很对。要是果真一点不差，你也就算不得人了。别说判个斩罪，就是判你千刀万剐也不算过分。”
+寿儿听了，迟疑了半天，又睁大眼睛把张荩仔仔细细看了一遍。张荩连声问：“是不是？快说出来，别犹豫了。”
+寿儿说：“声音很不一样，身量也好像比你大些。</p><p>往常都是黑灯瞎火的，看不真切。只记得你左腰有块鼓起来的疮疤，铜钱那么大。单凭这个就认得出。”
+众人说：“这就更好弄明白了。张大爷，你把衣裳脱下来看看。真要是没有，明天禀明太守，我们大家给你作证，洗清你的罪名。”
+张荩满心欢喜，说了声“多谢各位”，赶紧褪下衣裳。众人一看，浑身上下白玉一般，腰里哪有什么疮疤？寿儿看了，哑口无言。
+张荩说：“小娘子，如今可知道不是我了吧？”
+众人说：“不用说了，这可真是冤枉。明天替你报官。”
+当下仍把张荩搀回一间牢房，过了一夜。</p></div><div class="modern study"><h4>简体疏读 · 81</h4><p>张荩想了一想道：“既是我与你相处半年，那形体声音，料必识熟。你且细细审视，可不差么？”众人道：“张大爷这话说得极是。若果然不差，你也须不是人了。不要说问斩罪，就问凌迟也不为过。”寿儿见说，踌躇了半晌，又睁目把他细细观看。张荩连问道：“是不是？快些说出，不要迟疑。”寿儿道：“声音甚是不同，身子也觉大似你。向来都是黑暗中，不能详察。止记得你左腰间有个疮痕肿起，大如铜钱。只这个便是色认。”众人道：“这个一发容易明白。张大爷，你且脱下衣来看，若果然没有，明日禀知太爷，我众人为证，出你罪名。”于是张荩满心欢喜道：“多谢列位。”连忙把衣服褪下。众人看时，遍身如玉，腰间那有疮痕？寿儿看了，哑口无言。张荩道：“小娘子，如今可知不是我么？”众人道：“不消说了，这便真正冤枉。明日与你禀官。”当下依旧扶到一个房头，住了一宵。</p></div></div><div class="pair" id="xshy-v16-p82"><div class="original" lang="zh-Hant"><h4>原文 · 82</h4><p>明早，太守升堂，眾禁子跪下，將昨夜張藎與潘壽兒面證之事，一一稟知。太守大驚，即便吊出二人覆審，先喚張藎上去，從頭至尾，細訴一遍。太守道：「你那隻鞋兒付與陸婆去後，不曾還你？」張藎道：「正是。」又喚壽兒上去。壽兒也把前後事，又細細呈說。太守道：「那鞋兒果是原與陸婆拿去，明晚張藎到樓，付你的麼？」壽兒道：「正是。」太守點頭道：「這等，是陸婆賣了張藎，將鞋另與別人冒名奸騙你了。」</p></div><div class="modern plain"><h4>白话 · 82</h4><p>第二天一早，太守升堂，众狱卒跪下，把昨夜张荩和潘寿儿当面对质的经过，一一禀明。太守大吃一惊，立刻提两人出来复审。先叫张荩上前，从头到尾细说一遍。太守问：“你那只鞋交给陆婆带去以后，她就没再还你？”
+张荩说：“正是。”
+又叫寿儿上前。寿儿也把前后的事细细说了一遍。太守问：“那鞋当真是先交给陆婆拿走，第二天晚上张荩上楼时，又交还给你的？”
+寿儿说：“正是。”
+太守点头说：“这么看来，是陆婆出卖了张荩，把鞋给了别人，冒用他的名字来骗你了。”</p></div><div class="modern study"><h4>简体疏读 · 82</h4><p>明早，太守升堂，众禁子跪下，将昨夜张荩与潘寿儿面证之事，一一禀知。太守大惊，即便吊出二人覆审，先唤张荩上去，从头至尾，细诉一遍。太守道：“你那只鞋儿付与陆婆去后，不曾还你？”张荩道：“正是。”又唤寿儿上去。寿儿也把前后事，又细细呈说。太守道：“那鞋儿果是原与陆婆拿去，明晚张荩到楼，付你的么？”寿儿道：“正是。”太守点头道：“这等，是陆婆卖了张荩，将鞋另与别人冒名奸骗你了。”</p><aside class="note" aria-label="随文疏解"><p><b>禁子</b>　看守监牢的人。狱中两人的言语由他们转报给太守。</p></aside></div></div><div class="pair" id="xshy-v16-p83"><div class="original" lang="zh-Hant"><h4>原文 · 83</h4><p>即便差人去拿那婆子。不多時，婆子拿到。太守先打四十，然後問道：「當初張藎央你與潘壽兒通信，既約了明晚相會，你如何又哄張藎不教他去，卻把鞋兒與別人冒名去奸騙？從實說來，饒你性命！若半句虛了，登時敲死。」那婆子被這四十打得皮開肉綻，那敢半字虛妄。把那賣花為由，定策期約，連尋張藎不遇，回來幫兒子殺豬，落掉鞋子，並兒子恐嚇說話，已後張藎來討信，因無了鞋子，含糊哄他等情，一一細訴。其奸騙殺人情由，卻不曉得。</p></div><div class="modern plain"><h4>白话 · 83</h4><p>当即派人去捉陆婆。没多久，婆子押到，太守先打了她四十板，然后问：“当初张荩托你给潘寿儿传信，既然约好了第二天晚上见面，你怎么又哄骗张荩，不让他去，却把鞋给了别人，冒名去骗奸人家？照实说来，饶你一命！有半句假话，当场打死。”
+婆子挨了这四十板，打得皮开肉绽，哪里还敢说半个假字。她怎样借卖花的名义进潘家，定下计策，约好日期，接连去找张荩都没碰上，回家帮儿子杀猪时掉了鞋，儿子又怎样拿话吓唬她，后来张荩来问回音，她手里没了鞋，只好含含糊糊哄骗他，桩桩件件都细说了。至于后来怎样骗人、杀人，她却不知道。</p></div><div class="modern study"><h4>简体疏读 · 83</h4><p>即便差人去拿那婆子。不多时，婆子拿到。太守先打四十，然后问道：“当初张荩央你与潘寿儿通信，既约了明晚相会，你如何又哄张荩不教他去，却把鞋儿与别人冒名去奸骗？从实说来，饶你性命！若半句虚了，登时敲死。”那婆子被这四十打得皮开肉绽，那敢半字虚妄。把那卖花为由，定策期约，连寻张荩不遇，回来帮儿子杀猪，落掉鞋子，并儿子恐吓说话，已后张荩来讨信，因无了鞋子，含糊哄他等情，一一细诉。其奸骗杀人情由，却不晓得。</p></div></div><div class="pair" id="xshy-v16-p84"><div class="original" lang="zh-Hant"><h4>原文 · 84</h4><p>太守見說話與二人相合，已知是陸五漢所為，即又差人將五漢拿到。太守問道：「陸五漢，你奸騙了良家女子，卻又殺他父母，有何理說！」陸五漢賴道：「爺爺，小人是市井愚民，那有此事！這是張藎央小人母親做腳，奸了潘家女兒，殺了他父母，怎推到小人身上！」壽兒不等他說完，便喊道：「奸騙奴家的聲音，正是那人！爺爺止驗他左腰可有腫起瘡痕，便知真假！」太守即教皂隸剝下衣服看時，左腰間果有瘡痕腫起。</p><p>陸五漢方才口軟，連稱情願償命，把前後奸騙誤殺潘用夫妻等情，一一供出。太守喝打六十，問成斬罪，追出行兇尖刀上庫。壽兒依先原擬斬罪。陸婆說誘良家女子，依律問徒。張藎不合希圖奸騙，雖未成奸，實為禍本，亦問徒罪，召保納贖。當堂一一判定罪名，備文書申報上司。那潘壽兒思想：「卻被陳五漢奸騙，父母為我而死，出乖露醜！」懊悔不及，無顏再活，立起身來，望丹墀階沿青石上一頭撞去，腦漿迸出，頃刻死於非命。</p></div><div class="modern plain"><h4>白话 · 84</h4><p>太守见她的话跟前两人的供述合得上，已知道是陆五汉干的，马上又派人把五汉捉来。太守问：“陆五汉，你骗奸了良家女子，又杀了她父母，还有什么话说！”
+陆五汉抵赖道：“大老爷，小人是街市上一个不懂事的百姓，哪有这种事！明明是张荩托小人的母亲牵线，跟潘家的女儿私通，杀了她父母，怎么倒推到小人身上来！”
+没等他说完，寿儿就喊道：“就是这个声音！骗我的正是这个人！大老爷只要验验他左腰上有没有一块鼓起的疮疤，就知道真假了！”</p><p>
+太守立刻叫衙役剥下他的衣服一看，左腰上果然有一块隆起的疮疤。陆五汉这才软了口，连说情愿偿命，把自己怎样冒名行骗、怎样错杀了潘用夫妻，一一招供。
+太守喝令打他六十板，定了斩罪，追缴行凶的尖刀，收入官库。寿儿仍照原先拟定的斩罪处置。陆婆引诱良家女子，依法判处徒刑。张荩本不该起意谋求私通，虽没能得手，实在是这场祸事的起因，也判徒刑，准他找人作保，交钱赎罪。当堂逐一定下罪名，备好公文，呈报上司。</p><p>
+潘寿儿心想：“我竟上了陆五汉的当，爹娘为我送命，又出了这么大的丑！”她后悔莫及，觉得再没脸活下去，站起身来，照着堂前台阶边沿的青石一头撞去，脑浆迸裂，当场丧了命。</p></div><div class="modern study"><h4>简体疏读 · 84</h4><p>太守见说话与二人相合，已知是陆五汉所为，即又差人将五汉拿到。太守问道：“陆五汉，你奸骗了良家女子，却又杀他父母，有何理说！”陆五汉赖道：“爷爷，小人是市井愚民，那有此事！这是张荩央小人母亲做脚，奸了潘家女儿，杀了他父母，怎推到小人身上！”寿儿不等他说完，便喊道：“奸骗奴家的声音，正是那人！爷爷止验他左腰可有肿起疮痕，便知真假！”太守即教皂隶剥下衣服看时，左腰间果有疮痕肿起。</p><p>陆五汉方才口软，连称情愿偿命，把前后奸骗误杀潘用夫妻等情，一一供出。太守喝打六十，问成斩罪，追出行凶尖刀上库。寿儿依先原拟斩罪。陆婆说诱良家女子，依律问徒。张荩不合希图奸骗，虽未成奸，实为祸本，亦问徒罪，召保纳赎。当堂一一判定罪名，备文书申报上司。那潘寿儿思想：“却被陈五汉奸骗，父母为我而死，出乖露丑！”懊悔不及，无颜再活，立起身来，望丹墀阶沿青石上一头撞去，脑浆迸出，顷刻死于非命。</p><aside class="note" aria-label="随文疏解"><p><b>追出行凶尖刀上库</b>　凶手认罪，官府追出凶器入库收存。供词和实物都指向陆五汉，太守仍沿用先拟给寿儿的死罪。</p><p><b>依先原拟斩罪</b>　沿用先前拟定的死刑。故事写出了真凶，也写出受骗的寿儿仍无法脱罪。</p><p><b>召保纳赎</b>　要人具保，再纳钱赎免所判的徒刑。判词认定张荩私托传信招来祸端，也因此判他有罪。</p><p><b>丹墀</b>　公堂前的台阶，寿儿就在官府堂前撞阶而死。</p></aside></div></div><div class="pair" id="xshy-v16-p85"><div class="original" lang="zh-Hant"><h4>原文 · 85</h4><p>可憐慕色如花女，化作含冤帶血魂。</p></div><div class="modern plain"><h4>白话 · 85</h4><p>可怜这爱慕美少年的如花姑娘，竟成了含冤带血的亡魂。</p></div><div class="modern study"><h4>简体疏读 · 85</h4><p>可怜慕色如花女，化作含冤带血魂。</p><aside class="note" aria-label="随文疏解"><p><b>可怜慕色如花女</b>　判词把寿儿列作死罪，紧接的诗却称她为含冤之魂，两处声音放在一起，能看见她受骗之后又受了怎样的处置。</p></aside></div></div><div class="pair" id="xshy-v16-p86"><div class="original" lang="zh-Hant"><h4>原文 · 86</h4><p>太守見壽兒撞死，心中不忍，喝教把陸五漢再加四十，湊成一百，下在死囚牢裏，聽候文書轉日，秋後處決。又拘鄰里，將壽兒屍骸抬出，把潘用房產傢俬盡皆變賣，備棺盛殮三尸，買地埋葬。餘銀入官上庫，不在話下。</p></div><div class="modern plain"><h4>白话 · 86</h4><p>太守见寿儿撞死，心里不忍，喝令把陆五汉再打四十板，凑足一百，押进死囚牢，等上头批文下来，秋后处决。又传来邻里，把寿儿的尸首抬出去，将潘用的房产家财全数变卖，置办棺木，收殓一家三口，买地安葬。剩下的银子没入官库，暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 86</h4><p>太守见寿儿撞死，心中不忍，喝教把陆五汉再加四十，凑成一百，下在死囚牢里，听候文书转日，秋后处决。又拘邻里，将寿儿尸骸抬出，把潘用房产家私尽皆变卖，备棺盛殓三尸，买地埋葬。余银入官上库，不在话下。</p></div></div><div class="pair" id="xshy-v16-p87"><div class="original" lang="zh-Hant"><h4>原文 · 87</h4><p>且說張藎見壽兒觸階而死，心下十分可憐，想道：「皆因為我，致他父子喪身亡家。」回至家中，將銀兩酬謝了公差獄卒等輩，又納了徒罪贖銀，調養好了身子，到僧房道院禮經懺超度潘壽兒父子三人。自己吃了長齋，立誓再不姦淫人家婦女，連花柳之地也絕足不行。在家清閒自在，直至七十而終。時人有詩歎云：賭近盜兮奸近殺，古人說話不曾差。</p></div><div class="modern plain"><h4>白话 · 87</h4><p>再说张荩，眼见寿儿撞死在台阶上，心里十分怜惜，想道：“都是因为我，害得她一家三口家破人亡。”回家后，拿银子酬谢了公差、狱卒等人，又缴了赎免徒刑的银子。等身体调养好了，便到寺庙、道观里礼忏诵经，超度潘寿儿一家三口。
+他自己从此常年吃素，发誓再不奸淫人家妇女，连烟花柳巷也不再踏进一步。在家过着清闲自在的日子，一直活到七十岁才去世。当时有人作诗感叹道，
+赌博离偷盗不远，私通离杀人也近，古人这话当真没说错。</p></div><div class="modern study"><h4>简体疏读 · 87</h4><p>且说张荩见寿儿触阶而死，心下十分可怜，想道：“皆因为我，致他父子丧身亡家。”回至家中，将银两酬谢了公差狱卒等辈，又纳了徒罪赎银，调养好了身子，到僧房道院礼经忏超度潘寿儿父子三人。自己吃了长斋，立誓再不奸淫人家妇女，连花柳之地也绝足不行。在家清闲自在，直至七十而终。时人有诗叹云：赌近盗兮奸近杀，古人说话不曾差。</p><aside class="note" aria-label="随文疏解"><p><b>赌近盗兮奸近杀</b>　篇末用警句把贪欲和犯罪相连，对应卷首“得便宜处失便宜”的劝诫。</p></aside></div></div><div class="pair" id="xshy-v16-p88"><div class="original" lang="zh-Hant"><h4>原文 · 88</h4><p>奸賭兩般得不染，太平無事做人家。</p></div><div class="modern plain"><h4>白话 · 88</h4><p>奸淫、赌博两样都不沾，一家人就能平平安安过日子。</p></div><div class="modern study"><h4>简体疏读 · 88</h4><p>奸赌两般得不染，太平无事做人家。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B715.html#xshy-v15">上一篇 · 赫大卿遗恨鸳鸯绦</a> <a href="%E5%8D%B717.html#xshy-v17">下一篇 · 张孝基陈留认舅</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜神记 · 卷五 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">志怪小说</div><h1>搜神记 · 卷五</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ssj-05-001">蒋子文与钟山立庙</a></li><li><a href="#ssj-05-002">刘赤父辞蒋侯之召</a></li><li><a href="#ssj-05-003">三少年游蒋山庙</a></li><li><a href="#ssj-05-004">吴望子与蒋侯</a></li><li><a href="#ssj-05-005">蒋侯助人救妻脱虎口</a></li><li><a href="#ssj-05-006">全椒丁姑</a></li><li><a href="#ssj-05-007">王佑病中见客</a></li><li><a href="#ssj-05-008">周式遇冥吏</a></li><li><a href="#ssj-05-009">张助种李空桑</a></li><li><a href="#ssj-05-010">辛当梦亭中出井</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-05">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">干宝（东晋） · 中文维基文库所据为明万历年间胡震亨编刻《秘册汇函》二十卷本。晋人原书旧载三十卷；传本有后人辑入、改动之处，卷次依此阅读本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ssj-05-001" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第1则</p><h2>蒋子文与钟山立庙</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-001">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E8%94%A3%E5%AD%90%E6%96%87%E8%80%85%EF%BC%8C%E5%BB%A3%E9%99%B5%E4%BA%BA%E4%B9%9F%E3%80%82%E5%97%9C%E9%85%92%EF%BC%8C%E5%A5%BD%E8%89%B2%EF%BC%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-001">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>秣陵尉蒋子文追贼身死，吴初却有人见他骑马出行，要求乡人立祠。疫病、虫灾、火灾相继发生，最后孙氏政权派使者封侯建庙，钟山也因此改称蒋山。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“蔣子文者，廣陵人也”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-001-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>蔣子文者，廣陵人也。嗜酒，好色，挑撻無度。常自謂：「己骨清，死當為神。」漢末，為秣陵尉，逐賊至鍾山下，賊擊傷額，因解綬縛之，有頃遂死。及吳先主之初，其故吏見文於道，乘白馬，執白羽，侍從如平生。見者驚走。文追之，謂曰：「我當為此土地神，以福爾下民。爾可宣告百姓，為我立祠。不爾，將有大咎。」是歲夏，大疫，百姓竊相恐動，頗有竊祠之者矣。文又下巫祝：「吾將大啟佑孫氏，宜為我立祠﹔不爾，將使蟲入人耳為災。」俄而小蟲如塵虻，入耳，皆死，醫不能治。百姓愈恐。孫主未之信也。又下巫祝：「吾不祀我，將又以大火為災。」是歲，火災大發，一日數十處。火及公宮。議者以為鬼有所歸，乃不為厲，宜有以撫之。於是使使者封子文為中都侯，次弟子緒為長水校尉，皆加印綬。為立廟堂。轉號鍾山為蔣山，今建康東北蔣山是也。自是災厲止息，百姓遂大事之。</p></div><div class="modern"><h4>白话 · 1</h4><p>蒋子文是广陵人，爱喝酒，好美色，举止轻佻放纵，常说自己骨相清奇，死后一定成神。汉末他任秣陵县尉，追贼追到钟山脚下，额头被贼击伤，便解下印绶裹住伤口，不久就死了。吴先主当政之初，旧日部属在路上看见他骑白马、执白羽扇，侍从也和生前一样，吓得掉头便跑。蒋子文追上说：“我要做这里的土地神，给你们这些百姓造福。你去告诉大家，给我立一座祠，否则会有大祸。”那年夏天果然大疫，百姓私下互相传说，惶恐不安，颇有人偷偷祭他。</p><p>子文又通过巫祝传话：“我将大力保佑孙氏，你们应该给我立祠。不然，就要让小虫钻进人耳成灾。”不久，真有细小得如尘蠓的虫子进入人耳，中者皆死，医生也治不好。百姓越发恐惧，孙氏之主却还不相信。子文又借巫祝传话，说不祭他，还会降下大火。那年火灾果然接连发生，一天就有几十处起火，还烧到了宫室。议事者认为，鬼魂有了归宿，才不会出来作祟，应该设法安抚。于是遣使封蒋子文为中都侯，让他弟弟子绪任长水校尉，都赐予印绶，并建起庙堂。钟山也改称蒋山，就是书中所说建康东北的蒋山。从这以后，灾祸和疫病才平息，百姓便大规模祭奉他。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B704.html#ssj-04-021">上一篇 · 阳羡县令死后成神</a> <a href="#ssj-05-002">下一篇 · 刘赤父辞蒋侯之召</a></nav></article><article class="panel chapter" id="ssj-05-002" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第2则</p><h2>刘赤父辞蒋侯之召</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-002">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E5%8A%89%E8%B5%A4%E7%88%B6%E8%80%85%EF%BC%8C%E5%A4%A2%E8%94%A3%E4%BE%AF%E5%8F%AC%E7%82%BA%E4%B8%BB%E7%B0%BF%E3%80%82%E6%9C%9F%E6%97%A5%E4%BF%83" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-002">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>刘赤父梦见蒋侯召自己当主簿，舍不得年老的母亲和年幼的孩子，赴庙举荐会稽人魏过代行。无论怎样恳求，神都点名要他，不久他便死了。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“劉赤父者，夢蔣侯召為主簿”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-002-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>劉赤父者，夢蔣侯召為主簿。期日促，乃往廟陳請：「母老，子弱，情事過切。乞蒙放恕。會稽魏過，多材藝，善事神，請舉過自代。」因叩頭流血。廟祝曰：「特願相屈，魏過何人，而有斯舉？」赤父固請，終不許，尋而赤父死焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>刘赤父梦见蒋侯召他去做主簿，约定的日子很近。他便到庙里陈情：“我的母亲老了，孩子又小，家中的牵挂实在太深，求您宽恕，让我留下。会稽的魏过多才多艺，也善于侍奉神明，我愿推举他代我。”说罢叩头，额头都磕出了血。庙祝传话道：“特别想请的就是你。魏过是什么人，怎么会举荐他？”赤父一再坚持请求，最终还是没能获准。不久，他就死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-001">上一篇 · 蒋子文与钟山立庙</a> <a href="#ssj-05-003">下一篇 · 三少年游蒋山庙</a></nav></article><article class="panel chapter" id="ssj-05-003" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第3则</p><h2>三少年游蒋山庙</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%9B%A0%E6%9E%9C%E6%8A%A5%E5%BA%94">因果报应</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-003">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E5%92%B8%E5%AF%A7%E4%B8%AD%EF%BC%8C%E5%A4%AA%E5%B8%B8%E5%8D%BF%E9%9F%93%E4%BC%AF%E5%AD%90%E6%9F%90%EF%BC%8C%E6%9C%83%E7%A8%BD%E5%85%A7%E5%8F%B2" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-003">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>三个官员的儿子酒后拿蒋山庙里的几尊女像说笑，各自挑了一尊说是配偶。三人当夜做了同一个梦。得知蒋侯定了迎亲日期后，他们赶去赔罪，但神说既然选定便不能反悔。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“咸寧中，太常卿韓伯子某，會稽內史王蘊子某，光祿大夫劉耽子某，同游蔣山廟”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-003-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>咸寧中，太常卿韓伯子某，會稽內史王蘊子某，光祿大夫劉耽子某，同游蔣山廟。廟有數婦人像，甚端正。某等醉，各指像以戲，自相配匹。即以其夕，三人同夢蔣侯遣傳教相聞，曰：「家子女並醜陋，而猥垂榮顧。」輒刻某日：「悉相奉迎。」某等以其夢指適異常，試往相問，而果各得此夢，符協如一。於是大懼。備三牲，詣廟謝罪乞哀。又俱夢蔣侯親來降已曰：「君等既已顧之，實貪，會對克期垂及，豈容方更中悔？」經少時並亡。</p></div><div class="modern"><h4>白话 · 1</h4><p>咸宁年间，太常卿韩伯的儿子、会稽内史王蕴的儿子和光禄大夫刘耽的儿子，一同到蒋山庙游玩，书中没有记这三人的名字。庙里有几尊女子像，模样端正。三人喝醉了，各自指着一尊像开玩笑，给自己选作配偶。就在当晚，三人全梦见蒋侯派传令人来说：“我家几个女儿都相貌丑陋，承蒙诸位看得起。”还定了某一天，要把他们全都迎来。几个人觉得梦的内容反常，相互打听，才知三人都做了这样的梦，连细节也一样。他们大为害怕，备齐三牲，到庙里谢罪求饶。三人又都梦见蒋侯亲自降临，对他们说：“既然各位已经看中了，我实在盼着成全这门亲事。约好的日期就要到了，怎么能在这时反悔？”没过多久，三个人全死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-002">上一篇 · 刘赤父辞蒋侯之召</a> <a href="#ssj-05-004">下一篇 · 吴望子与蒋侯</a></nav></article><article class="panel chapter" id="ssj-05-004" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第4则</p><h2>吴望子与蒋侯</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-004">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E6%9C%83%E7%A8%BD%E9%84%AE%E7%B8%A3%E6%9D%B1%E9%87%8E%E6%9C%89%E5%A5%B3%E5%AD%90%EF%BC%8C%E5%A7%93%E5%90%B3%EF%BC%8C%E5%AD%97%E6%9C%9B%E5%AD%90" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-004">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>十六岁的吴望子应邀去参加祭神歌舞，路上遇见一名贵人邀她同船。到了神座前，才发现那人正是蒋侯。两人相好多年，直到她另有心意，神才不再出现。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“會稽鄮縣東野有女子，姓吳，字望子，年十六，姿容可愛”。 望子见庙中像，方知先前船中遇见的是蒋侯。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-004-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>會稽鄮縣東野有女子，姓吳，字望子，年十六，姿容可愛。其鄉里有解鼓舞神者，要之，便往。緣塘行，半路，忽見一貴人，端正非常。貴人乘船，挺力十餘，整頓令人問望子「欲何之？」具以事對。貴人云：「今正欲往彼，便可入船共去。」望子辭不敢。忽然不見。望子既拜神座，見向船中貴人，儼然端坐，即蔣侯像也。問望子「來何遲？」因擲兩橘與之。數數形見，遂隆情好。心有所欲，輒空中下之。嘗思噉鯉一雙，鮮鯉隨心而至。望子芳香，流聞數里，頗有神驗。一邑共事奉。經三年，望子忽生外意，神便絕往來。</p></div><div class="modern"><h4>白话 · 1</h4><p>会稽鄮县东郊有个女孩子，姓吴，字望子，十六岁，相貌可爱。乡里有个懂得以鼓乐舞蹈娱神的人邀请她，她便前去。沿池塘走到半路，忽见一位贵人，长相格外端正，坐在船上，跟着十余名随从。他叫人上前问望子要往哪里去，望子据实回答。贵人说：“我正要去那儿，你可以上船同行。”她谦辞不敢上船，贵人忽然不见了。等望子来到神座前下拜，定睛一看，先前船上的贵人正威严地端坐着，原来就是蒋侯像。蒋侯问她：“怎么来得这样迟？”还朝她抛过两个橘子。他一再向她显形，两人相好，情意日深。望子想要什么，东西便会从空中落下；她曾想吃一双鲤鱼，一双鲜活的鱼随即来到。她身上的香气隔好几里都能闻见，还有种种灵验之事，全县的人都奉侍她。过了三年，望子忽然另有心意，神便与她断了来往。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-003">上一篇 · 三少年游蒋山庙</a> <a href="#ssj-05-005">下一篇 · 蒋侯助人救妻脱虎口</a></nav></article><article class="panel chapter" id="ssj-05-005" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第5则</p><h2>蒋侯助人救妻脱虎口</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-005">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E9%99%B3%E9%83%A1%E8%AC%9D%E7%8E%89%EF%BC%8C%E7%82%BA%E7%91%AF%E9%82%AA%E5%85%A7%E5%8F%B2%EF%BC%8C%E5%9C%A8%E4%BA%AC%E5%9F%8E%EF%BC%8C%E6%89%80" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-005">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>一名乘船的男子见妻子被虎叼走，便向平日敬奉的蒋侯求援。黑衣人一路领他找到虎穴，妻子终于得救。梦里又有使者点明来历，夫妇回家后献祭谢神。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“陳郡謝玉，為瑯邪內史，在京城，所在虎暴，殺人甚眾”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-005-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>陳郡謝玉，為瑯邪內史，在京城，所在虎暴，殺人甚眾。有一人，以小船載年少婦，以大刀插著船，挾暮來至邏所，將出語云：「此間頃來甚多草穢，君載細小，作此輕行，大為不易。可止邏宿也。」相問訊既畢，邏將適還去。其婦上岸，便為虎將去﹔其夫拔刀大喚，欲逐之。先奉事蔣侯，乃喚求助。如此當行十里，忽如有一黑衣為之導，其人隨之，當復二十里，見大樹，既至一穴，虎子聞行聲，謂其母至，皆走出，其人即其所殺之。便拔刀隱樹側，住良久，虎方至，便下婦著地，倒牽入穴。其人以刀當腰斲斷之。虎既死，其婦故活。向曉，能語。問之，云：「虎初取，便負著背上，臨至而後下之。四體無他，止為草木傷耳。」扶歸還船，明夜，夢一人語之曰：「蔣侯使助汝，知否？」至家，殺豬祠焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>陈郡的谢玉在京城做琅琊内史时，当地虎患严重，已有很多人丧生。一个男子乘小船带着年轻妻子，把一把大刀插在船上，傍晚来到巡逻的岗所。守将出来告诉他：“这附近最近草深得很，你这样只带家眷轻舟赶路，太不容易，不如在这里住一晚。”两人问候交谈才完，守将刚刚走开，妻子一上岸，就被老虎叼走了。丈夫拔刀大喊，决心去追。他平日奉事蒋侯，这时便高声求助。走了约十里，忽然仿佛有个黑衣人在前面引路；他又跟着走了约二十里，看见一棵大树，来到一个洞穴。</p><p>小虎听到脚步，以为母虎回来了，全都跑出来，被他杀了。他在树旁等了许久，才见母虎回来，将妻子放在地上，倒退着要把她拖进洞。丈夫上前与虎搏斗，杀了老虎，妻子还活着。快天亮时她才说得出话。他问她怎样，她说：“老虎刚抓住我，就把我负在背上，到了洞口才放下。我四肢没什么伤，只有树枝草叶把皮肤刮破了。”丈夫扶她回到船上。次夜他梦见有人对他说：“是蒋侯派我去帮你，知道了吗？”回到家，他便杀猪祭谢。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-004">上一篇 · 吴望子与蒋侯</a> <a href="#ssj-05-006">下一篇 · 全椒丁姑</a></nav></article><article class="panel chapter" id="ssj-05-006" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第6则</p><h2>全椒丁姑</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%97%E6%95%99%E4%BF%A1%E4%BB%B0">宗教信仰</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-006">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E6%B7%AE%E5%8D%97%E5%85%A8%E6%A4%92%E7%B8%A3%E6%9C%89%E4%B8%81%E6%96%B0%E5%A9%A6%E8%80%85%EF%BC%8C%E6%9C%AC%E4%B8%B9%E9%99%BD%E4%B8%81%E6%B0%8F" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-006">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>丁家女儿因婆母役使严酷，在九月九日死去。相传她显灵，要民间妇女这天休息。渡口两个渔人出言轻薄，老人却肯卸下芦苇渡她，最后老人载鱼而归，江南人也把重九当成休息日。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“淮南全椒縣有丁新婦者，本丹陽丁氏女，年十六，適全椒謝家”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-006-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>淮南全椒縣有丁新婦者，本丹陽丁氏女，年十六，適全椒謝家。其姑嚴酷，使役有程，不如限者，仍便笞捶不可堪。九月九日，乃自經死。遂有靈向，聞於民間。發言於巫祝曰：「念人家婦女，作息不倦，使避九月九日，勿用作事。」見形，著縹衣，戴青蓋，從一婢，至牛渚津，求渡。有兩男子，共乘船捕魚，乃呼求載。兩男子笑共調弄之。言：「聽我為婦，當相渡也。」丁嫗曰：「謂汝是佳人，而無所知。</p><p>汝是人，當使汝入泥死﹔是鬼，使汝入水。」便卻入草中。須臾，有一老翁，乘船，載葦。嫗從索渡。翁曰：「船上無裝，豈可露渡？恐不中載耳。」嫗言無苦。翁因出葦半許，安處不著船中，徐渡之。至南岸，臨去，語翁曰：「吾是鬼神，非人也。自能得過，然宜使民間粗相聞知。翁之厚意，出葦相渡，深有慚感，當有以相謝者。若翁速還去，必有所見，亦當有所得也。」翁曰：「恐燥濕不至，何敢蒙謝。」</p><p>翁還西岸，見兩男子覆水中。進前數里，有魚千數，跳躍水邊，風吹至岸上。翁遂棄葦，載魚以歸。於是丁嫗遂還丹陽。江南人皆呼為丁姑。九月九日，不用作事，咸以為息日也。今所在祠之。</p></div><div class="modern"><h4>白话 · 1</h4><p>淮南全椒有位丁新妇，本是丹阳丁家的女儿，十六岁嫁到全椒谢家。婆母很严酷，给她做的活规定了期限，不按时做完便遭杖打，她实在难以忍受，九月初九那天结束了生命。后来民间传出她显灵应验的消息，她借巫祝的口说：“想到人家的妇女终日劳碌，不知休息，就请她们把九月初九空出来，不要做事。”她又曾显出形来，穿着淡青色衣服，头上有一顶青色伞盖，带一名侍女到牛渚渡口求渡。两个男子正合乘一条船打鱼。</p><p>她请他们载一程，两人却嬉笑调戏，说：“答应做我妻子，我就渡你。”丁氏答：“我还当你们是好人，没想到这样不知事。你们若是人，就让你们陷在泥中死去；若是鬼，就让你们落入水中。”说罢退进草丛。不一会儿，有个老翁划着装满芦苇的船来，她也向他求渡。老翁说：“船上没有遮蔽，怎么让你露天过江？只怕不适宜载你。”她说不要紧。老人便卸出约一半芦苇，腾出地儿把她安顿上船，慢慢渡她过去。</p><p>到了南岸，她临走时说：“我是鬼神，不是凡人，自能渡水；只想让民间多少知晓有这回事。你肯卸下芦苇渡我，这份厚意我深为感激，要向你道谢。请赶快回去，必定会看见些事，也会得到些东西。”老人谦称，自己还怕照料她不周，怎敢领谢。他回到西岸，见那两个男人已翻倒在水中。又往前几里，有上千条鱼在水边跳跃，被风送到岸上。老人于是丢下芦苇，满载着鱼回家。丁氏也回了丹阳。江南人都叫她“丁姑”，把九月初九当作休息日，不在那天劳作。到记这事时，各处还在祭她。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-005">上一篇 · 蒋侯助人救妻脱虎口</a> <a href="#ssj-05-007">下一篇 · 王佑病中见客</a></nav></article><article class="panel chapter" id="ssj-05-007" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第7则</p><h2>王佑病中见客</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E7%96%BE%E7%97%85%E5%8C%BB%E8%8D%AF">疾病医药</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-007">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E6%95%A3%E9%A8%8E%E4%BE%8D%E9%83%8E%E7%8E%8B%E4%BD%91%E7%96%BE%E5%9B%B0%EF%BC%8C%E8%88%87%E6%AF%8D%E8%BE%AD%E8%A8%A3%EF%BC%8C%E6%97%A2%E8%80%8C" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-007">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>王佑病重辞母，一位自称奉命到人间征人的亡官登门。他起初想让王佑同去，听说其母年老无人奉养，转而答应替他保命。病好后，王佑又看到一本记赵公明领鬼取人的书，与那名来客的话相合。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“散騎侍郎王佑疾困，與母辭訣，既而聞有通賓者，曰：「某郡，某里，某人，嘗為別駕”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-007-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>散騎侍郎王佑疾困，與母辭訣，既而聞有通賓者，曰：「某郡，某里，某人，嘗為別駕。」佑亦雅聞其姓字，有頃，奄然來至，曰：「與卿士類有自然之分，又州里情，便款然。今年國家有大事，出三將軍，分佈徵發吾等十餘人為趙公明府參佐，至此倉卒，見卿有高門大屋，故來投，與卿相得，大不可言。」佑知其鬼神，曰：「不幸疾篤，死在旦夕，遭卿，以性命相托。」答曰：「人生有死，此必然之事。</p><p>死者不繫生時貴賤。吾今見領兵三千，須卿得度簿相付，如此地難得，不宜辭之。」佑曰：「老母年高，兄弟無有，一旦死亡，前無供養。」遂欷歔不能自勝。其人愴然曰：「卿位為常伯，而家無餘財，向聞與尊夫人辭訣，言辭哀苦，然則卿國士也，如何可令死。吾當相為。」因起去。明日，更來。其明日，又來。佑曰：「卿許活吾，當卒恩否？」答曰：「大老子業已許卿，當復相欺耶！」見其從者數百人，皆長二尺許，烏衣軍服，赤油為志。</p><p>佑家擊鼓禱祀，諸鬼聞鼓聲，皆應節起舞，振袖颯颯有聲。佑將為設酒食。辭曰：「不須。」因復起去。謂佑曰：「病在人體中，如火。當以水解之。」因取一杯水，發被灌之。又曰：「為卿留赤筆十餘枝，在薦下，可與人使簪之。出入辟惡災，舉事皆無恙。」因道曰：「王甲、李乙，吾皆與之。」遂執佑手與辭。時佑得安眠，夜中忽覺，乃呼左右，令開被，「神以水灌我，將大沾濡。」開被。而信有水在上被之下，下被之上，不浸，如露之在荷。</p><p>量之，得三升七合。於是疾三分愈二。數日，大除。凡其所道當取者，皆死亡。唯王文英，半年後乃亡。所道與赤筆人，皆經疾病及兵亂，皆亦無恙。初，有妖書云：「上帝以三將軍趙公明、鍾士季各督數鬼下取人。」莫知所在。佑病差，見此書，與所道趙公明合焉。</p></div><div class="modern"><h4>白话 · 1</h4><p>散骑侍郎王佑病重，正与母亲诀别，听见有人通报来客，说某郡某里有个人，从前做过别驾。王佑一向也听说过他的姓名。没多久那人忽然来到，说：“咱们都是读书做官的人，本来就有这层缘分，又是同乡，一见面便觉得亲近。今年冥府有大事，派出三位将军分头征调，我们十多个人应征做赵公明府中的属员。我匆忙来到这里，看见你家高门大屋，就投到你这里，想不到咱们十分谈得来。”王佑知道来客是鬼神，说：“我不幸病重，随时会死，既碰上您，只好把性命相托。”</p><p>那人说：“人生必有一死，死后的安排也不看生前的贵贱。我现在带领三千名士兵，须等你入册，好把他们交给你。这样的差事难得，你不宜推辞。”王佑说：“我老母年高，又没有兄弟。我一死，今后谁来供养她？”说着哽咽起来，怎么也止不住。来客也难过了：“你身居近侍高位，家中却没有余财。刚才听你和母亲道别，那话真是悲苦。你是国中难得的人，怎能叫你死？我替你想办法。”说完起身走了。</p><p>第二天他再来，再过一天又来。王佑问：“您应许让我活下来，这恩情能给到底吗？”来客答：“我这老头子既已许你，难道还骗你不成？”只见他带来几百名随从，每个身高约二尺，穿黑色军服，以红色油饰作标记。王家击鼓祈祷，群鬼听到鼓声，都按着节拍起舞，衣袖甩得飒飒响。王佑要给他们准备酒饭，来客推辞不必，便要走了。他对王佑说：“病在人身里，有如一团火，该用水解开。”便仿佛掀开被子，取一杯水浇了下去，又说：“我给你留了十几支红笔，就在席子下面。</p><p>可给人插在发间，出入都好避灾，办事也能平安。我也给了王某、李某这样的人。”随后握着王佑的手道别。王佑这才安睡，半夜醒来叫身边的人揭开被子：“神给我浇过水，想来都湿透了。”打开一看，两床被子之间果然有水，却没有洇湿，如同荷叶上滚动的露珠。量起来共有三升七合。王佑的病于是好了三分之二，几天后大致痊愈。那人提到要带走的人，后来全都死去，只有王文英过了半年才死；他提到受过红笔的人，虽经历疾病和兵乱，也都平安。</p><p>先前有一种谈神怪的书说，上帝使赵公明、钟士季等三位将军各领一批鬼卒下凡取人，却没人知道他们在什么地方。王佑病好后看到这本书，发现书中赵公明的事和来客讲的相合。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-006">上一篇 · 全椒丁姑</a> <a href="#ssj-05-008">下一篇 · 周式遇冥吏</a></nav></article><article class="panel chapter" id="ssj-05-008" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第8则</p><h2>周式遇冥吏</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-008">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E6%BC%A2%E4%B8%8B%E9%82%B3%E5%91%A8%E5%BC%8F%E5%98%97%E8%87%B3%E6%9D%B1%E6%B5%B7%EF%BC%8C%E9%81%93%E9%80%A2%E4%B8%80%E5%90%8F%EF%BC%8C%E6%8C%81" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-008">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>周式搭载一个带册子的冥吏，偷看时见自己的名字也在死者名单里。冥吏感念他捎船，叫他三年别出门。两年多后，父亲硬要他给邻人吊丧，他一出门便又撞见冥吏。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“漢下邳周式嘗至東海，道逢一吏，持一卷書，求寄載”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-008-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>漢下邳周式嘗至東海，道逢一吏，持一卷書，求寄載。行十餘里，謂式曰：「吾暫有所過，留書寄君船中，慎勿發之。」去後，式盜發現書，皆諸死人錄，下條有式名。須臾，吏還，式猶視書。吏怒曰：「故以相告，而忽視之？」式叩頭流血，良久，吏曰：「感卿遠相載，此書不可除卿名。今日已去，還家，三年勿出門，可得度也。勿道見吾書。」式還，不出，已二年餘，家皆怪之。鄰人卒亡，父怒，使往弔之。式不得已，適出門，便見此吏。吏曰：「吾令汝三年勿出，而今出門，知復奈何？吾求不見，連累為鞭杖，今已見汝，無可奈何。後三日，日中，當相取也。」式還，涕泣具道如此。父故不信。母晝夜與相守。至三日日中時，果見來取，便死。</p></div><div class="modern"><h4>白话 · 1</h4><p>汉代下邳人周式有一回去东海，路上遇见一名吏员，带着一卷文书，请他用船捎一程。走了十几里，吏员说：“我要临时到别处一趟，这份文书先放在你船里，千万别打开。”人走以后，周式偷偷打开来看，原来是一本死者名册，往下还有他自己的名字。过了一会儿，吏员回来，周式还在看。他生气地说：“我特地嘱咐你，为什么竟去偷看？”周式磕头磕得流血。过了好一会儿，吏员说：“感激你载了我这么远。</p><p>名册上的名字我没法替你删去，但从今天回家起，三年别出门，或可躲过去。别告诉别人你见过我的册子。”周式回家，两年多不肯出门，家中人人觉得奇怪。有个邻居突然死了，父亲生气，硬要他去吊丧。周式没办法，才跨出家门，就见那名吏员在外面。吏员说：“我叫你三年别出门，你现在偏出来了，还能怎么办？我因为找不到你，已经受牵连挨了鞭杖，现在既见到了你，我也无能为力。三天后正午，我就会来取你。”周式回去，流着泪把这番经历和盘托出，父亲还是不信，母亲却日夜陪着他。到了第三天正午，果然见那吏员来接，周式便死了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-007">上一篇 · 王佑病中见客</a> <a href="#ssj-05-009">下一篇 · 张助种李空桑</a></nav></article><article class="panel chapter" id="ssj-05-009" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第9则</p><h2>张助种李空桑</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-009">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E5%8D%97%E9%A0%93%E5%BC%B5%E5%8A%A9%EF%BC%8C%E6%96%BC%E7%94%B0%E4%B8%AD%E7%A8%AE%E7%A6%BE%EF%BC%8C%E8%A6%8B%E6%9D%8E%E6%A0%B8%EF%BC%8C%E6%AC%B2" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-009">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>张助随手把李核种在空桑树里。有人在树荫下许愿，后来眼痛自行痊愈，传到别人口中却变成盲人复明，车马祭品越聚越多。张助回乡见到，说明来历，砍掉了树。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“南頓張助，於田中種禾，見李核，欲持去，顧見空桑，中有土，因植種，以餘漿溉灌”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-009-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>南頓張助，於田中種禾，見李核，欲持去，顧見空桑，中有土，因植種，以餘漿溉灌。後人見桑中反覆生李，轉相告語，有病目痛者，息陰下，言：「李君令我目愈，謝以一豚。」目痛小疾，亦行自愈。眾犬吠聲，盲者得視，遠近翕赫，其下車騎常數千百，酒肉滂沱。間一歲餘，張助遠出來還，見之，驚云：此有何神，乃我所種耳。」因就斲之。</p></div><div class="modern"><h4>白话 · 1</h4><p>南顿人张助在田里种禾，捡到一个李核，原想带走，转头看见一株中空的桑树，树洞里有土，便种了进去，拿喝剩的浆水浇灌。后来人们看见桑树里面竟长出李树，一传十，十传百。一个眼睛痛的人在树荫下歇脚，许愿说：“李君要是让我眼睛好了，我就拿一头小猪答谢。”眼疼本来是小病，过些时自然会好。旁人却像群犬听见叫声就跟着叫一样，竟传成了“瞎子能见东西”。一时远近轰动，树下动辄聚着成百上千车马，供奉的酒肉多得惊人。过了一年多，一直在外的张助回来，见此情形很惊讶：“这有什么神奇？那棵李分明是我种的！”于是上前把它砍掉了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-008">上一篇 · 周式遇冥吏</a> <a href="#ssj-05-010">下一篇 · 辛当梦亭中出井</a></nav></article><article class="panel chapter" id="ssj-05-010" tabindex="-1"><p class="kicker">搜神记 · 卷五 · 第10则</p><h2>辛当梦亭中出井</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E6%A2%A6%E5%85%86%E5%8D%A0%E9%AA%8C">梦兆占验</a> / <a href="../../index.html#chapters?book=b-476ed685341a3d&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a></p><div class="links"><a href="../../index.html#read?book=b-476ed685341a3d&amp;chapter=ssj-05-010">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%90%9C%E7%A5%9E%E8%A8%98/%E7%AC%AC05%E5%8D%B7&amp;oldid=6921922#:~:text=%E7%8E%8B%E8%8E%BD%E5%B1%85%E6%94%9D%EF%BC%8C%E5%8A%89%E4%BA%AC%E4%B8%8A%E8%A8%80%EF%BC%9A%E3%80%8C%E9%BD%8A%E9%83%A1%E8%87%A8%E6%B7%84%E7%B8%A3" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ssj-05-010">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">白话已逐篇对照</p><section class="summary"><h3>篇章简介</h3><p>王莽居摄时，刘京向朝廷报告，亭长辛当屡次梦见自称天使的人预言王莽将登基，并说亭中会出现一口新井。辛当起身查看，果然见到深百尺的井。</p></section><p class="note">卷页未署原题。目录题名为整理者据事拟写，原文起句为“王莽居攝，劉京上言：「齊郡臨淄縣亭長辛當，數夢人謂曰：『吾，天使也”。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ssj-05-010-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>王莽居攝，劉京上言：「齊郡臨淄縣亭長辛當，數夢人謂曰：『吾，天使也。攝皇帝，當為真。即不信我，此亭中當有新井出。』亭長起視亭中，因有新井，入地百尺。」</p></div><div class="modern"><h4>白话 · 1</h4><p>王莽暂代天子执政时，刘京上书说：“齐郡临淄县亭长辛当，几次梦见有人对他说：‘我是上天的使者。现在这位摄皇帝，将会做真正的皇帝。你要是不信，就看亭里，应该会出一口新井。’亭长起来察看，亭里果然有了口新井，深入地下整整一百尺。”</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="#ssj-05-009">上一篇 · 张助种李空桑</a> <a href="%E5%8D%B706.html#ssj-06-001">下一篇 · 论妖怪与五行</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

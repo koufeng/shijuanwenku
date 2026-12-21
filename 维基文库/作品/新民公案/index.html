@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新民公案 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">公案小说</div><h1>新民公案</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#volume-00">卷首 · 新民录引 · 1 篇</a></li><li><a href="#volume-01">卷一 · 11 篇</a></li><li><a href="#volume-02">卷二 · 10 篇</a></li><li><a href="#volume-03">卷三 · 12 篇</a></li><li><a href="#volume-04">卷四 · 11 篇</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>全书以郭公出身起笔，随后每篇另起一案。旅客的钱丢了，失去田产的家人向衙门申告，死者的冤情有时还要等人重查。案内既有当事人各执一词的状纸，也有听讼官如何问、如何判的文字。初读可以先找卷一《断客人失银》，把失主的话和官员最后据以裁断的事放在一起看。</p><p class="edition">明代公案集，吴迁作引 · 全名《新刻郭青螺六省听讼录新民公案》。卷首引署明万历乙巳（1605）。据影印本出版著录，日本延享元年（1744）四月有人据明万历刊本抄写，后来的《古本小说集成》据此传本影印。维基文库四卷有郭公小传一篇及四十一篇有正文的案件。抄本目录列四十三个案题，多出的两题均列作卷三开头，已见刊本明注“原缺”。书前吴迁引另计。今有文字可读的是四十一案、一篇小传和一篇引。</p><p class="meta">卷首《新民录引》据书影补入，四卷小传与四十一案依维基文库固定修订。抄本原目录另有两篇仅存题名。目录共 45 项，收录 242 个原段，其中 43 项已配逐段白话和简介。其中 8 项的原文与白话含局部节述，篇内有注。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E6%96%B0%E6%B0%91%E5%85%AC%E6%A1%88&amp;oldid=865939" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=%E6%96%B0%E6%B0%91%E5%85%AC%E6%A1%88&amp;oldid=865939" target="_blank" rel="noopener noreferrer">维基文库总目固定版本</a> <a href="https://www.shidianguji.com/zh/book/CADAL02015365/chapter/1lais6pbosv1g" target="_blank" rel="noopener noreferrer">《新民公案》卷一旧刊影印线索</a> <a href="https://commons.wikimedia.org/wiki/File:CADAL02015365_新民公案（一）.djvu" target="_blank" rel="noopener noreferrer">公版书影《新民公案（一）》第3–5页，后接卷一小传</a> <a href="https://commons.wikimedia.org/wiki/File:NCL-9900012180F02_臺灣公藏善本書目書名索引_v.2.pdf#page=11" target="_blank" rel="noopener noreferrer">《臺灣公藏善本書目書名索引》“明吳遷序刊”</a> <a href="https://ci.nii.ac.jp/ncid/BN10525367" target="_blank" rel="noopener noreferrer">日本大学图书馆联合目录《郭青螺六省聽訟録新民公案》</a> <a href="https://www.shidianguji.com/zh/book/CADAL02021060/chapter/1l6uaxrydabzf" target="_blank" rel="noopener noreferrer">郭子章家撰年谱，核生辰</a> <a href="https://commons.wikimedia.org/wiki/File:CADAL02015365_新民公案（一）.djvu?page=6" target="_blank" rel="noopener noreferrer">卷一首页书影，核刊梓者</a> <a href="https://ctext.org/library.pl?if=en&amp;file=92526&amp;page=7" target="_blank" rel="noopener noreferrer">日本延享抄本影印本卷前目录，第七页</a> <a href="https://www.shidianguji.com/zh/book/CADAL02015365/chapter/1lais720jpj5i" target="_blank" rel="noopener noreferrer">抄本第三卷正文开头</a> <a href="https://www.pinshiwen.com/cidian/mingqing/2019050620271.html" target="_blank" rel="noopener noreferrer">目录列“原缺”两案并列出所见的传本</a> <a href="https://www.yami.com/us/zht/p/null/3100085711" target="_blank" rel="noopener noreferrer">另一部现代排印本目录亦注明两题原缺</a> <a href="https://spc.jst.go.jp/cad/literatures/download/1908#page=8" target="_blank" rel="noopener noreferrer">《明代公案小説の編纂》考辨书中故事的来源</a> <a href="https://www.his.ntnu.edu.tw/publish02/downloadfile.php?issue_id=39&amp;paper_id=264&amp;periodicalsPage=2#page=4" target="_blank" rel="noopener noreferrer">《历史教育》所记四卷、四十三则及分类</a> <a href="../../index.html#book?book=b-18b7c764b076a8">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代 <small class="meta">部分待考</small></h2><h3>作者介绍</h3><p>《郭公出身小传》和四卷案件都以明朝官员郭子章为主角。他是江西泰和人，字相奎，号青螺，生于嘉靖二十一年腊月（公历1543年初），卒于1618年，曾在福建、广东等地任官。传抄本卷首的《新民录引》由吴迁署名。吴迁在引中说明选事、刊刻的用意，书目也有以他著录全书的做法。现有题署可以确认他作引，四卷公案具体由谁一一写定仍待考。</p><h3>时代背景</h3><p>万历三十三年（1605）农历七月，吴迁为此书写引。当时郭子章尚在世，福建建阳一带的书坊正在刊行以清官断案为题的通俗读物。各篇常把案情、告状人的状词、官员的审讯和判词连在一起。部分故事取材于更早的公案小说，可以从中看晚明读者熟悉的财产、婚姻与地方纠纷。篇中的对话与判词属于小说叙述。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E6%96%B0%E6%B0%91%E5%85%AC%E6%A1%88&amp;oldid=865939" target="_blank" rel="noopener noreferrer">《新民公案》作品页（固定修订）</a> <a href="https://commons.wikimedia.org/wiki/File:CADAL02015365_新民公案（一）.djvu" target="_blank" rel="noopener noreferrer">公版书影《新民公案（一）》第3–5页，后接卷一小传</a> <a href="https://commons.wikimedia.org/wiki/File:NCL-9900012180F02_臺灣公藏善本書目書名索引_v.2.pdf#page=11" target="_blank" rel="noopener noreferrer">《臺灣公藏善本書目書名索引》“明吳遷序刊”</a> <a href="https://ci.nii.ac.jp/ncid/BN10525367" target="_blank" rel="noopener noreferrer">日本大学图书馆联合目录《郭青螺六省聽訟録新民公案》</a> <a href="https://www.shidianguji.com/zh/book/CADAL02021060/chapter/1l6uaxrydabzf" target="_blank" rel="noopener noreferrer">郭子章家撰年谱，核生辰</a> <a href="https://commons.wikimedia.org/wiki/File:CADAL02015365_新民公案（一）.djvu?page=6" target="_blank" rel="noopener noreferrer">卷一首页书影，核刊梓者</a></div></section><section class="panel"><h2>从哪一案读起</h2><p>先读《断客人失银》，看失主与旁人的说法怎样引出判决。《邻舍争占小驹》适合把双方状纸、堂上问话与正式判词连起来读，底本有一处把人名说反，白话在原处标明。《新民录引》则说明作引者为什么把听讼当作教民的方式。本导读依据四卷正文及卷首书影。</p><div class="links"><a href="卷01.html#xmg-01-003">卷一 · 断客人失银</a> <a href="卷04.html#xmg-04-011">卷四 · 邻舍争占小驹</a> <a href="卷00.html#xmg-00-001">卷首 · 新民录引</a></div></section><section class="panel" id="volume-00"><div class="section-head"><h2>卷首 · 新民录引</h2><a href="%E5%8D%B700.html">进入卷首 · 新民录引阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-xmg-00-001"><h3><small>01</small><a href="%E5%8D%B700.html#xmg-00-001">新民录引</a></h3><details><summary aria-label="新民录引简介">简介</summary><p class="meta">白话已逐篇对照</p><p>吴迁在卷首交代收录郭青螺判案的用意，并谈及刊刻公案让人阅读、劝戒世人的作用。篇末署万历乙巳年孟秋，留下自己的籍贯和姓名。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-01"><div class="section-head"><h2>卷一</h2><a href="%E5%8D%B701.html">进入卷一阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-xmg-01-001"><h3><small>01</small><a href="%E5%8D%B701.html#xmg-01-001">郭公出身小传</a></h3><details><summary aria-label="郭公出身小传简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>书前小传从郭子章少年读书说到入仕建州、治理潮州、巡行浙江以及平播州之役，以乡民怎样看待他来交代编写公案的缘由。</p></details></article><article class="summary-entry" id="summary-xmg-01-002"><h3><small>02</small><a href="%E5%8D%B701.html#xmg-01-002">富户重骗私债</a></h3><details><summary aria-label="富户重骗私债简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>刘知几已经还清本利，曾节却拿未收回的借据再讨一遍。郭公让曾节自己送来账簿，用进出两笔账还原了借还经过。</p></details></article><article class="summary-entry" id="summary-xmg-01-003"><h3><small>03</small><a href="%E5%8D%B701.html#xmg-01-003">断客人失银</a></h3><details><summary aria-label="断客人失银简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>范达拾得汪元卖漆的钱，归还后竟被反告劫银。郭公拿四十两库银试探，汪元认作自家的原银，诬告因而败露。</p></details></article><article class="summary-entry" id="summary-xmg-01-004"><h3><small>04</small><a href="%E5%8D%B701.html#xmg-01-004">女婿欺骗妻舅家财</a></h3><details><summary aria-label="女婿欺骗妻舅家财简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>叶毓把遗嘱写成可有两种读法，先保住年幼的儿子。郭公通过当堂抄契验出女婿伪造，再依原嘱归还家业，也给姐姐夫妇留下一份。</p></details></article><article class="summary-entry" id="summary-xmg-01-005"><h3><small>05</small><a href="%E5%8D%B701.html#xmg-01-005">罗端欺死霸占</a></h3><details><summary aria-label="罗端欺死霸占简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>王虎二十余年承租代收，等女主人去世便称土地早已卖给自己。郭公查对租簿、旧案卷和假卖契，追还二百四十亩田。</p></details></article><article class="summary-entry" id="summary-xmg-01-006"><h3><small>06</small><a href="%E5%8D%B701.html#xmg-01-006">断妻给还原夫</a></h3><details><summary aria-label="断妻给还原夫简介">简介</summary><p class="meta">本地原文局部节录 · 白话含局部节译</p><p>同行的算命人记住艾家人的生辰，又看见艾氏身上的痣，冒充丈夫。郭公找来岳父和媒人，算命人却把媒人叫作了岳父。</p></details></article><article class="summary-entry" id="summary-xmg-01-007"><h3><small>07</small><a href="%E5%8D%B701.html#xmg-01-007">设计断还二妇</a></h3><details><summary aria-label="设计断还二妇简介">简介</summary><p class="meta">本地原文局部节录 · 白话含局部节译</p><p>姚氏和陈氏摘棉时遭人拐走，关在洪塘被迫接客。姚克廉偶然认出亲姐，郭公查出两名替身和受买的邻人，派差役到漳州找回她们。</p></details></article><article class="summary-entry" id="summary-xmg-01-008"><h3><small>08</small><a href="%E5%8D%B701.html#xmg-01-008">吴旺磊算打死人命</a></h3><details><summary aria-label="吴旺磊算打死人命简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>罗子仁偿还一笔高利贷，拒绝额外加息，被吴旺率家仆打死。四名买通的邻人把白日还债说成半夜行窃，直到借债中人与他们对质，伪证才败露。</p></details></article><article class="summary-entry" id="summary-xmg-01-009"><h3><small>09</small><a href="%E5%8D%B701.html#xmg-01-009">争水打伤父命</a></h3><details><summary aria-label="争水打伤父命简介">简介</summary><p class="meta">白话已逐篇对照</p><p>杨大目为稻田争水，被汤盘殴打，父亲赶来救子反被打死。验尸证实致命伤，杨家几名亲属趁抬尸闹事掠财，也在本案一并查明。</p></details></article><article class="summary-entry" id="summary-xmg-01-010"><h3><small>10</small><a href="%E5%8D%B701.html#xmg-01-010">磊骗书客伤命</a></h3><details><summary aria-label="磊骗书客伤命简介">简介</summary><p class="meta">白话已逐篇对照</p><p>两名龙游书商已归还借款，滕宠却持旧券重讨，指使家仆打伤二人，又收买人证。郭公查验伤势，审清债务，令商人领药回乡养伤。</p></details></article><article class="summary-entry" id="summary-xmg-01-011"><h3><small>11</small><a href="%E5%8D%B701.html#xmg-01-011">断问驿卒偿命</a></h3><details><summary aria-label="断问驿卒偿命简介">简介</summary><p class="meta">白话已逐篇对照</p><p>徐氏女的亡魂在驿舍窗外吟诗，向郭公诉说父女的死因。驿卒杨重先称只是听说，待郭公说出浅埋尸体的详情才认罪，判拟凌迟，另命改葬父女。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-02"><div class="section-head"><h2>卷二</h2><a href="%E5%8D%B702.html">进入卷二阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-xmg-02-001"><h3><small>01</small><a href="%E5%8D%B702.html#xmg-02-001">游旆谋毒三命</a></h3><details><summary aria-label="游旆谋毒三命简介">简介</summary><p class="meta">本地原文局部节录 · 白话含局部节译</p><p>游旆父子为独占产业害死兄、侄，又误杀家僮并栽赃另一兄弟。族人具名作证，郭公从继承关系看出诬告动机，判自成与获释的叔祖接管家业。</p></details></article><article class="summary-entry" id="summary-xmg-02-002"><h3><small>02</small><a href="%E5%8D%B702.html#xmg-02-002">强僧杀人偷尸</a></h3><details><summary aria-label="强僧杀人偷尸简介">简介</summary><p class="meta">白话已逐篇对照</p><p>柯一空催租打死黄质，藏起尸首，反告佃户图赖。郭公循梦中诗句搜到寺后竹园，验伤后判僧人秋后斩，查出被买通的邻人。</p></details></article><article class="summary-entry" id="summary-xmg-02-003"><h3><small>03</small><a href="%E5%8D%B702.html#xmg-02-003">猿猴代主伸冤</a></h3><details><summary aria-label="猿猴代主伸冤简介">简介</summary><p class="meta">白话已逐篇对照</p><p>卖艺人方池遭劫沉潭。他养的猴子攀住郭公的轿子，引差役找到尸首，又在围观的人群中认出凶手。</p></details></article><article class="summary-entry" id="summary-xmg-02-004"><h3><small>04</small><a href="%E5%8D%B702.html#xmg-02-004">断拿乌七偿命</a></h3><details><summary aria-label="断拿乌七偿命简介">简介</summary><p class="meta">本地原文局部节录 · 白话含局部节译</p><p>一宗徽商失踪案被搁置多年，郭公由七只乌鸦想到“乌七”，命差役搜人。屠户洪乌七供认当年为财害客，家产被变卖抵还死者一家。</p></details></article><article class="summary-entry" id="summary-xmg-02-005"><h3><small>05</small><a href="%E5%8D%B702.html#xmg-02-005">木匠谋害二命</a></h3><details><summary aria-label="木匠谋害二命简介">简介</summary><p class="meta">白话已逐篇对照</p><p>廖子成与父亲、叔父失散，次日在松林发现两具尸体，便控告拒绝留宿的道人。郭公派家人暗访，听见木匠议论案情，又验得斧伤和衣上木屑。四名木匠供出图财杀人、共同移尸的经过，银子归还廖家。</p></details></article><article class="summary-entry" id="summary-xmg-02-006"><h3><small>06</small><a href="%E5%8D%B702.html#xmg-02-006">井中究出两尸首</a></h3><details><summary aria-label="井中究出两尸首简介">简介</summary><p class="meta">白话已逐篇对照</p><p>江氏遇害，丈夫控告出钱约她过夜的方廿五父子。郭公从漆匠甘燃的话查出他逼奸杀人，又在棺材商叶乾的井里发现方廿五失踪叔父的尸骨，两宗命案一并查清。</p></details></article><article class="summary-entry" id="summary-xmg-02-007"><h3><small>07</small><a href="%E5%8D%B702.html#xmg-02-007">鳄渚究陈起谋命</a></h3><details><summary aria-label="鳄渚究陈起谋命简介">简介</summary><p class="meta">白话已逐篇对照</p><p>陈起出走，卖糕的郑明供他吃喝，他却为三两路费害死郑明。郭公从韩文公庙壁上的题诗、客店证言和“尘起”的谐音追出陈起；郑明弟弟认领余款，地方负责人另因漏报受罚。</p></details></article><article class="summary-entry" id="summary-xmg-02-008"><h3><small>08</small><a href="%E5%8D%B702.html#xmg-02-008">问石拿取劫贼</a></h3><details><summary aria-label="问石拿取劫贼简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>二十担黄册纸被劫，郭公假装审问系船的石头，让笑场的人各交一刀纸。失主认出七刀赃纸，沿纸店追到出卖赃物的人。</p></details></article><article class="summary-entry" id="summary-xmg-02-009"><h3><small>09</small><a href="%E5%8D%B702.html#xmg-02-009">金簪究出劫财伤</a></h3><details><summary aria-label="金簪究出劫财伤简介">简介</summary><p class="meta">白话已逐篇对照</p><p>魏仁办女儿嫁妆途中被劫杀，卖酒人因见过银子反遭怀疑。死者的金簪后来戴在习翠儿头上，谢良、胡银匠分别认出来源和匠记，郭公据此查实周灵劫杀，追回银子。</p></details></article><article class="summary-entry" id="summary-xmg-02-010"><h3><small>10</small><a href="%E5%8D%B702.html#xmg-02-010">双头鱼杀命</a></h3><details><summary aria-label="双头鱼杀命简介">简介</summary><p class="meta">底本残文 · 白话已逐篇对照</p><p>高寿害死客商武元名，靠赃银买田成家。儿子高达平日孝顺，法事后却屡次追杀父亲。郭公按梦里听来的“双头鱼”问话，揭出高寿旧案。底本判词中途残缺。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-03"><div class="section-head"><h2>卷三</h2><a href="%E5%8D%B703.html">进入卷三阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-xmg-03-missing-01"><h3><small>01</small><a href="%E5%8D%B703.html#xmg-03-missing-01">谋客生子报仇</a></h3><details><summary aria-label="谋客生子报仇详情">详情</summary><p class="meta">底本仅存篇名</p><p>底本仅存篇名，情节无从核实。</p></details></article><article class="summary-entry" id="summary-xmg-03-missing-02"><h3><small>02</small><a href="%E5%8D%B703.html#xmg-03-missing-02">山庵劫杀生员</a></h3><details><summary aria-label="山庵劫杀生员详情">详情</summary><p class="meta">底本仅存篇名</p><p>底本仅存篇名，情节无从核实。</p></details></article><article class="summary-entry" id="summary-xmg-03-001"><h3><small>03</small><a href="%E5%8D%B703.html#xmg-03-001">赌博谋杀童生</a></h3><details><summary aria-label="赌博谋杀童生简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>蒲安邦替父亲借二十两赶考盘缠，回家途中遭赌徒谷维嘉抢劫杀害。霍镇周先求县令追查，后向郭公申告。两名差人暗访抓获谷维嘉，证人房有容虽未分赃，却因知情不报获罪，失职的知县也被罚俸。</p></details></article><article class="summary-entry" id="summary-xmg-03-002"><h3><small>04</small><a href="%E5%8D%B703.html#xmg-03-002">做柴混打害叔命</a></h3><details><summary aria-label="做柴混打害叔命简介">简介</summary><p class="meta">白话已逐篇对照</p><p>沈青因五两柴本与姚循斗殴，县令据尸伤判他偿命。郭公发现死者早晨受打、下午服药、半夜才断气，而头顶致命伤一受便死。陶氏的证词揭出，堂侄姚忠想早得遗产，趁夜杀叔嫁祸。</p></details></article><article class="summary-entry" id="summary-xmg-03-003"><h3><small>05</small><a href="%E5%8D%B703.html#xmg-03-003">争鹅判还乡人</a></h3><details><summary aria-label="争鹅判还乡人简介">简介</summary><p class="meta">白话已逐篇对照</p><p>韩起弄乱凌奎一只鹅的羽毛，等它被鹅群推开，就说是自己养的。郭公叫人垫张白纸，让鹅自己“画供”，据书中城鹅食米、乡鹅食草的说法，凭粪色把鹅判还凌奎。</p></details></article><article class="summary-entry" id="summary-xmg-03-004"><h3><small>06</small><a href="%E5%8D%B703.html#xmg-03-004">判人争盗茄子</a></h3><details><summary aria-label="判人争盗茄子简介">简介</summary><p class="meta">白话已逐篇对照</p><p>万春指认吕陈所卖的茄子出自自家菜园。郭公见其中连刚开花的小茄子都有，断定偷菜的人慌张混摘。吕陈招认，万春领回茄子，叙事和判词分别记下赔银与枷号。</p></details></article><article class="summary-entry" id="summary-xmg-03-005"><h3><small>07</small><a href="%E5%8D%B703.html#xmg-03-005">争子辨其真伪</a></h3><details><summary aria-label="争子辨其真伪简介">简介</summary><p class="meta">白话已逐篇对照</p><p>三岁的张文旆被渔人抱走，卖给无子的杨广。四年后生父张桌在路上认出儿子，杨广却坚称是亲生。郭公假传孩子死讯，察看两人反应，再问出当年买养的经过，将孩子判还张家。</p></details></article><article class="summary-entry" id="summary-xmg-03-006"><h3><small>08</small><a href="%E5%8D%B703.html#xmg-03-006">骗马断还原主</a></h3><details><summary aria-label="骗马断还原主简介">简介</summary><p class="meta">白话已逐篇对照</p><p>莫如宾在徐沟认出被盗的坐骑，买主秦相却有买卖凭据。郭公让二人当堂牵马，见马亲近旧主，将马判还莫如宾。捕获盗马者卢桐后，又将他另盗的一匹马抵偿秦相的买价。</p></details></article><article class="summary-entry" id="summary-xmg-03-007"><h3><small>09</small><a href="%E5%8D%B703.html#xmg-03-007">水蛙为人鸣冤</a></h3><details><summary aria-label="水蛙为人鸣冤简介">简介</summary><p class="meta">本地原文局部节录 · 白话含局部节译</p><p>涂隆向五名捕蛙人买蛙放生，反被他们劫财害命。郭公循群蛙叫声找到尚有气息的涂隆，又见五人各带着重量相当的整银。涂隆苏醒后指认行凶者，首犯判死，其余四人充军。</p></details></article><article class="summary-entry" id="summary-xmg-03-008"><h3><small>10</small><a href="%E5%8D%B703.html#xmg-03-008">究辨女子之孕</a></h3><details><summary aria-label="究辨女子之孕简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>媒人听见稳婆把婴儿称作饶宁的“外甥”，婚家才知道未出嫁的娥秀生了孩子。关鲸告请退婚。郭公听双方父亲及邓氏陈说，按小说中的阴阳观作断，让嫂子养孩子，娥秀照旧成婚。</p></details></article><article class="summary-entry" id="summary-xmg-03-009"><h3><small>11</small><a href="%E5%8D%B703.html#xmg-03-009">剖决寡妇生子</a></h3><details><summary aria-label="剖决寡妇生子简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>苏氏守寡多年，见过儿子兆程一次后又生下婴儿。堂叔范君禹借此诬告母子乱伦，意在吞并家产。郭公先查谁会得利，再按书中的“感气”说查验，君禹终于供认诬告，兆程获释。</p></details></article><article class="summary-entry" id="summary-xmg-03-010"><h3><small>12</small><a href="%E5%8D%B703.html#xmg-03-010">前子代父报仇</a></h3><details><summary aria-label="前子代父报仇简介">简介</summary><p class="meta">底本有阙文 · 本地原文局部节录 · 白话含局部节译</p><p>姜逢时被害后，邵氏放火烧屋。姜启不信父亲死于意外，控告继母。邻人喻吉出面替她作证，郭公却察觉两人神色有异，佯称要处死姜启。邵氏与喻吉私下庆幸时说漏嘴，一个承认设谋，一个承认动手。两人获罪，姜启得以洗冤。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-04"><div class="section-head"><h2>卷四</h2><a href="%E5%8D%B704.html">进入卷四阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-xmg-04-001"><h3><small>01</small><a href="%E5%8D%B704.html#xmg-04-001">判问妖僧诳俗</a></h3><details><summary aria-label="判问妖僧诳俗简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>廖勋想得到赵春的妻子，谭法明就让斋会众人看见自己穿上帝后将相的衣冠。三百余人信以为真，进而谋反。郑和首告，郭公审出骗局，也查出收钱放走法明的两名牢役。判词追究首恶，宽免胁从。</p></details></article><article class="summary-entry" id="summary-xmg-04-002"><h3><small>02</small><a href="%E5%8D%B704.html#xmg-04-002">江头擒拿盗僧</a></h3><details><summary aria-label="江头擒拿盗僧简介">简介</summary><p class="meta">白话已逐篇对照</p><p>郭公梦见十个和尚过江，最年轻的一个跪地哭诉。次日他以请斋为名把人带进衙门，才知那人是遭劫持的黎玉英。九僧认罪，郭公下令处死，留下追回的银两，等玉英长大后送她还乡。</p></details></article><article class="summary-entry" id="summary-xmg-04-003"><h3><small>03</small><a href="%E5%8D%B704.html#xmg-04-003">捉拿「东风」伸冤</a></h3><details><summary aria-label="捉拿「东风」伸冤简介">简介</summary><p class="meta">白话已逐篇对照</p><p>一阵东风掀掉轿顶，郭公命人捉“东风”。差役循声找到号“东峰”的童养正，公文又飞进池塘。死者夜间现身申诉，塘底又发现男骨，两条线索，揭出了三十五两银引发的借宿命案。</p></details></article><article class="summary-entry" id="summary-xmg-04-004"><h3><small>04</small><a href="%E5%8D%B704.html#xmg-04-004">净寺救秀才</a></h3><details><summary aria-label="净寺救秀才简介">简介</summary><p class="meta">本地原文局部节录 · 白话含局部节译</p><p>徐俊与詹氏到净寺求子，被僧人分别囚禁。仆人告官，因一时无人对质，三僧先获保释。中秋郭公从柴堆上“坐化”的年轻人脸色忧苦、新剃头发起疑，当场救出徐俊和詹氏，查出更多被拘女子。判词在篇末。</p></details></article><article class="summary-entry" id="summary-xmg-04-005"><h3><small>05</small><a href="%E5%8D%B704.html#xmg-04-005">和尚术奸烈妇</a></h3><details><summary aria-label="和尚术奸烈妇简介">简介</summary><p class="meta">底本有阙文 · 本地原文局部节录 · 白话含局部节译</p><p>黄氏在丈夫周年祭后的清晨死去，父亲指控小叔刘尚勇强暴嫂子。尚勇说亡兄在阴间指认了凶手，郭公梦后仍查了实物。婢女拾到的银包和黄氏账簿上的五钱银支出，终于把案子追到做法事的窦慧寂身上。</p></details></article><article class="summary-entry" id="summary-xmg-04-006"><h3><small>06</small><a href="%E5%8D%B704.html#xmg-04-006">改契霸占田产</a></h3><details><summary aria-label="改契霸占田产简介">简介</summary><p class="meta">白话已逐篇对照</p><p>郑雍早年设局让叶其芳替人写田契，十八年后拿契纸霸占其侄叶之蕃的十五亩田。纸是旧纸，笔迹也是真的。郭公对光细看，才从姓名上深浅不同、年代不一的笔画看出改契，判田还原主。</p></details></article><article class="summary-entry" id="summary-xmg-04-007"><h3><small>07</small><a href="%E5%8D%B704.html#xmg-04-007">兄弟争产讦告</a></h3><details><summary aria-label="兄弟争产讦告简介">简介</summary><p class="meta">白话已逐篇对照</p><p>李千藩、李千宣各说父亲的银子被对方多占，打了多年官司。郭公命兄弟连住宅器物一起调换，两家却都舍不得自己那一份。最后两人各罚一万两充作军粮饷银，承诺息讼。</p></details></article><article class="summary-entry" id="summary-xmg-04-008"><h3><small>08</small><a href="%E5%8D%B704.html#xmg-04-008">追究恶弟田产</a></h3><details><summary aria-label="追究恶弟田产简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>敖文明在任时托弟弟文信买田，去世后，文信却对寡嫂否认收过钱。郭公佯以窝盗罪提他，他为证明家财来历，自行交出了收银一万零二百两的账簿。田产归还孤儿寡母，章氏自愿把余银留作买田的酬劳。</p></details></article><article class="summary-entry" id="summary-xmg-04-009"><h3><small>09</small><a href="%E5%8D%B704.html#xmg-04-009">豪奴侵占主坟</a></h3><details><summary aria-label="豪奴侵占主坟简介">简介</summary><p class="meta">底本有阙文 · 白话已逐篇对照</p><p>守墓人萧富的后人自称也是萧家子孙，阻止萧馨一族清明扫墓。他们拿出轮祭约书，还有邻人为证。郭公调取丈量田册，逐号比对业主和佃仆姓名，揭出伪称与受贿作证，判祭田仍由原主享有。</p></details></article><article class="summary-entry" id="summary-xmg-04-010"><h3><small>10</small><a href="%E5%8D%B704.html#xmg-04-010">佃户争占耕牛</a></h3><details><summary aria-label="佃户争占耕牛简介">简介</summary><p class="meta">白话已逐篇对照</p><p>石尚友把母牛租给吴茂，三年期满，吴茂想把母牛和牛犊都留下，便谎称早已买断。郭公让人在争牛二人面前打牛，石上前护牛、吴袖手旁观。吴茂终于承认贪占，母牛还给原主。</p></details></article><article class="summary-entry" id="summary-xmg-04-011"><h3><small>11</small><a href="%E5%8D%B704.html#xmg-04-011">邻舍争占小驹</a></h3><details><summary aria-label="邻舍争占小驹简介">简介</summary><p class="meta">白话已逐篇对照</p><p>沈枢的母马死后，小驹寄在葛殷家。葛殷谎称寄来的小驹已经死了，两匹活驹都是他家所生。郭公从母马只护其中一驹看出端倪。堂谕一处把两人名字说反，正式判词明判葛殷受罚、沈枢领马。</p></details></article></div><a href="#contents">回到本书目录</a></section></div></div></main>
+<footer>四卷正文据中文维基文库，卷首《新民录引》据传抄本书影补录。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

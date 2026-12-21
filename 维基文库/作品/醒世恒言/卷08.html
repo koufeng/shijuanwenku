@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醒世恒言 · 第八卷 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>醒世恒言 · 第八卷</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#xshy-v08">乔太守乱点鸳鸯谱</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-08">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC08%E5%8D%B7&amp;oldid=13391149" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">冯梦龙编纂（明）。卷首序署陇西可一居士 · 据中文维基文库《醒世恆言》总目、序及四十个分卷录文，每卷留固定修订。正文保留入话、正话、穿插的诗词书信及篇末评语。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both"> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern" checked> 只读白话</label><label><input type="radio" name="mode" value="study"> 只读疏读</label><label><input type="radio" name="mode" value="parallelStudy"> 原文与疏读对照</label></fieldset><div class="chapters"><article class="panel chapter" id="xshy-v08" tabindex="-1"><p class="kicker">醒世恒言 · 第八卷</p><h2>乔太守乱点鸳鸯谱</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-e1eb45bad2afa4&amp;chapter=xshy-v08">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC08%E5%8D%B7&amp;oldid=13391149" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-xshy-v08">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">本地原文局部节录 · 白话含局部节译</p><section class="summary"><h3>篇章简介</h3><p>开篇《西江月》说姻缘未必由人算定。杭州刘璞病危，刘母想让未婚妻孙珠姨进门冲喜，还盘算着万一儿子不治，也能收回聘礼。邻居李都管惦记刘家房子，把病情透露给孙家。孙寡妇怕女儿守寡，改期又遭拒绝，就让酷似姐姐的孙润扮成新娘，约好第三天接回，等刘璞病好再送珠姨过门。</p><p>孙润小名玉郎。刘母让十五岁的女儿慧娘代兄拜堂，又叫她陪新嫂子过夜。玉郎借假身份接近慧娘，两人有了私情。第三天过后刘母拒绝送人，等刘璞病愈，玉郎想换姐姐过来，却无法回答慧娘问的那句“可我这一辈子怎么办”。刘母撞破此事，玉郎逃回家。李都管买通丫鬟，把消息捅给慧娘原订亲的裴家。裴九要退聘，刘秉义要告孙家，两人在府衙门口打丢了状纸。</p><p>乔太守当堂问慧娘愿意嫁谁。慧娘坚持嫁玉郎，裴九却宁肯不要聘礼也不肯成全他们。听说玉郎与徐雅的女儿文哥还没成婚，太守便判文哥改嫁裴政，玉郎娶慧娘，刘璞仍娶珠姨，限三对当天完婚。后来刘璞与孙润同榜登科，扶持裴政做官。李都管反倒搬走，连自家的房子也归了刘家。结尾两首诗一讥挑事的邻人，一赞断案的太守。</p></section><p class="note">第18、19、22、23段保留原有节略、节述，原文、疏读和白话均有标记，可据卷页回查。孙润小名玉郎，文哥是徐雅之女。第27段“老犬妻”按上下文作老夫妻，第35段“刘濮”依前文作刘璞。第29段双方的指控、第31段孙润的辩解及第34段判词各依说话者口吻译出。</p><section class="texts"><h3>原文与逐段白话</h3><p class="note">按本地录文逐段译写。第18、19、22、23段有节略或节述，第19段仅存整理说明。第18、20段涉及未成年人的亲密情节从简转述。</p><div class="pair" id="xshy-v08-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>自古姻緣天定，不由人力謀求。
+有緣千里也相投，對面無緣不偶。
+仙境桃花出水，宮中紅葉傳溝。
+三生簿上註風流，何用冰人開口。</p></div><div class="modern plain"><h4>白话 · 1</h4><p>自古姻缘由天定，任凭人怎么算计，也强求不来。
+有缘的人隔着千里也能相逢相爱，无缘的人即使面对面，也结不成夫妻。
+仙境里的桃花顺水漂了出来，宫中的红叶也能沿着御沟传出情意。
+记载三生姻缘的册子上早已写定了这一段情缘，哪里还用得着媒人开口？</p></div><div class="modern study"><h4>简体疏读 · 1</h4><p>自古姻缘天定，不由人力谋求。
+有缘千里也相投，对面无缘不偶。
+仙境桃花出水，宫中红叶传沟。
+三生簿上注风流，何用冰人开口。</p><aside class="note" aria-label="随文疏解"><p><b>冰人</b>　媒人。开场词说有缘的人会相逢，连介绍婚事的人也用不着开口。</p><p><b>三生簿</b>　传说中记着前生今世姻缘的册子，为眼前错配婚约的情节作铺垫。</p><p><b>宫中红叶传沟</b>　宫中人题诗在红叶上，让叶子随御沟水流到宫外而成姻缘，这是开头用的命定婚缘故事。同书卷十三里，韩玉翘正是在听了这个故事之后才动了再嫁的念头。</p></aside></div></div><div class="pair" id="xshy-v08-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這首《西江月》詞，大抵說人的婚姻，乃前生註定，非人力可以勉強。今日聽在下說一樁意外姻緣的故事，喚做「喬太守亂點鴛鴦譜」。這故事出在那個朝代？何處地方？那故事出在大宋景祐年間，杭州府有一人姓劉，名秉義，是個醫家出身。媽媽談氏，生得—對兒女。兒子喚做劉璞，年當弱冠，一表非俗，已聘下孫寡婦的女兒珠姨為妻。那劉璞自幼攻書，學業已就。到十六歲上，劉秉義欲令他棄了書本，習學醫業。劉璞立志大就，不肯改業，不在話下。女兒小名慧娘，年方一十五歲，已受了鄰近開生藥舖裴九老家之聘、那慧娘生得姿容艷麗，意態妖嬈，非常標致。怎見得？但見：</p></div><div class="modern plain"><h4>白话 · 2</h4><p>这首《西江月》，大意是说，人的婚姻前世就已注定，凭人力勉强不得。今天请各位听我讲一桩出人意料的姻缘，故事叫做《乔太守乱点鸳鸯谱》。这件事发生在哪朝哪代、什么地方？
+话说大宋景祐年间，杭州府有个人姓刘，名秉义，生在行医的人家。妻子谈氏，生了一双儿女。儿子叫刘璞，年近二十，一表人才，已经下聘定了孙寡妇的女儿珠姨为妻。刘璞从小读书，学业已有根底。十六岁时，刘秉义想让他放下书本，跟着学医。刘璞立志要在功名上有一番大成就，不肯改行，这事暂且不提。
+女儿小名慧娘，刚十五岁，已经许给了附近开药材铺的裴九老家。慧娘容貌美丽，举止动人，长得格外标致。怎么个标致法？你看她这副模样。</p></div><div class="modern study"><h4>简体疏读 · 2</h4><p>这首《西江月》词，大抵说人的婚姻，乃前生注定，非人力可以勉强。今日听在下说一桩意外姻缘的故事，唤做“乔太守乱点鸳鸯谱”。这故事出在那个朝代？何处地方？那故事出在大宋景祐年间，杭州府有一人姓刘，名秉义，是个医家出身。妈妈谈氏，生得—对儿女。儿子唤做刘璞，年当弱冠，一表非俗，已聘下孙寡妇的女儿珠姨为妻。那刘璞自幼攻书，学业已就。到十六岁上，刘秉义欲令他弃了书本，习学医业。刘璞立志大就，不肯改业，不在话下。女儿小名慧娘，年方一十五岁，已受了邻近开生药铺裴九老家之聘、那慧娘生得姿容艳丽，意态妖娆，非常标致。怎见得？但见：</p><aside class="note" aria-label="随文疏解"><p><b>生药铺</b>　售卖未经配制的药材的店铺，是慧娘原先订亲的裴家所经营的生意。</p><p><b>怎见得</b>　说书或设问时引出下文，相当于“从哪里看得出来？”</p></aside></div></div><div class="pair" id="xshy-v08-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>蛾眉帶秀，鳳眼含情，腰如弱柳迎風，面似嬌花拂水。體態輕盈，漢家飛燕同稱；性格風流，吳國西施並美。蕊宮仙子謫人間，月殿嫦娥臨下界。</p></div><div class="modern plain"><h4>白话 · 3</h4><p>细长的眉毛透着秀气，一双凤眼含着情意。腰肢像迎风轻摆的柳条，脸庞像轻拂水面的鲜花。论体态轻盈，可以和汉朝的赵飞燕齐名。论风韵动人，可以跟吴国的西施媲美。好像天宫里的仙女被贬到了人间，又像月宫里的嫦娥下了凡。</p></div><div class="modern study"><h4>简体疏读 · 3</h4><p>蛾眉带秀，凤眼含情，腰如弱柳迎风，面似娇花拂水。体态轻盈，汉家飞燕同称；性格风流，吴国西施并美。蕊宫仙子谪人间，月殿嫦娥临下界。</p></div></div><div class="pair" id="xshy-v08-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>不題慧娘貌美。且說劉公見兒子長大，同媽媽商議，要與他完親。方待教媒人到孫家去說，恰好裴九老也教媒人來說，要娶慧娘。劉公對媒人道：「多多上覆裴親家，小女年紀尚幼，一些妝奩未備。須再過幾時，待小兒完姻過了，方及小女之事。目下斷然不能從命！」媒人得了言語，回覆裴家。那裴九老因是老年得子，愛惜如珍寶—般，恨不能風吹得大，早些兒與他畢了姻事，生男育女。今日見劉公推託，好生不喜。又央媒人到劉家說道：「令愛今年一十五歲，也不算太小了。到我家來時，即如女兒一般看待，決不難為。就是妝奩厚薄，但憑親家，並不計論。萬望親家曲允則個。」劉公立意先要與兒完親，然後嫁女。媒人往返了幾次，終是不允。裴九老無奈，只得忍耐。當時若是劉公允了，卻不省好些事體。只因執意不從，到後生出一段新聞，傳說至今。正是：只因一著錯，滿盤俱是空。</p></div><div class="modern plain"><h4>白话 · 4</h4><p>慧娘的美貌先说到这里。再说刘老先生，见儿子长大了，便跟老伴商量，要给他完婚。正要打发媒人到孙家去说，恰好裴九老也派了媒人来，说想把慧娘娶过去。
+刘老先生对媒人说，“请代我好好回禀裴亲家，小女年纪还小，嫁妆一点都没预备。还得再等些时候，等小儿完了婚，才顾得上办她的事。眼下一定没法答应！”
+媒人得了这句话，回去转告裴家。裴九老上了年纪才得了这么个儿子，爱得像宝贝一样，恨不得风一吹就把他吹大了，好早早给他娶上媳妇，生儿育女。</p><p>今天听说刘老先生推托，心里很不高兴，又托媒人去刘家说，“令爱今年十五岁，也算不得太小了。到了我家，我们就拿她当亲生女儿一般看待，决不为难她。至于嫁妆多少，全凭亲家做主，我们一点也不计较。千万请亲家通融，答应了吧。”
+刘老先生却拿定主意，非要先给儿子娶了亲，才肯嫁女儿。媒人来回跑了几趟，他始终没松口。裴九老无可奈何，只得耐着性子等。那时刘老先生要是答应下来，往后不知省多少事。只因他执意不肯，后来倒闹出一桩新鲜事，一直传到今天。正应了那句话，一步棋走错，满盘都落空。</p></div><div class="modern study"><h4>简体疏读 · 4</h4><p>不题慧娘貌美。且说刘公见儿子长大，同妈妈商议，要与他完亲。方待教媒人到孙家去说，恰好裴九老也教媒人来说，要娶慧娘。刘公对媒人道：“多多上覆裴亲家，小女年纪尚幼，一些妆奁未备。须再过几时，待小儿完姻过了，方及小女之事。目下断然不能从命！”媒人得了言语，回覆裴家。那裴九老因是老年得子，爱惜如珍宝—般，恨不能风吹得大，早些儿与他毕了姻事，生男育女。今日见刘公推托，好生不喜。又央媒人到刘家说道：“令爱今年一十五岁，也不算太小了。到我家来时，即如女儿一般看待，决不难为。就是妆奁厚薄，但凭亲家，并不计论。万望亲家曲允则个。”刘公立意先要与儿完亲，然后嫁女。媒人往返了几次，终是不允。裴九老无奈，只得忍耐。当时若是刘公允了，却不省好些事体。只因执意不从，到后生出一段新闻，传说至今。正是：只因一着错，满盘俱是空。</p><aside class="note" aria-label="随文疏解"><p><b>妆奁</b>　女子出嫁所带的妆具，亦泛指嫁妆。</p><p><b>令爱</b>　敬称对方的女儿。</p><p><b>则个</b>　放在请求或嘱咐的话末，意思近于“吧”“一下”。</p></aside></div></div><div class="pair" id="xshy-v08-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>卻說劉公回脫了裴家，央媒人張六嫂到孫家去說兒子的姻事。原來孫寡婦母家姓胡，嫁的丈夫孫恆，原是舊家子弟。自十六歲做親，十七歲就生下一個女兒，喚名珠姨。才隔一歲，又生個兒子取名孫潤，小字玉郎。兩個兒女，方在襁褓中，孫恆就亡過了。虧孫寡婦有些節氣，同著養娘。守這兩個兒女、不肯改嫁，因此人都喚他是孫寡婦。</p></div><div class="modern plain"><h4>白话 · 5</h4><p>话说刘老先生回绝了裴家，就托媒人张六嫂到孙家去谈儿子的婚事。原来孙寡妇娘家姓胡，丈夫孙恒是个世家子弟。她十六岁嫁过来，十七岁就生了个女儿，取名珠姨。才隔一年，又添了个儿子，大名孙润，小名玉郎。两个孩子还裹在襁褓里的时候，孙恒就去世了。难得孙寡妇有志气，跟家里的养娘一道守着两个孩子过日子，不肯再嫁，所以人们都叫她孙寡妇。</p></div><div class="modern study"><h4>简体疏读 · 5</h4><p>却说刘公回脱了裴家，央媒人张六嫂到孙家去说儿子的姻事。原来孙寡妇母家姓胡，嫁的丈夫孙恒，原是旧家子弟。自十六岁做亲，十七岁就生下一个女儿，唤名珠姨。才隔一岁，又生个儿子取名孙润，小字玉郎。两个儿女，方在襁褓中，孙恒就亡过了。亏孙寡妇有些节气，同着养娘。守这两个儿女、不肯改嫁，因此人都唤他是孙寡妇。</p></div></div><div class="pair" id="xshy-v08-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>光陰迅速，兩個兒女，漸漸長成。珠姨便許了劉家，玉郎從小聘定善丹青徐雅的女兒文哥為婦。那珠姨、玉郎都生得—般美貌，就如良玉碾成，白粉團就一般。加添資性聰明，男善讀書，女工針指。還有一件，不但才貌雙美，且又孝悌兼全。閒話休題。</p></div><div class="modern plain"><h4>白话 · 6</h4><p>日子过得快，姐弟俩渐渐长大。珠姨许给了刘家，玉郎也从小就定了亲，未婚妻名叫文哥，是那位擅长画画的徐雅的女儿。珠姨、玉郎生得一样好看，像美玉雕成的，白粉揉成的。两人又都天资聪明，弟弟书读得好，姐姐做得一手好针线。还有一样好处，姐弟俩除了才貌俱佳，还孝顺母亲，彼此友爱。闲话就不多说了。</p></div><div class="modern study"><h4>简体疏读 · 6</h4><p>光阴迅速，两个儿女，渐渐长成。珠姨便许了刘家，玉郎从小聘定善丹青徐雅的女儿文哥为妇。那珠姨、玉郎都生得—般美貌，就如良玉碾成，白粉团就一般。加添资性聪明，男善读书，女工针指。还有一件，不但才貌双美，且又孝悌兼全。闲话休题。</p><aside class="note" aria-label="随文疏解"><p><b>丹青</b>　绘画。徐雅以画画见长，他的女儿文哥也是这场婚姻纠葛中的一人。</p></aside></div></div><div class="pair" id="xshy-v08-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>且說張六嫂到孫家傳達劉公之意，要擇吉日娶小娘子過門。孫寡婦母子相依，滿意欲要再停幾時，因想男婚女嫁，乃是大事，只得應承。對張六嫂道：「上覆親翁親母，我家是孤兒寡婦，沒甚大妝奩嫁送，不過隨常粗布衣裳，凡事不要見責。」張六嫂覆了劉公。劉公備了八盒羹果禮物並吉期送到孫家。孫寡婦受了吉期，忙忙的制辦出嫁東西。看看日子已近，母子不忍相離，終日啼啼哭哭。誰想劉璞因冒風之後，出汗虛了，變為寒症，人事不省，十分危篤。</p><p>吃的藥就如潑在石上，一毫沒用。求神問卜俱說無救。嚇得劉公夫妻魂魄都喪，守在床邊，吞聲對泣。劉公與媽媽商量道：「孩兒病勢恁樣沉重，料必做親不得。不如且回了孫家，等待病痊，再擇日罷。」劉媽媽道：「老官兒，你許多年紀了，這樣事難道還不曉得？大凡病人勢凶，得喜事一沖就好了。未曾說起的還要去相求。如今現成事體，怎麼反要回他！」劉公道：「我看孩兒病體，凶多吉少。若娶來家沖得好時，此是萬千之喜，不必講了，倘或不好，可不害了人家子女，有個晚嫁的名頭？」</p><p>劉媽媽道：「老官，你但顧了別人，卻不顧自己。你我費了許多心機，定得一房媳婦。誰知孩兒命薄，臨做親卻又患病起來。今若回了孫家，孩兒無事，不消說起。萬一有些山高水低，有甚把臂，那原聘還一半，也算是他們忠厚了。卻不是人財兩失！」劉公道：「依你便怎樣？」劉媽媽道；「依著我，分付了張六嫂，不要題起孩兒有病，竟娶來家，就如養媳婦一般。若孩兒病好，另擇吉結親。倘然不起，媳婦轉嫁時，我家原聘並各項使費，少不得班足了，放他出門，卻不是個萬全之策！」劉公耳朵原是棉花做的，就依著老婆，忙去叮囑張六嫂不要泄漏。</p></div><div class="modern plain"><h4>白话 · 7</h4><p>再说张六嫂到了孙家，转达刘老先生的意思，说要挑个好日子娶姑娘过门。孙寡妇和孩子们相依为命，本来满心想再留女儿一段日子，转念想，男婚女嫁毕竟是大事，只好答应了。她对张六嫂说，“请转告亲家公、亲家母，我们孤儿寡母，没什么像样的嫁妆陪送，只有平常穿的粗布衣裳。有什么不周到的地方，千万别见怪。”
+张六嫂回去禀报刘老先生。刘老先生备了八盒羹汤果品之类的礼物，连同写好婚期的帖子一起送到孙家。</p><p>孙寡妇接了帖子，就忙着置办女儿出嫁的东西。眼看日子一天天近了，母女俩舍不得分开，整日哭哭啼啼。
+谁想刘璞受了风，出了汗，身子虚弱，转成了寒症，病得人事不省，十分危急。药吃下去就像水泼在石头上，一点用也没有。求神问卦，都说没救了。吓得刘老夫妻魂都快丢了，守在床边，彼此望着，忍着声流泪。
+刘老先生跟老伴商量，“孩子病得这么重，怕是没法成亲了。不如暂且回掉孙家，等病好了，再挑日子吧。”</p><p>
+刘妈妈说，“老头子，你活了这么大岁数，这点事还不懂？凡是病势凶险的人，拿喜事一冲就好了。没说定亲事的，人家还要特地上门去求。如今有现成的喜事，怎么反倒要推掉！”
+刘老先生说，“我看孩子这病，凶多吉少。娶进家来，真能冲得好，那当然是天大的喜事，没话说。万一不好，岂不害了人家女儿，落下个再嫁的名声？”
+刘妈妈说，“老头子，你光顾着别人，倒不顾自己。咱俩费了多少心思，才定下这房媳妇。</p><p>谁知孩子命薄，临到成亲偏又病了。如今要是回了孙家，孩子没事，自然不必说。万一有个好歹，咱们拿什么去跟人家交涉？当初的聘礼肯退一半，就算他们厚道了。这不成了人财两空！”
+刘老先生问，“依你说该怎么办？”
+刘妈妈说，“依我说，嘱咐张六嫂一声，别提孩子生病的事，只管把人娶进门来，先像养童养媳那样养在家里。孩子病好了，另挑个好日子拜堂。万一他没熬过去，媳妇要改嫁，少不得把我们当初的聘礼和各项花销如数补齐，才放她出门。这样岂不万无一失！”
+刘老先生两只耳朵本来就是棉花做的，听老婆一说就软了下来，连忙去叮嘱张六嫂，千万别走漏消息。</p></div><div class="modern study"><h4>简体疏读 · 7</h4><p>且说张六嫂到孙家传达刘公之意，要择吉日娶小娘子过门。孙寡妇母子相依，满意欲要再停几时，因想男婚女嫁，乃是大事，只得应承。对张六嫂道：“上覆亲翁亲母，我家是孤儿寡妇，没甚大妆奁嫁送，不过随常粗布衣裳，凡事不要见责。”张六嫂覆了刘公。刘公备了八盒羹果礼物并吉期送到孙家。孙寡妇受了吉期，忙忙的制办出嫁东西。看看日子已近，母子不忍相离，终日啼啼哭哭。谁想刘璞因冒风之后，出汗虚了，变为寒症，人事不省，十分危笃。</p><p>吃的药就如泼在石上，一毫没用。求神问卜俱说无救。吓得刘公夫妻魂魄都丧，守在床边，吞声对泣。刘公与妈妈商量道：“孩儿病势恁样沉重，料必做亲不得。不如且回了孙家，等待病痊，再择日罢。”刘妈妈道：“老官儿，你许多年纪了，这样事难道还不晓得？大凡病人势凶，得喜事一冲就好了。未曾说起的还要去相求。如今现成事体，怎么反要回他！”刘公道：“我看孩儿病体，凶多吉少。若娶来家冲得好时，此是万千之喜，不必讲了，倘或不好，可不害了人家子女，有个晚嫁的名头？”</p><p>刘妈妈道：“老官，你但顾了别人，却不顾自己。你我费了许多心机，定得一房媳妇。谁知孩儿命薄，临做亲却又患病起来。今若回了孙家，孩儿无事，不消说起。万一有些山高水低，有甚把臂，那原聘还一半，也算是他们忠厚了。却不是人财两失！”刘公道：“依你便怎样？”刘妈妈道；“依着我，分付了张六嫂，不要题起孩儿有病，竟娶来家，就如养媳妇一般。若孩儿病好，另择吉结亲。倘然不起，媳妇转嫁时，我家原聘并各项使费，少不得班足了，放他出门，却不是个万全之策！”刘公耳朵原是棉花做的，就依着老婆，忙去叮嘱张六嫂不要泄漏。</p></div></div><div class="pair" id="xshy-v08-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>自古道，若要不知，除非莫為。劉公便瞞著孫家，那知他緊間壁的鄰家姓李，名榮，曾在人家管過解庫，人都叫做李都管。為人極是刁鑽，專一要打聽人家的細事，喜談樂道。因做主管時，得了些不義之財，手中有錢，所居與劉家基址相連，意欲強買劉公房子，劉公不肯，為此兩下面和意不和，巴不能劉家有些事故，幸災樂禍。曉得劉璞有病危急，滿心歡喜，連忙去報知孫家。孫寡婦聽見女婿病凶，恐防誤了女兒，即使養娘去叫張六嫂來問。</p><p>張六嫂欲待不說，恐怕劉璞有變，孫寡婦後來埋怨，欲要說了，又怕劉家見怪。事在兩難，欲言又止。孫寡婦見他半吞半吐，越發盤問得急了。張六嫂隱瞞不過，乃說：「偶然傷風，原不是十分大病。將息到做親時，料必也好了。」孫寡婦道：「聞得他病勢十分沉重，你怎說得這般輕易？這事不是當耍的。我受了千辛萬苦。守得這兩個兒女成人，如珍寶一般！你若含糊賺了我女兒時，少不得和你性命相博，那時不要見怪。」</p><p>又道：「你去對劉家說，若果然病重，何不待好了，另擇日子。總是兒女年紀尚小，何必恁般忙迫。問明白了，快來回報一聲。」張六嫂領了言語，方欲出門，孫寡婦又叫轉道；「我曉得你決無實話回我的，我令養娘同你去走遭，便知端的！」張六嫂見說教養娘同去，心中著忙道：「不消得，好歹不誤大娘之事。」孫寡婦那裏肯聽，教了養娘些言語，跟張六嫂同去。</p></div><div class="modern plain"><h4>白话 · 8</h4><p>自古道，“若要人不知，除非己莫为。”刘老先生只顾瞒着孙家，哪想到紧挨着他家住的那位邻居呢？这人姓李名荣，替人管过当铺，大家都叫他李都管。他生性刁钻，专爱打听别人家的琐事，听来就津津有味地到处讲。他当管事的时候捞过些不义之财，手里有了钱。住处的地基跟刘家连在一起，就想硬把刘家的房子买下来。刘老先生不肯，两家从此面子上还过得去，心里却不和。李都管巴不得刘家出点事，好让他看笑话。</p><p>一听说刘璞病危，他满心欢喜，赶紧跑去告诉孙家。
+孙寡妇听说女婿病得凶，怕耽误了女儿，立刻打发养娘把张六嫂叫来问话。张六嫂想瞒着，又怕刘璞有个三长两短，孙寡妇日后埋怨她。想说实话，又怕刘家怪罪。左右为难，几次话到嘴边又咽了回去。孙寡妇见她吞吞吐吐，越发追问得紧了。
+张六嫂瞒不过去，才说，“偶尔受了点风寒，原不是什么大病。养到成亲的时候，想必也就好了。”
+孙寡妇说，“我听说他病得很重，你怎么说得这么轻巧？</p><p>这可开不得玩笑。我千辛万苦守着这两个孩子长大，把他们看得跟珍宝一样！你若含含糊糊把我女儿骗了去，我少不得要跟你拼命，到时可别怪我。”又说，“你去跟刘家说，真要病得重，何不等病好了另挑个日子？反正两个孩子年纪都还小，何必这么急？你问明白了，赶快回来告诉我一声。”
+张六嫂应了，刚要出门，孙寡妇又把她叫回来，说，“我知道你决不会拿实话回我。我叫养娘跟你跑一趟，就知道究竟了！”</p><p>
+张六嫂一听养娘要跟去，心里慌了，忙说，“用不着，用不着！我无论如何也不敢耽误大娘的事。”
+孙寡妇哪里肯听，教了养娘几句话，就叫她跟张六嫂一块儿去了。</p></div><div class="modern study"><h4>简体疏读 · 8</h4><p>自古道，若要不知，除非莫为。刘公便瞒着孙家，那知他紧间壁的邻家姓李，名荣，曾在人家管过解库，人都叫做李都管。为人极是刁钻，专一要打听人家的细事，喜谈乐道。因做主管时，得了些不义之财，手中有钱，所居与刘家基址相连，意欲强买刘公房子，刘公不肯，为此两下面和意不和，巴不能刘家有些事故，幸灾乐祸。晓得刘璞有病危急，满心欢喜，连忙去报知孙家。孙寡妇听见女婿病凶，恐防误了女儿，即使养娘去叫张六嫂来问。</p><p>张六嫂欲待不说，恐怕刘璞有变，孙寡妇后来埋怨，欲要说了，又怕刘家见怪。事在两难，欲言又止。孙寡妇见他半吞半吐，越发盘问得急了。张六嫂隐瞒不过，乃说：“偶然伤风，原不是十分大病。将息到做亲时，料必也好了。”孙寡妇道：“闻得他病势十分沉重，你怎说得这般轻易？这事不是当耍的。我受了千辛万苦。守得这两个儿女成人，如珍宝一般！你若含糊赚了我女儿时，少不得和你性命相博，那时不要见怪。”</p><p>又道：“你去对刘家说，若果然病重，何不待好了，另择日子。总是儿女年纪尚小，何必恁般忙迫。问明白了，快来回报一声。”张六嫂领了言语，方欲出门，孙寡妇又叫转道；“我晓得你决无实话回我的，我令养娘同你去走遭，便知端的！”张六嫂见说教养娘同去，心中着忙道：“不消得，好歹不误大娘之事。”孙寡妇那里肯听，教了养娘些言语，跟张六嫂同去。</p><aside class="note" aria-label="随文疏解"><p><b>恁般</b>　这样，这般。</p></aside></div></div><div class="pair" id="xshy-v08-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>張六嫂推脫不得，只得同到劉家。恰好劉公走出門來，張六嫂欺養娘不認得，便道：「小娘子少待，等我問句話來。」急走上前，拉劉公到一邊，將孫寡婦適來言語細說。又道：「他因放心不下，特教養娘同來討個實信，卻怎的回答？」劉公聽見養娘來看，手足無措，埋怨道：「你怎不阻擋住了？卻與他同來！」張六嫂道；「再三攔阻，如何肯聽，教我也沒奈何。如今且留他進去坐了，你們再去從長計較回他，不要連累我後日受氣。」</p><p>說還未畢．養娘已走過來。張六嫂就道，「此位便是劉老爹。」養娘深深道個萬福。劉公還了禮道；「小娘子請裏面坐。」一齊進了大門，到客堂內。劉公道：「六嫂，你陪小娘子坐著，待我教老荊出來。」張六嫂道：「老爹自便。」劉公急急走到裏面，一五一十，學於媽媽。又說：「如今養娘在外，怎地回他？倘要進來探看孩兒，卻又如何掩飾？不如改了日子罷！」媽媽道：「你真是個死貨！他受了我家的聘，便是我家的人了。怕他怎的！不要著忙，自有道理。」便教女兒慧娘：「你去將新房中收拾整齊，留孫家婦女吃點心。」慧娘答應自去。</p></div><div class="modern plain"><h4>白话 · 9</h4><p>张六嫂推不掉，只好带着养娘同去刘家。恰好刘老先生走出门来，张六嫂仗着养娘不认得他，便说，“小娘子稍等一等，我去问句话。”
+她快步上前，把刘老先生拉到一边，将刚才孙寡妇说的话细讲了一遍，又说，“她放心不下，特地叫养娘跟来，要讨个准信。可怎么回她才好？”
+刘老先生一听养娘来看儿子，顿时手足无措，埋怨道，“你怎么不拦住她，倒带着她一起来了！”
+张六嫂说，“我拦了一遍又一遍，她哪里肯听，我也没法子。</p><p>如今先请她进去坐坐，你们再慢慢商量怎么回她，可别连累我日后受气。”
+话还没说完，养娘已经走了过来。张六嫂就给她介绍，“这位便是刘老爹。”
+养娘深深地行了个礼，口称万福。刘老先生还了礼，说，“小娘子请里面坐。”大家一齐进了大门，来到客厅。刘老先生说，“六嫂，你陪小娘子坐坐，我去叫老伴出来。”
+张六嫂说，“老爹请便。”
+刘老先生急急忙忙跑进去，一五一十地把事情讲给老伴听，又问，“如今养娘就在外头，怎么回她？</p><p>万一她要进来看孩子，咱们又怎么遮掩？不如改了日子吧！”
+刘妈妈说，“你真是个没用的东西！她受了我家的聘礼，就是我家的人了。怕她做什么！别慌，我自有办法。”
+便吩咐女儿慧娘，“你去把新房收拾齐整，咱们留孙家来的女客吃点心。”慧娘答应着去了。</p></div><div class="modern study"><h4>简体疏读 · 9</h4><p>张六嫂推脱不得，只得同到刘家。恰好刘公走出门来，张六嫂欺养娘不认得，便道：“小娘子少待，等我问句话来。”急走上前，拉刘公到一边，将孙寡妇适来言语细说。又道：“他因放心不下，特教养娘同来讨个实信，却怎的回答？”刘公听见养娘来看，手足无措，埋怨道：“你怎不阻挡住了？却与他同来！”张六嫂道；“再三拦阻，如何肯听，教我也没奈何。如今且留他进去坐了，你们再去从长计较回他，不要连累我后日受气。”</p><p>说还未毕．养娘已走过来。张六嫂就道，“此位便是刘老爹。”养娘深深道个万福。刘公还了礼道；“小娘子请里面坐。”一齐进了大门，到客堂内。刘公道：“六嫂，你陪小娘子坐着，待我教老荆出来。”张六嫂道：“老爹自便。”刘公急急走到里面，一五一十，学于妈妈。又说：“如今养娘在外，怎地回他？倘要进来探看孩儿，却又如何掩饰？不如改了日子罢！”妈妈道：“你真是个死货！他受了我家的聘，便是我家的人了。怕他怎的！不要着忙，自有道理。”便教女儿慧娘：“你去将新房中收拾整齐，留孙家妇女吃点心。”慧娘答应自去。</p><aside class="note" aria-label="随文疏解"><p><b>道个万福</b>　妇女见面行礼时说的问候语。</p></aside></div></div><div class="pair" id="xshy-v08-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>劉媽媽即走向外邊：與養娘相見畢，問道：「小娘子下顧，不知親母有甚話說？」養娘道：「俺大娘聞得大官人有恙，放心不下，特教男女來問候。二來上覆老爹大娘；若大官人病體初痊，恐末可做親，不如再停幾時，等大官人身子健旺，另揀日罷。」劉媽媽道：「多承親母過念，大官人雖是有些身子不快，也是偶然傷風，原非大病。若要另擇日於，這斷不能勾的。我們小人家的買賣，千難萬難，方才支持得停當。</p><p>如錯過了，卻不又費一番手腳。況且有病的人，正要得喜事來沖，他病也易好。常見人家要省事時，還借這病來見喜，何況我家吉期定已多日，親戚都下了帖兒請吃喜筵，如今忽地換了日子，他們不道你家不肯，必認做我們討媳婦不起。傳說開去，卻不被人笑恥，壞了我家名頭。煩小娘子回去上覆親母，不必擔憂，我家干係大哩！」養娘道：「大娘話雖說得是。請問大官人睡在何處？待男女候問—聲，好家去回報大娘，也教他放心！」</p><p>劉媽媽道：「適來服了發汗的藥，正熟睡在那裏，我與小娘子代言罷。事體總在剛才所言了，更無別說。」張六嫂道；「我原說偶然傷風，不是大病。你們大娘，不肯相信，又要你來。如今方見老身不是說謊的了。」養娘道；「既如此，告辭罷，」便要起身。劉媽媽道；「那有此理！說話忙了，茶也還沒有吃，如何便去？」即邀到裏邊。又道：「我房裏醃腌臢臢，到在新房裏坐罷。」引入房中，養娘舉目看時，擺設得十分齊整。</p><p>劉媽媽又道：「你看我家諸事齊備，如何肯又改日子？就是做了親，大官人到還要留在我房中歇宿，等身子全愈了，然後同房哩！養娘見他整備得停當，信以為實。當下劉媽媽教丫鬟將出點心茶來擺上，又教慧娘也來相陪。養娘心中想道：「我家珠姨是極標致的了，不想這女娘也恁般出色！」吃了茶，作別出門。臨行，劉媽媽又再三囑付張六嫂：「是必來覆我一聲！」</p></div><div class="modern plain"><h4>白话 · 10</h4><p>刘妈妈随即走出去，跟养娘见过礼，问道，“劳小娘子光临，不知亲家母有什么话带来？”
+养娘说，“我们大娘听说大官人身上不好，放心不下，特地叫我来问候。还有句话要回禀老爹、大娘。大官人要是病刚好，只怕还不能成亲，不如再缓些时候，等他身子结实了，另挑个日子吧。”
+刘妈妈说，“多谢亲家母惦记。大官人身子是有点不舒服，也不过偶然伤了风，本来就没什么大病。要说另挑日子，那是万万办不到的。</p><p>我们小户人家办桩喜事，千难万难才张罗妥当。错过这回，岂不要从头再费一番手脚？何况人生了病，正要拿喜事来冲一冲，病也好得快。常见有些人家图省事，还借着生病的机会把喜事办了。何况我们家定下日子已经好久了，连请亲戚吃喜酒的帖子都发出去了。现在忽然改日子，人家哪里会说是你家不肯，准以为是我们娶不起媳妇。传出去岂不叫人笑话，坏了我家的名声？烦小娘子回去转告亲家母，不必担心，这事关系最大的还是我家哩！”</p><p>
+养娘说，“大娘说得虽在理，请问大官人睡在哪儿？让我去问候一声，回家也好禀报大娘，叫她放下心来！”
+刘妈妈说，“刚吃了发汗的药，正睡得熟呢。我替小娘子转告一声吧。事情全像刚才说的那样，再没别的话了。”
+张六嫂说，“我原说是偶然伤风，没什么大病。你们大娘偏不信，非要你来一趟。这下知道我老婆子没说谎了吧。”
+养娘说，“既然如此，我就告辞了。”说着便要起身。
+刘妈妈说，“哪有这个道理！</p><p>只顾说话，连茶都没喝，怎么就走？”忙把她往里让，又说，“我房里乱糟糟的，还是到新房里坐吧。”
+进屋一看，果然布置得十分齐整。刘妈妈又说，“你看我家样样都备齐了，怎么肯再改日子？就算办了婚事，大官人还得留在我房里睡，等身子彻底好了，才让他们同房呢！”
+养娘见她准备得这样周全，就信以为真。刘妈妈叫丫鬟端上茶和点心，又叫慧娘出来作陪。养娘心想，“我们家珠姨已经是顶标致的了，没想到这姑娘也这么出色！”喝过茶，告辞出门。临走时，刘妈妈又再三叮嘱张六嫂，“一定要来回我一声！”</p></div><div class="modern study"><h4>简体疏读 · 10</h4><p>刘妈妈即走向外边：与养娘相见毕，问道：“小娘子下顾，不知亲母有甚话说？”养娘道：“俺大娘闻得大官人有恙，放心不下，特教男女来问候。二来上覆老爹大娘；若大官人病体初痊，恐末可做亲，不如再停几时，等大官人身子健旺，另拣日罢。”刘妈妈道：“多承亲母过念，大官人虽是有些身子不快，也是偶然伤风，原非大病。若要另择日于，这断不能勾的。我们小人家的买卖，千难万难，方才支持得停当。</p><p>如错过了，却不又费一番手脚。况且有病的人，正要得喜事来冲，他病也易好。常见人家要省事时，还借这病来见喜，何况我家吉期定已多日，亲戚都下了帖儿请吃喜筵，如今忽地换了日子，他们不道你家不肯，必认做我们讨媳妇不起。传说开去，却不被人笑耻，坏了我家名头。烦小娘子回去上覆亲母，不必担忧，我家干系大哩！”养娘道：“大娘话虽说得是。请问大官人睡在何处？待男女候问—声，好家去回报大娘，也教他放心！”</p><p>刘妈妈道：“适来服了发汗的药，正熟睡在那里，我与小娘子代言罢。事体总在刚才所言了，更无别说。”张六嫂道；“我原说偶然伤风，不是大病。你们大娘，不肯相信，又要你来。如今方见老身不是说谎的了。”养娘道；“既如此，告辞罢，”便要起身。刘妈妈道；“那有此理！说话忙了，茶也还没有吃，如何便去？”即邀到里边。又道：“我房里腌腌臜臜，到在新房里坐罢。”引入房中，养娘举目看时，摆设得十分齐整。</p><p>刘妈妈又道：“你看我家诸事齐备，如何肯又改日子？就是做了亲，大官人到还要留在我房中歇宿，等身子全愈了，然后同房哩！养娘见他整备得停当，信以为实。当下刘妈妈教丫鬟将出点心茶来摆上，又教慧娘也来相陪。养娘心中想道：“我家珠姨是极标致的了，不想这女娘也恁般出色！”吃了茶，作别出门。临行，刘妈妈又再三嘱付张六嫂：“是必来覆我一声！”</p></div></div><div class="pair" id="xshy-v08-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>養娘同著張六嫂回到家中，將上項事說與主母。孫寡婦聽了，心中到沒了主意，想道：「欲待允了，恐怕女婿真個病重，變出些不好來，害了女兒。將欲不允，又恐女婿果是小病已愈，誤了吉期。」疑惑不定，乃對張六嫂道：「六嫂，待我酌量定了，明早來取回信罷。」張六嫂道：「正是，大娘從容計較計較，老身明早來也。」說罷自去。</p></div><div class="modern plain"><h4>白话 · 11</h4><p>养娘跟张六嫂回到家里，把这一番经过说给女主人听。孙寡妇听罢，心里反倒没了主意。她想，“要是答应了，又怕女婿当真病得重，万一有个好歹，害了女儿。要是不答应，又怕女婿果然只是一点小病，已经好了，倒耽误了好日子。”
+她左右拿不准，就对张六嫂说，“六嫂，容我好好想想，明天一早你再来听回话吧。”
+张六嫂说，“正是，大娘慢慢琢磨琢磨，我明天一早再来。”说完就走了。</p></div><div class="modern study"><h4>简体疏读 · 11</h4><p>养娘同着张六嫂回到家中，将上项事说与主母。孙寡妇听了，心中到没了主意，想道：“欲待允了，恐怕女婿真个病重，变出些不好来，害了女儿。将欲不允，又恐女婿果是小病已愈，误了吉期。”疑惑不定，乃对张六嫂道：“六嫂，待我酌量定了，明早来取回信罢。”张六嫂道：“正是，大娘从容计较计较，老身明早来也。”说罢自去。</p></div></div><div class="pair" id="xshy-v08-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>且說孫寡婦與兒子玉郎商議：「這事怎生計結？」玉郎道：「想起來還是病重，故不要養娘相見。如今必要回他另擇日子，他家也沒奈何，只得罷休。但是空費他這番東西，見得我家沒有情義。倘後來病好相見之間，覺道沒趣。若依了他們時，又恐果然有變，那時進退兩難，懊悔卻便遲了。依著孩兒，有個兩全之策在此，不知母親可聽？」孫寡婦道；「你且說是甚兩全之策？」玉朗道；「明早教張六嫂去說，日子便依著他家．妝奩一毫不帶。</p><p>見喜過了，到第三朝就要接回，等待病好，連妝奩送去。是恁樣，縱有變故，也不受他們籠絡，這卻不是兩全其美。」孫寡婦道；「你真是個孩子家見識！他們一時假意應承娶去，過了三朝，不肯放回，卻怎麼處？」玉郎道：「如此怎好？」孫寡婦又想了一想道：「除非明日教張六嫂依此去說，臨期教姐姐閃過一邊，把你假扮了送去。皮箱內原帶一副道袍鞋襪，預防到三朝，容你回來，不消說起。倘若不容，且住在那裏，看個下落。</p><p>倘有二長兩短，你取出道袍穿了，竟自走回，那個扯得你住！」玉郎道，「別事便可，這件卻使不得！後來被人曉得，教孩兒怎生做人？」孫寡婦見兒子推卻，心中大怒道：「縱別人曉得，不過是耍笑之事，有甚大害！」玉郎平昔孝順，見母親發怒，連忙道：「待孩兒去便了。只不會梳頭，卻怎麼好？」孫寡婦道：「我教養娘伏侍你去便了！」計較巳定，次早張六嫂來討回音，孫寡婦與他說如此如此，恁般恁般。</p><p>「若依得，便娶過去。依不得，便另擇日罷！」張六嫂覆了劉家，一一如命。你道他為何就肯了？只因劉璞病勢愈重，恐防不妥，單要哄媳婦到了家裏，便是買賣了。故此將錯就錯，更不爭長競短。那知孫寡婦已先參透機關，將個假貨送來，劉媽媽反做了：周郎妙計高天下，賠了夫人又折兵。</p></div><div class="modern plain"><h4>白话 · 12</h4><p>再说孙寡妇跟儿子玉郎商量，“这事到底怎么办？”
+玉郎说，“想来还是病得重，才不让养娘见他。现在咱们要是硬回了他，非要他另挑日子，他家也拿咱们没办法，只好算了。只是叫人家白白花费这一场，显得咱家不近人情。将来他病好了，见了面也难为情。要是依着他们，又怕果真出了变故，到时候进退两难，后悔就晚了。孩儿倒有个两全的办法，不知母亲肯不肯听？”
+孙寡妇说，“你先说说，什么两全的办法？”</p><p>
+玉郎说，“明早叫张六嫂去说，日子就依他们的，嫁妆一件也不带。冲过了喜，第三天就得让咱们接回来。等病好了，再连人带嫁妆一起送过去。这样就算有变故，咱们也不至于被他们拿捏住，岂不两全其美？”
+孙寡妇说，“真是小孩子的见识！他们眼下假意答应，把人娶过去，等到了第三天，不肯放她回来，那怎么办？”
+玉郎问，“那怎么好？”
+孙寡妇又想了想，说，“除非这样。明天就叫张六嫂照你说的去回话。</p><p>到了日子，叫你姐姐躲到一边，把你扮成新娘送过去。皮箱里预备下一身男式道袍和鞋袜。第三天他们肯放你回来，自不必说。要是不肯，你且住在那里，看看究竟怎么样。万一有个三长两短，你把道袍取出来一穿，自己走回来就是了，谁还拉得住你！”
+玉郎说，“别的事都好说，这件事可使不得！日后叫人知道了，孩儿还怎么做人？”
+孙寡妇见儿子推托，勃然大怒，说，“就算别人知道了，也不过当作一场玩笑，能有多大害处！”</p><p>
+玉郎平日孝顺，见母亲生气，连忙说，“孩儿去就是了。只不会梳女人的发髻，这可怎么办？”
+孙寡妇说，“我叫养娘去伺候你就是了！”
+母子俩商量定了。第二天一早，张六嫂来听回话，孙寡妇就把不带嫁妆、第三天接人回来等条件一一讲给她听，说，“依得，就娶过去。依不得，就另挑个日子吧！”
+张六嫂回去一说，刘家样样答应。你道他们为什么答应得这样痛快？只因刘璞的病越发重了，眼看不好，只要把媳妇哄进了门，这笔买卖就算做成了。</p><p>所以索性将错就错，再也不争长短。哪知道孙寡妇早就看穿了机关，给他们送来的竟是个冒牌货。刘妈妈这回反倒应了那两句嘲笑周瑜的话，周郎的妙计天下第一，结果赔了夫人又折兵。</p></div><div class="modern study"><h4>简体疏读 · 12</h4><p>且说孙寡妇与儿子玉郎商议：“这事怎生计结？”玉郎道：“想起来还是病重，故不要养娘相见。如今必要回他另择日子，他家也没奈何，只得罢休。但是空费他这番东西，见得我家没有情义。倘后来病好相见之间，觉道没趣。若依了他们时，又恐果然有变，那时进退两难，懊悔却便迟了。依着孩儿，有个两全之策在此，不知母亲可听？”孙寡妇道；“你且说是甚两全之策？”玉朗道；“明早教张六嫂去说，日子便依着他家．妆奁一毫不带。</p><p>见喜过了，到第三朝就要接回，等待病好，连妆奁送去。是恁样，纵有变故，也不受他们笼络，这却不是两全其美。”孙寡妇道；“你真是个孩子家见识！他们一时假意应承娶去，过了三朝，不肯放回，却怎么处？”玉郎道：“如此怎好？”孙寡妇又想了一想道：“除非明日教张六嫂依此去说，临期教姐姐闪过一边，把你假扮了送去。皮箱内原带一副道袍鞋袜，预防到三朝，容你回来，不消说起。倘若不容，且住在那里，看个下落。</p><p>倘有二长两短，你取出道袍穿了，竟自走回，那个扯得你住！”玉郎道，“别事便可，这件却使不得！后来被人晓得，教孩儿怎生做人？”孙寡妇见儿子推却，心中大怒道：“纵别人晓得，不过是耍笑之事，有甚大害！”玉郎平昔孝顺，见母亲发怒，连忙道：“待孩儿去便了。只不会梳头，却怎么好？”孙寡妇道：“我教养娘伏侍你去便了！”计较巳定，次早张六嫂来讨回音，孙寡妇与他说如此如此，恁般恁般。</p><p>“若依得，便娶过去。依不得，便另择日罢！”张六嫂覆了刘家，一一如命。你道他为何就肯了？只因刘璞病势愈重，恐防不妥，单要哄媳妇到了家里，便是买卖了。故此将错就错，更不争长竞短。那知孙寡妇已先参透机关，将个假货送来，刘妈妈反做了：周郎妙计高天下，赔了夫人又折兵。</p><aside class="note" aria-label="随文疏解"><p><b>三朝</b>　婚后第三日。孙家打算趁新娘回娘家的礼俗把姐弟换回来。</p><p><b>怎生</b>　怎么，怎样。</p></aside></div></div><div class="pair" id="xshy-v08-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>話休煩絮。到了吉期，孫寡婦把玉郎妝扮起來，果然與女兒無二，連自己也認不出真假。又教習些女人禮數。諸色好了，只有兩件難以遮掩，恐怕露出事來。那兩件？第—件是足與女子不同。那女子的尖尖趫趫，鳳頭一對，露在湘裙之下，蓮步輕移，如花枝招展一般。玉郎是個男子漢，一隻腳比女子的有三四隻大。雖然把掃地長裙遮了，教他緩行細步，終是有些蹊蹺。這也還在下邊，無人來揭起裙兒觀看，還隱藏得過。</p><p>第二件是耳上的環兒。此乃女子平常時所戴，愛輕巧的，也少不得戴對丁香兒，那極貧小戶人家，沒有金的銀的，就是銅錫的，也要買對兒戴著。今日玉郎扮做新人，滿頭珠翠，若耳上沒有環兒，可成模樣麼？他左耳還有個環眼，乃是幼時恐防難養穿過的。那右耳卻沒眼兒，怎生戴得？孫寡婦左思右想，想出一個計策來。你道是甚計策？他教養娘討個小小膏藥，貼在右耳。若問時，只說環眼生著箔瘡，戴不得環子，露出左耳上眼兒掩飾。打點停當，將珠姨藏過一間房裏，專候迎親人來。</p></div><div class="modern plain"><h4>白话 · 13</h4><p>闲话少说。到了迎亲的日子，孙寡妇把玉郎装扮起来，果然跟女儿一模一样，连她自己也分不出真假。又教他练了练女子行礼的规矩。别的都妥当了，只有两样难遮掩，怕露出破绽。哪两样呢？
+头一样是脚跟女子不同。那时女子的一双凤头鞋，又尖又翘，从湘裙底下露出来，小步轻移，走起路来像花枝在风中摇曳。玉郎是个男子，一只脚抵得上女子的三四只脚大。虽拿条拖地长裙遮着，又教他慢慢走，迈小步，到底还是有些不对劲。</p><p>好在脚在底下，谁也不会揭起裙子来看，倒还遮掩得过去。
+第二样是耳朵上的环儿。这是女人平时就戴的东西。爱轻巧的，至少也得戴一对丁香花式的小耳钉。哪怕是极穷的小户人家，买不起金的银的，也得买对铜的锡的戴上。今天玉郎扮的是新娘，满头珠翠，耳朵上要是空空的，像个什么样子？他左耳倒有个耳洞，是小时候怕他养不活，特地给他穿的。可右耳没穿，怎么戴呢？
+孙寡妇左思右想，想出个法子来。</p><p>你猜是什么法子？她叫养娘找来一小块膏药，贴在玉郎右耳上。要是有人问，就说耳洞边上生了疮，戴不了耳环，再露出左耳的耳洞给人看，遮掩过去。一切安排妥当，她把珠姨藏到另一间屋里，单等迎亲的人来。</p></div><div class="modern study"><h4>简体疏读 · 13</h4><p>话休烦絮。到了吉期，孙寡妇把玉郎妆扮起来，果然与女儿无二，连自己也认不出真假。又教习些女人礼数。诸色好了，只有两件难以遮掩，恐怕露出事来。那两件？第—件是足与女子不同。那女子的尖尖趫趫，凤头一对，露在湘裙之下，莲步轻移，如花枝招展一般。玉郎是个男子汉，一只脚比女子的有三四只大。虽然把扫地长裙遮了，教他缓行细步，终是有些蹊跷。这也还在下边，无人来揭起裙儿观看，还隐藏得过。</p><p>第二件是耳上的环儿。此乃女子平常时所戴，爱轻巧的，也少不得戴对丁香儿，那极贫小户人家，没有金的银的，就是铜锡的，也要买对儿戴着。今日玉郎扮做新人，满头珠翠，若耳上没有环儿，可成模样么？他左耳还有个环眼，乃是幼时恐防难养穿过的。那右耳却没眼儿，怎生戴得？孙寡妇左思右想，想出一个计策来。你道是甚计策？他教养娘讨个小小膏药，贴在右耳。若问时，只说环眼生着箔疮，戴不得环子，露出左耳上眼儿掩饰。打点停当，将珠姨藏过一间房里，专候迎亲人来。</p></div></div><div class="pair" id="xshy-v08-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>到了黃昏時候，只聽得鼓樂喧天，迎親轎子已到門首。張六嫂先入來，看見新人打扮得如天神一般．好不歡喜。眼前不見玉郎，問道：「小官人怎地不見？」孫寡婦道；「今日忽然身子有些不健，睡在那裏，起來不得！」那婆子不知就裏，不來再問。孫寡婦將酒飯犒賞了來人，賓相念起詩賦，請新人上轎。玉郎兜上方巾，向母親作別。孫寡婦一路假哭，送出門來。上了轎子，教養娘跟著，隨身只有一隻皮箱，更無一毫妝奩。孫寡婦又叮囑張六嫂道：「與你說過，三朝就要送回的，不要失信！」張六嫂連聲答應道：「這個自然！」不題孫寡婦。</p></div><div class="modern plain"><h4>白话 · 14</h4><p>到了黄昏，只听鼓乐喧天，迎亲的轿子已经到了门口。张六嫂先进来，见新娘打扮得像天上的神仙一样，欢喜得很。四下里看不见玉郎，就问，“怎么不见小官人？”
+孙寡妇说，“今天忽然有点不舒服，在那边躺着，起不来！”
+张六嫂不知道内情，也就没再问。孙寡妇拿酒饭招待了来人，司仪念起贺喜的诗赋，请新娘上轿。玉郎蒙上盖头，向母亲辞行。孙寡妇装模作样地一路哭着，把他送出门去。等他上了轿，就叫养娘跟着。随身只带着一口皮箱，别的嫁妆一概没有。
+孙寡妇又叮嘱张六嫂，“咱们可说好了，第三天就得送回来，别失信！”
+张六嫂连声答应，“那是自然！”孙寡妇这边暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 14</h4><p>到了黄昏时候，只听得鼓乐喧天，迎亲轿子已到门首。张六嫂先入来，看见新人打扮得如天神一般．好不欢喜。眼前不见玉郎，问道：“小官人怎地不见？”孙寡妇道；“今日忽然身子有些不健，睡在那里，起来不得！”那婆子不知就里，不来再问。孙寡妇将酒饭犒赏了来人，宾相念起诗赋，请新人上轿。玉郎兜上方巾，向母亲作别。孙寡妇一路假哭，送出门来。上了轿子，教养娘跟着，随身只有一只皮箱，更无一毫妆奁。孙寡妇又叮嘱张六嫂道：“与你说过，三朝就要送回的，不要失信！”张六嫂连声答应道：“这个自然！”不题孙寡妇。</p><aside class="note" aria-label="随文疏解"><p><b>宾相</b>　在婚礼上主持礼节、提示新人和家人该做什么的人。</p></aside></div></div><div class="pair" id="xshy-v08-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>且說迎親的，一路笙簫聒耳，燈燭輝煌，到了劉家門首。賓相進來說道：「新人將已出轎，沒新郎迎接，難道教他獨自拜堂不成？」劉公道；「這卻怎好？不要拜罷！」劉媽媽道：「我有道理．教女兒賠拜便了。」即令慧娘出來相迎。賓相念了闌門詩賦，請新人出了轎子，養娘和張六嫂兩邊扶著。慧娘相迎，進了中堂，先拜了天地，次及公姑親戚。雙雙卻是兩個女人同拜，隨從人沒一個不掩口而笑。都相見過了，然後始嫂對拜。</p><p>劉媽媽道；「如今到房中去與孩兒沖喜。」樂人吹打，引新人進房，來至臥床邊，劉媽媽揭起帳子，叫道：「我的兒，今日娶你媳婦來家沖喜，你須掙扎精神則個。」連叫三四次，並不則聲。劉公將燈照時，只見頭兒歪在半邊，昏迷去了。原來劉璞病得身子虛弱，被鼓樂一震，故此昏迷。當下老夫妻手忙腳亂，掐住人中，即教取過熱湯，灌了幾口，出了一身冷汗，方才蘇醒。劉媽媽教劉公看著兒子，自己引新人到新房中去。</p><p>揭起方巾，打一看時，美麗如畫。親戚無不喝采。只有劉媽媽心中反覺苦楚。他想；「媳婦懲般美貌，與兒正是—對兒。若得雙雙奉侍老夫妻的暮年，也不枉一生辛苦。誰想他沒福，臨做親卻染此大病，十分中到有九分不妙。倘有一差兩誤，媳婦少不得歸於別姓，豈不目前空喜！」不題劉媽媽心中之事。</p></div><div class="modern plain"><h4>白话 · 15</h4><p>再说迎亲的队伍，一路上笙箫响得震耳，灯烛照得通明，来到了刘家门前。司仪进来说，“新娘就要下轿了，没有新郎来迎接，难道让她一个人拜堂不成？”
+刘老先生说，“这可怎么办？干脆别拜了吧！”
+刘妈妈说，“我有办法，叫女儿陪着拜就是了。”随即叫慧娘出来迎接。
+司仪念过拦门的诗赋，请新娘下轿。养娘和张六嫂一边一个搀扶着，慧娘迎上前去，一同进了正厅。先拜天地，再拜公婆和亲戚。</p><p>成双成对拜堂的竟是两个女人，跟来的人没一个不捂着嘴笑。见过了众人，姑嫂俩才互相行礼。
+刘妈妈说，“现在到房里去给我儿子冲喜。”
+乐手们吹吹打打，引着新娘进了房，走到病床边。刘妈妈撩起帐子，叫道，“我的儿，今天把媳妇娶回家给你冲喜来了，你好歹打起点精神来呀！”
+一连叫了三四声，一点回应也没有。刘老先生拿灯一照，只见儿子的头歪向一边，人已昏过去了。原来刘璞病得虚弱，叫这阵鼓乐声一震，竟晕了过去。</p><p>老夫妻俩慌了手脚，掐住他的人中，又急忙叫人端来热水，给他灌了几口。他出了一身冷汗，这才醒过来。
+刘妈妈叫丈夫守着儿子，自己领新娘到新房去。揭开盖头一看，好个画里走出来的人儿！亲戚们齐声喝彩。唯独刘妈妈心里反倒酸楚起来。她想，“媳妇这么好看，跟我儿子正是一对。要是能双双伺候我们老两口安度晚年，也不枉我辛苦一辈子。谁想儿子没福，临到成亲却得了这场大病，十成里倒有九成不好。万一有个闪失，媳妇少不得要嫁到别人家去。眼下岂不空欢喜一场！”刘妈妈的心事暂且不提。</p></div><div class="modern study"><h4>简体疏读 · 15</h4><p>且说迎亲的，一路笙箫聒耳，灯烛辉煌，到了刘家门首。宾相进来说道：“新人将已出轿，没新郎迎接，难道教他独自拜堂不成？”刘公道；“这却怎好？不要拜罢！”刘妈妈道：“我有道理．教女儿赔拜便了。”即令慧娘出来相迎。宾相念了阑门诗赋，请新人出了轿子，养娘和张六嫂两边扶着。慧娘相迎，进了中堂，先拜了天地，次及公姑亲戚。双双却是两个女人同拜，随从人没一个不掩口而笑。都相见过了，然后始嫂对拜。</p><p>刘妈妈道；“如今到房中去与孩儿冲喜。”乐人吹打，引新人进房，来至卧床边，刘妈妈揭起帐子，叫道：“我的儿，今日娶你媳妇来家冲喜，你须挣扎精神则个。”连叫三四次，并不则声。刘公将灯照时，只见头儿歪在半边，昏迷去了。原来刘璞病得身子虚弱，被鼓乐一震，故此昏迷。当下老夫妻手忙脚乱，掐住人中，即教取过热汤，灌了几口，出了一身冷汗，方才苏醒。刘妈妈教刘公看着儿子，自己引新人到新房中去。</p><p>揭起方巾，打一看时，美丽如画。亲戚无不喝采。只有刘妈妈心中反觉苦楚。他想；“媳妇惩般美貌，与儿正是—对儿。若得双双奉侍老夫妻的暮年，也不枉一生辛苦。谁想他没福，临做亲却染此大病，十分中到有九分不妙。倘有一差两误，媳妇少不得归于别姓，岂不目前空喜！”不题刘妈妈心中之事。</p></div></div><div class="pair" id="xshy-v08-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>且說玉郎也舉目看時，許多親戚中，只有姑娘生得風流標致。想道；「好個女子，我孫潤可惜已定了妻子。若早知此女恁般出色，一定要求他為婦。」這裏玉郎方在贊羨，誰知慧娘心中也想道：「一向張六嫂說他標致，我還未信，不想話不虛傳。只可惜哥哥沒福受用，今夜教他孤眠獨宿。若我丈夫像得他這樣美貌，便稱我的生平了，只怕不能夠哩！」不題二人彼此欣羨。劉媽媽請眾親戚赴過花燭筵席，各自分頭歇息。</p><p>賓相樂人，俱已打發去了。張六嫂沒有睡處，也自歸家。玉郎在房，養娘與他卸了首飾，秉燭而坐，不敢便寢。劉媽媽與劉公商議道，「媳婦初到，如何教他獨宿？可教女兒去陪伴。劉公道：「只伯不穩便，由他自睡罷。」劉媽媽不聽，對慧娘道：「你今夜相伴嫂嫂在新房中去睡，省得他怕冷靜。」慧娘正愛著嫂嫂，見說教他相伴，恰中其意。劉媽媽引慧娘到新房中道：「娘子，只因你官人有些小差，不能同房，特令小女來陪你同睡。」</p><p>玉郎恐露出馬腳，回道：「奴家自來最怕生人，到不消罷。」劉媽媽道：「呀！你們姑嫂年紀相仿，即如姊妹一般，正好相處，怕怎的！你著嫌不穩時，各自蓋著條被兒，便不妨了。」對慧娘道：「你去收拾了被窩過來。」慧娘答應而去。</p></div><div class="modern plain"><h4>白话 · 16</h4><p>再说玉郎，也抬眼打量了一番。满屋子亲戚，他只觉这位小姑子生得格外秀丽动人。心想，“好个姑娘！可惜我孙润已经定了亲。早知道有这么出色的女子，我一定要娶她做妻子。”
+玉郎正在这里赞叹，哪知道慧娘心里也在想，“从前张六嫂老说嫂嫂好看，我还不信。没想到她说的一点也不假。只可惜哥哥没福气，今晚倒让嫂嫂一个人孤零零地睡。要是我将来的丈夫也能生得这么好看，我这辈子就称心了。</p><p>只怕没这福气哩！”
+先不说他俩彼此欣赏。刘妈妈请众亲戚吃过喜酒，大家分头去歇息。司仪、乐手都已打发走了，张六嫂没地方睡，也回自己家去了。新房里，养娘替玉郎卸下首饰。玉郎守着蜡烛坐着，不敢马上睡。
+刘妈妈跟丈夫商量，“媳妇刚进门，怎么好让她一个人睡？可以叫女儿去陪陪她。”
+刘老先生说，“只怕不大方便，还是让她自己睡吧。”
+刘妈妈不听，对慧娘说，“你今晚到新房里陪嫂嫂睡，免得她一个人怕冷清。”</p><p>
+慧娘正喜欢这位嫂嫂，听说叫自己去作伴，恰好合了心意。刘妈妈领着慧娘来到新房，说，“娘子，只因你丈夫身子有点不舒服，不能跟你同房，特地叫我女儿来陪你睡。”
+玉郎怕露了马脚，答道，“我一向最怕生人，还是不用了吧。”
+刘妈妈说，“哎呀！你们姑嫂年纪差不多，就跟亲姐妹一样，正好作伴，怕什么！你要是觉得不方便，各盖一床被子也就没事了。”转头又对慧娘说，“去把你的铺盖收拾了拿过来。”慧娘答应着去了。</p></div><div class="modern study"><h4>简体疏读 · 16</h4><p>且说玉郎也举目看时，许多亲戚中，只有姑娘生得风流标致。想道；“好个女子，我孙润可惜已定了妻子。若早知此女恁般出色，一定要求他为妇。”这里玉郎方在赞羡，谁知慧娘心中也想道：“一向张六嫂说他标致，我还未信，不想话不虚传。只可惜哥哥没福受用，今夜教他孤眠独宿。若我丈夫像得他这样美貌，便称我的生平了，只怕不能够哩！”不题二人彼此欣羡。刘妈妈请众亲戚赴过花烛筵席，各自分头歇息。</p><p>宾相乐人，俱已打发去了。张六嫂没有睡处，也自归家。玉郎在房，养娘与他卸了首饰，秉烛而坐，不敢便寝。刘妈妈与刘公商议道，“媳妇初到，如何教他独宿？可教女儿去陪伴。刘公道：“只伯不稳便，由他自睡罢。”刘妈妈不听，对慧娘道：“你今夜相伴嫂嫂在新房中去睡，省得他怕冷静。”慧娘正爱着嫂嫂，见说教他相伴，恰中其意。刘妈妈引慧娘到新房中道：“娘子，只因你官人有些小差，不能同房，特令小女来陪你同睡。”</p><p>玉郎恐露出马脚，回道：“奴家自来最怕生人，到不消罢。”刘妈妈道：“呀！你们姑嫂年纪相仿，即如姐妹一般，正好相处，怕怎的！你着嫌不稳时，各自盖着条被儿，便不妨了。”对慧娘道：“你去收拾了被窝过来。”慧娘答应而去。</p></div></div><div class="pair" id="xshy-v08-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>玉郎此時，又驚又喜。喜的是心中正愛著姑娘標致，不想天與其便，劉媽媽令來陪臥，這事便有幾分了。驚的是恐他不允，一時叫喊起來，反壞了自己之事。又想道：「此番挫過，後會難逢。看這姑娘年紀已在當時，情竇料也開了。須用計緩緩撩撥熱了，不怕不上我鉤！」心下正想，慧娘教丫鬟拿了被兒同進房來，放在床上，劉媽媽起身，同丫鬟自去。慧娘將房門閉上，走到玉郎身邊，笑容可掬，乃道：「嫂嫂，適來見你一些東西不吃，莫不餓了？」玉郎道：「到還未餓。」慧娘又道：「嫂嫂，今後要甚東西，可對奴家說知，自去拿來，不要害羞不說。」玉郎見他意兒殷勤，心下暗喜，答道：「多謝姑娘美情。」慧娘見燈火結著一個大大花兒，笑道：「嫂嫂，好個燈花兒，正對著嫂嫂，可知喜也！」玉郎也笑道；「姑娘休得取笑，還是姑娘的喜信。」慧娘道：「嫂嫂話兒到會耍人。」兩個閒話一回。</p></div><div class="modern plain"><h4>白话 · 17</h4><p>玉郎这时候又惊又喜。喜的是自己刚看上了这位漂亮的小姑子，没想到天赐机会，刘妈妈竟叫她来作伴，看来这事有了几分指望。惊的是怕她不肯，一时喊叫起来，反倒坏了自己的事。他又想，“这回错过了，往后就难再碰到这样的机会。看她的年纪，想来也懂得男女之情了。我得想个办法，慢慢试探，引她动心，不怕她不上钩！”
+正在盘算，慧娘已经叫丫鬟抱着被子，一道进了房，把被子放到床上。刘妈妈起身带着丫鬟走了。</p><p>慧娘关好房门，走到玉郎身边，满脸笑容地问，“嫂嫂，刚才看你一点东西都没吃，怕是饿了吧？”
+玉郎说，“倒还不饿。”
+慧娘又说，“嫂嫂，往后想要什么东西，只管告诉我，我去给你拿，可别害羞不肯说。”
+玉郎见她这样殷勤，心里暗喜，答道，“多谢姑娘一片好意。”
+慧娘见灯芯上结出一大朵灯花，笑着说，“嫂嫂，瞧这灯花开得多好，正对着你呢，可见你有喜事啦！”
+玉郎也笑着说，“姑娘别拿我打趣了，依我说，还是姑娘的喜讯呢。”
+慧娘说，“嫂嫂这张嘴，倒会逗人。”两个人又闲聊了一会儿。</p></div><div class="modern study"><h4>简体疏读 · 17</h4><p>玉郎此时，又惊又喜。喜的是心中正爱着姑娘标致，不想天与其便，刘妈妈令来陪卧，这事便有几分了。惊的是恐他不允，一时叫喊起来，反坏了自己之事。又想道：“此番挫过，后会难逢。看这姑娘年纪已在当时，情窦料也开了。须用计缓缓撩拨热了，不怕不上我钩！”心下正想，慧娘教丫鬟拿了被儿同进房来，放在床上，刘妈妈起身，同丫鬟自去。慧娘将房门闭上，走到玉郎身边，笑容可掬，乃道：“嫂嫂，适来见你一些东西不吃，莫不饿了？”玉郎道：“到还未饿。”慧娘又道：“嫂嫂，今后要甚东西，可对奴家说知，自去拿来，不要害羞不说。”玉郎见他意儿殷勤，心下暗喜，答道：“多谢姑娘美情。”慧娘见灯火结着一个大大花儿，笑道：“嫂嫂，好个灯花儿，正对着嫂嫂，可知喜也！”玉郎也笑道；“姑娘休得取笑，还是姑娘的喜信。”慧娘道：“嫂嫂话儿到会耍人。”两个闲话一回。</p></div></div><div class="pair" id="xshy-v08-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>慧娘道；「嫂嫂，夜深了，請睡罷。」玉即道：「姑娘先請。」慧娘道：「嫂嫂是客，奴家是主，怎敢僭先！」玉郎道：「這個房中還是姑娘是客。」慧娘笑道：「恁樣占先了。」便解衣先睡。養娘見兩下取笑，覺道玉郎不懷好意，低低說道；「官人，你須要斟酌，此事不是當耍的！倘大娘知了，連我也不好。」玉郎道；「不消囑付，我自曉得！你自去睡。」養娘便去旁邊打個舖兒睡下。玉郎起身攜著燈兒，走到床邊，揭起帳子照看，只見慧娘卷著被兒，睡在裏床，見玉郎將燈來照。</p><p>笑嘻嘻的道：「嫂嫂，睡罷了，照怎的？」玉郎也笑道：「我看姑娘睡在那一頭，方好來睡。」把燈放在床前一隻小桌兒上，解衣入帳，對慧娘道；「姑娘，我與你一頭睡了，好講話耍子。」慧娘道：「如此最好！」玉郎鑽下被裏，卸了上身衣服，下體小衣卻穿著，問道：「姑娘，今年青春了？」慧娘道：「一十五歲。」又問：「姑娘許的是那一家？」慧娘怕羞，不肯回言。玉郎把頭捱到他枕上．附耳道：「我與你一般是女兒家，何必害羞。」</p><p>慧娘方才答道：「是開生藥舖的裴家。」又問道，「可見說佳期還在何日？」慧娘低低道：「近日曾教媒人再三來說，爹道奴家年紀尚小，回他們再緩幾時哩。」玉郎笑道：「回了他家，你心下可不氣惱麼？」慧娘伸手把玉郎的頭推下枕來，道：「你不是個好人！哄了我的話，便來耍人。我若氣惱時，你今夜心裏還不知怎地惱著哩！」玉郎依舊又捱到枕上道：『你且說我有甚惱？」慧娘道：「今夜做親沒有個對兒，怎地不惱？」</p><p>玉郎道：「如今有姑娘在此，便是個對兒了，又有甚惱！」慧娘笑道：「恁樣說，你是我的娘子了。」玉郎道：「我年紀長似你，丈夫還是我。」慧娘道：「我今夜替哥哥拜堂，就是哥哥一般，還該是我。」玉郎道：「大家不要爭，只做個女夫妻罷！」兩個說風話耍子，愈加親熱。玉郎料想沒事，乃道：「既做了夫妻，如何不合被兒睡？〔整理者节述：慧娘发觉陪她的并非嫂嫂。〕乃道：「你是何人？卻假妝著嫂嫂來此？」</p><p>玉郎道：「我便是你的丈夫了，又問怎的？〔整理者节述：慧娘推开玉郎。〕「你若不說真話，我便叫喊起來，教你了不得。」玉郎道了急，連忙道：「娘子不消性急，待我說便了。我是你嫂嫂的兄弟玉郎。聞得你哥哥病勢沉重，未知怎地。我母親不捨得姐姐出門，又恐誤了你家吉期。故把我假妝嫁來，等你哥哥病好，然後送姐姐過門。不想天付良緣，到與娘子成了夫婦，此情只許你我曉得，不可泄漏！〔整理者略二人亲近的描写。〕</p></div><div class="modern plain"><h4>白话 · 18</h4><p>慧娘说，“嫂嫂，夜深了，睡吧。”
+玉郎说，“姑娘先请。”
+慧娘说，“嫂嫂是客，我是主人，怎么敢抢在前头！”
+玉郎说，“在这间屋里，姑娘才是客呢。”
+慧娘笑道，“这么说，我就占个先了。”便解衣先睡了。
+养娘看两人说笑，觉得玉郎没安好心，压低声音说，“官人，你可得想清楚，这事开不得玩笑！万一大娘知道了，连我也得跟着倒霉。”
+玉郎说，“不用嘱咐，我自有分寸！你睡你的去。”</p><p>
+养娘就在旁边打了个地铺睡下。玉郎起身提了灯，走到床边，撩开帐子一照，只见慧娘裹着被子睡在床里边。见玉郎拿灯来照，她笑嘻嘻地说，“嫂嫂，睡就是了，照什么呢？”
+玉郎也笑了，“我得看看姑娘头朝哪一头，才好睡呀。”他把灯放在床前一张小桌上，解衣进了帐子，对慧娘说，“姑娘，我跟你头朝一边睡吧，方便说说笑笑。”
+慧娘说，“这样最好！”
+玉郎躺下后问，“姑娘今年多大了？”</p><p>
+慧娘说，“十五岁。”
+玉郎又问，“姑娘许给了哪一家？”
+慧娘害羞，不肯回答。玉郎凑到她枕边，悄声说，“咱俩一样都是女儿家，有什么好害羞的？”
+慧娘这才说，“是开药材铺的裴家。”
+玉郎又问，“听说哪天办喜事了吗？”
+慧娘小声说，“近来他们叫媒人来催了好几回。爹说我年纪还小，回他们说再缓一阵子呢。”
+玉郎笑道，“回绝了他们，你心里该多懊恼呀？”
+慧娘伸手把玉郎的头推下枕头，说，“你可不是个好人！</p><p>把我的话哄出来，就来取笑我。我要是懊恼，你今晚还不知道懊恼成什么样呢！”
+玉郎又挨到枕边，说，“你倒说说，我有什么可懊恼的？”
+慧娘说，“今晚成亲，连个作伴的人都没有，怎么不懊恼？”
+玉郎说，“如今有姑娘在这儿，咱俩就是一对了，还有什么可懊恼的！”
+慧娘笑道，“这么说，你是我娘子了。”
+玉郎说，“我年纪比你大，还是我当丈夫。”
+慧娘说，“我今晚替哥哥拜堂，就跟哥哥一样，该我当才是。”</p><p>
+玉郎说，“咱们谁也别争，干脆做一对女夫妻吧！”
+两个说着玩笑话，越说越亲近。玉郎以为不会出岔子，便说，“既然做了夫妻，怎么不合盖一床被子呢？”
+〔整理者节述：慧娘发觉陪她的并非嫂嫂。〕
+慧娘问，“你是什么人？怎么假扮我嫂嫂到这里来？”
+玉郎说，“我就是你丈夫了，还问什么？”
+〔整理者节述：慧娘推开玉郎。〕
+“你要不说实话，我就喊人了，叫你吃不了兜着走。”
+玉郎急了，连忙说，“娘子别急，我这就说。</p><p>我是你嫂嫂的弟弟玉郎。听说你哥哥病得重，不知结果如何。我母亲舍不得送姐姐出门，又怕误了你家的好日子，就把我装扮成新娘嫁过来，等你哥哥病好了，再送姐姐过门。没想到老天给了我这段好姻缘，倒跟娘子做了夫妻。这件事只能你我两个人知道，千万别说出去！”
+〔整理者略二人亲近的描写。〕</p></div><div class="modern study"><h4>简体疏读 · 18</h4><p>慧娘道；“嫂嫂，夜深了，请睡罢。”玉即道：“姑娘先请。”慧娘道：“嫂嫂是客，奴家是主，怎敢僭先！”玉郎道：“这个房中还是姑娘是客。”慧娘笑道：“恁样占先了。”便解衣先睡。养娘见两下取笑，觉道玉郎不怀好意，低低说道；“官人，你须要斟酌，此事不是当耍的！倘大娘知了，连我也不好。”玉郎道；“不消嘱付，我自晓得！你自去睡。”养娘便去旁边打个铺儿睡下。玉郎起身携着灯儿，走到床边，揭起帐子照看，只见慧娘卷着被儿，睡在里床，见玉郎将灯来照。</p><p>笑嘻嘻的道：“嫂嫂，睡罢了，照怎的？”玉郎也笑道：“我看姑娘睡在那一头，方好来睡。”把灯放在床前一只小桌儿上，解衣入帐，对慧娘道；“姑娘，我与你一头睡了，好讲话耍子。”慧娘道：“如此最好！”玉郎钻下被里，卸了上身衣服，下体小衣却穿着，问道：“姑娘，今年青春了？”慧娘道：“一十五岁。”又问：“姑娘许的是那一家？”慧娘怕羞，不肯回言。玉郎把头捱到他枕上．附耳道：“我与你一般是女儿家，何必害羞。”</p><p>慧娘方才答道：“是开生药铺的裴家。”又问道，“可见说佳期还在何日？”慧娘低低道：“近日曾教媒人再三来说，爹道奴家年纪尚小，回他们再缓几时哩。”玉郎笑道：“回了他家，你心下可不气恼么？”慧娘伸手把玉郎的头推下枕来，道：“你不是个好人！哄了我的话，便来耍人。我若气恼时，你今夜心里还不知怎地恼着哩！”玉郎依旧又捱到枕上道：『你且说我有甚恼？”慧娘道：“今夜做亲没有个对儿，怎地不恼？”</p><p>玉郎道：“如今有姑娘在此，便是个对儿了，又有甚恼！”慧娘笑道：“恁样说，你是我的娘子了。”玉郎道：“我年纪长似你，丈夫还是我。”慧娘道：“我今夜替哥哥拜堂，就是哥哥一般，还该是我。”玉郎道：“大家不要争，只做个女夫妻罢！”两个说风话耍子，愈加亲热。玉郎料想没事，乃道：“既做了夫妻，如何不合被儿睡？〔整理者节述：慧娘发觉陪她的并非嫂嫂。〕乃道：“你是何人？却假妆着嫂嫂来此？”</p><p>玉郎道：“我便是你的丈夫了，又问怎的？〔整理者节述：慧娘推开玉郎。〕“你若不说真话，我便叫喊起来，教你了不得。”玉郎道了急，连忙道：“娘子不消性急，待我说便了。我是你嫂嫂的兄弟玉郎。闻得你哥哥病势沉重，未知怎地。我母亲不舍得姐姐出门，又恐误了你家吉期。故把我假妆嫁来，等你哥哥病好，然后送姐姐过门。不想天付良缘，到与娘子成了夫妇，此情只许你我晓得，不可泄漏！〔整理者略二人亲近的描写。〕</p></div></div><div class="pair" id="xshy-v08-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>〔整理者略咏前事的韵语。〕</p></div><div class="modern plain"><h4>白话 · 19</h4><p>〔整理者略咏前事的韵语。〕</p></div><div class="modern study"><h4>简体疏读 · 19</h4><p>〔整理者略咏前事的韵语。〕</p></div></div><div class="pair" id="xshy-v08-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>雲雨已畢，緊緊偎抱而睡。且說養娘恐怕玉郎弄出事來，臥在旁邊舖上，眼也不合。聽著他們初時說話笑耍．次後只聽得床棱搖戛，氣喘吁吁，已知二人成了那事，暗暗叫苦。到次早起來，慧娘自向母親房中梳洗。養娘替玉郎梳妝，低低說道；「官人，你昨夜恁般說了，卻又口不應心，做下那事！倘被他們曉得，卻怎處？」玉郎道：「又不是我去尋他，他自送上門來，教我怎生推卻！」養娘道：「你須拿住主意便好。」</p><p>玉郎道：「你想恁樣花一般的美人，同床而臥，便是鐵石人也打熬不住，叫我如何忍耐得過！你若不泄漏時，更有何人曉得？」妝扮已畢，來劉媽媽房裏相見，劉媽媽道：「兒，環子也忘戴了？」養娘道：「不是忘了，因右耳上環眼生了瘡瘡，戴不得，還貼著膏藥哩。」劉媽媽道：「元來如此。」玉郎依舊來至房中坐下，親戚女眷都來相見，張六嫂也到。慧娘梳裹罷，也到房中，彼此相視而笑。是日劉公請內外親戚吃慶喜筵席，大吹大擂，直飲到晚，各自辭別回家。</p><p>慧娘依舊來伴玉郎，這一夜顛鸞倒鳳，海誓山盟，比昨倍加恩愛。看看過了三朝，二人行坐不離。到是養娘捏著兩把汗，催玉郎道：「如今已過三朝，可對劉大娘說，回去罷！」玉郎與慧娘正火一般熱，那想回去，假意道：「我怎好啟齒說要回去，須是母親叫張六嫂來說便好。」養娘道；「也說得是。」即便回家。</p></div><div class="modern plain"><h4>白话 · 20</h4><p>事后两人相拥睡去。再说养娘，生怕玉郎闹出事来，躺在旁边的铺上，连眼也不敢合。起先还听见他们说笑，后来听到床上的动静，知道两人有了私情，心里暗暗叫苦。
+第二天一早，慧娘自到母亲房里梳洗。养娘一边替玉郎梳妆，一边低声说，“官人，你昨夜嘴上答应得好好的，心里想的却是另一套，竟干出这种事来！万一叫他们知道了，怎么办？”
+玉郎说，“又不是我去找她的，是她自己送上门来，叫我怎么推？”</p><p>
+养娘说，“你自己总该拿定主意才好。”
+玉郎说，“你想，跟这么个花一样的美人同床睡，就是铁石做的人也熬不住，叫我怎么忍得过！只要你不说出去，还有谁会知道？”
+梳妆好了，玉郎到刘妈妈房里见她。刘妈妈问，“孩子，连耳环也忘了戴啦？”
+养娘说，“没忘。右耳的耳洞生了疮，戴不得，还贴着膏药呢。”
+刘妈妈说，“原来是这样。”
+玉郎回到新房坐下，亲戚家的女眷都来相见，张六嫂也到了。</p><p>慧娘梳妆好，也来到房里，两人相视而笑。这天刘老先生请内外亲戚吃喜酒，吹吹打打，一直喝到晚上，亲戚们才各自告辞回家。慧娘照旧来陪玉郎。这一夜两人又在一起，立下海誓山盟，比前一天越发亲密。
+转眼过了新婚第三天，两个人走到哪儿都不分开。倒是养娘替他们捏了两把汗，催玉郎说，“如今三天都过了，该跟刘大娘说一声，回去了吧！”
+玉郎跟慧娘正在热恋，哪里想回去，故意说，“我怎么好意思自己开口说要回去？总得母亲叫张六嫂来说才好。”
+养娘说，“这话也在理。”便立刻回家去了。</p></div><div class="modern study"><h4>简体疏读 · 20</h4><p>云雨已毕，紧紧偎抱而睡。且说养娘恐怕玉郎弄出事来，卧在旁边铺上，眼也不合。听着他们初时说话笑耍．次后只听得床棱摇戛，气喘吁吁，已知二人成了那事，暗暗叫苦。到次早起来，慧娘自向母亲房中梳洗。养娘替玉郎梳妆，低低说道；“官人，你昨夜恁般说了，却又口不应心，做下那事！倘被他们晓得，却怎处？”玉郎道：“又不是我去寻他，他自送上门来，教我怎生推却！”养娘道：“你须拿住主意便好。”</p><p>玉郎道：“你想恁样花一般的美人，同床而卧，便是铁石人也打熬不住，叫我如何忍耐得过！你若不泄漏时，更有何人晓得？”妆扮已毕，来刘妈妈房里相见，刘妈妈道：“儿，环子也忘戴了？”养娘道：“不是忘了，因右耳上环眼生了疮疮，戴不得，还贴着膏药哩。”刘妈妈道：“元来如此。”玉郎依旧来至房中坐下，亲戚女眷都来相见，张六嫂也到。慧娘梳裹罢，也到房中，彼此相视而笑。是日刘公请内外亲戚吃庆喜筵席，大吹大擂，直饮到晚，各自辞别回家。</p><p>慧娘依旧来伴玉郎，这一夜颠鸾倒凤，海誓山盟，比昨倍加恩爱。看看过了三朝，二人行坐不离。到是养娘捏着两把汗，催玉郎道：“如今已过三朝，可对刘大娘说，回去罢！”玉郎与慧娘正火一般热，那想回去，假意道：“我怎好启齿说要回去，须是母亲叫张六嫂来说便好。”养娘道；“也说得是。”即便回家。</p></div></div><div class="pair" id="xshy-v08-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>卻說孫寡婦雖將兒子假妝嫁去，心中卻懷著鬼胎。急切不見張六嫂來回覆，眼巴巴望到第四日，養娘回家，連忙來問。養娘將女婿病因，姑娘陪拜，夜間同睡相好之事，細細說知。孫寡婦跌足叫苦道：「這事必然做出來也！你快去尋張六嫂來。」養娘去不多時，同張六嫂來家。孫寡婦道：「六嫂前日講定的三朝便送回來，今已過了，勞你去說，快些送我女兒回來！」張六嫂得了言語，同養娘來至劉家。恰好劉媽媽在玉郎房中閒話，張六嫂將孫家要接新人的話說知。</p><p>玉郎慧娘不忍割捨，到暗暗道：「但願不允便好。」誰想劉媽媽真個說道：「六嫂，你媒也做老了，難道恁樣事還不曉得？從來可有三朝媳婦便歸去的理麼？前日他不肯嫁來，這也沒奈何。今既到我家，便是我家的人了，還象得他意！我千難萬難，娶得個媳婦，到三朝便要回去，說也不當人子。既如此不捨得，何不當初莫許人家。他也有兒子，少不得也要娶媳婦，看三朝可肯放回家去？聞得親母是個知禮之人，虧他怎樣說了出來？」一番言語，說得張六嫂啞口無言，不敢回覆孫家。那養娘恐怕有人闖進房裏，沖破二人之事，到緊緊守著房門，也不敢回家。</p></div><div class="modern plain"><h4>白话 · 21</h4><p>再说孙寡妇，虽把儿子装扮成新娘嫁过去了，心里却一直七上八下。左等右等，不见张六嫂来回话，眼巴巴盼到第四天，见养娘回家，忙上前打听。养娘把女婿如何生病，小姑子如何陪着拜堂，夜间又怎样睡在一处有了私情，一五一十全告诉了她。
+孙寡妇跺脚叫苦，“这下事情非闹出来不可了！你快去找张六嫂来。”
+养娘出去没多久，就带着张六嫂回来了。孙寡妇说，“六嫂，先前咱们说定了第三天就送人回来，如今都过了日子，麻烦你去说一声，快些把我女儿送回来！”</p><p>
+张六嫂听了这话，便跟养娘一起来到刘家。恰好刘妈妈正在玉郎房里闲聊，张六嫂就说了孙家要接新娘回去的事。玉郎和慧娘舍不得分开，心里倒都在想，“但愿她不答应才好。”
+谁知刘妈妈果真说，“六嫂，你也是个做老了的媒人，难道连这种事都不懂？自古哪有新媳妇才过门三天就回去的道理？先前她要是不肯嫁女儿过来，我们也没法子。如今人既到了我家，就是我家的人了，还能样样由着她？我千难万难娶到个媳妇，过了三天就要回去，亏她说得出口！</p><p>既然这么舍不得，当初何必许给人家？她也有儿子，迟早也要娶媳妇，到时看她肯不肯三天就放人回家？我听说亲家母是个知礼的人，真不知她这话是怎么说出口的！”
+一席话说得张六嫂哑口无言，连孙家也不敢回去答复了。养娘又怕有人闯进屋去，撞破两人的私情，只管紧紧守住房门，也不敢回家。</p></div><div class="modern study"><h4>简体疏读 · 21</h4><p>却说孙寡妇虽将儿子假妆嫁去，心中却怀着鬼胎。急切不见张六嫂来回覆，眼巴巴望到第四日，养娘回家，连忙来问。养娘将女婿病因，姑娘陪拜，夜间同睡相好之事，细细说知。孙寡妇跌足叫苦道：“这事必然做出来也！你快去寻张六嫂来。”养娘去不多时，同张六嫂来家。孙寡妇道：“六嫂前日讲定的三朝便送回来，今已过了，劳你去说，快些送我女儿回来！”张六嫂得了言语，同养娘来至刘家。恰好刘妈妈在玉郎房中闲话，张六嫂将孙家要接新人的话说知。</p><p>玉郎慧娘不忍割舍，到暗暗道：“但愿不允便好。”谁想刘妈妈真个说道：“六嫂，你媒也做老了，难道恁样事还不晓得？从来可有三朝媳妇便归去的理么？前日他不肯嫁来，这也没奈何。今既到我家，便是我家的人了，还象得他意！我千难万难，娶得个媳妇，到三朝便要回去，说也不当人子。既如此不舍得，何不当初莫许人家。他也有儿子，少不得也要娶媳妇，看三朝可肯放回家去？闻得亲母是个知礼之人，亏他怎样说了出来？”一番言语，说得张六嫂哑口无言，不敢回覆孙家。那养娘恐怕有人闯进房里，冲破二人之事，到紧紧守着房门，也不敢回家。</p></div></div><div class="pair" id="xshy-v08-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>且說劉璞自從結親這夜，驚出那身冷汗來，漸漸痊可。曉得妻子已娶來家，人物十分標致，心中歡喜，這病癒覺好得快了。過了數日，掙紮起來，半眠半坐，日漸健旺。即能梳裹，要到房中來看渾家。劉媽媽恐他初愈，不面行動，叫丫鬟扶著，自己也隨在後，慢騰騰的走到新房門口。養娘正坐在門檻之上，丫鬟道：「讓大官人進去。」養娘立起身來，高聲叫道：「大官人進來了！」玉郎正摟著慧娘調笑，聽得有人進來，連忙走開。</p><p>劉璞掀開門簾跨進房來。慧娘道：「哥哥，且喜梳洗了。只怕還不宜勞動。」劉璞道；「不打緊！我也暫時走走，就去睡的。」便向玉郎作揖。玉郎背轉身，道了個萬福。劉媽媽道：「我的兒，你且慢作揖麼！」又見玉郎背立，便道：「娘子，這便是你官人。如今病好了，特來見你，怎麼到背轉身子？」走向前，扯近兒子身邊，道：「我的兒，與你恰好正是個對兒。」劉璞見妻子美貌非常，甚是快樂。真個是人逢喜事精神爽，那病平去了幾分。</p><p>劉媽媽道：「兒去睡了罷，不要難為身子。」原叫丫鬟扶著，慧娘也同進去。玉郎見劉璞雖然是個病容，卻也人材齊整，暗想道：「姐姐得配此人，也不辱沒了。」又想道：「如今姐夫病好，倘然要來同臥，這事便要決撒，快些回去罷。」到晚上對慧娘道：「你哥哥病已好了，我須住身不得。你可攛掇母親送我回家，換姐姐過來，這事便隱過了。若再住時，事必敗露！」慧娘道：「你要歸家，也是易事。我的終身，卻怎麼處？」</p><p>玉郎道；「此事我已千思萬想，但你已許人，我已聘婦，沒甚計策挽回，如之奈何？」慧娘道：「君若無計娶我，誓以魂魄相隨，決然無顏更事他人！」說罷，嗚嗚咽咽哭將起來。玉郎與他拭了眼淚道：「你且勿煩惱，容我再想。」自此兩相留戀，把回家之事到閣起一邊。—日午飯己過，養娘向後邊去了。〔整理者节述：二人关门私会。〕</p></div><div class="modern plain"><h4>白话 · 22</h4><p>再说刘璞，自从成亲那一夜受惊出了一身冷汗，病就渐渐有了起色。听说妻子已经娶进家来，人又生得十分标致，心里一高兴，病好得越发快了。过了几天，他已经能撑起身子，半躺半坐，一天比一天精神。刚能起来梳洗，就要到新房去看妻子。
+刘妈妈怕他病刚好，走动不便，便叫丫鬟搀着，自己也跟在后面，慢慢走到新房门口。养娘正坐在门槛上，丫鬟说，“让大官人进去。”
+养娘站起身来，高声喊道，“大官人进来啦！”</p><p>
+玉郎正搂着慧娘说笑，听见有人来，连忙走开。刘璞掀开门帘，跨进房来。慧娘说，“哥哥，可喜你能起来梳洗了。只怕还不宜劳累。”
+刘璞说，“不碍事！我也只走一走，马上就回去睡。”说着向玉郎作了个揖。玉郎背过身去，道了个万福。
+刘妈妈说，“我的儿，你先别忙着作揖呀！”又见玉郎背对着他们站着，便说，“娘子，这就是你丈夫呀。如今病好了，特地来看你，怎么倒转过身去了？”说着走上前去，把他拉到儿子身边，说，“我的儿，跟你正好是一对儿。”</p><p>
+刘璞见妻子这样美貌，满心欢喜。真是人逢喜事精神爽，那病仿佛又好了几分。刘妈妈说，“儿啊，回去睡吧，别累着身子。”仍叫丫鬟搀着，慧娘也跟了进去。
+玉郎见刘璞虽带着病容，倒也一表人才，心想，“姐姐配了这人，也不委屈。”转念又想，“如今姐夫病好了，万一要来同睡，这事就得穿帮，还是赶快回去吧。”
+到了晚上，他对慧娘说，“你哥哥病已经好了，我再也住不得了。你去劝你母亲送我回家，换我姐姐过来，这事就能瞒过去。</p><p>再住下去，事情一定败露！”
+慧娘说，“你要回家倒容易。可我这一辈子怎么办？”
+玉郎说，“这件事我想了千百遍。可你已经许了人，我也定了亲，想不出什么法子扭转过来，这可怎么办？”
+慧娘说，“你要是没办法娶我，我发誓死了也要让魂魄跟着你。我决没有脸面再嫁别人！”说着呜呜咽咽哭了起来。
+玉郎替她擦去眼泪，说，“你先别难过，让我再想想。”从此两人彼此依恋，回家的事反倒搁在一旁。一天，吃过午饭，养娘往后院去了。
+〔整理者节述：二人关门私会。〕</p></div><div class="modern study"><h4>简体疏读 · 22</h4><p>且说刘璞自从结亲这夜，惊出那身冷汗来，渐渐痊可。晓得妻子已娶来家，人物十分标致，心中欢喜，这病愈觉好得快了。过了数日，挣扎起来，半眠半坐，日渐健旺。即能梳裹，要到房中来看浑家。刘妈妈恐他初愈，不面行动，叫丫鬟扶着，自己也随在后，慢腾腾的走到新房门口。养娘正坐在门槛之上，丫鬟道：“让大官人进去。”养娘立起身来，高声叫道：“大官人进来了！”玉郎正搂着慧娘调笑，听得有人进来，连忙走开。</p><p>刘璞掀开门帘跨进房来。慧娘道：“哥哥，且喜梳洗了。只怕还不宜劳动。”刘璞道；“不打紧！我也暂时走走，就去睡的。”便向玉郎作揖。玉郎背转身，道了个万福。刘妈妈道：“我的儿，你且慢作揖么！”又见玉郎背立，便道：“娘子，这便是你官人。如今病好了，特来见你，怎么到背转身子？”走向前，扯近儿子身边，道：“我的儿，与你恰好正是个对儿。”刘璞见妻子美貌非常，甚是快乐。真个是人逢喜事精神爽，那病平去了几分。</p><p>刘妈妈道：“儿去睡了罢，不要难为身子。”原叫丫鬟扶着，慧娘也同进去。玉郎见刘璞虽然是个病容，却也人材齐整，暗想道：“姐姐得配此人，也不辱没了。”又想道：“如今姐夫病好，倘然要来同卧，这事便要决撒，快些回去罢。”到晚上对慧娘道：“你哥哥病已好了，我须住身不得。你可撺掇母亲送我回家，换姐姐过来，这事便隐过了。若再住时，事必败露！”慧娘道：“你要归家，也是易事。我的终身，却怎么处？”</p><p>玉郎道；“此事我已千思万想，但你已许人，我已聘妇，没甚计策挽回，如之奈何？”慧娘道：“君若无计娶我，誓以魂魄相随，决然无颜更事他人！”说罢，呜呜咽咽哭将起来。玉郎与他拭了眼泪道：“你且勿烦恼，容我再想。”自此两相留恋，把回家之事到阁起一边。—日午饭己过，养娘向后边去了。〔整理者节述：二人关门私会。〕</p><aside class="note" aria-label="随文疏解"><p><b>浑家</b>　明代白话中常指妻子。</p><p><b>撺掇</b>　从旁撺唆、催着别人去做。</p></aside></div></div><div class="pair" id="xshy-v08-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>且說劉媽媽自從媳婦到家之後，女兒終日行坐不離。剛到晚，便閉上房門去睡，直至日上二竿，方才起身，劉媽媽好生不樂，初時認做姑嫂相愛，不在其意。以後日日如此，心中老大疑惑。也還道是後生家貪眠懶惰，幾遍要說，因想媳婦初來，尚未與兒子同床，還是個嬌客，只得耐住。那日也是合當有事。偶在新房前走過，忽聽得裏邊有哭泣之聲。〔整理者节述：刘母透过壁缝发现二人的私情。〕劉媽媽見如此做作，料道這事有些蹊蹺。</p><p>欲待發作，又想兒子才好，若知得，必然氣惱，權且耐住。便掀門簾進來，門卻閉著。叫道：」決些開門！」二人聽見是媽媽聲音，拭乾眼淚，忙來開門。劉媽媽走將進去，便道：「為甚青天白日，把門閉上，在內摟抱啼哭？」二人被問，驚得滿面通紅，無言可答。劉媽媽見二人無言，一發是了，氣得手足麻木。一手扯著慧娘道；「做得好事！且進來和你說話。」扯到後邊一間空屋中來。丫鬟看見，不知為甚，閃在一邊。</p></div><div class="modern plain"><h4>白话 · 23</h4><p>再说刘妈妈，自打媳妇进了门，女儿就整天跟着她，走也好，坐也好，两人一刻也不分开。天刚黑就关门睡觉，直到太阳升得老高才起来。刘妈妈心里很不痛快。起初只当姑嫂俩感情好，也没放在心上。后来天天如此，越来越觉得可疑。又想或许是年轻人懒散贪睡，几次想说说她们，想到媳妇才来，还没跟儿子同房，到底还是个娇客，只好忍住了。
+那天也真该出事。刘妈妈偶然从新房前走过，忽听屋里传出哭声。</p><p>
+〔整理者节述：刘母透过壁缝发现二人的私情。〕
+刘妈妈见了这番情形，料想里面有些蹊跷。正要发作，又想儿子病刚好，要是知道了，一定气恼，姑且忍一忍。她掀了门帘要进屋，门却关着，便喊，“快开门！”
+两人听出是刘妈妈的声音，擦干眼泪，赶忙过来开门。刘妈妈走进去就问，“大白天的，为什么关着门，在里面搂着哭？”
+两人叫她这么一问，惊得满脸通红，一个字也答不上来。刘妈妈见两人不吭声，越发认准了自己的猜想，气得手脚发麻。</p><p>一把扯住慧娘，说，“你干的好事！跟我进来，我有话问你。”说着就把她拉到后面一间空屋里。丫鬟见了，不知是怎么回事，赶紧闪到一边。</p></div><div class="modern study"><h4>简体疏读 · 23</h4><p>且说刘妈妈自从媳妇到家之后，女儿终日行坐不离。刚到晚，便闭上房门去睡，直至日上二竿，方才起身，刘妈妈好生不乐，初时认做姑嫂相爱，不在其意。以后日日如此，心中老大疑惑。也还道是后生家贪眠懒惰，几遍要说，因想媳妇初来，尚未与儿子同床，还是个娇客，只得耐住。那日也是合当有事。偶在新房前走过，忽听得里边有哭泣之声。〔整理者节述：刘母透过壁缝发现二人的私情。〕刘妈妈见如此做作，料道这事有些蹊跷。</p><p>欲待发作，又想儿子才好，若知得，必然气恼，权且耐住。便掀门帘进来，门却闭着。叫道：”决些开门！”二人听见是妈妈声音，拭干眼泪，忙来开门。刘妈妈走将进去，便道：“为甚青天白日，把门闭上，在内搂抱啼哭？”二人被问，惊得满面通红，无言可答。刘妈妈见二人无言，一发是了，气得手足麻木。一手扯着慧娘道；“做得好事！且进来和你说话。”扯到后边一间空屋中来。丫鬟看见，不知为甚，闪在一边。</p></div></div><div class="pair" id="xshy-v08-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>劉媽媽扯進了屋裏，將門閂上，丫鬟伏在門上張時，見媽媽尋了一根木棒，罵道：「賤人！快快實說，便饒你打罵。若—句含糊，打下你這下半截來！」慧娘初時抵賴。媽媽道；「賤人！我且問你；他來得幾時，有甚恩愛割捨不得，閉著房門，摟抱啼哭？」慧娘對答不來。媽媽拿起棒子要打，心中卻又不捨得。慧娘料是隱瞞不過，想道：「事已至此，索性說個明白，求爹媽辭了裴家，配與玉郎。若不允時，拼個自盡便了！」</p><p>乃道；「前日孫家曉得哥哥有病，恐誤女兒，要看下落，教爹媽另自擇日。因爹媽執意不從，故把兒子玉郎假妝嫁來。不想母親叫孩兒陪伴，遂成了夫婦。恩深義重，誓必圖百年偕老。今見哥哥病好，玉郎恐怕事露，要回去換姐姐過來。孩兒思想，一女無嫁二夫之理，叫玉郎尋門路娶我為妻。因無良策，又不忍分離，故此啼哭。不想被母親看見，只此便是實話。」劉媽媽聽罷，怒氣填胸，把棒撇在一邊，雙足亂跳，罵道；「原來這老乞婆恁般欺心，將男作女哄我！</p><p>怪道三朝便要接回。如今害了我女兒，須與他干休不得！拼這老性命結果這小殺才罷！」開了門，便趕出來。慧娘見母親去打玉郎，心中著忙，不顧羞恥，上前扯住。被媽媽將手一推，跌在地上，爬起時，媽媽已趕向外邊去了。慧娘隨後也趕將來，丫鬟亦跟在後面。</p></div><div class="modern plain"><h4>白话 · 24</h4><p>刘妈妈把慧娘拉进屋，闩上门。丫鬟趴在门上往里瞧，只见刘妈妈找了根木棒，骂道，“贱人！快老实说出来，我就饶了你，不打不骂。要有一句含糊，我把你两条腿都打断！”
+慧娘起初还不肯认。刘妈妈说，“贱人！我且问你，她才来了几天，你们就有多深的感情，舍不得分开，还得关起房门搂着哭？”
+慧娘答不上来。母亲举起棒子要打，心里却又舍不得。慧娘料想瞒不过去，心想，“事情到了这一步，索性说个明白，求爹娘回绝了裴家，把我嫁给玉郎。</p><p>不答应，我也只有一死了！”
+便说，“先前孙家知道哥哥有病，怕耽误了女儿，想看看病情如何，请爹娘另挑日子。爹娘执意不肯，他们才把儿子玉郎扮成新娘嫁过来。没想到母亲叫我去作伴，我跟他就成了夫妻。我们情深义重，发誓一定要想法子白头到老。现在见哥哥病好了，玉郎怕事情败露，想回家换他姐姐过来。我想，一个女人哪有嫁两个丈夫的道理，就叫玉郎设法娶我为妻。因为想不出好办法，又舍不得分开，所以才哭。</p><p>没想到让母亲看见了。实情就是这样。”
+刘妈妈听完，满腔怒火，把棒子往旁边一扔，跳着脚骂，“原来这老乞婆这么没良心，拿儿子冒充女儿来哄我！怪不得才三天就要接回去。如今害了我的女儿，我决不能跟她善罢甘休！我拼了这条老命，也要结果了那小畜生！”
+打开门就往外冲。慧娘见母亲要去打玉郎，心里发急，顾不得害羞，赶上前去拉住她。刘妈妈伸手一推，慧娘跌倒在地，等爬起来时，母亲已经冲到外面去了。慧娘跟在后头追，丫鬟也跟了过去。</p></div><div class="modern study"><h4>简体疏读 · 24</h4><p>刘妈妈扯进了屋里，将门闩上，丫鬟伏在门上张时，见妈妈寻了一根木棒，骂道：“贱人！快快实说，便饶你打骂。若—句含糊，打下你这下半截来！”慧娘初时抵赖。妈妈道；“贱人！我且问你；他来得几时，有甚恩爱割舍不得，闭着房门，搂抱啼哭？”慧娘对答不来。妈妈拿起棒子要打，心中却又不舍得。慧娘料是隐瞒不过，想道：“事已至此，索性说个明白，求爹妈辞了裴家，配与玉郎。若不允时，拼个自尽便了！”</p><p>乃道；“前日孙家晓得哥哥有病，恐误女儿，要看下落，教爹妈另自择日。因爹妈执意不从，故把儿子玉郎假妆嫁来。不想母亲叫孩儿陪伴，遂成了夫妇。恩深义重，誓必图百年偕老。今见哥哥病好，玉郎恐怕事露，要回去换姐姐过来。孩儿思想，一女无嫁二夫之理，叫玉郎寻门路娶我为妻。因无良策，又不忍分离，故此啼哭。不想被母亲看见，只此便是实话。”刘妈妈听罢，怒气填胸，把棒撇在一边，双足乱跳，骂道；“原来这老乞婆恁般欺心，将男作女哄我！</p><p>怪道三朝便要接回。如今害了我女儿，须与他干休不得！拼这老性命结果这小杀才罢！”开了门，便赶出来。慧娘见母亲去打玉郎，心中着忙，不顾羞耻，上前扯住。被妈妈将手一推，跌在地上，爬起时，妈妈已赶向外边去了。慧娘随后也赶将来，丫鬟亦跟在后面。</p><aside class="note" aria-label="随文疏解"><p><b>干休</b>　罢手，了结，多见于“不肯干休”一类说法。</p></aside></div></div><div class="pair" id="xshy-v08-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>且說玉郎見劉媽媽扯去慧娘；情知事露，正在房中著急。只見養娘進來道：「官人，不好了！弄出事來也！適在後邊來，聽得空屋中亂鬧。張看時，見劉大娘拿大棒子拷打姑娘，逼問這事哩！」玉郎聽說打著慧娘，心如刀割，眼中落下淚來，沒了主意。養娘道：「今若不走，少頃便禍到了！」玉郎即忙除下簪釵，挽起一個角兒，皮箱內開出道袍鞋襪穿起，走出房來．將門帶上。離了劉家，帶跌奔回家裏。正是：拆破玉籠飛彩鳳，頓開金鎖走蛟龍。</p><p>孫寡婦見兒子回來，恁般慌急，又驚又喜，便道：「如何這般模樣？」養娘將上項事說知。孫寡婦埋怨道：「我教你去，不過權宜之計，如何卻做出這般沒天理事體！你若三朝便回，隱惡揚善，也不見得事敗。可恨張六嫂這老虔婆，自從那日去了，竟不來覆我。養娘，你也不回家走遭，教我日夜擔愁！今日弄出事來，害這姑娘，卻怎麼處？要你不肖子何用！」玉郎被母親嗔責，驚愧無地。養娘道：「小官人也自要回的，怎奈劉大娘不肯。</p><p>我因恐他們做出事來，日日守著房門，不敢回家。今日暫走到後邊，便被劉大娘撞破。幸喜得急奔回來，還不曾吃虧。如今且教小官人躲過兩日，他家沒甚話說，便是萬千之喜了。」孫寡婦真個教玉郎閃過，等候他家消息。</p></div><div class="modern plain"><h4>白话 · 25</h4><p>再说玉郎，见刘妈妈把慧娘拉走，知道事情败露了，正在房里着急。只见养娘进来说，“官人，不好了！闹出事来了！我刚才打后面过来，听见空屋子里吵成一片。探头一看，刘大娘正拿根大棒子拷打姑娘，逼问这件事呢！”
+玉郎一听慧娘挨了打，心如刀割，眼泪掉了下来，没了主意。养娘说，“现在不走，一会儿祸就临头了！”
+玉郎急忙拔下头上的簪钗，把头发挽了个髻，打开皮箱，取出道袍鞋袜换上，走出房间，随手把门带上。</p><p>出了刘家，一路跌跌撞撞奔回家去。正像是打破玉笼，飞走了彩凤，猛地挣开金锁，逃走了蛟龙。
+孙寡妇见儿子回来，又慌慌张张的，又惊又喜，忙问，“怎么弄成这副模样？”
+养娘把事情经过告诉了她。孙寡妇埋怨道，“我叫你去，不过是临时应个急，你怎么倒干出这种丧天理的事来！你要是第三天就回来，坏事遮过去，只说好的一面，事情也未必会露馅。可恨张六嫂这老虔婆，自从那天一走，再没来回我一句话。</p><p>养娘，你也不回家来一趟，叫我日夜悬着心！如今闹出事来，害了人家姑娘，怎么办才好？我要你这不争气的儿子有什么用！”
+玉郎挨了母亲这顿责骂，又怕又羞，恨不得钻进地缝里去。养娘说，“小官人也想回来，无奈刘大娘不肯。我怕他们闹出事来，天天守着房门，不敢回家。今天才往后面走开一会儿，就叫刘大娘撞破了。幸亏跑得快，还没吃亏。现在先让小官人躲两天，刘家要是不来找麻烦，那就是万幸了。”
+孙寡妇果然叫玉郎躲了起来，等刘家那边的消息。</p></div><div class="modern study"><h4>简体疏读 · 25</h4><p>且说玉郎见刘妈妈扯去慧娘；情知事露，正在房中着急。只见养娘进来道：“官人，不好了！弄出事来也！适在后边来，听得空屋中乱闹。张看时，见刘大娘拿大棒子拷打姑娘，逼问这事哩！”玉郎听说打着慧娘，心如刀割，眼中落下泪来，没了主意。养娘道：“今若不走，少顷便祸到了！”玉郎即忙除下簪钗，挽起一个角儿，皮箱内开出道袍鞋袜穿起，走出房来．将门带上。离了刘家，带跌奔回家里。正是：拆破玉笼飞彩凤，顿开金锁走蛟龙。</p><p>孙寡妇见儿子回来，恁般慌急，又惊又喜，便道：“如何这般模样？”养娘将上项事说知。孙寡妇埋怨道：“我教你去，不过权宜之计，如何却做出这般没天理事体！你若三朝便回，隐恶扬善，也不见得事败。可恨张六嫂这老虔婆，自从那日去了，竟不来覆我。养娘，你也不回家走遭，教我日夜担愁！今日弄出事来，害这姑娘，却怎么处？要你不肖子何用！”玉郎被母亲嗔责，惊愧无地。养娘道：“小官人也自要回的，怎奈刘大娘不肯。</p><p>我因恐他们做出事来，日日守着房门，不敢回家。今日暂走到后边，便被刘大娘撞破。幸喜得急奔回来，还不曾吃亏。如今且教小官人躲过两日，他家没甚话说，便是万千之喜了。”孙寡妇真个教玉郎闪过，等候他家消息。</p></div></div><div class="pair" id="xshy-v08-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>且說劉媽媽趕到新房門口，見門閉著，只道玉郎還在裏面．在外罵道：「天殺的賊賤才！你把老娘當做什麼樣人，敢來弄空頭，壞我女兒！今日與你性命相博，方見老娘手段。快些走出來！若不開時，我就打進來了！」正罵時，慧娘已到，便去扯母親進去。劉媽媽罵道；「賤人，虧你羞也不羞，還來勸我！」盡力—摔，不想用力猛了，將門靠開，母子兩個都跌進去，攪做一團。劉媽媽罵道：「好天殺的賊賤才，到放老娘這一交！」</p><p>即忙爬起尋時，那裏見個影兒。那婆子尋不見玉郎，乃道：「天殺的好見識！走得好！你便走上天去，少不得也要拿下來！」對著慧娘道；「如今做下這等醜事，倘被裴家曉得，卻怎地做人？」慧娘哭道：「是孩兒一時不是，做差這事。但求母親憐念孩兒，勸爹爹怎生回了裴家，嫁著玉郎，猶可挽回前失。倘若不允，有死而已！」說罷，哭倒在地。劉媽媽道；「你說得好自在話兒！他家下財納聘，定著媳婦，今日平白地要休這親事，誰個肯麼？</p><p>倘然問因甚事故要休這親，教你爹怎生對答！難道說我女兒自尋了一個漢子不成？」慧娘被母親說得滿面羞慚，將袖掩著痛哭。劉媽媽終是禽犢之愛，見女兒恁般啼哭，卻又恐哭傷了身子，便道：「我的兒，這也不干你事，都是那老虔婆設這沒天理的詭計，將那殺才喬妝嫁來。我—時不知，教你陪伴，落了他圈套。如今總是無人知得，把來閣過—邊，全你的體面，這才是個長策。若說要休了裴家，嫁那殺才，這是斷然不能！」慧娘見母親不允，愈加啼哭，劉媽媽又憐又惱，到沒了主意。</p></div><div class="modern plain"><h4>白话 · 26</h4><p>再说刘妈妈追到新房门口，见门关着，只当玉郎还在里面，站在外头就骂，“天杀的小贼！你把老娘当什么人了，敢上门来耍花招，糟蹋我女儿！今天我跟你拼了命，叫你见识见识老娘的手段。快滚出来！再不开门，我可打进去了！”
+正骂着，慧娘已追到，伸手要把母亲拉回去。刘妈妈骂道，“贱人！你倒一点也不害臊，还来劝我！”说着使劲一甩。没想到使猛了劲，身子把门撞开，母女俩一齐跌进房里，滚作一团。</p><p>
+刘妈妈骂道，“好个天杀的小贼！倒叫老娘摔了这一跤！”赶紧爬起来找，哪里还有半个人影？她找不见玉郎，便说，“天杀的，倒机灵！跑得好！你就是跑上天去，我也得把你抓下来！”
+又转向慧娘说，“如今干下这种丑事，万一给裴家知道了，还怎么做人？”
+慧娘哭着说，“是孩儿一时糊涂，做错了事。只求母亲可怜可怜我，劝爹想个法子回绝裴家，让我嫁给玉郎，还能补救先前的过错。要是不答应，我就只有死了！”</p><p>说罢哭倒在地。
+刘妈妈说，“你说得倒轻巧！人家送了财礼，下了聘，订下了媳妇，今天无缘无故要退掉这门亲，谁肯答应？人家要问，为什么要退亲，你叫你爹怎么回答？难道说我女儿自己找了个男人不成？”
+慧娘听得满脸羞愧，拿袖子捂住脸痛哭。刘妈妈到底疼女儿，见她哭成这样，又怕她哭坏了身子，便说，“我的儿，这也怪不得你。全是那老虔婆想出这丧天理的诡计，把那小畜生乔装打扮嫁了来。</p><p>我一时不知情，叫你去作伴，上了她的当。如今反正没人知道，索性把这事搁到一边，保全你的体面，这才是长远的打算。要说退了裴家的亲，嫁给那小畜生，那是万万不能的！”
+慧娘见母亲不答应，越哭越厉害。刘妈妈又心疼又生气，反倒没了主意。</p></div><div class="modern study"><h4>简体疏读 · 26</h4><p>且说刘妈妈赶到新房门口，见门闭着，只道玉郎还在里面．在外骂道：“天杀的贼贱才！你把老娘当做什么样人，敢来弄空头，坏我女儿！今日与你性命相博，方见老娘手段。快些走出来！若不开时，我就打进来了！”正骂时，慧娘已到，便去扯母亲进去。刘妈妈骂道；“贱人，亏你羞也不羞，还来劝我！”尽力—摔，不想用力猛了，将门靠开，母子两个都跌进去，搅做一团。刘妈妈骂道：“好天杀的贼贱才，到放老娘这一交！”</p><p>即忙爬起寻时，那里见个影儿。那婆子寻不见玉郎，乃道：“天杀的好见识！走得好！你便走上天去，少不得也要拿下来！”对着慧娘道；“如今做下这等丑事，倘被裴家晓得，却怎地做人？”慧娘哭道：“是孩儿一时不是，做差这事。但求母亲怜念孩儿，劝爹爹怎生回了裴家，嫁着玉郎，犹可挽回前失。倘若不允，有死而已！”说罢，哭倒在地。刘妈妈道；“你说得好自在话儿！他家下财纳聘，定着媳妇，今日平白地要休这亲事，谁个肯么？</p><p>倘然问因甚事故要休这亲，教你爹怎生对答！难道说我女儿自寻了一个汉子不成？”慧娘被母亲说得满面羞惭，将袖掩着痛哭。刘妈妈终是禽犊之爱，见女儿恁般啼哭，却又恐哭伤了身子，便道：“我的儿，这也不干你事，都是那老虔婆设这没天理的诡计，将那杀才乔妆嫁来。我—时不知，教你陪伴，落了他圈套。如今总是无人知得，把来阁过—边，全你的体面，这才是个长策。若说要休了裴家，嫁那杀才，这是断然不能！”慧娘见母亲不允，愈加啼哭，刘妈妈又怜又恼，到没了主意。</p><aside class="note" aria-label="随文疏解"><p><b>下财</b>　男家给女家送定亲财礼。</p></aside></div></div><div class="pair" id="xshy-v08-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>正鬧間，劉公正在人家看病回來，打房門口經過，聽得房中略哭，乃是女兒聲音，又聽得媽媽話響，正不知為著甚的，心中疑惑。忍耐不住，揭開門簾，問道：「你們為甚恁般模樣？」劉媽媽將前項事，一一細說，氣得劉公半晌說不出話來。想了—想，到把媽媽埋怨道：「都是你這老乞婆害了女兒！起初兒子病重時，我原要另擇日子，你便說長道短，生出許多話來，執意要那一日。次後孫家教養娘來說，我也罷了，又是你弄嘴弄舌，哄著他家。</p><p>及至娶來家中，我說待他自睡罷，你又偏生推女兒伴他。如今伴得好麼！」劉媽媽因玉郎走了，又不捨得女兒難為，—肚子氣，正沒發脫，見老公倒前倒後，數說埋怨，急得暴躁如雷，罵道：「老亡八！依你說起來，我的孩兒應該與這殺才騙的！」一頭撞個滿懷。劉公也在氣惱之時，揪過來便打。慧娘便來解勸。三人攪做一團，滾做一塊．分拆不開。丫鬟著了忙，奔到房中報與劉璞道：「大官人，不好了！</p><p>大爺大娘在新房中相打哩！」劉璞在塌上爬起來，走至新房，向前分解。老犬妻見兒子來勸，因惜他病體初愈、恐勞碌了他，方才罷手。猶兀自老亡八老乞婆相罵。劉璞把父親勸出外邊，乃問：「妹子為其在這房中廝鬧，娘子怎又不見？」慧娘被問，心下惶愧，掩面而哭，不敢則聲。劉璞焦躁道；「且說為著甚的？」劉婆方把那事細說，將劉璞氣得面如土色。停了半晌，方道，「家醜不可外揚，倘若傳到外邊，被人恥笑。</p><p>事已至此，且再作區處！」劉媽媽方才住口，走出房來。慧娘掙住不行，劉媽媽一手扯著便走，取巨鎖將門鎖上。來至房裏．慧娘自覺無顏．坐在一個壁角邊哭泣。正是：饒君掬盡湘江水，難洗今朝滿面羞。</p></div><div class="modern plain"><h4>白话 · 27</h4><p>正闹着，刘老先生刚给人看完病回来，从房门口经过，听见里面有人在哭，听声音是女儿，又听见老伴在说话。他不知道出了什么事，心里疑惑，忍不住掀开门帘，问，“你们这是怎么了？”
+刘妈妈把刚才的事一件件讲给他听，气得他半天说不出话来。想了想，倒埋怨起老伴来了，“全是你这老乞婆害了女儿！当初儿子病重，我本来要另挑日子，你就说长道短，编出这么多理由，非要那天娶亲不可。后来孙家叫养娘来说，我也愿意作罢，又是你耍嘴皮子，哄了人家。</p><p>等到娶进门来，我说让她自己睡吧，你偏又把女儿推去作伴。如今可陪出好事来了吧！”
+刘妈妈眼见玉郎跑了，又舍不得难为女儿，正有一肚子气没处撒，见丈夫把前前后后的事全翻出来，数落她，埋怨她，急得暴跳如雷，骂道，“老王八！照你这么说，我的孩子活该叫那小畜生骗了！”一头撞进丈夫怀里。刘老先生也正在气头上，一把揪住她就打。慧娘赶过来劝架，三个人扭在一处，滚成一团，怎么也分不开。</p><p>
+丫鬟慌了，奔到刘璞房里报信，“大官人，不好了！老爷太太在新房里打起来了！”
+刘璞从床上爬起来，走到新房，上前拉架。老夫妻见儿子来劝，心疼他大病初愈，怕累着他，这才住手。嘴里还在你一句“老王八”，我一句“老乞婆”，互相对骂。
+刘璞把父亲劝到外头，才问，“妹妹，你们为什么在这间屋里打闹？我娘子怎么又不见了？”
+慧娘被哥哥问起，又慌又愧，掩面哭泣，不敢出声。刘璞急道，“倒是说说，究竟为什么？”</p><p>
+刘妈妈这才把事情细细说了，气得刘璞面如土色。隔了好一会儿，他才说，“家丑不可外扬。要是传到外面，岂不叫人笑话？事已至此，咱们再想办法吧！”
+刘妈妈这才住了嘴，往房外走。慧娘挣扎着不肯走，刘妈妈一把扯了她出来，拿把大锁锁住房门。回到屋里，慧娘觉得没脸见人，坐在墙角里哭泣。正是，任你捧尽湘江的水，也洗不去今天这满脸的羞惭。</p></div><div class="modern study"><h4>简体疏读 · 27</h4><p>正闹间，刘公正在人家看病回来，打房门口经过，听得房中略哭，乃是女儿声音，又听得妈妈话响，正不知为着甚的，心中疑惑。忍耐不住，揭开门帘，问道：“你们为甚恁般模样？”刘妈妈将前项事，一一细说，气得刘公半晌说不出话来。想了—想，到把妈妈埋怨道：“都是你这老乞婆害了女儿！起初儿子病重时，我原要另择日子，你便说长道短，生出许多话来，执意要那一日。次后孙家教养娘来说，我也罢了，又是你弄嘴弄舌，哄着他家。</p><p>及至娶来家中，我说待他自睡罢，你又偏生推女儿伴他。如今伴得好么！”刘妈妈因玉郎走了，又不舍得女儿难为，—肚子气，正没发脱，见老公倒前倒后，数说埋怨，急得暴躁如雷，骂道：“老亡八！依你说起来，我的孩儿应该与这杀才骗的！”一头撞个满怀。刘公也在气恼之时，揪过来便打。慧娘便来解劝。三人搅做一团，滚做一块．分拆不开。丫鬟着了忙，奔到房中报与刘璞道：“大官人，不好了！</p><p>大爷大娘在新房中相打哩！”刘璞在塌上爬起来，走至新房，向前分解。老犬妻见儿子来劝，因惜他病体初愈、恐劳碌了他，方才罢手。犹兀自老亡八老乞婆相骂。刘璞把父亲劝出外边，乃问：“妹子为其在这房中厮闹，娘子怎又不见？”慧娘被问，心下惶愧，掩面而哭，不敢则声。刘璞焦躁道；“且说为着甚的？”刘婆方把那事细说，将刘璞气得面如土色。停了半晌，方道，“家丑不可外扬，倘若传到外边，被人耻笑。</p><p>事已至此，且再作区处！”刘妈妈方才住口，走出房来。慧娘挣住不行，刘妈妈一手扯着便走，取巨锁将门锁上。来至房里．慧娘自觉无颜．坐在一个壁角边哭泣。正是：饶君掬尽湘江水，难洗今朝满面羞。</p><aside class="note" aria-label="随文疏解"><p><b>兀自</b>　仍旧，还在。</p></aside></div></div><div class="pair" id="xshy-v08-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>且說李都管聽得劉家喧嚷，伏在壁上打聽。雖然曉得些風聲，卻不知其中細底。次早，劉家丫鬟走出門前，李都管招到家中問他。那丫鬟初時不肯說，李都管取出四五十錢來與他道：「你若說了，送這錢與你買東西吃。」丫鬟見了銅錢，心中動火，接過來藏在身邊，便從頭至尾，盡與李都管說知。李都管暗喜道；「我把這醜事報與裴家．攛掇來鬧吵一場，他定無顏在此居住，這房子可不歸於我了？」忙忙的走至裴家，—五一十報知，又添些言語，激惱裴九老。</p><p>那九老夫妻，因前日娶親不允，心中正惱著劉公。今日聽見媳婦做下醜事，如何不氣！一徑趕到劉家，喚出劉公來發話道：「當初我央媒來說要娶親時，千推萬阻，道女兒年紀尚小，不肯應承。護在家中，私養漢子。若早依了我，也不見得做出事來。我是清清白白的人家，決不要這樣敗壞門風的好東西。快還了我昔年聘禮，另自去對親，不要誤我孩兒的大事。」將劉公嚷得面上一回紅，一回白。想道：「我家昨夜之事，他如何今早便曉得了？</p><p>這也怪異！又不好承認．只得賴道：「親家，這是那裏說起，造恁樣言語污辱我家？倘被外人聽得，只道真有這事，你我體面何在！裴九老便罵道：「打脊賤刀！真個是老亡八。女兒現做著恁樣醜事，那個不曉得了！虧你還長著鳥嘴，在我面前遮掩。」趕近前把手向劉公臉上一撳道：「老亡八！羞也不羞！待我送個鬼臉兒與你戴了見人。」劉公被他羞辱不過，罵道：「老殺才，今日為甚趕上門來欺我？」便一頭撞去，把裴九老撞倒在地，兩下相打起來。</p><p>裏邊劉媽媽與劉璞聽得外面喧嚷，出來看時，卻是裴九老與劉公廝打，急向前拆開。裴九老指著罵道：「老亡八打得好！我與你到府裏去說話。」一路罵出門去了。劉璞便問父親：「裴九因甚清早來廝鬧？」劉公把他言語學了—遍。劉璞道：「他家如何便曉得了？此其可怪。」又道：「如今事已彰揚，卻怎麼處？」劉公又想起裴九老恁般恥辱，心中轉惱，頓足道：「都是孫家老乞婆，害我家壞了門風，受這樣惡氣！</p><p>若不告他，怎出得這氣？」劉璞勸解不住。劉公央人寫了狀詞，望著府前奔來，正值喬太守早堂放告。這喬太守雖則關西人，又正直，又聰明，伶才愛民，斷獄如神，府中都稱為喬青天。</p></div><div class="modern plain"><h4>白话 · 28</h4><p>再说李都管，听见刘家吵闹，就趴在墙上偷听。虽听到些风声，却不知道底细。第二天一早，刘家的丫鬟走到门前，李都管招手把她叫到家里问话。丫鬟起初不肯说，李都管掏出四五十文钱，对她说，“你要是肯讲，这些钱就给你买东西吃。”
+丫鬟看见铜钱就动了心，接过来藏在身上，把事情从头到尾全告诉了李都管。李都管暗自欢喜，“我把这桩丑事捅到裴家去，挑唆他们来大闹一场，刘老头准没脸再住在这里。</p><p>那这房子不就归我了吗？”
+他赶忙跑到裴家，一五一十说了，另添些话，故意激怒裴九老。裴家老夫妻正为前次求娶不成，心里恼着刘老先生。今天听说没过门的媳妇干下丑事，如何不气！裴九老径直赶到刘家，把刘老先生叫出来，劈头就说，“当初我托媒人来说要娶亲，你千推万挡，说女儿年纪小，死活不肯答应。原来把她护在家里，偷偷养汉子！早依了我，也未必闹得出这事。我家清清白白，决不要这种败坏门风的好东西。</p><p>快把我当年的聘礼还来，我自去另找亲家，别耽误我儿子的大事。”
+刘老先生被他嚷得脸上一阵红一阵白，心想，“我家昨晚才出的事，他怎么今天一早就知道了？真奇怪！”又不好承认，只得抵赖说，“亲家，这话从哪儿说起？怎么编出这样的话来污辱我家？万一给外人听见，还当真有这事，你我两家的脸面往哪儿放！”
+裴九老骂道，“你这挨板子的贱骨头，真是个老王八！女儿干下这样的丑事，如今有谁不知道？</p><p>亏你还长着张臭嘴，在我面前遮遮掩掩。”赶上前去，伸手往刘老先生脸上一按，说，“老王八！你羞不羞！我送你一张鬼脸，戴上好去见人！”
+刘老先生受不了这番羞辱，骂道，“老畜生，今天凭什么赶上门来欺负我？”一头撞去，把裴九老撞倒在地，两个人打了起来。刘妈妈和刘璞在里面听见外面吵闹，出来一看，竟是裴九老和刘老先生打架，急忙上前拉开。裴九老指着刘老先生骂道，“老王八，这顿打打得好！</p><p>我跟你到府衙去说理。”一路骂出门去了。
+刘璞忙问父亲，“裴九为什么一大清早就来闹？”
+刘老先生把裴九的话学了一遍。刘璞说，“他家怎么这么快就知道了？真是奇怪。”又说，“如今事情已经传开，可怎么办？”
+刘老先生想起裴九老刚才那样羞辱自己，心里越发恼火，跺脚说，“都是孙家那老乞婆，害得我家坏了门风，受这般恶气！不告她，我怎么出得了这口气？”
+刘璞怎么也劝不住。刘老先生托人写了状子，直奔府衙，正赶上乔太守早堂受理诉状。这位乔太守是关西人，为人正直聪明，才思敏捷，又爱惜百姓，断案如神。杭州府里的人都管他叫乔青天。</p></div><div class="modern study"><h4>简体疏读 · 28</h4><p>且说李都管听得刘家喧嚷，伏在壁上打听。虽然晓得些风声，却不知其中细底。次早，刘家丫鬟走出门前，李都管招到家中问他。那丫鬟初时不肯说，李都管取出四五十钱来与他道：“你若说了，送这钱与你买东西吃。”丫鬟见了铜钱，心中动火，接过来藏在身边，便从头至尾，尽与李都管说知。李都管暗喜道；“我把这丑事报与裴家．撺掇来闹吵一场，他定无颜在此居住，这房子可不归于我了？”忙忙的走至裴家，—五一十报知，又添些言语，激恼裴九老。</p><p>那九老夫妻，因前日娶亲不允，心中正恼着刘公。今日听见媳妇做下丑事，如何不气！一径赶到刘家，唤出刘公来发话道：“当初我央媒来说要娶亲时，千推万阻，道女儿年纪尚小，不肯应承。护在家中，私养汉子。若早依了我，也不见得做出事来。我是清清白白的人家，决不要这样败坏门风的好东西。快还了我昔年聘礼，另自去对亲，不要误我孩儿的大事。”将刘公嚷得面上一回红，一回白。想道：“我家昨夜之事，他如何今早便晓得了？</p><p>这也怪异！又不好承认．只得赖道：“亲家，这是那里说起，造恁样言语污辱我家？倘被外人听得，只道真有这事，你我体面何在！裴九老便骂道：“打脊贱刀！真个是老亡八。女儿现做着恁样丑事，那个不晓得了！亏你还长着鸟嘴，在我面前遮掩。”赶近前把手向刘公脸上一揿道：“老亡八！羞也不羞！待我送个鬼脸儿与你戴了见人。”刘公被他羞辱不过，骂道：“老杀才，今日为甚赶上门来欺我？”便一头撞去，把裴九老撞倒在地，两下相打起来。</p><p>里边刘妈妈与刘璞听得外面喧嚷，出来看时，却是裴九老与刘公厮打，急向前拆开。裴九老指着骂道：“老亡八打得好！我与你到府里去说话。”一路骂出门去了。刘璞便问父亲：“裴九因甚清早来厮闹？”刘公把他言语学了—遍。刘璞道：“他家如何便晓得了？此其可怪。”又道：“如今事已彰扬，却怎么处？”刘公又想起裴九老恁般耻辱，心中转恼，顿足道：“都是孙家老乞婆，害我家坏了门风，受这样恶气！</p><p>若不告他，怎出得这气？”刘璞劝解不住。刘公央人写了状词，望着府前奔来，正值乔太守早堂放告。这乔太守虽则关西人，又正直，又聪明，伶才爱民，断狱如神，府中都称为乔青天。</p></div></div><div class="pair" id="xshy-v08-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>卻說劉公剛到府前，劈面又遇著裴九老。九老見劉公手執狀詞，認做告他，便罵道：「老亡八，縱女做了醜事，到要告我，我同你去見太爺。」上前一把扭住，兩下又打將起來。兩張狀詞，都打失了。二人結做一團，直至堂上。喬太守看見，喝教各跪—邊。問道：「你二人叫甚名字？為何結扭相打？」二人一齊亂嚷。喬太守道：「不許攙越！那老兒先上來說。」裴九老跪上去訴道：「小人叫做裴九，有個兒子裴政，從幼聘下劉秉義的女兒慧娘為妻，今年都十五歲了。</p><p>小人因是老年愛子，要早與他完姻。幾次央媒去說，要娶媳婦．那劉秉義只推女兒年紀尚小，勒肯不許，誰想他縱女賣奸，戀著孫潤，暗招在家，要圖賴親事。今早到他家理說，反把小人毆辱。情極了，來爺爺台下投生，他又起來扭打。求爺爺作主，救小人則個！」喬太守聽了，道；「且下去！」喚劉秉義上去問道；「你怎麼說？」劉公道；「小人有一子一女。兒子劉璞，聘孫寡婦女兒珠姨為婦，女兒便許裴九的兒子。</p><p>向日裴九要娶時，一來女兒尚幼，未曾整備妝奩，二來正與兒子完姻，故此不允。不想兒子臨婚時，忽地患起病來，不敢教與媳婦同房，令女兒陪伴嫂子。那知孫寡婦欺心，藏過女兒，卻將兒子孫潤假妝過來，到強奸了小人女兒。正要告官，這裴九知得了，登門打罵。小人氣忿不過，與他爭嚷，實不是圖賴他的婚姻。」喬太守見說男扮為女，甚以為奇，乃道：「男扮女妝，自然有異。難道你認他不出？」劉公道：「婚嫁乃是常事，那曾有男子假扮之理，卻去辨他真假？</p><p>況孫潤面貌，美如女子。小人夫妻見了，已是萬分歡喜，有甚疑惑？」喬太守道；「孫家既以女許你為媳，因甚卻又把兒子假妝？其中必有緣故。」又道：「孫潤還在你家麼？」劉公道：「已逃回去了。」喬太守即差人去拿孫寡婦母子三人，又差人去喚劉璞、慧娘兄妹俱來聽審。不多時，都已拿到。</p></div><div class="modern plain"><h4>白话 · 29</h4><p>刘老先生刚到府衙门前，迎面又碰上了裴九老。裴九老见他手里拿着状子，只当是来告自己的，便骂，“老王八，纵容女儿干下丑事，倒要来告我！我跟你去见太守老爷。”
+他上前一把揪住刘老先生，两人又打了起来，连两张状子都打丢了。两人扭成一团，一直闹到大堂上。乔太守见了，喝令他们一边跪一个，问，“你们两个叫什么名字？为什么扭在一起打架？”
+两个人一齐嚷了起来。乔太守说，“不许抢话！</p><p>那位老人家，你先上来说。”
+裴九老跪着往前挪了挪，诉道，“小人叫裴九，有个儿子裴政，打小就聘定刘秉义的女儿慧娘为妻，今年两个孩子都十五岁了。小人年纪大了，疼爱儿子，想早点给他完婚。几次托媒人去说要娶媳妇，刘秉义总推说女儿年纪小，硬是不肯答应。谁能想到，他竟放纵女儿跟人私通。女儿迷上了孙润，他就把孙润偷着招进家里，想赖掉这门亲事。今天早上小人去他家理论，他反把小人打骂了一顿。</p><p>小人实在没法子，来求大老爷做主，他又来跟我扭打。求大老爷替小人做主，救救小人！”
+乔太守听完，说，“先下去！”叫刘秉义上来，问，“你怎么说？”
+刘老先生说，“小人有一儿一女。儿子刘璞聘了孙寡妇的女儿珠姨为妻，女儿许给裴九的儿子。前些日子裴九要娶亲，一来女儿还小，没预备嫁妆，二来正忙着给儿子完婚，所以没答应。谁知儿子临到婚期忽然病了，我们不敢让他跟媳妇同房，就叫女儿去陪嫂子。</p><p>哪想到孙寡妇黑了心，藏起女儿，把儿子孙润扮成新娘送过来，竟强奸了小人的女儿。小人正要告官，这裴九知道了，登门又打又骂。小人气不过，才跟他争吵，实在没想赖掉他家的亲事。”
+乔太守听说有个男人扮成了女人，觉得十分稀奇，便说，“男人扮女人，总有不一样的地方。难道你认不出来？”
+刘老先生说，“男婚女嫁是寻常事，几时听说有男人假扮新娘的道理，谁会去辨真假？况且孙润那张脸，长得跟女子一样好看。</p><p>小人夫妻见了，欢喜还来不及，哪会起疑？”
+乔太守说，“孙家既然把女儿许给你当媳妇，为什么又叫儿子扮了送来？这里头必有缘故。”又问，“孙润还在你家吗？”
+刘老先生说，“已经逃回去了。”
+乔太守立刻派人去把孙寡妇和她一双儿女带来，又派人去传刘璞、慧娘兄妹到堂听审。不多时，人都带到了。</p></div><div class="modern study"><h4>简体疏读 · 29</h4><p>却说刘公刚到府前，劈面又遇着裴九老。九老见刘公手执状词，认做告他，便骂道：“老亡八，纵女做了丑事，到要告我，我同你去见太爷。”上前一把扭住，两下又打将起来。两张状词，都打失了。二人结做一团，直至堂上。乔太守看见，喝教各跪—边。问道：“你二人叫甚名字？为何结扭相打？”二人一齐乱嚷。乔太守道：“不许搀越！那老儿先上来说。”裴九老跪上去诉道：“小人叫做裴九，有个儿子裴政，从幼聘下刘秉义的女儿慧娘为妻，今年都十五岁了。</p><p>小人因是老年爱子，要早与他完姻。几次央媒去说，要娶媳妇．那刘秉义只推女儿年纪尚小，勒肯不许，谁想他纵女卖奸，恋着孙润，暗招在家，要图赖亲事。今早到他家理说，反把小人殴辱。情极了，来爷爷台下投生，他又起来扭打。求爷爷作主，救小人则个！”乔太守听了，道；“且下去！”唤刘秉义上去问道；“你怎么说？”刘公道；“小人有一子一女。儿子刘璞，聘孙寡妇女儿珠姨为妇，女儿便许裴九的儿子。</p><p>向日裴九要娶时，一来女儿尚幼，未曾整备妆奁，二来正与儿子完姻，故此不允。不想儿子临婚时，忽地患起病来，不敢教与媳妇同房，令女儿陪伴嫂子。那知孙寡妇欺心，藏过女儿，却将儿子孙润假妆过来，到强奸了小人女儿。正要告官，这裴九知得了，登门打骂。小人气忿不过，与他争嚷，实不是图赖他的婚姻。”乔太守见说男扮为女，甚以为奇，乃道：“男扮女妆，自然有异。难道你认他不出？”刘公道：“婚嫁乃是常事，那曾有男子假扮之理，却去辨他真假？</p><p>况孙润面貌，美如女子。小人夫妻见了，已是万分欢喜，有甚疑惑？”乔太守道；“孙家既以女许你为媳，因甚却又把儿子假妆？其中必有缘故。”又道：“孙润还在你家么？”刘公道：“已逃回去了。”乔太守即差人去拿孙寡妇母子三人，又差人去唤刘璞、慧娘兄妹俱来听审。不多时，都已拿到。</p></div></div><div class="pair" id="xshy-v08-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>喬太守舉目看時，玉郎姊弟，果然一般美貌，面龐無二。劉璞卻也人物俊秀，慧娘艷麗非常。暗暗欣羨道：「好兩對青年兒女！」心中便有成全之意。乃問孫寡婦：「因甚將男作女，哄騙劉家，害他女兒？」孫寡婦乃將女婿病重，劉秉義不肯更改吉期，恐怕誤了女兒終身，故把兒子妝去沖喜，三朝便回，是一時權宜之策。不想劉秉義卻教女兒陪臥，做出這事。喬太守道；「原來如此！」問劉公道：「當初你兒於既是病重，自然該另換吉期。你執意不肯，卻主何意？假若此時依了孫家，那見得女兒有此醜事？這都是你自起釁端，連累女兒。」劉公道：「小人一時不合聽了妻子說話，如今悔之無及！」喬太守道：「胡說！你是一家之主，卻聽婦人言語。」</p></div><div class="modern plain"><h4>白话 · 30</h4><p>乔太守抬眼一看，玉郎姐弟果然一样好看，面孔毫无分别。刘璞也生得俊秀，慧娘更是容貌出众。他心里暗暗赞叹，“好两对年轻男女！”便有意成全他们。
+他问孙寡妇，“你为什么把儿子扮成女儿，欺骗刘家，害了人家的女儿？”
+孙寡妇便说，女婿病重，刘秉义不肯改婚期，她怕耽误女儿一辈子，才把儿子装扮起来送去冲喜，说好第三天就接回来，原是临时救急的办法。没想到刘秉义却叫女儿去陪睡，才闹出了这件事。
+乔太守说，“原来如此！”转向刘老先生问，“当初你儿子既然病重，自然该另换个好日子。你执意不肯，打的什么主意？假如那时依了孙家，你女儿哪里会有今天这桩丑事？这全是你自己惹起事端，连累了女儿。”
+刘老先生说，“小人一时不该听了妻子的话，如今后悔也来不及了！”
+乔太守说，“胡说！你是一家之主，倒听起妇人的话来。”</p></div><div class="modern study"><h4>简体疏读 · 30</h4><p>乔太守举目看时，玉郎姐弟，果然一般美貌，面庞无二。刘璞却也人物俊秀，慧娘艳丽非常。暗暗欣羡道：“好两对青年儿女！”心中便有成全之意。乃问孙寡妇：“因甚将男作女，哄骗刘家，害他女儿？”孙寡妇乃将女婿病重，刘秉义不肯更改吉期，恐怕误了女儿终身，故把儿子妆去冲喜，三朝便回，是一时权宜之策。不想刘秉义却教女儿陪卧，做出这事。乔太守道；“原来如此！”问刘公道：“当初你儿于既是病重，自然该另换吉期。你执意不肯，却主何意？假若此时依了孙家，那见得女儿有此丑事？这都是你自起衅端，连累女儿。”刘公道：“小人一时不合听了妻子说话，如今悔之无及！”乔太守道：“胡说！你是一家之主，却听妇人言语。”</p></div></div><div class="pair" id="xshy-v08-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>又喚玉郎、慧娘上去說：「孫潤，你以男假女，已是不該。卻又奸騙處女，當得何罪？」玉郎叩頭道：「小人雖然有罪，但非設意謀求，乃是劉親母自遣其女陪伴小人。」喬太守道：「他因不知你是男子，故令他來陪伴，乃是美意，你怎不推卻？」玉郎道，「小人也曾苦辭，怎奈堅執不從。」喬太守道：「論起法來，本該打—頓板子才是！姑念你年紀幼小，又系兩家父母釀成，權且饒怨。」玉郎叩頭泣謝。喬太守又問慧娘：「你事已做錯，不必說起。如今還是要歸裴氏？要歸孫潤？實說上來。」慧娘哭道：「賤妾無媒苟合，節行已虧，豈可更事他人。況與孫潤恩義已深，誓不再嫁。若爺爺必欲判離，賤妾即當自盡。決無顏苟活，貽笑他人。」說罷，放聲大哭。喬太守見他情詞真懇，甚是憐惜、且喝過一邊。</p></div><div class="modern plain"><h4>白话 · 31</h4><p>太守又叫玉郎、慧娘上前，说，“孙润，你一个男子假扮女子，已经不该了。又欺骗未出嫁的姑娘，跟她发生关系，该当何罪？”
+玉郎磕头说，“小人虽有罪，却没有事先谋划要这么做，是刘家亲家母自己打发女儿来陪小人的。”
+乔太守说，“她不知道你是男子，才叫女儿来陪你，原是一片好意。你怎么不推辞？”
+玉郎说，“小人也曾苦苦推辞，奈何她执意不肯听。”
+乔太守说，“按律说来，本该打你一顿板子！</p><p>姑且念你年纪还小，这事又是两家父母酿成的，暂且饶过你。”
+玉郎叩头，流着泪道谢。乔太守又问慧娘，“你已经做错了事，过去的就不必说了。如今你还是想嫁到裴家，还是想嫁孙润？说实话。”
+慧娘哭着说，“我没经媒人说合就私下跟人在一起，已经失了贞节，怎么还能再嫁别人？何况我跟孙润感情已深，发誓再不嫁人。大老爷要是一定判我们分离，我立刻就死，决没脸苟活在世上，叫人笑话。”
+说完放声大哭。乔太守见她说得真切，心里很是怜惜，先喝令她退到一旁。</p></div><div class="modern study"><h4>简体疏读 · 31</h4><p>又唤玉郎、慧娘上去说：“孙润，你以男假女，已是不该。却又奸骗处女，当得何罪？”玉郎叩头道：“小人虽然有罪，但非设意谋求，乃是刘亲母自遣其女陪伴小人。”乔太守道：“他因不知你是男子，故令他来陪伴，乃是美意，你怎不推却？”玉郎道，“小人也曾苦辞，怎奈坚执不从。”乔太守道：“论起法来，本该打—顿板子才是！姑念你年纪幼小，又系两家父母酿成，权且饶怨。”玉郎叩头泣谢。乔太守又问慧娘：“你事已做错，不必说起。如今还是要归裴氏？要归孙润？实说上来。”慧娘哭道：“贱妾无媒苟合，节行已亏，岂可更事他人。况与孙润恩义已深，誓不再嫁。若爷爷必欲判离，贱妾即当自尽。决无颜苟活，贻笑他人。”说罢，放声大哭。乔太守见他情词真恳，甚是怜惜、且喝过一边。</p></div></div><div class="pair" id="xshy-v08-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>喚裴九老分付道：「慧娘本該斷歸你家，但已失身孫潤，節行已虧。你若娶回去，反傷門風，被人恥笑。他又蒙二夫之名，各不相安。今判與孫潤為妻、全其體面。今孫潤還你昔年聘禮，你兒子另自聘婦罷！」裴九老道：「媳婦已為醜事，小人自然不要。但孫潤破壞我家婚姻。今原歸於他，反周全了姦夫、淫婦．小人怎得甘心！情願一毫原聘不要，求老爺斷媳婦另嫁別人，小人這口氣也還消得一半。」喬太守道；「你既已不願娶他，何苦又作此冤家！」劉公亦稟道；「爺爺，孫潤已有妻子，小人女兒豈可與他為妾？」喬太守初時只道孫潤尚無妻子，故此斡旋。見劉公說已有妻，乃道：「這卻怎麼處？」對孫潤道：「你既有妻於，一發不該害人閨女了！如今置此女於何地？」玉郎不敢答應。</p></div><div class="modern plain"><h4>白话 · 32</h4><p>乔太守把裴九老叫来说，“慧娘原该判归你家，可她已经失身于孙润，按礼数说，贞节已经有亏。你娶回去，反而有损家声，叫人笑话。她也得背上嫁过两个丈夫的名声，双方都过不安稳。现在把她判给孙润为妻，保全她的体面。叫孙润把你当年的聘礼还给你，你儿子另聘妻子吧！”
+裴九老说，“媳妇既然干出了丑事，小人自然不要。可孙润坏了我家的婚事，如今人还判给他，倒成全了这对奸夫淫妇，小人怎么甘心！</p><p>我情愿当初的聘礼一文钱也不要，只求老爷判媳妇另嫁旁人，小人这口气还消得了一半。”
+乔太守说，“你既然已经不愿意娶她，何苦还要跟她结这个冤仇！”
+刘老先生也禀道，“大老爷，孙润已经有了妻子，小人的女儿怎么能给他做妾？”
+乔太守起先只当孙润还没妻子，才这样从中调解。听刘老先生说有妻子，便说，“这可怎么办？”又对孙润说，“你既然有妻子，就更不该害人家的闺女了！现在你让这姑娘怎么办？”
+玉郎不敢答话。</p></div><div class="modern study"><h4>简体疏读 · 32</h4><p>唤裴九老分付道：“慧娘本该断归你家，但已失身孙润，节行已亏。你若娶回去，反伤门风，被人耻笑。他又蒙二夫之名，各不相安。今判与孙润为妻、全其体面。今孙润还你昔年聘礼，你儿子另自聘妇罢！”裴九老道：“媳妇已为丑事，小人自然不要。但孙润破坏我家婚姻。今原归于他，反周全了奸夫、淫妇．小人怎得甘心！情愿一毫原聘不要，求老爷断媳妇另嫁别人，小人这口气也还消得一半。”乔太守道；“你既已不愿娶他，何苦又作此冤家！”刘公亦禀道；“爷爷，孙润已有妻子，小人女儿岂可与他为妾？”乔太守初时只道孙润尚无妻子，故此斡旋。见刘公说已有妻，乃道：“这却怎么处？”对孙润道：“你既有妻于，一发不该害人闺女了！如今置此女于何地？”玉郎不敢答应。</p></div></div><div class="pair" id="xshy-v08-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>喬太守又道：「你妻子是何等人家？曾過門麼？」孫潤道；「小人妻子是徐雅女兒，尚未過門。」喬太守道：「這等易處了。」叫道：「裴九，孫潤原有妻未娶，如今他既得了你媳婦，我將他妻子斷償你的兒子，消你之忿！」裴九老道：「老爺明斷，小人怎敢違逆？但恐徐雅不肯。」喬太守道：「我作了主，誰敢不肯！你快回家引兒子過來。我差人去喚徐雅帶女兒來當堂匹配。」裴九老忙即歸家，將兒子裴政領到府中。徐雅同女兒也喚到了。喬太守看時．兩家男女卻也相貌端正，是個對兒。乃對徐雅道：「孫潤因誘了劉秉義女兒，今已判為夫婦。我今作主，將你女兒配與裴九兒子裴政。限即日三家俱便婚配回報，如有不伏者，定行重治。」徐雅見太守作主，怎敢不依，俱各甘伏。喬太守援筆判道：</p></div><div class="modern plain"><h4>白话 · 33</h4><p>乔太守又问，“你妻子是哪家人？过门了没有？”
+孙润答道，“小人的妻子是徐雅的女儿，还没过门。”
+乔太守说，“那就好办了。”当即叫道，“裴九，孙润原有个定了亲还没娶的妻子。如今他既得了你的儿媳妇，我就把他的未婚妻判给你儿子作补偿，消你这口气！”
+裴九老说，“老爷英明，小人哪敢违抗？只怕徐雅不答应。”
+乔太守说，“我做了主，谁敢不答应！你快回家把儿子带来。我派人叫徐雅领着女儿来，当堂配成一对。”</p><p>
+裴九老赶快回家，把儿子裴政领到府衙。徐雅和女儿也传到了。乔太守一看，两家的儿女倒也相貌端正，很是般配。便对徐雅说，“孙润引诱了刘秉义的女儿，如今已经判他们做了夫妻。我现在做主，把你女儿许给裴九的儿子裴政。限三家今天就把婚事办了，来向我回报。谁敢不服，一定重重治罪。”
+徐雅见太守亲自做主，哪敢不答应？众人都表示服从。乔太守提笔写下判词。</p></div><div class="modern study"><h4>简体疏读 · 33</h4><p>乔太守又道：“你妻子是何等人家？曾过门么？”孙润道；“小人妻子是徐雅女儿，尚未过门。”乔太守道：“这等易处了。”叫道：“裴九，孙润原有妻未娶，如今他既得了你媳妇，我将他妻子断偿你的儿子，消你之忿！”裴九老道：“老爷明断，小人怎敢违逆？但恐徐雅不肯。”乔太守道：“我作了主，谁敢不肯！你快回家引儿子过来。我差人去唤徐雅带女儿来当堂匹配。”裴九老忙即归家，将儿子裴政领到府中。徐雅同女儿也唤到了。乔太守看时．两家男女却也相貌端正，是个对儿。乃对徐雅道：“孙润因诱了刘秉义女儿，今已判为夫妇。我今作主，将你女儿配与裴九儿子裴政。限即日三家俱便婚配回报，如有不伏者，定行重治。”徐雅见太守作主，怎敢不依，俱各甘伏。乔太守援笔判道：</p></div></div><div class="pair" id="xshy-v08-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>弟代姊嫁，姑伴嫂眠。愛女愛子，情在理中。一雌一雄，變出意外。移乾柴近烈火，無怪其燃；以美玉配明珠，適獲其偶。孫氏子因姊而得婦，摟處子不用逾牆；劉氏女因嫂而得夫，懷吉士初非炫玉。相悅為婚，禮以義起。所厚者薄，事可權宜。使徐雅別婿裴九之兒，許裴改娶孫郎之配。奪人婦人亦奪其婦、兩家恩怨，總息風波。獨樂之不若與人樂，三對夫妻，各諧魚水。人雖兌換，十六兩原只一斤；親是交門，五百年決非錯配。以愛及愛，伊父母自作冰人；非親是親，我官府權為月老。已經明斷，各赴良期。</p></div><div class="modern plain"><h4>白话 · 34</h4><p>弟弟代姐姐出嫁，小姑陪嫂子同睡。一个疼女儿，一个疼儿子，这份心情都在情理之中。谁知一女一男凑在一处，生出意外的变故。把干柴搬到烈火跟前，哪能怪它烧起来？拿美玉来配明珠，倒恰好成了一对。
+孙家的儿子因为姐姐得了妻子，不必翻墙就能把闺女搂在怀里。刘家的女儿因为嫂子得了丈夫，虽有了意中人，当初却无意卖弄姿色。两情相悦，就让他们成婚。礼数本是顺着道理定的。原该亲厚的，如今情分已薄，办事也可以通融变通。</p><p>
+让徐雅改招裴九的儿子做女婿，准裴家改娶原配给孙郎的姑娘。夺了别人的妻子，别人也得了他的妻子。两家的恩恩怨怨，就此平息。独自快活不如大家快活，三对夫妻，愿你们各自过得如鱼得水。人虽对换了，十六两合起来仍是一斤。几家交错结成姻亲，都是五百年前的缘分，决没有配错。
+这份疼爱引出那份情爱，是他们的父母亲自做了媒。原本没有亲事的，如今也成了亲，就由我这做官的暂且当一回月下老人。事情已经判明，各自去办喜事吧。</p></div><div class="modern study"><h4>简体疏读 · 34</h4><p>弟代姐嫁，姑伴嫂眠。爱女爱子，情在理中。一雌一雄，变出意外。移干柴近烈火，无怪其燃；以美玉配明珠，适获其偶。孙氏子因姐而得妇，搂处子不用逾墙；刘氏女因嫂而得夫，怀吉士初非炫玉。相悦为婚，礼以义起。所厚者薄，事可权宜。使徐雅别婿裴九之儿，许裴改娶孙郎之配。夺人妇人亦夺其妇、两家恩怨，总息风波。独乐之不若与人乐，三对夫妻，各谐鱼水。人虽兑换，十六两原只一斤；亲是交门，五百年决非错配。以爱及爱，伊父母自作冰人；非亲是亲，我官府权为月老。已经明断，各赴良期。</p><aside class="note" aria-label="随文疏解"><p><b>月老</b>　传说中掌管婚缘的人。乔太守说临时“权为月老”，是要替几家重订婚约。</p><p><b>弟代姐嫁，姑伴嫂眠</b>　判词开头把两家的错处各摆出来。孙母怕女儿守寡，刘家急着给患病的儿子冲喜，两个母亲都说是为儿女着想，两边却共同造成冒嫁和误认。</p><p><b>十六两原只一斤</b>　旧秤以十六两为一斤。太守用这句说新郎新娘虽重新配过，三家的姻亲仍可以成全。它是堂上劝大家接受改配的话，也显出婚事由官府裁定时当事人的处境。</p></aside></div></div><div class="pair" id="xshy-v08-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>喬太守寫畢，教押司當堂朗誦與眾人聽了。眾人無不心服，各各叩頭稱謝。喬太守在庫上支取喜紅六段，教三對夫妻披掛起來，喚三起樂人，三頂花花轎兒，抬了三位新人。新郎及父母，各自隨轎而出。此事鬧動了杭州府，都說好個行方便的太守，人人誦德，個個稱賢。自此各家完親之後，都無說話。李都管本欲唆孫寡婦、裴九老兩家與劉秉義講嘴，鷸蚌相持，自己漁人得利。不期太守善於處分，反作成了孫玉郎—段良姻、街坊上當做一件美事傳說，不以為丑，他心中甚是不樂。未及下年，喬太守又取劉璞、孫潤，都做了秀才，起送科舉、李都管自知慚愧，安身不牢，反躲避鄉居。後來劉璞、孫潤同榜登科，俱任京職，仕途有名，扶持裴政亦得了官職。一門親眷，富貴非常。劉濮官直至龍圖閣學士，連李都管家宅反歸並於劉氏。刁鑽小人，亦何益哉！後人有詩，單道李都管為人不善，以為後戒。詩云：</p></div><div class="modern plain"><h4>白话 · 35</h4><p>乔太守写完，叫掌管文书的押司当堂高声念给大家听。众人没有不心服的，一个个磕头道谢。乔太守从库房里支出六段喜庆用的红绸，让三对夫妻各自披挂起来，叫了三班乐手、三顶花轿，抬起三位新娘。新郎和父母各自跟着轿子出了府衙。
+这件事轰动了整个杭州府。大家都说，好一位肯给人行方便的太守！人人称颂他的恩德，个个夸他贤明。自从各家完婚以后，再没什么争执。
+李都管本想挑唆孙寡妇和裴九老两家去跟刘秉义争吵，让他们鹬蚌相争，自己好当那得利的渔人。</p><p>哪知太守善于处置，反倒成全了孙玉郎一段好姻缘。街坊们都当美谈传说，没人拿它当丑事，他心里很不痛快。还没到第二年，乔太守又取了刘璞、孙润两个做秀才，送他们去应考。李都管自觉惭愧，在这里住不安稳，反倒自己躲到乡下去了。
+后来刘璞、孙润同榜考中，都在京城任职，在官场上很有名望。两人扶持裴政，也给他谋到了官职。一门亲眷，富贵非凡。刘璞一直做到龙图阁学士，连李都管的宅子到头来都并入了刘家。做个刁钻小人，又落得什么好处呢！后人有一首诗，专说李都管为人不善，给后来的人做个警戒。诗是这样写的。</p></div><div class="modern study"><h4>简体疏读 · 35</h4><p>乔太守写毕，教押司当堂朗诵与众人听了。众人无不心服，各各叩头称谢。乔太守在库上支取喜红六段，教三对夫妻披挂起来，唤三起乐人，三顶花花轿儿，抬了三位新人。新郎及父母，各自随轿而出。此事闹动了杭州府，都说好个行方便的太守，人人诵德，个个称贤。自此各家完亲之后，都无说话。李都管本欲唆孙寡妇、裴九老两家与刘秉义讲嘴，鹬蚌相持，自己渔人得利。不期太守善于处分，反作成了孙玉郎—段良姻、街坊上当做一件美事传说，不以为丑，他心中甚是不乐。未及下年，乔太守又取刘璞、孙润，都做了秀才，起送科举、李都管自知惭愧，安身不牢，反躲避乡居。后来刘璞、孙润同榜登科，俱任京职，仕途有名，扶持裴政亦得了官职。一门亲眷，富贵非常。刘濮官直至龙图阁学士，连李都管家宅反归并于刘氏。刁钻小人，亦何益哉！后人有诗，单道李都管为人不善，以为后戒。诗云：</p><aside class="note" aria-label="随文疏解"><p><b>押司</b>　在衙门办理文书的人员，此处负责在堂上读出判词。</p><p><b>鹬蚌相持</b>　鹬和蚌僵持，渔人便可两头得利。结末点明李都管拨弄是非的打算。</p></aside></div></div><div class="pair" id="xshy-v08-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>為人忠厚為根本，何苦刁鑽欲害人！
+不見古人卜居者，千金只為買鄉鄰。</p></div><div class="modern plain"><h4>白话 · 36</h4><p>做人根本在忠厚，何苦耍尽心眼去害人！
+没听说古人挑住处的故事吗？花上千金，图的就是有个好邻居。</p></div><div class="modern study"><h4>简体疏读 · 36</h4><p>为人忠厚为根本，何苦刁钻欲害人！
+不见古人卜居者，千金只为买乡邻。</p><aside class="note" aria-label="随文疏解"><p><b>千金只为买乡邻</b>　末诗借古人择邻的故事，说置宅的价值还在邻居是否忠厚。李都管原想让两家争吵，最后反倒是他自己离开了街坊。</p></aside></div></div><div class="pair" id="xshy-v08-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>又有—詩，單夸喬太守此事斷得甚好：</p></div><div class="modern plain"><h4>白话 · 37</h4><p>另有一首诗，专夸乔太守这桩案子断得好。</p></div><div class="modern study"><h4>简体疏读 · 37</h4><p>又有—诗，单夸乔太守此事断得甚好：</p></div></div><div class="pair" id="xshy-v08-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>鴛鴦錯配本前緣，全賴風流太守賢。
+錦被一床遮盡醜，喬公不枉叫青天。</p></div><div class="modern plain"><h4>白话 · 38</h4><p>看似配错的鸳鸯，原有前世的姻缘，全靠这位通情达理的风流太守成全。
+一床锦被把各家的难堪全遮住了，乔太守这声“青天”，真没白叫。</p></div><div class="modern study"><h4>简体疏读 · 38</h4><p>鸳鸯错配本前缘，全赖风流太守贤。
+锦被一床遮尽丑，乔公不枉叫青天。</p><aside class="note" aria-label="随文疏解"><p><b>锦被一床遮尽丑</b>　用一条锦被遮住难堪比喻太守把几家的婚事全部安排下来，平息争端。</p></aside></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B707.html#xshy-v07">上一篇 · 钱秀才错占凤凰俦</a> <a href="%E5%8D%B709.html#xshy-v09">下一篇 · 陈多寿生死夫妻</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

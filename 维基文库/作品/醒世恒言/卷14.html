@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醒世恒言 · 第十四卷 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>醒世恒言 · 第十四卷</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#xshy-v14">闹樊楼多情周胜仙</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-14">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC14%E5%8D%B7&amp;oldid=13405190" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">冯梦龙编纂（明）。卷首序署陇西可一居士 · 据中文维基文库《醒世恆言》总目、序及四十个分卷录文，每卷留固定修订。正文保留入话、正话、穿插的诗词书信及篇末评语。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both"> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern" checked> 只读白话</label><label><input type="radio" name="mode" value="study"> 只读疏读</label><label><input type="radio" name="mode" value="parallelStudy"> 原文与疏读对照</label></fieldset><div class="chapters"><article class="panel chapter" id="xshy-v14" tabindex="-1"><p class="kicker">醒世恒言 · 第十四卷</p><h2>闹樊楼多情周胜仙</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-e1eb45bad2afa4&amp;theme=%E9%98%B4%E5%8F%B8%E8%BD%AE%E5%9B%9E">阴司轮回</a></p><div class="links"><a href="../../index.html#read?book=b-e1eb45bad2afa4&amp;chapter=xshy-v14">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E9%86%92%E4%B8%96%E6%81%86%E8%A8%80%2F%E7%AC%AC14%E5%8D%B7&amp;oldid=13405190" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-xshy-v14">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>东京金明池边，周胜仙和范二郎在茶坊看中了彼此。胜仙借口糖水里有根草，冲着卖水人报出姓名、年岁和未嫁的消息，二郎也照样回了一遍。两人回家后都病倒了。王婆两边说媒，终于下了定。周父回来，嫌范家开酒店，不许成婚。胜仙在屏风后听得昏倒，父亲又拦着不许人救，第二天就把她葬了。</p><p>帮忙入殓的朱真见棺里有大批金银首饰，雪夜盗墓，侵犯了胜仙。胜仙醒转，朱真谎称能带她去见二郎，把她扣在家里。元宵夜，朱真进城看灯，邻近的酒店失火。胜仙趁乱逃到樊楼，二郎却当她是鬼，提起汤桶一挥，正打中她的太阳穴。众人见她死在血泊里，开棺一查，坟里却是空的。</p><p>二郎在狱中连着三夜梦见胜仙。她说自己在五道将军手下当差，已替他求情。朱真的母亲拿一朵陪葬的珠花换私房钱，官差循线捉了朱真。薛孔目原拟判朱真斩刑、范二郎刺配，梦里受了五道将军责问，才改拟以打鬼异案释放二郎。二郎后来另娶，每逢年节仍到庙里祭奠胜仙。</p></section><p class="note">依中文维基文库卷十四固定修订 13405190 的本地录文。地名、时令、包大尹断案均按本篇叙事，不据此考订史实。第7段“他既過幸與我，口口我不過幸”字句难通，按范二郎照样借买水回话的情节译意。第13段“玻”从上下文读作病。第29段“八棒十三”未强解具体刑数。第38段“十一月二十日頭”暂按十一月二十日前后解，第39段“更盡”未指明哪一更。第41段驱鬼的喊声“滅，滅”从原文。第43段众人见胜仙已死，第49段梦中她却说未伤性命、阳寿未绝，第50段又有打鬼的拟判，各依本段保留。墓中醒转与梦里相见均为小说情节。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="xshy-v14-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>太平時節日偏長，處處笙歌入醉鄉。
+聞說鸞輿且臨幸，大家試目待君王。</p></div><div class="modern plain"><h4>白话 · 1</h4><p>太平年景，白日也显得格外长。处处笙歌，人们陶醉在一片欢声里。
+听说皇帝的车驾就要来了，大伙儿都睁大了眼睛，等着看天子。</p></div><div class="modern study"><h4>简体疏读 · 1</h4><p>太平时节日偏长，处处笙歌入醉乡。
+闻说鸾舆且临幸，大家试目待君王。</p><aside class="note" aria-label="随文疏解"><p><b>鸾舆</b>　天子的车驾。开篇先写全城等候皇帝来游，再把目光移到寻常男女身上。</p></aside></div></div><div class="pair" id="xshy-v14-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這四句詩乃詠御駕臨幸之事。從來天子建都之處，人傑地靈，自然名山勝水，湊著賞心樂事。如唐朝，便有個曲江池；宋朝，便有個金明池：都有四時美景，傾城士女王孫，佳人才子，往來遊玩。天子也不時駕臨，與民同樂。</p></div><div class="modern plain"><h4>白话 · 2</h4><p>这四句诗，咏的是皇帝出游的情景。向来天子建都的地方，人杰地灵，自有好山好水，凑成许多赏心乐事。譬如唐朝有个曲江池，宋朝有个金明池，一年四季都有好景致。满城的男男女女，王孙公子、才子佳人，都往来游玩。天子也时常亲临，跟百姓一道取乐。</p></div><div class="modern study"><h4>简体疏读 · 2</h4><p>这四句诗乃咏御驾临幸之事。从来天子建都之处，人杰地灵，自然名山胜水，凑着赏心乐事。如唐朝，便有个曲江池；宋朝，便有个金明池：都有四时美景，倾城士女王孙，佳人才子，往来游玩。天子也不时驾临，与民同乐。</p></div></div><div class="pair" id="xshy-v14-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>如今且說那大宋徽宗朝年東京金明池邊，有座酒樓，喚作樊樓。這酒樓有個開酒肆的范大郎，兄弟范二郎，未曾有妻室。時值春末夏初，金明池遊人賞玩作樂。那范二郎因去遊賞，見佳人才子如蟻。行到了茶坊裏來，看見一個女孩兒，方年二九，生得花容月貌。這范二郎立地多時，細看那女子，生得：</p></div><div class="modern plain"><h4>白话 · 3</h4><p>如今且说大宋徽宗年间，东京金明池边有座酒楼，叫作樊楼。楼里有个开酒店的范大郎，有个弟弟叫范二郎，还没娶妻。那时候正是春末夏初，游人们都到金明池赏景作乐。范二郎也出来游玩，一路上见才子佳人多得像蚂蚁一般。走进一家茶坊，见里面有个姑娘，刚满十八岁，生得花容月貌。范二郎站在那儿看了好半天。细看那姑娘，生得怎么样？</p></div><div class="modern study"><h4>简体疏读 · 3</h4><p>如今且说那大宋徽宗朝年东京金明池边，有座酒楼，唤作樊楼。这酒楼有个开酒肆的范大郎，兄弟范二郎，未曾有妻室。时值春末夏初，金明池游人赏玩作乐。那范二郎因去游赏，见佳人才子如蚁。行到了茶坊里来，看见一个女孩儿，方年二九，生得花容月貌。这范二郎立地多时，细看那女子，生得：</p><aside class="note" aria-label="随文疏解"><p><b>方年二九</b>　两个九，即十八岁。胜仙自己向卖水人报的也是这个年岁。</p></aside></div></div><div class="pair" id="xshy-v14-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>色，色。
+易迷，難拆。
+隱深閨，藏柳陌。
+足步金蓮，腰肢一捻。
+嫩臉映桃紅，香肌暈玉白。
+嬌姿恨惹狂童，情態愁牽艷客。
+芙蓉帳裏作鸞凰，雲雨此時何處覓？</p></div><div class="modern plain"><h4>白话 · 4</h4><p>美色啊，美色！
+叫人一见就着迷，迷上了就难分开。
+有的深藏在闺房里，有的隐身在柳巷中。
+走起路来，一双小脚步步生莲，一把细腰，伸手就能握住。
+娇嫩的脸蛋映着桃花的红，带香的肌肤泛着美玉的白。
+那娇俏的身姿，偏惹得轻狂少年苦苦惦记。那多情的神态，又牵得风流客人发愁。
+想在绣着芙蓉的帐子里配成一双鸾凤，眼下又到哪里去寻这番欢会呢？</p></div><div class="modern study"><h4>简体疏读 · 4</h4><p>色，色。
+易迷，难拆。
+隐深闺，藏柳陌。
+足步金莲，腰肢一捻。
+嫩脸映桃红，香肌晕玉白。
+娇姿恨惹狂童，情态愁牵艳客。
+芙蓉帐里作鸾凰，云雨此时何处觅？</p></div></div><div class="pair" id="xshy-v14-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>元來情色都不由你。那女子在茶坊裏，四目相視，俱各有情。這女孩兒心裏暗暗地喜歡，自思量道：「若還我嫁得一似這般子弟，可知好哩。今日當面挫過，再來那裏去討？」正思量道：「如何著個道理和他說話？問他曾娶妻也不曾？」那跟來女子和奶子，都不知許多事。你道好巧！只聽得外面水盞響，女孩兒眉頭一縱，計上心來，便叫：「賣水的，傾一盞甜蜜蜜的糖水來。」那人傾一盞糖水在銅盂兒裏，遞與那女子。</p></div><div class="modern plain"><h4>白话 · 5</h4><p>原来男女动了情，可由不得自己。茶坊里那姑娘跟范二郎四目相对，彼此都有了心意。姑娘心里暗暗喜欢，想道：“我要是能嫁个这样的年轻人，那该多好！今天当面错过了，回头上哪儿再找一个去？”
+她正琢磨：“得想个什么法子跟他说句话，问问他娶了媳妇没有？”跟来的丫鬟和奶娘，哪知道她心里转着这么多念头。
+你说巧不巧！忽听外头水盏叮当一响，姑娘眉梢一扬，有了主意，便喊：“卖水的，倒一盏甜蜜蜜的糖水来！”那人用铜碗盛了一盏糖水，递给姑娘。</p></div><div class="modern study"><h4>简体疏读 · 5</h4><p>元来情色都不由你。那女子在茶坊里，四目相视，俱各有情。这女孩儿心里暗暗地喜欢，自思量道：“若还我嫁得一似这般子弟，可知好哩。今日当面挫过，再来那里去讨？”正思量道：“如何着个道理和他说话？问他曾娶妻也不曾？”那跟来女子和奶子，都不知许多事。你道好巧！只听得外面水盏响，女孩儿眉头一纵，计上心来，便叫：“卖水的，倾一盏甜蜜蜜的糖水来。”那人倾一盏糖水在铜盂儿里，递与那女子。</p></div></div><div class="pair" id="xshy-v14-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>那女子接得在手，才上口一呷，便把那個銅盂兒望空打一丟，便叫：「好好！你卻來暗算我！你道我是兀誰？」那范二聽得道：「我且聽那女子說。」那女孩兒道：「我是曹門裏周大郎的女兒，我的小名叫作勝仙小娘子，年一十八歲，不曾吃人暗算。你今卻來算我！我是不曾嫁的女孩兒。」這范二自思量道：「這言語蹺蹊，分明是說與我聽。」這賣水的道：「告小娘子，小人怎敢暗算！」女孩兒道：「如何不是暗算我？盞子裏有條草。」賣水的道：「也不為利害。」女孩兒道：「你待算我喉嚨，卻恨我爹爹不在家裏。我爹若在家，與你打官司。」奶子在傍邊道：「卻也叵耐這廝！」茶博士見裏面鬧吵，走入來道：「賣水的，你去把那水好好挑出來。」</p></div><div class="modern plain"><h4>白话 · 6</h4><p>姑娘接到手里，刚挨着嘴抿了一口，就把铜碗往空中一抛，叫道：“好啊，好啊！你竟敢暗算我！你知道我是谁？”
+范二郎听见，心想：“我且听听这姑娘说什么。”
+只听姑娘说道：“我是曹门里周大郎的女儿，小名叫胜仙，人称胜仙小娘子。今年十八岁，从没让人暗算过。今天你倒来暗算我！我可是个还没出嫁的姑娘！”
+范二郎暗想：“这话说得蹊跷，分明是说给我听的。”
+卖水的说：“小娘子，小人怎么敢暗算您！”
+姑娘说：“怎么不是暗算我？你这碗里有根草。”
+卖水的说：“那也没什么要紧啊。”
+姑娘说：“你是要扎坏我的喉咙！可恨我爹偏不在家。他要在家，准跟你打官司。”
+奶娘在旁边也说：“这家伙也真可恨！”茶坊里招呼客人的茶博士听见里面吵起来，走进来说：“卖水的，赶快把你的水好好挑出去！”</p></div><div class="modern study"><h4>简体疏读 · 6</h4><p>那女子接得在手，才上口一呷，便把那个铜盂儿望空打一丢，便叫：“好好！你却来暗算我！你道我是兀谁？”那范二听得道：“我且听那女子说。”那女孩儿道：“我是曹门里周大郎的女儿，我的小名叫作胜仙小娘子，年一十八岁，不曾吃人暗算。你今却来算我！我是不曾嫁的女孩儿。”这范二自思量道：“这言语跷蹊，分明是说与我听。”这卖水的道：“告小娘子，小人怎敢暗算！”女孩儿道：“如何不是暗算我？盏子里有条草。”卖水的道：“也不为利害。”女孩儿道：“你待算我喉咙，却恨我爹爹不在家里。我爹若在家，与你打官司。”奶子在傍边道：“却也叵耐这厮！”茶博士见里面闹吵，走入来道：“卖水的，你去把那水好好挑出来。”</p><aside class="note" aria-label="随文疏解"><p><b>茶博士</b>　茶坊中招呼客人、照应店面的伙计。</p><p><b>叵耐</b>　可恨，可气。常用在人物发怒时的开口处。</p><p><b>这厮</b>　指“这家伙”，语带轻蔑。</p></aside></div></div><div class="pair" id="xshy-v14-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>對面范二郎道：「他既過幸與我，口口我不過幸？」隨即也叫：「賣水的，傾一盞甜蜜蜜糖水來。」賣水的便傾一盞糖水在手，遞與范二郎。二郎接著盞子，吃一口水，也把盞子望空一丟，大叫起來道：「好好！你這個人真個要暗算人！你道我是兀誰？我哥哥是樊樓開酒店的，喚作范大郎，我便喚作范二郎，年登一十九歲，未曾吃人暗算。我射得好弩，打得好彈，兼我不曾娶渾家。」賣水的道：「你不是風！是甚意思，說與我知道？指望我與你做媒？你便告到官司，我是賣水，怎敢暗算人！」范二郎道：「你如何不暗算？我的盂兒裏，也有一根草葉。」女孩兒聽得，心裏好喜歡。茶博士入來，推那賣水的出去。女孩兒起身來道：「俺們回去休。」看著那賣水的道：「你敢隨我去？」這子弟思量道：「這話分明是教我隨他去。」只因這一去，惹出一場沒頭腦官司。正是：</p></div><div class="modern plain"><h4>白话 · 7</h4><p>对面的范二郎心里想：“她既然有意把话递给我，我怎么不也给她回个信儿？”〔这句话底本疑有讹误，依下文的举动译出大意。〕随即也叫：“卖水的，倒一盏甜蜜蜜的糖水来！”
+卖水的就倒了一盏，拿在手里，递给范二郎。二郎接过来，喝了一口，也把水盏往空中一抛，大叫道：“好啊，好啊！你这人当真要暗算人！你知道我是谁？我哥哥在樊楼开酒店，叫范大郎，我就叫范二郎，今年十九岁，从来没让人暗算过。</p><p>我弩射得准，弹子也打得好，况且我还没娶媳妇呢！”
+卖水的说：“你莫不是疯了！说这话给我听，是什么意思？指望我给你做媒？就算你告到官府去，我一个卖水的，怎么敢暗算人！”
+范二郎说：“怎么没暗算？我这碗里也有一片草叶。”
+姑娘听见了，心里好不欢喜。茶博士进来，把卖水的往外推。姑娘站起身来说：“咱们回去吧。”又看着卖水的说：“你敢不敢跟我走？”
+范二郎心想：“这话明明是叫我跟她去。”谁知只为这一去，竟惹出一场没头没脑的官司。正是：</p></div><div class="modern study"><h4>简体疏读 · 7</h4><p>对面范二郎道：“他既过幸与我，口口我不过幸？”随即也叫：“卖水的，倾一盏甜蜜蜜糖水来。”卖水的便倾一盏糖水在手，递与范二郎。二郎接着盏子，吃一口水，也把盏子望空一丢，大叫起来道：“好好！你这个人真个要暗算人！你道我是兀谁？我哥哥是樊楼开酒店的，唤作范大郎，我便唤作范二郎，年登一十九岁，未曾吃人暗算。我射得好弩，打得好弹，兼我不曾娶浑家。”卖水的道：“你不是风！是甚意思，说与我知道？指望我与你做媒？你便告到官司，我是卖水，怎敢暗算人！”范二郎道：“你如何不暗算？我的盂儿里，也有一根草叶。”女孩儿听得，心里好喜欢。茶博士入来，推那卖水的出去。女孩儿起身来道：“俺们回去休。”看着那卖水的道：“你敢随我去？”这子弟思量道：“这话分明是教我随他去。”只因这一去，惹出一场没头脑官司。正是：</p><aside class="note" aria-label="随文疏解"><p><b>浑家</b>　明代白话中常指妻子。</p></aside></div></div><div class="pair" id="xshy-v14-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>言可省時休便說，步宜留處莫胡行。</p></div><div class="modern plain"><h4>白话 · 8</h4><p>有些话，能省就别说出口。有些路，该收住脚的时候就别乱走。</p></div><div class="modern study"><h4>简体疏读 · 8</h4><p>言可省时休便说，步宜留处莫胡行。</p><aside class="note" aria-label="随文疏解"><p><b>言可省时休便说</b>　说书人劝听众能少说一句就少说一句，能停一步就停一步。眼前的两人却都怕错过对方，拐着弯报了姓名，还借同卖水人讲话，暗示可以跟着走。</p></aside></div></div><div class="pair" id="xshy-v14-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>女孩兒約莫去得遠了，范二郎也出茶坊，遠遠地望著女孩兒去。只見那女子轉步，那范二郎好喜歡，直到女子住處。</p></div><div class="modern plain"><h4>白话 · 9</h4><p>估摸着姑娘已经走远了，范二郎也出了茶坊，远远望着她的背影跟过去。只见那姑娘转过身来，范二郎心里好不快活，一直跟到了她家。</p></div><div class="modern study"><h4>简体疏读 · 9</h4><p>女孩儿约莫去得远了，范二郎也出茶坊，远远地望着女孩儿去。只见那女子转步，那范二郎好喜欢，直到女子住处。</p></div></div><div class="pair" id="xshy-v14-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>女孩兒入門去，又推起簾子出來望。范二郎心中越喜歡。女孩兒自入去了。范二郎在門前一似失心風的人，盤旋走來走去，直到晚方才歸家。</p></div><div class="modern plain"><h4>白话 · 10</h4><p>姑娘进了门，又掀起帘子朝外张望。范二郎见了，越发喜欢。姑娘自己进去了，范二郎却像失了魂似的，在她家门前兜过来，转过去，直磨蹭到天黑才回家。</p></div><div class="modern study"><h4>简体疏读 · 10</h4><p>女孩儿入门去，又推起帘子出来望。范二郎心中越喜欢。女孩儿自入去了。范二郎在门前一似失心风的人，盘旋走来走去，直到晚方才归家。</p></div></div><div class="pair" id="xshy-v14-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>且說女孩兒自那日歸家，點心也不吃，飯也不吃，覺得身體不快。做孃的慌問迎兒道：「小娘子不曾吃甚生冷？」迎兒道：「告媽媽，不曾吃甚。」娘見女兒幾日只在床上不起，走到床邊問道：「我兒害甚的病？」女孩兒道：「我覺有些渾身痛，頭疼，有一兩聲咳嗽。」周媽媽欲請醫人來看女兒；爭奈員外出去未歸，又無男子漢在家，不敢去請。迎兒道：「隔一家有個王婆，何不請來看小娘子？他喚作王百會，與人收生，做針線，做媒人，又會與人看脈，知人病輕重。鄰里家有些些事都都浼他。」周媽媽便令迎兒去請得王婆來。見了媽媽，說女兒從金明池走了一遍，回來就病倒的因由。王婆道：「媽媽不須說得，待老媳婦與小娘子看脈自知。」周媽媽道：「好好！」</p></div><div class="modern plain"><h4>白话 · 11</h4><p>再说姑娘，自打那天回到家，点心也不吃，饭也不吃，觉得身上不舒服。做娘的忙问丫鬟迎儿：“小娘子没吃什么生冷东西吧？”
+迎儿说：“回妈妈的话，没吃什么。”
+做娘的见女儿一连几天躺在床上不起来，走到床边问：“我的儿，你害的什么病呀？”
+姑娘说：“我觉得浑身有点儿痛，头也疼，偶尔还咳嗽一两声。”
+周妈妈想请大夫来给女儿瞧瞧，无奈丈夫出门还没回来，家里又没个男人，她不敢把大夫请进门。</p><p>
+迎儿说：“隔着一家就住着个王婆，怎么不请她来瞧瞧小娘子？大家叫她‘王百会’，她会给人接生，会做针线，会做媒，还会把脉，能看出病是轻是重。街坊邻居有点儿什么事，都托她办。”
+周妈妈便让迎儿把王婆请了来。两人见了面，周妈妈正说起女儿去金明池逛了一趟，回来就病倒的经过，王婆说：“妈妈不用讲，等我老婆子给小娘子搭一搭脉，自然就知道了。”
+周妈妈说：“好，好！”</p></div><div class="modern study"><h4>简体疏读 · 11</h4><p>且说女孩儿自那日归家，点心也不吃，饭也不吃，觉得身体不快。做娘的慌问迎儿道：“小娘子不曾吃甚生冷？”迎儿道：“告妈妈，不曾吃甚。”娘见女儿几日只在床上不起，走到床边问道：“我儿害甚的病？”女孩儿道：“我觉有些浑身痛，头疼，有一两声咳嗽。”周妈妈欲请医人来看女儿；争奈员外出去未归，又无男子汉在家，不敢去请。迎儿道：“隔一家有个王婆，何不请来看小娘子？他唤作王百会，与人收生，做针线，做媒人，又会与人看脉，知人病轻重。邻里家有些些事都都浼他。”周妈妈便令迎儿去请得王婆来。见了妈妈，说女儿从金明池走了一遍，回来就病倒的因由。王婆道：“妈妈不须说得，待老媳妇与小娘子看脉自知。”周妈妈道：“好好！”</p><aside class="note" aria-label="随文疏解"><p><b>与人收生</b>　替人接生。王婆兼做针线、说媒并替人看病，出入各家都方便。</p></aside></div></div><div class="pair" id="xshy-v14-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>迎兒引將王婆進女兒房裏。小娘子正睡哩，開眼叫聲「少禮」。王婆道：「穩便！老媳婦與小娘子看脈則個。」小娘子伸出手臂來，教王婆看了脈，道：「娘子害的是頭疼渾身痛，覺得懨懨地惡心。」小娘子道：「是也。」王婆道：「是否？」小娘子道：「又有兩聲咳嗽。」王婆不聽得萬事皆休，聽了道：「這病蹺蹊！如何出去走了一遭，回來卻便害這般病！」王婆看著迎兒、奶子道：「你們且出去，我自問小娘子則個。」迎兒和奶子自出去。</p></div><div class="modern plain"><h4>白话 · 12</h4><p>迎儿领王婆进了姑娘的房间。小娘子正睡着，睁开眼说了声：“恕我失礼了。”
+王婆说：“只管躺着！让我老婆子给小娘子把把脉。”
+小娘子伸出胳膊来。王婆摸了摸脉，说：“小娘子这病，是头疼，浑身都痛，懒洋洋地提不起劲，还有点恶心。”
+小娘子说：“是啊。”
+王婆追问：“对不对？”
+小娘子说：“还咳嗽两声呢。”
+王婆没听这句还罢了，一听就说：“这病可有点儿蹊跷！怎么出去走了一趟，回来偏就害起这个病来！”她看着迎儿和奶娘说：“你们先出去，让我单独问小娘子几句话。”迎儿和奶娘就出去了。</p></div><div class="modern study"><h4>简体疏读 · 12</h4><p>迎儿引将王婆进女儿房里。小娘子正睡哩，开眼叫声“少礼”。王婆道：“稳便！老媳妇与小娘子看脉则个。”小娘子伸出手臂来，教王婆看了脉，道：“娘子害的是头疼浑身痛，觉得恹恹地恶心。”小娘子道：“是也。”王婆道：“是否？”小娘子道：“又有两声咳嗽。”王婆不听得万事皆休，听了道：“这病跷蹊！如何出去走了一遭，回来却便害这般病！”王婆看着迎儿、奶子道：“你们且出去，我自问小娘子则个。”迎儿和奶子自出去。</p><aside class="note" aria-label="随文疏解"><p><b>则个</b>　放在请求或嘱咐的话末，意思近于“吧”“一下”。</p></aside></div></div><div class="pair" id="xshy-v14-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>王婆對著女孩兒道：「老媳婦卻理會得這玻」女孩兒道：「婆婆，你如何理會得？」王婆道：「你的病喚作心玻」女孩兒道：「如何是心病？」王婆道：「小娘子，莫不見了甚麼人，歡喜了，卻害出這病來？是也不是？」女孩兒低著頭兒叫：「沒。」王婆道：「小娘子，實對我說。我與你做個道理，救了你性命。」那女孩兒聽得說話投機，便說出上件事來，「那子弟喚作范二郎。」王婆聽了道：「莫不是樊樓開酒店的范二郎？」</p></div><div class="modern plain"><h4>白话 · 13</h4><p>王婆对姑娘说：“你这病，我老婆子可弄明白了。”
+姑娘问：“婆婆，你怎么就弄明白了？”
+王婆说：“你这病，叫作心病。”
+姑娘说：“怎么是心病呢？”
+王婆说：“小娘子，莫不是见了什么人，心里喜欢上了他，倒害出这场病来？是不是？”
+姑娘低着头，轻轻说了声：“没有。”
+王婆说：“小娘子，跟我说实话吧。我给你想个法子，救你一条命。”
+姑娘听她说到了自己心坎儿上，便把那天的事告诉了她，又说：“那年轻人叫范二郎。”
+王婆一听，问道：“莫非是樊楼开酒店的那个范二郎？”</p></div><div class="modern study"><h4>简体疏读 · 13</h4><p>王婆对着女孩儿道：“老媳妇却理会得这玻”女孩儿道：“婆婆，你如何理会得？”王婆道：“你的病唤作心玻”女孩儿道：“如何是心病？”王婆道：“小娘子，莫不见了什么人，欢喜了，却害出这病来？是也不是？”女孩儿低着头儿叫：“没。”王婆道：“小娘子，实对我说。我与你做个道理，救了你性命。”那女孩儿听得说话投机，便说出上件事来，“那子弟唤作范二郎。”王婆听了道：“莫不是樊楼开酒店的范二郎？”</p></div></div><div class="pair" id="xshy-v14-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>那女孩兒道：「便是。」王婆道：「小娘子休要煩惱，別人時老身便不認得，若說范二郎，老身認得他的哥哥嫂嫂，不可得的好人。范二郎好個伶俐子弟，他哥哥見教我與他說親。小娘子，我教你嫁范二郎，你要也不要？」女孩兒笑道：「可知好哩！只怕我媽媽不肯。」王婆道：「小娘子放心，老身自有個道理，不須煩惱。」女孩兒道：「若得恁地時，重謝婆婆。」</p></div><div class="modern plain"><h4>白话 · 14</h4><p>姑娘说：“就是他。”
+王婆说：“小娘子别愁了。要说旁人，我老婆子也许不认得。说起范二郎，我跟他哥哥嫂嫂都熟，那可是难得的好人。范二郎好一个伶俐后生，他哥哥眼下正请我替他说亲呢。小娘子，我叫你嫁给范二郎，你愿不愿意？”
+姑娘笑道：“那当然好！就怕我娘不肯。”
+王婆说：“小娘子放心，我自有办法，不用愁。”
+姑娘说：“真能办成，我一定重重谢您！”</p></div><div class="modern study"><h4>简体疏读 · 14</h4><p>那女孩儿道：“便是。”王婆道：“小娘子休要烦恼，别人时老身便不认得，若说范二郎，老身认得他的哥哥嫂嫂，不可得的好人。范二郎好个伶俐子弟，他哥哥见教我与他说亲。小娘子，我教你嫁范二郎，你要也不要？”女孩儿笑道：“可知好哩！只怕我妈妈不肯。”王婆道：“小娘子放心，老身自有个道理，不须烦恼。”女孩儿道：“若得恁地时，重谢婆婆。”</p><aside class="note" aria-label="随文疏解"><p><b>恁地</b>　这样，这么着。</p></aside></div></div><div class="pair" id="xshy-v14-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>王婆出房來，叫媽媽道：「老媳婦知得小娘子病了。」媽媽道：「我兒害甚麼病？」王婆道：「要老身說，且告三杯酒吃了卻說。」媽媽道：「迎兒，安排酒來請王婆。」媽媽一頭請他吃酒，一頭問婆婆：「我女兒害甚麼病？」王婆把小娘子說的話一一說了一遍。媽媽道：「如今卻是如何？」王婆道：「只得把小娘子嫁與范二郎。若還不肯嫁與他，這小娘子病難醫。」</p></div><div class="modern plain"><h4>白话 · 15</h4><p>王婆走出房来，招呼周妈妈说：“我老婆子弄清楚小娘子的病了。”
+周妈妈问：“我女儿得的什么病？”
+王婆说：“要我说，且先讨三杯酒喝，喝完再说。”
+周妈妈叫道：“迎儿，快备酒来请王婆婆。”一边请她喝酒，一边又问：“婆婆，我女儿到底得的什么病？”
+王婆把小娘子的话一五一十说了一遍。周妈妈问：“如今可怎么办？”
+王婆说：“只有把小娘子嫁给范二郎。要是不肯把她嫁过去，姑娘这病就难治了。”</p></div><div class="modern study"><h4>简体疏读 · 15</h4><p>王婆出房来，叫妈妈道：“老媳妇知得小娘子病了。”妈妈道：“我儿害什么病？”王婆道：“要老身说，且告三杯酒吃了却说。”妈妈道：“迎儿，安排酒来请王婆。”妈妈一头请他吃酒，一头问婆婆：“我女儿害什么病？”王婆把小娘子说的话一一说了一遍。妈妈道：“如今却是如何？”王婆道：“只得把小娘子嫁与范二郎。若还不肯嫁与他，这小娘子病难医。”</p></div></div><div class="pair" id="xshy-v14-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>媽媽道：「我大郎不在家，須使不得。」王婆道：「告媽媽，不若與小娘子下了定，等大郎歸後，卻做親，且眼下救小娘子性命。」媽媽允了道：「好好，怎地作個道理？」王婆道：「老媳婦就去說，回來便有消息。」</p></div><div class="modern plain"><h4>白话 · 16</h4><p>周妈妈说：“我家大郎不在家，这可使不得。”
+王婆说：“妈妈，依我看，不如先给小娘子定下亲事，等大郎回来再办婚礼。眼下先救了小娘子的性命要紧。”
+周妈妈答应道：“好，好。那要怎么办呢？”
+王婆说：“我这就去说，回来就有消息。”</p></div><div class="modern study"><h4>简体疏读 · 16</h4><p>妈妈道：“我大郎不在家，须使不得。”王婆道：“告妈妈，不若与小娘子下了定，等大郎归后，却做亲，且眼下救小娘子性命。”妈妈允了道：“好好，怎地作个道理？”王婆道：“老媳妇就去说，回来便有消息。”</p></div></div><div class="pair" id="xshy-v14-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>王婆離了周媽媽家，取路徑到樊樓來，見范大郎正在櫃身裏坐。王婆叫聲「萬福」。大郎還了禮道：「王婆婆，你來得正好。我卻待使人來請你。」王婆道：「不知大郎喚老媳婦作甚麼？」大郎道：「二郎前日出去歸來，晚飯也不吃，道：『身體不快。』我問他那裏去來？他道：『我去看金明池。』直至今日不起，害在床上，飲食不進。我待來請你看脈。」范大娘子出來與王婆相見了，大娘子道：「請婆婆看叔叔則個。」王婆道：「大郎，大娘子，不要入來，老身自問二郎，這病是甚的樣起？」范大郎道：「好好！婆婆自去看，我不陪你了。」</p></div><div class="modern plain"><h4>白话 · 17</h4><p>王婆离了周家，径直来到樊楼，见范大郎正坐在柜台里，便上前道了声“万福”。
+大郎回了礼，说：“王婆婆，您来得正好。我正要打发人去请您呢。”
+王婆说：“不知大郎找我老婆子有什么事？”
+大郎说：“二郎前天出去了一趟，回来晚饭也不吃，只说身上不舒服。我问他去了哪儿，他说，‘我去金明池看景了。’一直到今天都躺在床上，起不来，也吃不下东西。我正想请您来给他把把脉。”
+范大娘子也出来跟王婆见礼，说：“请婆婆给我家小叔子瞧瞧吧。”
+王婆说：“大郎、大娘子，你们都别跟进来。我自己去问二郎，他这病是怎么起的。”
+范大郎说：“好，好！婆婆只管自己去瞧，我就不陪了。”</p></div><div class="modern study"><h4>简体疏读 · 17</h4><p>王婆离了周妈妈家，取路径到樊楼来，见范大郎正在柜身里坐。王婆叫声“万福”。大郎还了礼道：“王婆婆，你来得正好。我却待使人来请你。”王婆道：“不知大郎唤老媳妇作什么？”大郎道：“二郎前日出去归来，晚饭也不吃，道：『身体不快。』我问他那里去来？他道：『我去看金明池。』直至今日不起，害在床上，饮食不进。我待来请你看脉。”范大娘子出来与王婆相见了，大娘子道：“请婆婆看叔叔则个。”王婆道：“大郎，大娘子，不要入来，老身自问二郎，这病是甚的样起？”范大郎道：“好好！婆婆自去看，我不陪你了。”</p></div></div><div class="pair" id="xshy-v14-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>王婆走到二郎房裏，見二郎睡在床上，叫聲：「二郎，老媳婦在這裏。」范二郎閃開眼道：「王婆婆，多時不見，我性命休也。」王婆道：「害甚病便休？」二郎道：「覺頭疼惡心，有一兩聲咳嗽。」王婆笑將起來。二郎道：「我有病，你卻笑我！」</p></div><div class="modern plain"><h4>白话 · 18</h4><p>王婆走进二郎的屋里，见他睡在床上，便叫：“二郎，我老婆子来啦。”
+范二郎睁开眼睛说：“王婆婆，好久不见，我这条命可要没啦。”
+王婆说：“害了什么病，就要没命了？”
+二郎说：“觉得头疼，恶心，还咳嗽一两声。”
+王婆一下子笑出声来。二郎说：“我病成这样，您倒笑我！”</p></div><div class="modern study"><h4>简体疏读 · 18</h4><p>王婆走到二郎房里，见二郎睡在床上，叫声：“二郎，老媳妇在这里。”范二郎闪开眼道：“王婆婆，多时不见，我性命休也。”王婆道：“害甚病便休？”二郎道：“觉头疼恶心，有一两声咳嗽。”王婆笑将起来。二郎道：“我有病，你却笑我！”</p></div></div><div class="pair" id="xshy-v14-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>王婆道：「我不笑別的，我得知你的病了。不害別病，你害曹門裏周大郎女兒；是也不是？」二郎被王婆道著了，跳起來道：「你如何得知？」王婆道：「他家教我來說親事。」范二郎不聽得說萬事皆休，聽得說好喜歡。正是：</p></div><div class="modern plain"><h4>白话 · 19</h4><p>王婆说：“我笑的没别的，我知道你的病了。你害的可不是旁的病，你害的是曹门里周大郎家的女儿，对不对？”
+范二郎被王婆一句说中，从床上跳起来：“您怎么知道？”
+王婆说：“她家里特地叫我来说亲的。”
+范二郎没听这话还罢了，听到这话，心里简直乐开了花。正是：</p></div><div class="modern study"><h4>简体疏读 · 19</h4><p>王婆道：“我不笑别的，我得知你的病了。不害别病，你害曹门里周大郎女儿；是也不是？”二郎被王婆道着了，跳起来道：“你如何得知？”王婆道：“他家教我来说亲事。”范二郎不听得说万事皆休，听得说好喜欢。正是：</p></div></div><div class="pair" id="xshy-v14-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>人逢喜信精神爽，話合心機意趣投。</p></div><div class="modern plain"><h4>白话 · 20</h4><p>人一听见喜信，精神立刻就爽快了。话说到心坎儿上，彼此也就投合了。</p></div><div class="modern study"><h4>简体疏读 · 20</h4><p>人逢喜信精神爽，话合心机意趣投。</p></div></div><div class="pair" id="xshy-v14-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>當下同王婆廝趕著出來，見哥哥嫂嫂。哥哥見兄弟出來，道：「你害病卻便出來？」二郎道：「告哥哥，無事了也。」哥嫂好快活。王婆對范大郎道：「曹門裏周大郎家，特使我來說二郎親事。」大郎歡喜。話休絮煩。兩下說成了，下了定禮，都無別事。范二郎閒時不著家，從下了定，便不出門，與哥哥照管店裏。且說那女孩兒閒時不作針線，從下了定，也肯作活。兩個心安意樂，只等周大郎歸來做親。</p></div><div class="modern plain"><h4>白话 · 21</h4><p>范二郎当即追着王婆，一前一后出了房门，去见哥哥嫂嫂。哥哥见他出来，问道：“你病着，怎么就出来了？”
+二郎说：“哥哥，我已经没事啦！”哥哥嫂嫂都欢喜极了。
+王婆对范大郎说：“曹门里周大郎家，特地派我来给二郎说亲。”大郎一听也欢喜。
+闲话少说。两家说妥了，送过定亲礼，一切顺当。范二郎从前一得闲就不在家，自从定了亲，倒不出门了，跟哥哥一道照看店里。再说那姑娘，平常不爱动针线，定了亲，也肯做活了。两个人心里又踏实又快活，只等周大郎回来，就办喜事。</p></div><div class="modern study"><h4>简体疏读 · 21</h4><p>当下同王婆厮赶着出来，见哥哥嫂嫂。哥哥见兄弟出来，道：“你害病却便出来？”二郎道：“告哥哥，无事了也。”哥嫂好快活。王婆对范大郎道：“曹门里周大郎家，特使我来说二郎亲事。”大郎欢喜。话休絮烦。两下说成了，下了定礼，都无别事。范二郎闲时不着家，从下了定，便不出门，与哥哥照管店里。且说那女孩儿闲时不作针线，从下了定，也肯作活。两个心安意乐，只等周大郎归来做亲。</p><aside class="note" aria-label="随文疏解"><p><b>下了定</b>　男家送过订婚礼物，两家已定亲。此时尚未迎娶，所以周父回来还能从中阻拦。</p><p><b>话休絮烦</b>　说书人省去枝节、接说正事的转语。</p></aside></div></div><div class="pair" id="xshy-v14-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>三月間下定，直等到十一月間，等得周大郎歸。少不得鄰里親戚洗塵，不在話下。到次日，周媽媽與周大郎說知上件事。周大郎道：「定了未？」媽媽道：「定了也。」周大郎聽說，雙眼圓睜，看著媽媽罵道：「打脊老賤人！得誰言語，擅便說親！他高殺也只是個開酒店的。我女兒怕沒大戶人家對親，卻許著他！你倒了志氣，幹出這等事，也不怕人笑話。」</p></div><div class="modern plain"><h4>白话 · 22</h4><p>三月定的亲，一直等到十一月，才把周大郎等回来。邻居亲戚自然少不了给他接风洗尘，这些就不说了。
+第二天，周妈妈把这门亲事告诉了周大郎。周大郎问：“已经定了没有？”
+周妈妈说：“定了呀。”
+周大郎一听，两眼瞪得溜圆，冲着周妈妈就骂：“你这挨板子的老贱人！听了谁的话，竟敢自己做主说亲！他再了不起，也不过是个开酒店的。我女儿还怕找不到大户人家结亲，倒许给他！你自己没了志气，干出这种事，也不怕叫人笑话。”</p></div><div class="modern study"><h4>简体疏读 · 22</h4><p>三月间下定，直等到十一月间，等得周大郎归。少不得邻里亲戚洗尘，不在话下。到次日，周妈妈与周大郎说知上件事。周大郎道：“定了未？”妈妈道：“定了也。”周大郎听说，双眼圆睁，看着妈妈骂道：“打脊老贱人！得谁言语，擅便说亲！他高杀也只是个开酒店的。我女儿怕没大户人家对亲，却许着他！你倒了志气，干出这等事，也不怕人笑话。”</p></div></div><div class="pair" id="xshy-v14-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>正恁的罵媽媽，只見迎兒叫：「媽媽，且進來救小娘子。」媽媽道：「作甚？」迎兒道：「小娘子在屏風後，不知怎地氣倒在地。」慌得媽媽一步一跌，走向前來，看那女孩兒。倒在地下：未知性命如何，先見四肢不舉。</p></div><div class="modern plain"><h4>白话 · 23</h4><p>正这么骂着，忽听迎儿叫道：“妈妈，快进来救小娘子！”
+周妈妈说：“怎么了？”
+迎儿说：“小娘子在屏风后头，不知怎么的，一口气没上来，倒在地上了！”
+周妈妈慌得连走带跌，赶上前去看女儿。只见姑娘倒在地上，还不知道是死是活，先就看见她手脚都不会动了。</p></div><div class="modern study"><h4>简体疏读 · 23</h4><p>正恁的骂妈妈，只见迎儿叫：“妈妈，且进来救小娘子。”妈妈道：“作甚？”迎儿道：“小娘子在屏风后，不知怎地气倒在地。”慌得妈妈一步一跌，走向前来，看那女孩儿。倒在地下：未知性命如何，先见四肢不举。</p><aside class="note" aria-label="随文疏解"><p><b>恁的</b>　这样，这么。</p></aside></div></div><div class="pair" id="xshy-v14-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>從來四肢百病，惟氣最重。元來女孩兒在屏風後聽得做爺的罵娘，不肯教他嫁范二郎，一口氣塞上來，氣倒在地。媽媽慌忙來救。被周大郎郎牽住，不得他救，罵道：「打脊賤娘！</p></div><div class="modern plain"><h4>白话 · 24</h4><p>按说书人的话，身上大大小小的病，数气出来的最厉害。原来姑娘在屏风后面，听见父亲骂母亲，不肯让她嫁给范二郎，一口气堵上来，便昏倒在地。母亲慌忙去救，周大郎却一把拉住，不许她救，嘴里还骂：“你这该挨板子的贱妇！</p></div><div class="modern study"><h4>简体疏读 · 24</h4><p>从来四肢百病，惟气最重。元来女孩儿在屏风后听得做爷的骂娘，不肯教他嫁范二郎，一口气塞上来，气倒在地。妈妈慌忙来救。被周大郎郎牵住，不得他救，骂道：“打脊贱娘！</p></div></div><div class="pair" id="xshy-v14-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>辱門敗戶的小賤人，死便教他死，救他則甚？」迎兒見媽媽被大郎牽住，自去向前，卻被大郎一個漏風掌打在一壁廂，即時氣倒媽媽。迎兒向前救得媽媽蘇醒，媽媽大哭起來。鄰舍聽得周媽媽哭，都走來看。張嫂、鮑嫂、毛嫂、刁嫂，擠上一屋子。原來周大郎平昔為人不近道理，這媽媽甚是和氣，鄰舍都喜他。周大郎看見多人，便道：「家間私事，不必相勸！」</p></div><div class="modern plain"><h4>白话 · 25</h4><p>“那个败坏门风的小贱人，死就让她死，救她干什么！”
+迎儿见周妈妈被大郎拽着，自己上前去救，叫大郎劈面一个耳光，扇到了一边。周妈妈当场也气昏了。迎儿又赶忙上前救醒周妈妈，周妈妈放声大哭。
+邻居听见哭声，都跑来看。张嫂、鲍嫂、毛嫂、刁嫂，挤了满满一屋子。原来周大郎平时就很不讲理，周妈妈却十分和气，街坊都喜欢她。周大郎见人多了，便说：“我家的私事，用不着各位来劝！”</p></div><div class="modern study"><h4>简体疏读 · 25</h4><p>辱门败户的小贱人，死便教他死，救他则甚？”迎儿见妈妈被大郎牵住，自去向前，却被大郎一个漏风掌打在一壁厢，即时气倒妈妈。迎儿向前救得妈妈苏醒，妈妈大哭起来。邻舍听得周妈妈哭，都走来看。张嫂、鲍嫂、毛嫂、刁嫂，挤上一屋子。原来周大郎平昔为人不近道理，这妈妈甚是和气，邻舍都喜他。周大郎看见多人，便道：“家间私事，不必相劝！”</p></div></div><div class="pair" id="xshy-v14-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>鄰舍見如此說，都歸去了。</p></div><div class="modern plain"><h4>白话 · 26</h4><p>邻居们听他这么说，只好都回去了。</p></div><div class="modern study"><h4>简体疏读 · 26</h4><p>邻舍见如此说，都归去了。</p></div></div><div class="pair" id="xshy-v14-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>媽媽看女兒時，四肢冰冷。媽媽抱著女兒哭。本是不死，因沒人救，卻死了。周媽媽罵周大郎：「你直恁地毒害！想必你不捨得三五千貫房奩，故意把我女兒壞了性命！」周大郎聽得，大怒道：「你道我不捨得三五千貫房奩，這等奚落我！」周大郎走將出去。周媽媽如何不煩惱：一個觀音也似女兒，又伶俐，又好針線，諸般都好，如何教他不煩惱！離不得周大郎買具棺木，八個人抬來。周媽媽見棺材進門，哭得好苦！周大郎看著媽媽道：「你道我割捨不得三五千貫房奩，你那女兒房裏，但有的細軟，都搬在棺材裏！」只就當時，教仵作人等入了殮，即時使人分付管墳園張一郎，兄弟二郎：「你兩個便與我砌坑子。」分付了畢，話休絮煩，功德水陸也不做，停留也不停留，只就來日便出喪，周媽媽教留幾日，那裏拗得過來。早出了喪，埋葬已了，各人自歸。</p></div><div class="modern plain"><h4>白话 · 27</h4><p>周妈妈再看女儿时，手脚已经冰凉了。她抱住女儿痛哭。原本是不至于死的，只因没人来得及救，竟死了。
+周妈妈骂周大郎：“你怎么这么狠毒！想来你是舍不得那三五千贯的嫁妆钱，才故意害死我女儿！”
+周大郎听了，勃然大怒：“你说我舍不得三五千贯的嫁妆钱？竟拿这种话来挖苦我！”说罢便往外走。
+周妈妈怎么能不伤心！好好一个女儿，长得跟观音菩萨似的，又伶俐，又做得一手好针线，样样都好，叫她怎么能不伤心！</p><p>
+没多大工夫，周大郎买了一口棺材，八个人抬了来。周妈妈见棺材进门，哭得越发苦了。周大郎看着她说：“你说我舍不得三五千贯的嫁妆，你那女儿房里的金银细软，有多少，都给我搬进棺材里去！”
+当场就叫仵作等人把女儿收殓了，又立刻派人去吩咐看管坟园的张一郎和他弟弟张二郎：“你们两个这就去给我砌好墓坑。”
+往下的事不用细说。他既不做功德，也不办水陆道场，连灵柩也不停放，第二天就要出殡。周妈妈想多留女儿几天，哪里拗得过他？转眼间，丧也出了，人也葬了，大伙儿各自回家。</p></div><div class="modern study"><h4>简体疏读 · 27</h4><p>妈妈看女儿时，四肢冰冷。妈妈抱着女儿哭。本是不死，因没人救，却死了。周妈妈骂周大郎：“你直恁地毒害！想必你不舍得三五千贯房奁，故意把我女儿坏了性命！”周大郎听得，大怒道：“你道我不舍得三五千贯房奁，这等奚落我！”周大郎走将出去。周妈妈如何不烦恼：一个观音也似女儿，又伶俐，又好针线，诸般都好，如何教他不烦恼！离不得周大郎买具棺木，八个人抬来。周妈妈见棺材进门，哭得好苦！周大郎看着妈妈道：“你道我割舍不得三五千贯房奁，你那女儿房里，但有的细软，都搬在棺材里！”只就当时，教仵作人等入了殓，即时使人分付管坟园张一郎，兄弟二郎：“你两个便与我砌坑子。”分付了毕，话休絮烦，功德水陆也不做，停留也不停留，只就来日便出丧，周妈妈教留几日，那里拗得过来。早出了丧，埋葬已了，各人自归。</p><aside class="note" aria-label="随文疏解"><p><b>房奁</b>　女家备给出嫁女儿的嫁妆。周母拿这个质问丈夫，是怀疑他舍不得钱。</p></aside></div></div><div class="pair" id="xshy-v14-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>可憐三尺無情土，蓋卻多情年少人。</p></div><div class="modern plain"><h4>白话 · 28</h4><p>可怜啊，三尺无情的黄土，盖住了这么一个多情的年轻人。</p></div><div class="modern study"><h4>简体疏读 · 28</h4><p>可怜三尺无情土，盖却多情年少人。</p><aside class="note" aria-label="随文疏解"><p><b>可怜三尺无情土</b>　黄土掩去一个多情的年轻人。“无情”落在坟土上，也照见父亲不许人救她的冷酷。</p></aside></div></div><div class="pair" id="xshy-v14-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>話分兩頭。且說當日一個後生的，年三十餘歲，姓朱名真，是個暗行人，日常慣與仵作的做幫手，也會與人打坑子。那女孩兒入殮及砌坑，都用著他。這日葬了女兒回來，對著娘道：「一天好事投奔我，我來日就富貴了。」娘道：「我兒有甚好事？」那後生道：「好笑，今日曹門裏周大郎女兒死了，夫妻兩個爭競道：『女孩兒是爺氣死了。』鬥彆氣，約莫有三五千貫房奩，都安在棺材裏。有恁地富貴，如何不去取之？」</p><p>那作孃的道：「這個事卻不是耍的事。又不是八棒十三的罪過，又兼你爺有樣子。二十年前時，你爺去掘一家墳園，揭開棺材蓋，屍首覷著你爺笑起來。你爺吃了那一驚，歸來過得四五日，你爺便死了。孩兒，切不可去，不是耍的事！」朱真道：「娘，你不得勸我。」去床底下拖出一件物事來把與娘看。娘道：「休把出去罷！原先你爺曾把出去，使得一番便休了。」朱真道：「各人命運不同。我今年算了幾次命，都說我該發財，你不要阻擋我。」</p></div><div class="modern plain"><h4>白话 · 29</h4><p>话分两头。再说那天有个三十多岁的后生，姓朱名真，平日暗地里做些见不得人的勾当。他常给仵作打下手，也会替人挖墓坑。姑娘入殓、砌墓坑，都用过他。
+这天埋了姑娘回来，他对娘说：“天大的一桩好事，自己找上我来啦！明天我可就富贵了。”
+他娘问：“儿啊，什么好事？”
+朱真说：“说起来好笑。今天曹门里周大郎家死了女儿，两口子吵起来，说是当爹的把女儿气死了。为了赌一口气，把约莫值三五千贯的嫁妆全放进了棺材。</p><p>有这么大一笔现成的富贵，怎么不去取来？”
+他娘说：“这可不是闹着玩的！这罪过可不是挨几下棍子就能完事的。再说，你爹不就是个现成的例子吗？二十年前，你爹去掘人家的坟，揭开棺材盖，那具尸首竟冲着你爹笑起来。你爹受了这场惊吓，回家才过了四五天，就死了。孩子，千万别去，这可不是闹着玩的！”
+朱真说：“娘，你不用劝我。”说着从床底下拖出一样东西，拿给他娘看。
+他娘说：“还是别把它带出去吧！</p><p>从前你爹拿它出门，才用了一回，人就完了。”
+朱真说：“各人有各人的命。我今年算了好几回命，都说我该发财了。你别拦着我。”</p></div><div class="modern study"><h4>简体疏读 · 29</h4><p>话分两头。且说当日一个后生的，年三十余岁，姓朱名真，是个暗行人，日常惯与仵作的做帮手，也会与人打坑子。那女孩儿入殓及砌坑，都用着他。这日葬了女儿回来，对着娘道：“一天好事投奔我，我来日就富贵了。”娘道：“我儿有甚好事？”那后生道：“好笑，今日曹门里周大郎女儿死了，夫妻两个争竞道：『女孩儿是爷气死了。』斗别气，约莫有三五千贯房奁，都安在棺材里。有恁地富贵，如何不去取之？”</p><p>那作娘的道：“这个事却不是耍的事。又不是八棒十三的罪过，又兼你爷有样子。二十年前时，你爷去掘一家坟园，揭开棺材盖，尸首觑着你爷笑起来。你爷吃了那一惊，归来过得四五日，你爷便死了。孩儿，切不可去，不是耍的事！”朱真道：“娘，你不得劝我。”去床底下拖出一件物事来把与娘看。娘道：“休把出去罢！原先你爷曾把出去，使得一番便休了。”朱真道：“各人命运不同。我今年算了几次命，都说我该发财，你不要阻挡我。”</p><aside class="note" aria-label="随文疏解"><p><b>仵作</b>　这里是经手验尸、收殓一类事务的人。朱真常给他打下手，熟知下葬情形。</p></aside></div></div><div class="pair" id="xshy-v14-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>你道拖出的是甚物事？原來是一個皮袋，裏面盛著些挑刀斧頭，一個皮燈盞，和那盛油的罐兒，又有一領蓑衣。娘都看了，道：「這蓑衣要他作甚？」朱真道：「半夜使得著。」當日是十一月中旬，卻恨雪下得大。那廝將蓑衣穿起，卻又帶一片，是十來條竹皮編成的，一行帶在蓑衣後面。原來雪裏有腳跡，走一步，後面竹片扒得平，不見腳跡。當晚約莫也是二更左側，分付娘道：「我回來時，敲門響，你便開門。」雖則京城鬧熱，城外空闊去處，依然冷靜。況且二更時分，雪又下得大，兀誰出來。</p></div><div class="modern plain"><h4>白话 · 30</h4><p>你道他拖出来的是什么？原来是个皮口袋，里头装着撬刀、斧头，一盏皮灯，还有盛油的罐子，另外又有一件蓑衣。
+他娘看了一遍，问：“要这蓑衣干什么？”
+朱真说：“半夜里用得着。”
+当时是十一月中旬，偏偏雪下得大。这家伙穿上蓑衣，又把一片用十来根竹皮编的东西拴在蓑衣后面。原来人走在雪地上要留下脚印，他每走一步，跟在后面的竹片就把雪刮平了，一点儿脚印也看不见。
+当晚约莫二更时分，朱真叮嘱他娘：“等我回来，听见敲门，你就来开。”京城里虽热闹，出了城，到那空旷的地方，仍是冷冷清清。何况已经二更了，雪又下得这么大，谁还会出来？</p></div><div class="modern study"><h4>简体疏读 · 30</h4><p>你道拖出的是甚物事？原来是一个皮袋，里面盛着些挑刀斧头，一个皮灯盏，和那盛油的罐儿，又有一领蓑衣。娘都看了，道：“这蓑衣要他作甚？”朱真道：“半夜使得着。”当日是十一月中旬，却恨雪下得大。那厮将蓑衣穿起，却又带一片，是十来条竹皮编成的，一行带在蓑衣后面。原来雪里有脚迹，走一步，后面竹片扒得平，不见脚迹。当晚约莫也是二更左侧，分付娘道：“我回来时，敲门响，你便开门。”虽则京城闹热，城外空阔去处，依然冷静。况且二更时分，雪又下得大，兀谁出来。</p><aside class="note" aria-label="随文疏解"><p><b>那厮</b>　指“那家伙”，语带轻蔑。</p></aside></div></div><div class="pair" id="xshy-v14-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>朱真離了家，回身看後面時，沒有腳跡。迤逶到周大郎墳邊，到蕭牆矮處，把腳跨過去。你道好巧，原來管墳的養只狗子。那狗子見個生人跳過牆來，從草窠裏爬出來便叫。朱真日間備下一個油糕，裏面藏了些藥在內。見狗子來叫，便將油糕丟將去。那狗子見丟甚物過來，聞一聞，見香便吃了。只叫得一聲，狗子倒了。朱真卻走近墳邊。那看墳的張二郎叫道：「哥哥，狗子叫得一聲，便不叫了，卻不作怪！莫不有甚做不是的在這裏？起去看一看。」哥哥道：「那做不是的來偷我甚麼？」兄弟道：「卻才狗子大叫一聲便不叫了，莫不有賊？你不起去，我自起去看一看。」</p></div><div class="modern plain"><h4>白话 · 31</h4><p>朱真出了家门，回头往身后一看，果然没留下脚印。他一路绕到周大郎家的坟园旁，找到围墙低矮的地方，抬脚跨了过去。
+你说巧不巧，守坟的偏养着一条狗。狗见有个生人跳墙进来，从草丛里钻出来就叫。朱真白天备下了一个油糕，里头藏了点药。见狗迎上来叫，就把油糕扔了过去。狗见有东西丢过来，凑上去闻了闻，觉得香，就吃了。才叫了一声，便倒下了。朱真这才往坟边走去。
+那守坟的张二郎叫道：“哥哥，狗大叫了一声，忽然就不叫了，你说怪不怪！莫非有人在这里干坏事？起来瞧瞧去。”
+哥哥说：“干坏事的人能上我这儿来偷什么？”
+弟弟说：“刚才狗明明大叫一声，立刻就没声了，别是有贼吧？你不起来，我自己起来看看。”</p></div><div class="modern study"><h4>简体疏读 · 31</h4><p>朱真离了家，回身看后面时，没有脚迹。迤逶到周大郎坟边，到萧墙矮处，把脚跨过去。你道好巧，原来管坟的养只狗子。那狗子见个生人跳过墙来，从草窠里爬出来便叫。朱真日间备下一个油糕，里面藏了些药在内。见狗子来叫，便将油糕丢将去。那狗子见丢甚物过来，闻一闻，见香便吃了。只叫得一声，狗子倒了。朱真却走近坟边。那看坟的张二郎叫道：“哥哥，狗子叫得一声，便不叫了，却不作怪！莫不有甚做不是的在这里？起去看一看。”哥哥道：“那做不是的来偷我什么？”兄弟道：“却才狗子大叫一声便不叫了，莫不有贼？你不起去，我自起去看一看。”</p></div></div><div class="pair" id="xshy-v14-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>那兄弟爬起來，披了衣服，執著槍在手裏，出門來看。朱真聽得有人聲，悄悄地把蓑衣解下，捉腳步走到一株楊柳樹邊。那樹好大，遮得正好。卻把斗笠掩著身子和腰，蹭在地下，蓑衣也放在一邊。望見裏面開門，張二走出門外，好冷，叫聲道：「畜生，做甚麼叫？」那張二是睡夢裏起來，被雪雹風吹，吃一驚，連忙把門關了，走入房去，叫：「哥哥，真個沒人。」連忙脫了衣服，把被匹頭兜了道：「哥哥，好冷！」哥哥道：「我說沒人！」約莫也是三更前後，兩個說了半晌，不聽得則聲了。</p></div><div class="modern plain"><h4>白话 · 32</h4><p>弟弟爬起来，披上衣裳，手里提着枪，出门去看。朱真听见人声，悄悄解下蓑衣，放轻脚步，走到一棵杨柳树旁。那树长得粗大，正好挡住他。他把斗笠往身前一遮，连腰也掩住，蹲在地上，蓑衣搁在一旁。
+只见屋门一开，张二郎走了出来。好冷！他喊了声：“畜生，你叫什么？”张二郎刚从睡梦里爬起来，叫夹着雪粒子的寒风一吹，打了个激灵，赶紧关上门，跑回房去，叫道：“哥哥，真没人！”忙脱了衣裳，扯过被子蒙住脑袋，说：“哥哥，好冷啊！”
+哥哥说：“我就说没人嘛！”
+这时候约莫三更前后。两人又说了会儿话，渐渐听不见声音了。</p></div><div class="modern study"><h4>简体疏读 · 32</h4><p>那兄弟爬起来，披了衣服，执着枪在手里，出门来看。朱真听得有人声，悄悄地把蓑衣解下，捉脚步走到一株杨柳树边。那树好大，遮得正好。却把斗笠掩着身子和腰，蹭在地下，蓑衣也放在一边。望见里面开门，张二走出门外，好冷，叫声道：“畜生，做什么叫？”那张二是睡梦里起来，被雪雹风吹，吃一惊，连忙把门关了，走入房去，叫：“哥哥，真个没人。”连忙脱了衣服，把被匹头兜了道：“哥哥，好冷！”哥哥道：“我说没人！”约莫也是三更前后，两个说了半晌，不听得则声了。</p></div></div><div class="pair" id="xshy-v14-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>朱真道：「不將辛苦意，難近世間財。」抬起身來，再把斗笠戴了，著了蓑衣，捉腳步到墳邊，把刀撥開雪地。俱是日間安排下腳手，下刀挑開石板下去，到側邊端正了，除下頭上斗笠，脫了蓑衣在一壁廂，去皮袋裏取兩個長針，插在磚縫裏，放上一個皮燈盞，竹筒裏取出火種吹著了，油罐兒取油，點起那燈，把刀挑開命釘，把那蓋天板丟在一壁，叫：「小娘子莫怪，暫借你些個富貴，卻與你作功德。」道罷，去女孩兒頭上便除頭面。有許多金珠首飾，盡皆取下了。只有女孩兒身上衣服，卻難脫。那廝好會，去腰間解下手巾，去那女孩兒脖項上閣起，一頭繋在自脖項上，將那女孩兒衣服脫得赤條條地，小衣也不著。那廝可霎叵耐處，見那女孩兒白淨身體，那廝淫心頓起，按捺不住，奸了女孩兒。你道好怪！只見女孩兒睜開眼，雙手把朱真抱住，怎地出豁？正是：</p></div><div class="modern plain"><h4>白话 · 33</h4><p>朱真说：“不肯吃点苦，哪能摸得着世上的钱财！”便直起身子，重新戴上斗笠，穿好蓑衣，蹑手蹑脚走到坟前，用刀拨开积雪。白天干活时，他早就留了方便自己下手的地方。他用刀撬开石板，下到墓坑里，把石板在一旁放稳，摘了斗笠，脱下蓑衣，搁在一边。
+他从皮袋里取出两根长针，插进砖缝，架上一盏皮灯，又从竹筒里取出火种吹着，倒出罐里的油，把灯点亮。随后拿刀撬开封棺的钉子，把棺盖推到一边，说：“小娘子莫怪，暂借你一点儿富贵，回头我给你做功德。”</p><p>
+说完就往姑娘头上摘首饰。满头的金饰珠宝，全给他拿走了。只剩姑娘身上的衣裳不容易脱。这家伙倒有办法，从腰间解下手巾，一头托住姑娘的脖子，另一头系在自己脖子上，把她身上的衣裳一件件剥了下来，连贴身的衣物也没留下。最可恨的是，这家伙见姑娘肤色白净，竟起了淫心，强奸了她。
+你说怪不怪！只见姑娘睁开双眼，两只手一把抱住朱真。这一下他可怎么脱得了身？正是：</p></div><div class="modern study"><h4>简体疏读 · 33</h4><p>朱真道：“不将辛苦意，难近世间财。”抬起身来，再把斗笠戴了，着了蓑衣，捉脚步到坟边，把刀拨开雪地。俱是日间安排下脚手，下刀挑开石板下去，到侧边端正了，除下头上斗笠，脱了蓑衣在一壁厢，去皮袋里取两个长针，插在砖缝里，放上一个皮灯盏，竹筒里取出火种吹着了，油罐儿取油，点起那灯，把刀挑开命钉，把那盖天板丢在一壁，叫：“小娘子莫怪，暂借你些个富贵，却与你作功德。”道罢，去女孩儿头上便除头面。有许多金珠首饰，尽皆取下了。只有女孩儿身上衣服，却难脱。那厮好会，去腰间解下手巾，去那女孩儿脖项上阁起，一头繋在自脖项上，将那女孩儿衣服脱得赤条条地，小衣也不着。那厮可霎叵耐处，见那女孩儿白净身体，那厮淫心顿起，按捺不住，奸了女孩儿。你道好怪！只见女孩儿睁开眼，双手把朱真抱住，怎地出豁？正是：</p></div></div><div class="pair" id="xshy-v14-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>曾觀《前定錄》，萬事不由人。</p></div><div class="modern plain"><h4>白话 · 34</h4><p>读过那部《前定录》，才知道万事都有定数，由不得人。</p></div><div class="modern study"><h4>简体疏读 · 34</h4><p>曾观《前定录》，万事不由人。</p></div></div><div class="pair" id="xshy-v14-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>原來那女兒一心牽掛著范二郎，見爺的罵娘，鬥彆氣死了。死不多日，今番得了陽和之氣，一靈兒又醒將轉來。朱真吃了一驚。見那女孩兒叫聲：「哥哥，你是兀誰？」朱真那廝好急智，便道：「姐姐，我特來救你。」女孩兒抬起身來，便理會得了：一來見身上衣服脫在一壁，二來見斧頭刀仗在身邊，如何不理會得？朱真欲待要殺了，卻又捨不得。那女孩兒道：「哥哥，你救我去見樊樓酒店范二郎，重重相謝你。」朱真心中自思，別人兀自壞錢取渾家，不能得恁地一個好女兒。救將歸去，卻是兀誰得知。朱真道：「且不要慌，我帶你家去，教你見范二郎則個。」女孩兒道：「若見得范二郎，我便隨你去。」</p></div><div class="modern plain"><h4>白话 · 35</h4><p>原来这姑娘一心牵挂着范二郎，听见爹爹骂娘，气闷交加，一口气没转过来就死了。死去还没几天，照书里的说法，这回得了一点阳和之气，那一缕魂灵又苏醒过来。
+朱真吓了一跳。只听姑娘叫了声：“哥哥，你是谁？”
+这家伙倒有急智，忙说：“姐姐，我特地来救你的。”
+姑娘一撑起身子，就明白过来了。一眼看见自己的衣服脱在一边，再看身边又是斧头又是刀，怎么还会不明白？朱真有心杀她，却又舍不得。
+姑娘说：“哥哥，你救我出去，带我去见樊楼酒店的范二郎，我一定重重谢你。”
+朱真心里想：“别人花钱娶老婆，还娶不到这么好的姑娘。我要把她带回家去，又有谁知道？”于是说：“先别慌，我带你回家去，让你见范二郎就是。”
+姑娘说：“只要能见着范二郎，我就跟你去。”</p></div><div class="modern study"><h4>简体疏读 · 35</h4><p>原来那女儿一心牵挂着范二郎，见爷的骂娘，斗别气死了。死不多日，今番得了阳和之气，一灵儿又醒将转来。朱真吃了一惊。见那女孩儿叫声：“哥哥，你是兀谁？”朱真那厮好急智，便道：“姐姐，我特来救你。”女孩儿抬起身来，便理会得了：一来见身上衣服脱在一壁，二来见斧头刀仗在身边，如何不理会得？朱真欲待要杀了，却又舍不得。那女孩儿道：“哥哥，你救我去见樊楼酒店范二郎，重重相谢你。”朱真心中自思，别人兀自坏钱取浑家，不能得恁地一个好女儿。救将归去，却是兀谁得知。朱真道：“且不要慌，我带你家去，教你见范二郎则个。”女孩儿道：“若见得范二郎，我便随你去。”</p><aside class="note" aria-label="随文疏解"><p><b>兀自</b>　仍旧，还在。</p></aside></div></div><div class="pair" id="xshy-v14-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>當下朱真把些衣服與女孩兒著了，收拾了金銀珠翠物事衣服包了，把燈吹滅，傾那油入那油罐兒裏，收了行頭，揭起斗笠，送那女子上來。朱真也爬上來，把石頭來蓋得沒縫，又捧些雪舖上。卻教女孩兒上脊揹來，把蓑衣著了，一手挽著皮袋，一手綰著金珠物事，把斗笠戴了，迤逶取路，到自家門前，把手去門上敲了兩三下。那孃的知是兒子回來，放開了門。朱真進家中，孃的吃一驚道：「我兒，如何屍首都馱回來？」</p><p>朱真道：「娘不要高聲。」放下物件行頭，將女孩兒入到自己臥房裏面。朱真得起一把明晃晃的刀來，覷著女孩兒道：「我有一件事和你商量。你若依得我時，我便將你去見范二郎。你若依不得我時，你見我這刀麼？砍你做兩段。」女孩兒慌道：「告哥哥，不知教我依甚的事？」朱真道：「第一教你在房裏不要則聲，第二不要出房門。依得我時，兩三日內，說與范二郎。若不依我，殺了你！」女孩兒道：「依得，依得。」</p></div><div class="modern plain"><h4>白话 · 36</h4><p>朱真拿了几件衣裳给姑娘穿上，把金银珠宝、翡翠首饰和剩下的衣服收拢起来，打成包袱。吹灭灯，把油倒回罐里，收好家伙，拿起斗笠，先送姑娘上去。他自己也爬上来，把石板盖好，不露一点缝隙，又捧了些雪铺在上面。
+他让姑娘伏到自己背上，披好蓑衣，一手提着皮袋，一手挎着装金银珠宝的包袱，戴上斗笠，一路绕回自家门前，伸手敲了两三下门。他娘知道是儿子回来了，把门打开。朱真一进屋，他娘吓了一跳：“儿啊，你怎么连尸首都背回来了？”</p><p>
+朱真说：“娘，小声点儿。”放下东西和家伙，就把姑娘带到自己卧房里。
+朱真拿起一把明晃晃的刀，盯着姑娘说：“我有件事跟你商量。你要是依我，我就带你去见范二郎。你要是不依，看见我这把刀没有？把你砍成两段！”
+姑娘慌忙问：“哥哥，你要我依你什么事？”
+朱真说：“第一，待在屋里不许出声。第二，不许跨出房门。你要听我的，两三天里我就去告诉范二郎。你要不听，我杀了你！”
+姑娘忙说：“我听，我听。”</p></div><div class="modern study"><h4>简体疏读 · 36</h4><p>当下朱真把些衣服与女孩儿着了，收拾了金银珠翠物事衣服包了，把灯吹灭，倾那油入那油罐儿里，收了行头，揭起斗笠，送那女子上来。朱真也爬上来，把石头来盖得没缝，又捧些雪铺上。却教女孩儿上脊揹来，把蓑衣着了，一手挽着皮袋，一手绾着金珠物事，把斗笠戴了，迤逶取路，到自家门前，把手去门上敲了两三下。那娘的知是儿子回来，放开了门。朱真进家中，娘的吃一惊道：“我儿，如何尸首都驮回来？”</p><p>朱真道：“娘不要高声。”放下物件行头，将女孩儿入到自己卧房里面。朱真得起一把明晃晃的刀来，觑着女孩儿道：“我有一件事和你商量。你若依得我时，我便将你去见范二郎。你若依不得我时，你见我这刀么？砍你做两段。”女孩儿慌道：“告哥哥，不知教我依甚的事？”朱真道：“第一教你在房里不要则声，第二不要出房门。依得我时，两三日内，说与范二郎。若不依我，杀了你！”女孩儿道：“依得，依得。”</p></div></div><div class="pair" id="xshy-v14-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>朱真分付罷，出房去與娘說了一遍。</p></div><div class="modern plain"><h4>白话 · 37</h4><p>朱真吩咐完，出了房间，把事情从头到尾跟他娘说了一遍。</p></div><div class="modern study"><h4>简体疏读 · 37</h4><p>朱真分付罢，出房去与娘说了一遍。</p></div></div><div class="pair" id="xshy-v14-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>話休絮煩。夜間離不得伴那廝睡。一日兩日，不得女孩兒出房門。那女孩兒問道：「你曾見范二郎麼？」朱真道：「見來。范二郎為你害在家裏，等病好了，卻來取你。」自十一月二十日頭至次年正月十五日，當日晚朱真對著娘道：「我每年只聽得鰲山好看，不曾去看，今日去看則個，到五更前後，便歸。」朱真分付了，自入城去看燈。</p></div><div class="modern plain"><h4>白话 · 38</h4><p>闲话少说。到了夜里，姑娘只得陪着这家伙睡。一天又一天，朱真始终不让她走出房门。
+姑娘问：“你见过范二郎了吗？”
+朱真说：“见过了。范二郎为了你，病倒在家里，等他病好就来接你。”
+从十一月二十日左右，一直挨到第二年正月十五。那天晚上，朱真对他娘说：“我年年听说鳌山的花灯好看，却没去看过。今天去瞧瞧，到五更前后就回来。”说完，他自个儿进城看灯去了。</p></div><div class="modern study"><h4>简体疏读 · 38</h4><p>话休絮烦。夜间离不得伴那厮睡。一日两日，不得女孩儿出房门。那女孩儿问道：“你曾见范二郎么？”朱真道：“见来。范二郎为你害在家里，等病好了，却来取你。”自十一月二十日头至次年正月十五日，当日晚朱真对着娘道：“我每年只听得鳌山好看，不曾去看，今日去看则个，到五更前后，便归。”朱真分付了，自入城去看灯。</p><aside class="note" aria-label="随文疏解"><p><b>鳌山</b>　节日堆扎的灯山。朱真进城看灯，胜仙才得以趁他不在家逃走。</p></aside></div></div><div class="pair" id="xshy-v14-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>你道好巧！約莫也是更盡前後，朱真的老娘在家，只聽得叫「有火」！急開門看時，是隔四五家酒店裏火起，慌殺孃的，急走入來收拾。女孩兒聽得，自思道：「這裏不走，更待何時！」走出門首，叫婆婆來收拾。孃的不知是計，入房收拾。</p></div><div class="modern plain"><h4>白话 · 39</h4><p>你说巧不巧！约莫到了夜里更次将尽的时候，朱真的老娘在家里忽然听见有人喊：“着火了！”她赶紧开门一看，原来隔着四五户人家，有家酒店起了火。老太婆慌得要命，急忙跑回屋里收拾东西。
+姑娘听见动静，心想：“这时候不走，还等什么时候！”便走到房门口，叫婆婆快来收拾东西。老太婆不知是计，忙进房去收拾。</p></div><div class="modern study"><h4>简体疏读 · 39</h4><p>你道好巧！约莫也是更尽前后，朱真的老娘在家，只听得叫“有火”！急开门看时，是隔四五家酒店里火起，慌杀娘的，急走入来收拾。女孩儿听得，自思道：“这里不走，更待何时！”走出门首，叫婆婆来收拾。娘的不知是计，入房收拾。</p></div></div><div class="pair" id="xshy-v14-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>女孩兒從熱鬧裏便走，卻不認得路，見走過的人，問道：「曹門裏在那裏？」人指道：「前面便是。」迤逶入了門，又問人：「樊樓酒店在那裏？」人說道：「只在前面。」女孩兒好慌。若還前面遇見朱真，也沒許多話。</p></div><div class="modern plain"><h4>白话 · 40</h4><p>姑娘趁乱跑了出来，却不认得路。见有人经过，便问：“往曹门里怎么走？”
+那人一指：“前头就是。”
+她一路走进城门，又问人：“樊楼酒店在哪儿？”
+人家说：“就在前面。”
+姑娘心里好慌。要是迎面撞上了朱真，往下也就没这么多话好说了。</p></div><div class="modern study"><h4>简体疏读 · 40</h4><p>女孩儿从热闹里便走，却不认得路，见走过的人，问道：“曹门里在那里？”人指道：“前面便是。”迤逶入了门，又问人：“樊楼酒店在那里？”人说道：“只在前面。”女孩儿好慌。若还前面遇见朱真，也没许多话。</p></div></div><div class="pair" id="xshy-v14-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>女孩兒迤逶走到樊樓酒店，見酒博士在門前招呼。女孩兒深深地道個萬福。酒傅士還了喏道：「小娘子沒甚事？」女孩兒道：「這裏莫是樊樓？」酒博士道：「這裏便是。」女孩兒道：「借問則個，范二郎在那裏麼？」酒博士思量道：「你看二郎！直引得光景上門。」酒博士道：「在酒店裏的便是。」女孩兒移身直到櫃邊，叫道：「二郎萬福！」范二郎不聽得都休，聽得叫，慌忙走下櫃來，近前看時，吃了一驚，連聲叫：「滅，滅！」女孩兒道：「二哥，我是人，你道是鬼？」范二郎如何肯信？一頭叫：「滅，滅！」一隻手扶著凳子。卻恨凳子上有許多湯桶兒，慌忙用手提起一隻湯桶兒來，覷著女子臉上手將過去。你道好巧！去那女孩兒太陽上打著。大叫一聲，匹然倒地。慌殺酒保，連忙走來看時，只見女孩兒倒在地下。性命如何？正是：</p></div><div class="modern plain"><h4>白话 · 41</h4><p>姑娘一路找到樊楼酒店，见店里招呼客人的酒博士正站在门口揽客，便深深行了个万福礼。酒博士回了个礼，问：“小娘子，有什么事吗？”
+姑娘说：“这儿可是樊楼？”
+酒博士说：“正是。”
+姑娘说：“借问一声，范二郎在这里吗？”
+酒博士心想：“好个二郎！竟把风流艳遇招到门上来了。”嘴里答道：“店里那位就是。”
+姑娘径直走到柜台边，叫道：“二郎万福！”
+范二郎听不见倒也罢了，一听见这声招呼，忙从柜台里走出来。</p><p>凑到跟前一看，吓了一大跳，连声喊：“灭！灭！”
+姑娘说：“二哥，我是人啊，你当我是鬼吗？”
+范二郎哪里肯信！他一边喊着“灭！灭！”，一边伸手扶住凳子。偏偏凳上搁着好几只盛热汤的桶。他慌乱中提起一只汤桶，照着姑娘脸上就挥了过去。偏就这么巧，正打在姑娘的太阳穴上。姑娘大叫一声，扑通倒地。酒保吓坏了，忙跑过来看，只见姑娘倒在地上。她性命如何？正是：</p></div><div class="modern study"><h4>简体疏读 · 41</h4><p>女孩儿迤逶走到樊楼酒店，见酒博士在门前招呼。女孩儿深深地道个万福。酒傅士还了喏道：“小娘子没甚事？”女孩儿道：“这里莫是樊楼？”酒博士道：“这里便是。”女孩儿道：“借问则个，范二郎在那里么？”酒博士思量道：“你看二郎！直引得光景上门。”酒博士道：“在酒店里的便是。”女孩儿移身直到柜边，叫道：“二郎万福！”范二郎不听得都休，听得叫，慌忙走下柜来，近前看时，吃了一惊，连声叫：“灭，灭！”女孩儿道：“二哥，我是人，你道是鬼？”范二郎如何肯信？一头叫：“灭，灭！”一只手扶着凳子。却恨凳子上有许多汤桶儿，慌忙用手提起一只汤桶儿来，觑着女子脸上手将过去。你道好巧！去那女孩儿太阳上打着。大叫一声，匹然倒地。慌杀酒保，连忙走来看时，只见女孩儿倒在地下。性命如何？正是：</p><aside class="note" aria-label="随文疏解"><p><b>道个万福</b>　妇女见面行礼时说的问候语。</p></aside></div></div><div class="pair" id="xshy-v14-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>小園昨夜東風惡，吹折江梅就地橫。</p></div><div class="modern plain"><h4>白话 · 42</h4><p>昨晚小园里，东风刮得好狠，吹折了一枝江梅，横在地上。</p></div><div class="modern study"><h4>简体疏读 · 42</h4><p>小园昨夜东风恶，吹折江梅就地横。</p><aside class="note" aria-label="随文疏解"><p><b>小园昨夜东风恶</b>　园中梅树被东风摧折，是借花写胜仙刚逃到意中人眼前，竟又丢了性命。</p></aside></div></div><div class="pair" id="xshy-v14-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>酒博士看那女孩兒時，血浸著死了。范二郎口裏兀自叫：「滅，滅！」范大郎見外頭鬧吵，急走出來看了，只聽得兄弟叫：「滅，滅！」大郎問兄弟：「如何做此事？」良久定醒。問：「做甚打死他？」二郎道：「哥哥，他是鬼！曹門裏販海周大郎的女兒。」大郎道：「他若是鬼，須沒血出，如何計結？」去酒店門前哄動有二三十人看，即時地方便入來捉范二郎。范大郎對眾人道：「他是曹門裏周大郎的女兒，十一月已自死了。我兄弟只道他是鬼，不想是人，打殺了他。我如今也不知他是人是鬼。你們要捉我兄弟去，容我請他爺來看屍則個。」眾人道：「既是恁地，你快去請他來。」</p></div><div class="modern plain"><h4>白话 · 43</h4><p>酒博士低头一看，姑娘已经倒在血泊里死了。范二郎嘴里还在喊：“灭！灭！”范大郎听见外头闹哄哄的，急忙跑出来看，只听弟弟一声接一声地喊“灭！灭！”
+大郎问弟弟：“你怎么干出这种事来？”过了好半天，二郎才定下神来。大郎又问：“你为什么打死她？”
+二郎说：“哥哥，她是鬼啊！她是曹门里做海上买卖的周大郎的女儿。”
+大郎说：“她要是鬼，就不该流血。如今这事怎么了结？”
+酒店门口一下子聚了二三十个人来看热闹，地方上管事的立刻进来拿范二郎。范大郎对众人说：“她是曹门里周大郎的女儿，十一月里就死了。我弟弟只当她是鬼，没想到是人，竟把她打死了。如今连我也不知道她到底是人是鬼。诸位要带我弟弟走，请先容我叫她爹来认一认尸首。”
+众人说：“既然这样，你快去请他来。”</p></div><div class="modern study"><h4>简体疏读 · 43</h4><p>酒博士看那女孩儿时，血浸着死了。范二郎口里兀自叫：“灭，灭！”范大郎见外头闹吵，急走出来看了，只听得兄弟叫：“灭，灭！”大郎问兄弟：“如何做此事？”良久定醒。问：“做甚打死他？”二郎道：“哥哥，他是鬼！曹门里贩海周大郎的女儿。”大郎道：“他若是鬼，须没血出，如何计结？”去酒店门前哄动有二三十人看，即时地方便入来捉范二郎。范大郎对众人道：“他是曹门里周大郎的女儿，十一月已自死了。我兄弟只道他是鬼，不想是人，打杀了他。我如今也不知他是人是鬼。你们要捉我兄弟去，容我请他爷来看尸则个。”众人道：“既是恁地，你快去请他来。”</p></div></div><div class="pair" id="xshy-v14-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>范大郎急急奔到曹門裏周大郎門前，見個奶子問道：「你是兀誰？」范大郎道：「樊樓酒店范大郎在這裏，有些急事，說聲則個。」奶子即時入去請。不多時，周大郎出來，相見罷。</p></div><div class="modern plain"><h4>白话 · 44</h4><p>范大郎急急忙忙奔到曹门里周大郎家门口，迎面有个奶娘问：“你是哪一位？”
+范大郎说：“我是樊楼酒店的范大郎，有件急事，请替我通报一声。”奶娘立即进去请人。不一会儿，周大郎出来，彼此见过了礼。</p></div><div class="modern study"><h4>简体疏读 · 44</h4><p>范大郎急急奔到曹门里周大郎门前，见个奶子问道：“你是兀谁？”范大郎道：“樊楼酒店范大郎在这里，有些急事，说声则个。”奶子即时入去请。不多时，周大郎出来，相见罢。</p></div></div><div class="pair" id="xshy-v14-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>范大郎說了上件事，道：「敢煩認屍則個，生死不忘。」周大郎也不肯信。范大郎閒時不是說謊的人。周大郎同范大郎到酒店前看見也呆了，道：「我女兒已死了，如何得再活？有這等事！」那地方不容范大郎分說，當夜將一行人拘鎖，到次早解入南衙開封府。包大尹看了解狀，也理會不下，權將范二郎送獄司監候。一面相屍，一面下文書行使臣房審實。作公的一面差人去墳上掘起看時，只有空棺材。問管墳的張一、張二，說道：「十一月間，雪下時，夜間聽得狗子叫。次早開門看，只見狗子死在雪裏，更不知別項因依。」把文書呈大尹。</p></div><div class="modern plain"><h4>白话 · 45</h4><p>范大郎把方才的事讲了一遍，又说：“敢烦您去认一认尸首，这份恩情我生死不忘。”
+周大郎起先也不肯信。可范大郎平日里并不是个说谎的人。周大郎跟着他来到酒店门前，一看也呆住了：“我女儿已经死了，怎么能再活过来？竟有这样的事！”
+地方上管事的再不容范大郎分说，当晚就把一干人等都拘起来，锁了去，第二天一早押到南衙开封府。包大尹看了押解犯人的文状，也弄不明白是怎么回事，暂且把范二郎交给狱司，关押候审。一面派人验尸，一面发下公文，叫缉捕房查清实情。
+公人派人赶到坟上掘开一看，只有一口空棺材。问守坟的张大郎、张二郎，两人说：“十一月里下雪那几天，有天夜里听见狗叫。第二天早上开门一看，只见狗死在雪地里。除此之外，实在不知道别的内情。”公人把查得的情形写成文书，呈给了大尹。</p></div><div class="modern study"><h4>简体疏读 · 45</h4><p>范大郎说了上件事，道：“敢烦认尸则个，生死不忘。”周大郎也不肯信。范大郎闲时不是说谎的人。周大郎同范大郎到酒店前看见也呆了，道：“我女儿已死了，如何得再活？有这等事！”那地方不容范大郎分说，当夜将一行人拘锁，到次早解入南衙开封府。包大尹看了解状，也理会不下，权将范二郎送狱司监候。一面相尸，一面下文书行使臣房审实。作公的一面差人去坟上掘起看时，只有空棺材。问管坟的张一、张二，说道：“十一月间，雪下时，夜间听得狗子叫。次早开门看，只见狗子死在雪里，更不知别项因依。”把文书呈大尹。</p><aside class="note" aria-label="随文疏解"><p><b>监候</b>　先拘押在监，等候下一步审处。</p></aside></div></div><div class="pair" id="xshy-v14-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>大尹焦躁，限三日要捉上件賊人。展個兩三限，並無下落。好似：</p></div><div class="modern plain"><h4>白话 · 46</h4><p>大尹又急又恼，限三天之内捉到那个盗墓贼。期限一连宽展了两三回，还是全无下落。好比是：</p></div><div class="modern study"><h4>简体疏读 · 46</h4><p>大尹焦躁，限三日要捉上件贼人。展个两三限，并无下落。好似：</p></div></div><div class="pair" id="xshy-v14-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>金瓶落井全無信，鐵槍磨針尚少功。</p></div><div class="modern plain"><h4>白话 · 47</h4><p>金瓶掉进井里，一点音信也没有。要把铁枪磨成针，眼下还差得远呢。</p></div><div class="modern study"><h4>简体疏读 · 47</h4><p>金瓶落井全无信，铁枪磨针尚少功。</p><aside class="note" aria-label="随文疏解"><p><b>金瓶落井全无信</b>　金瓶沉井，再无音信。官府看见空棺，也知道有人动过坟，却迟迟查不出是谁。</p></aside></div></div><div class="pair" id="xshy-v14-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>且說范二郎在獄司間想：「此事好怪！若說是人，他已死過了，見有入殮的仵作及墳墓在彼可證；若說是鬼，打時有血，死後有屍，棺材又是空的。」展轉尋思，委決不下，又想道：「可惜好個花枝般的女兒！若是鬼，倒也罷了；若不是鬼，可不枉害了他性命！」夜裏翻來覆去，想一會，疑一會，轉睡不著。直想到茶坊裏初會時光景，便道：「我那日好不著迷哩！四目相視，急切不能上手。不論是鬼不是鬼，我且慢慢裏商量，直恁性急，壞了他性命，好不罪過！如今陷於縲紲，這事又不得明白，如何是了！悔之無及！」轉悔轉想，轉想轉悔。捱了兩個更次，不覺睡去。</p></div><div class="modern plain"><h4>白话 · 48</h4><p>再说范二郎，关在牢里越想越奇怪：“要说她是人，她明明已经死过一回，替她收殓的仵作还在，坟也在那里，都可以作证。要说她是鬼，打下去又会流血，死了还留下尸首，坟里的棺材又是空的。”
+他翻来覆去地想，怎么也想不明白。又想：“可惜啊，好端端一个花枝似的姑娘！要是鬼，倒也罢了。要不是鬼，我岂不是白白害了她一条命！”
+到了夜里，他翻来覆去，想一阵，疑一阵，越发睡不着。一直想到那天在茶坊初见面的情景，自言自语道：“那天我见了她，多么着迷啊！两双眼睛你看着我，我看着你，只恨不能立刻就到一起。不管她是不是鬼，我好歹也该先跟她慢慢说。偏偏这么性急，送了她的命，多大的罪过！如今我自己又戴上镣铐，关在牢里，事情还闹不明白，到底怎么才能了结？后悔也来不及了！”
+越后悔越想，越想越后悔。苦熬了两个更次，不知不觉睡着了。</p></div><div class="modern study"><h4>简体疏读 · 48</h4><p>且说范二郎在狱司间想：“此事好怪！若说是人，他已死过了，见有入殓的仵作及坟墓在彼可证；若说是鬼，打时有血，死后有尸，棺材又是空的。”展转寻思，委决不下，又想道：“可惜好个花枝般的女儿！若是鬼，倒也罢了；若不是鬼，可不枉害了他性命！”夜里翻来覆去，想一会，疑一会，转睡不着。直想到茶坊里初会时光景，便道：“我那日好不着迷哩！四目相视，急切不能上手。不论是鬼不是鬼，我且慢慢里商量，直恁性急，坏了他性命，好不罪过！如今陷于缧绁，这事又不得明白，如何是了！悔之无及！”转悔转想，转想转悔。捱了两个更次，不觉睡去。</p><aside class="note" aria-label="随文疏解"><p><b>缧绁</b>　原指捆人的绳索，这里指范二郎被监禁，无法解释死者为何再次出现。</p></aside></div></div><div class="pair" id="xshy-v14-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>夢見女子勝仙，濃妝而至。范二郎大驚道：「小娘子原來不死。」小娘子道：「打得偏些，雖然悶倒，不曾傷命。奴兩遍死去，都只為官人。今日知道官人在此，特特相尋，與官人了其心願，休得見拒，亦是冥數當然。」范二郎忘其所以，就和他雲雨起來。枕蓆之間，歡情無限。事畢，珍重而別。醒來方知是夢，越添了許多想悔。次夜亦復如此。到第三夜又來，比前愈加眷戀，臨去告訴道：「奴陽壽未絕。今被五道將軍收用。奴一心只憶著官人，泣訴其情，蒙五道將軍可憐，給假三日。如今限期滿了，若再遲延，必遭呵斥。奴從此與官人永別。官人之事，奴已拜求五道將軍，但耐心，一月之後，必然無事。」范二郎自覺傷感，啼哭起來。醒了，記起夢中之言，似信不信。剛剛一月三十個日頭，只見獄卒奉大尹鈞旨，取出范二郎赴獄司勘問。</p></div><div class="modern plain"><h4>白话 · 49</h4><p>睡梦中，只见胜仙打扮得十分艳丽，向他走来。范二郎大吃一惊，说：“小娘子，原来你没死！”
+胜仙说：“那一下打偏了些，虽把我打昏了，倒没伤我的性命。我两次死过去，全是为了官人。今天知道官人在这里，特地来找你，跟你一同了却心愿。请别拒绝我，这也是冥冥中注定的缘分。”
+范二郎一时忘了身在何处，便和她亲热起来。两人同床共枕，欢情无限。事后互道珍重，依依惜别。醒来才知是梦，心里越发思念她，也越发后悔。</p><p>第二夜还是这样。
+到了第三夜，胜仙又来了，比前两夜更加依恋不舍。临走时告诉他：“我的阳寿还没到头。如今五道将军已经收我在他手下当差。我心里只惦记着官人，哭着把这段情由告诉了将军。蒙他可怜，准了我三天假。如今期限已满，再耽搁下去，一定要挨骂了。我从此跟官人永别了。官人的案子，我已经叩求过五道将军。你只管耐心等着，一个月以后，必定没事。”
+范二郎心里悲伤，哭了起来。醒来记起梦里的话，半信半疑。恰好过了一个月，整整三十天，只见狱卒奉了大尹的命令，提范二郎出来，到狱司接受讯问。</p></div><div class="modern study"><h4>简体疏读 · 49</h4><p>梦见女子胜仙，浓妆而至。范二郎大惊道：“小娘子原来不死。”小娘子道：“打得偏些，虽然闷倒，不曾伤命。奴两遍死去，都只为官人。今日知道官人在此，特特相寻，与官人了其心愿，休得见拒，亦是冥数当然。”范二郎忘其所以，就和他云雨起来。枕席之间，欢情无限。事毕，珍重而别。醒来方知是梦，越添了许多想悔。次夜亦复如此。到第三夜又来，比前愈加眷恋，临去告诉道：“奴阳寿未绝。今被五道将军收用。奴一心只忆着官人，泣诉其情，蒙五道将军可怜，给假三日。如今限期满了，若再迟延，必遭呵斥。奴从此与官人永别。官人之事，奴已拜求五道将军，但耐心，一月之后，必然无事。”范二郎自觉伤感，啼哭起来。醒了，记起梦中之言，似信不信。刚刚一月三十个日头，只见狱卒奉大尹钧旨，取出范二郎赴狱司勘问。</p><aside class="note" aria-label="随文疏解"><p><b>勘问</b>　审查并讯问案情。</p></aside></div></div><div class="pair" id="xshy-v14-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>原來開封府有一個常賣董貴，當日綰著一個籃兒，出城門外去，只見一個婆子在門前叫常賣，把著一件物事遞與董貴。是甚的？是一朵珠子結成的梔子花。那一夜朱真歸家，失下這朵珠花。婆婆私下撿得在手，不理會得直幾錢，要賣一兩貫錢作私房。董貴道：「要幾錢？」婆子道：「胡亂。」董貴道：「還你兩貫。」婆子道：「好。」董貴還了錢，徑將來使臣房裏，見了觀察，說道恁地。即時觀察把這朵梔子花徑來曹門裏，教周大郎、周媽媽看，認得是女兒臨死帶去的。</p><p>即時差人捉婆子。婆子說：「兒子朱真不在。」當時搜捉朱真不見，卻在桑家瓦裏看耍，被作公的捉了，解上開封府。包大尹送獄司勘問上件事情，朱真抵賴不得，一一招伏。當案薛孔目初擬朱真劫墳當斬，范二郎免死，刺配牢城營，未曾呈案。其夜夢見一神如五道將軍之狀，怒責薛孔目曰：「范二郎有何罪過，擬他刺配！快與他出脫了。」薛孔目醒來，大驚，改擬范二郎打鬼，與人命不同，事屬怪異，宜徑行釋放。包大尹看了，都依擬。范二郎歡天喜地回家。後來娶妻，不忘周勝仙之情，歲時到五道將軍廟中燒紙祭奠。有詩為證：</p></div><div class="modern plain"><h4>白话 · 50</h4><p>原来开封府有个走街串巷收卖零碎物件的小贩，叫董贵。这天他挎着个篮子出了城门，见一个老婆婆站在门口招呼收货的，递给他一样东西。是什么呢？一朵用珠子穿成的栀子花。
+朱真那天夜里回家时，掉下了这朵珠花。他娘悄悄捡了起来，也不知道值多少钱，想卖上一两贯，留作私房钱。
+董贵问：“要多少钱？”
+老婆婆说：“随便给吧。”
+董贵说：“给你两贯。”
+老婆婆说：“好。”
+董贵付过钱，径直拿着珠花去了缉捕房，见了负责缉捕的观察，把收花的经过一说。</p><p>观察立刻带着这朵栀子花来到曹门里，给周大郎和周妈妈看。两人认出，正是女儿死时戴了去的那朵。官差马上去抓那老婆婆。
+老婆婆说：“我儿子朱真不在家。”官差当场搜捕，没找着朱真。原来他正在桑家瓦子里看热闹，叫公人逮住，押上开封府。包大尹把他交给狱司审问这件案子。朱真抵赖不掉，从头到尾都招认了。
+管这桩案子的薛孔目起初拟了判词，要以盗掘坟墓的罪名判朱真斩刑。范二郎免死，在身上刺字，发配到牢城营服役。</p><p>案卷还没呈上去，当天夜里，薛孔目梦见一位神人，模样就像五道将军，怒声责问他：“范二郎有什么罪过，你要判他刺配？快把他的罪给开脱了！”
+薛孔目惊醒过来，吓了一跳，改拟判词，说范二郎打的是鬼，跟寻常人命案不同。事情离奇，应当直接释放。包大尹看了，全部照准。范二郎欢天喜地回了家。后来他另娶了妻子，却没忘记周胜仙对他的一片情意，每逢年节，都到五道将军庙里烧纸祭奠。有诗为证：</p></div><div class="modern study"><h4>简体疏读 · 50</h4><p>原来开封府有一个常卖董贵，当日绾着一个篮儿，出城门外去，只见一个婆子在门前叫常卖，把着一件物事递与董贵。是甚的？是一朵珠子结成的栀子花。那一夜朱真归家，失下这朵珠花。婆婆私下捡得在手，不理会得直几钱，要卖一两贯钱作私房。董贵道：“要几钱？”婆子道：“胡乱。”董贵道：“还你两贯。”婆子道：“好。”董贵还了钱，径将来使臣房里，见了观察，说道恁地。即时观察把这朵栀子花径来曹门里，教周大郎、周妈妈看，认得是女儿临死带去的。</p><p>即时差人捉婆子。婆子说：“儿子朱真不在。”当时搜捉朱真不见，却在桑家瓦里看耍，被作公的捉了，解上开封府。包大尹送狱司勘问上件事情，朱真抵赖不得，一一招伏。当案薛孔目初拟朱真劫坟当斩，范二郎免死，刺配牢城营，未曾呈案。其夜梦见一神如五道将军之状，怒责薛孔目曰：“范二郎有何罪过，拟他刺配！快与他出脱了。”薛孔目醒来，大惊，改拟范二郎打鬼，与人命不同，事属怪异，宜径行释放。包大尹看了，都依拟。范二郎欢天喜地回家。后来娶妻，不忘周胜仙之情，岁时到五道将军庙中烧纸祭奠。有诗为证：</p><aside class="note" aria-label="随文疏解"><p><b>常卖</b>　走街收买、转卖零星物件的人。正是这一行当让陪葬珠花重新出现在人前。</p><p><b>刺配牢城营</b>　先在犯人身上刺字，再发往牢城营服役。薛孔目起先认为范二郎应免死而刺配，这时拟议还没有呈报。</p><p><b>改拟范二郎打鬼</b>　珠花破的是劫坟案，范二郎获释还靠另一层曲折。薛孔目梦中受五道将军责问，改写拟判，把误作鬼怪而打的事列作异案，包大尹准了。</p></aside></div></div><div class="pair" id="xshy-v14-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>情郎情女等情痴，只為情奇事亦奇。
+若把無情有情比，無情翻似得便宜。</p></div><div class="modern plain"><h4>白话 · 51</h4><p>多情的姑娘，多情的郎，两个都是一样的情痴。只因这段情出奇，惹出来的事也出奇。
+要把无情的人和有情的人比一比，倒像是无情的人占了便宜。</p></div><div class="modern study"><h4>简体疏读 · 51</h4><p>情郎情女等情痴，只为情奇事亦奇。
+若把无情有情比，无情翻似得便宜。</p><aside class="note" aria-label="随文疏解"><p><b>无情翻似得便宜</b>　结句反问深情的人何以吃尽苦头，倒像是无情的人占了便宜。</p></aside></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B713.html#xshy-v13">上一篇 · 勘皮靴单证二郎神</a> <a href="%E5%8D%B715.html#xshy-v15">下一篇 · 赫大卿遗恨鸳鸯绦</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>
