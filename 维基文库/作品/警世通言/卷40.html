@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷四十 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷四十</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-40">旌阳宫铁树镇妖</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-40">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC40%E5%8D%B7&amp;oldid=13349489" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-40" tabindex="-1"><p class="kicker">警世通言 · 卷四十</p><h2>旌阳宫铁树镇妖</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%AE%B8%E9%80%8A%E4%BF%AE%E9%81%93">许逊修道</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%97%8C%E9%98%B3%E6%B5%8E%E6%B0%91">旌阳济民</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%B8%88%E5%BE%92%E6%96%A9%E8%9B%9F">师徒斩蛟</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E9%93%81%E6%A0%91%E9%94%81%E9%BE%99">铁树锁龙</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E4%B8%BE%E5%AE%B6%E9%A3%9E%E5%8D%87">举家飞升</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-40">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC40%E5%8D%B7&amp;oldid=13349489" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-40">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>太上老君预知四百年后江西有水妖之祸，派孝悌王把道法传给兰公，再由兰公传给谌母。许家父子两代倾财救荒，玉帝命玉洞天仙投生为许逊。许逊向吴猛学道，请郭璞择居西山，受荐做旌阳县令，点石成金，替百姓解了欠税之困，又用符水救治疫病。辞官后，他得天庭赐剑，向谌母学得飞步斩邪的法术，回过头来做了吴猛的师父。</p><p>才子张酷误吞火龙卵，化成孽龙，带着子孙同党兴风作浪。许逊与众弟子几度迎战，保住豫章，追到福建收伏余蛟。孽龙请南海龙王三太子助战，又托观音讲和，限期要滚出一百条河，它只滚成九十九条，只得逃走。它先在黄冈教书，后化名慎郎，入赘长沙刺史贾家，伺机回豫章报仇。许逊化黑牛斗黄牛，循井中水路追到贾府，扮作医生擒住孽龙，用铁链把它锁在豫章城南井中的铁树上。</p><p>许逊和吴猛、郭璞劝王敦罢兵未成，后来回到西山讲道，留下忠、孝、廉、谨、宽、裕、容、忍八字教诫。功德圆满后，许逊连宅飞升，又为尚未随行的五位弟子奏请仙职。篇末记述乡人立祠、游帷观改建玉隆万寿宫，以及历代相传的显灵故事。</p></section><p class="note">第62、94段分别有“&lt;口虩&gt;”“&lt;王吉&gt;”。第2段老君降生年代、释迦牟尼生地等按篇中传说译。第3段“群……交”据上下文串作列举，“稽道”按稽首行礼译。第7段“銅符”下文又作“金符”，分别保留。第9段丹诀“沴”暂作火的烈气解。第10段“洋子江”译作扬子江。第12段“查鏤”暂取雕镂义。第15段举家“數十口”与第7段“百餘口”，封号“孝明王”与前后“孝道明王”各照原段。第22段黄巾起事的纪年及第25、26段三月受孕八月生产的说法均照本篇。第28段“詹𣆡”名照原字，吴猛官历及下文跨代人物均依小说叙事。第30、31段“交壒”依语境按交合译。第31段《洞仙歌》丹诀中“四五三”“日丁”“嶽濆”等语义晦涩，数目和“日丁”留原说，“嶽濆”暂按山水译。第37段“𥃳”“盱”同段互见，外甥及其母姓氏统一作盱，“朝遷”按朝廷译。第42段“符洪”依录文书写。第48段“身長九萬”未记单位，不补；“𮀠々磅磅”作风声，“不也古木”依上下对句暂译倒下的古木。“宗生”据乘风破浪典故指宗悫。第52段“焦葉”按蕉叶译。第59段“心是”按心里解。第62段“口虩”合字符号与前后拟声词连译为雷声，“蔡元中”照原名保留。第63段“杪針洞”“嘆早湖”“葉佑侯”均照录文。第66段“朱漫泙”保留录文次序。第70段“土狗子”据麦陇、田埂与虫类并列的语境译为蝼蛄。第73段“例元規”按庾元规扬尘的典故译。第75段“摩旗”按挥旗译。第76段蛟党人数自称七八百余，社神报八百余，仍从各段。第83段“𦴶洋”地名照录。“斬去一尾”依下文“其蛟無尾”译为斩去尾巴。第88段“萬畝”与“千頃”按原数分别译。第91段“到年”据诗意暂译当年。第92段“孝悌明王”照此处称谓。第93段“三味的真火”按三昧真火译，末段借药名写三太子的装束，保留药名双关。第94段“王吉”合字与“砅𥒷”均依铁杵碰撞的响声译写。第96段四海龙王的名号、三太子受罚变骡等与别书常见说法有异，均照本篇。第99段拆字联保留原句，附释“曾”“魯”、“史”“吏”字形。第103段“入贅年”年数字疑缺，译作入赘这些年；“侯其力倦”按等候译。第106段“驪宮井”照原名。第108段只说左腿伤，第110段兼言左额伤，照各段译。第112段“舉懷”据下文变出白鹤的情节按举杯译。第114段“小口世界”依上下句译小小一方天地。第115段“甲戍”按干支甲戌译；“九天都仙大使”诏书作“九州都仙大使”，与前文“高明太史”“孝仙王”等称号的差异分别照译。第117段诏书称许琰为曾祖、母为张氏，与第22、25段许琰为祖父、母为何氏不同，分段照译。第115、117段“叚丘仲”和第118段“叚丘鍾”统一作段丘仲。第118段“衛弘”依文保留，与第6段卫弘康互见。第119段“元加寅奉”据句意译为越发恭敬供奉；乩语“一簷耽”疑涉担字双关，暂作“一担全担”，谶意存疑。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-40-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>春到人間景色新，桃紅李白柳條青。
+香車寶馬閒來往，引卻東風入禁城。
+釃剩酒，豁吟情，頓教忘卻利和名。
+豪來試說當年事，猶記旌陽伏水精。</p></div><div class="modern"><h4>白话 · 1</h4><p>春到人间，景色一新，
+桃花红，李花白，柳条青。
+华贵的车马悠闲地来来往往，
+把春风也引进了宫城。
+斟上余酒，放开诗兴，
+一下子把功名利禄都忘清。
+豪兴来了，且说说当年的事，
+还记得许旌阳是怎样降伏水怪的。</p></div></div><div class="pair" id="jsty-40-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>粵自混沌初闢，民物始生，中間有三個大聖人，為三教之祖。三教是甚麼教？一是儒家：乃孔夫子，刪述《六經》，垂憲萬世，為歷代帝王之師，萬世文章之祖，這是一教。一是釋家：是西方釋迦牟尼佛祖，當時生在舍衛國剎利王家；放大智光明，照十方世界，地湧金蓮華，丈六金身，能變能化，無大無不大，無通無不通，普度眾生，號作天人師，這又是一教。一是道家：是太上老君，乃元氣之祖，生天生地，生佛生仙，號鐵師元煬上帝；他化身周曆塵沙，也不可計數；至商湯王四十八年，又來出世，乘太陽日精，化為彈丸，流入玉女口中。</p><p>玉女吞之，遂覺有孕，懷胎八十一年，直到武丁九年，破脅而生。生下地時，鬚髮就白，人呼為老子。老子生在李樹上，因指李為姓，名耳，字伯陽。後騎著青牛出函谷關。把關吏尹喜望見紫氣，知是異人，求得《道德真經》共五千言，傳留於世。老子入流沙修煉成仙，今居太清仙境，稱為道德天尊，這又是一教。</p></div><div class="modern"><h4>白话 · 2</h4><p>话说自从混沌初开，人与万物才有了生息，这中间出了三位大圣人，做了三教的祖师。哪三教呢？
+一是儒家。祖师就是孔夫子，他删订、阐述《六经》，给万世留下准则，做了历代帝王的老师、千秋万代文章的宗祖。这是一教。
+一是释家。祖师就是西方的释迦牟尼佛，当年降生在舍卫国刹利王家。他放出大智慧的光明，照遍十方世界，地下涌出金色莲花。他那一丈六尺高的金身，变化无穷，能大到无边无际，神通无所不达，普度一切众生，号称“天人师”。</p><p>这又是一教。
+一是道家。祖师就是太上老君，他是天地间元气的始祖，生出天和地，生出佛和仙，号称“铁师元炀上帝”。他化出无数分身，走遍了像尘沙一样多的世界，数也数不清。到了商汤王四十八年，他又一次降生人间，借着太阳的精气，化作一粒弹丸，滚进玉女嘴里。玉女吞下，便觉得有了身孕，一怀就是八十一年，直到武丁九年，老君才破开母亲的肋下生出来。他一落地，胡须头发就全白了，人们叫他“老子”。</p><p>老子生在一棵李树上，就指着李树，拿李字做了姓，名耳，字伯阳。后来他骑着青牛出函谷关。守关的官吏尹喜望见一片紫气，知道来了位异人，向他求得一部《道德真经》，共五千字，流传世间。老子走进流沙之地，修炼成仙，如今住在太清仙境，尊称“道德天尊”。这又是一教。</p></div></div><div class="pair" id="jsty-40-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>那三教之中，惟老君為道祖，居於太清仙境，彩雲繚繞，瑞氣氤氳。一日是壽誕之辰，群三十三天天宮，交終南山、蓬萊山、閬苑山等處，三十六洞天，七十二福地，列位神仙，千千萬萬，或跨綵鸞，或騎白鶴，或馭赤龍，或駕丹鳳，皆飄飄然乘雲而至。次第朝賀，獻上壽詞，稽道作禮。</p></div><div class="modern"><h4>白话 · 3</h4><p>在三教之中，做道家始祖的老君住在太清仙境，那里彩云缭绕，祥瑞的气息弥漫四方。一天，正逢老君寿诞，从三十三重天的各处天宫，到终南山、蓬莱山、阆苑山等地，三十六洞天、七十二福地的列位神仙，成千上万，有的跨着彩鸾，有的骑着白鹤，有的驾驭赤龙，有的乘着丹凤，全都飘飘然踏云而来。依次上前朝贺，献上祝寿的词，低头下拜行礼。</p></div></div><div class="pair" id="jsty-40-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>詞名《水龍吟》：</p></div><div class="modern"><h4>白话 · 4</h4><p>这首祝寿的词，调寄《水龙吟》：</p></div></div><div class="pair" id="jsty-40-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>紅雲紫蓋葳蕤，仙宮渾是陽春候。
+玄鶴來時，青牛過處，彩雲依舊。
+壽誕宏開，喜《道德》五千言，流傳萬古不朽。
+況是天上仙筵，獻珍果人間未有；
+巨棗如瓜，與著萬歲冰桃，千年碧藕。
+比乾坤永劫無休，舉滄海為真仙壽。</p></div><div class="modern"><h4>白话 · 5</h4><p>红云翻涌，紫色华盖垂着繁盛的流苏，仙宫里处处是阳春时节。
+黑鹤飞来时，青牛走过处，彩云依旧美丽。
+今日大开寿宴，可喜《道德经》这五千字，千秋万代永传不朽。
+更何况天上的神仙筵席，献上的都是人间没有的珍果。
+有瓜一样大的枣子，还有生长万年的冰桃、历经千年的碧藕。
+愿您同天地一样长久，经历无穷劫数永不停休，捧起整座沧海作酒，敬献给真仙祝寿！</p></div></div><div class="pair" id="jsty-40-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>彼時老君見群臣贊賀，大展仙顏，即設宴相待。酒至半酣，忽太白金星越席言曰：「眾仙長知南贍部洲江西省之事乎？江西分野，舊屬豫章。其地四百年後，當有蛟蜃為妖，無人降伏，千百里之地，必化成中洋之海也。」老君曰：「吾已知之。江西四百年後，有地名曰西山，龍盤虎踞，水繞山環，當出異人，姓許，名遜，可為群仙領袖，殄滅妖邪。今必須一仙下凡，擇世人德行渾全者，傳以道法，使他日許遜降生，有傳授淵源耳。」</p><p>斗中一仙，乃孝悌王，姓衛，名弘康，字伯衝，出曰：「某觀下凡有蘭期者，素行不疚，兼有仙風道骨，可傳以妙道。更令付此道與女真諶母，諶母付此道於許遜。口口相承，心心相契，使他日真仙有所傳授，江西不至沉沒，諸仙以為何如？」老君曰：「善哉！善哉！」眾仙即送孝悌王至焰摩天中，通明殿下，將此事奏聞玉帝。玉帝允奏，即命直殿仙官，將神書玉旨付與孝悌王領訖。孝悌王辭別眾仙，躡起祥雲，頃刻之間，到閻浮世界來了。</p></div><div class="modern"><h4>白话 · 6</h4><p>那时老君见众仙都来颂扬祝贺，喜笑颜开，便摆下宴席招待大家。酒喝到半酣，忽然太白金星离开座位，走出来说：“众位仙长可知道南赡部洲江西省的事吗？江西这片地方，按星宿划分的区域，原属豫章。再过四百年，那里就会有蛟龙、蜃怪兴妖作乱，没人能够降伏，方圆千百里地，都要化作一片汪洋大海。”
+老君说：“这事我已知道。江西有个地方叫西山，山势像龙盘虎踞，四面山环水绕，四百年后，那里当出一位异人，姓许名逊，能够做众仙的领袖，消灭妖邪。</p><p>如今须派一位仙人下凡，从世人中挑选一位德行完美的人，传给他道法，好让日后许逊降生时，有一脉相传的师承。”
+北斗星中有一位仙人，便是孝悌王，姓卫，名弘康，字伯冲，走出来说：“我看下界有个叫兰期的人，素来品行无可挑剔，又生得仙风道骨，可以把精妙的道法传给他。再叫他把道法传给女真人谌母，谌母再传给许逊。这样一代代口头传授，心心相印，使日后的真仙有人传授道法，江西也不至于沉没。</p><p>众位仙长以为如何？”老君说：“好啊！好啊！”
+众仙便送孝悌王到焰摩天的通明殿下，把这件事奏明玉帝。玉帝准奏，立刻命值殿仙官把神书和玉旨交给孝悌王。孝悌王领受完毕，辞别众仙，踏上祥云，顷刻之间，就来到了人间。</p></div></div><div class="pair" id="jsty-40-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>卻說前漢有一人姓蘭，名期，字子約，本貫兗州曲阜縣高平鄉九原里人氏。歷年二百，鶴髮童顏，率其家百餘口，精修孝行，以善化人，與物無怍。時人不敢呼其名，盡稱為蘭公。彼時兒童謠云：「蘭公蘭公，上與天通，赤龍下迎，名列斗中。」人知其必仙也。一日，蘭公憑几而坐，忽有一人，頭戴逍遙巾，身披道袍，腳穿雲履，手中拿一個魚鼓簡板兒，瀟瀟灑灑，徐步而來。蘭公觀其有仙家道氣，慌忙下階迎接，分賓坐定。</p><p>茶畢，遂問：「仙翁高姓貴名？」答曰：「吾乃斗中之仙，孝悌王是也。自上清下降，遨遊人間，久聞先生精修孝行，故此相訪。」蘭公聞言，即低頭拜曰：「貧老凡骨，勉修孝行，止可淑一身，不能率四海，有何功德，感動仙靈！」孝悌王遂以手扶起蘭公，曰：「居！吾語汝孝悌之旨。」蘭公欠身起，曰：「願聽指教！」孝悌王曰：「始炁為大道於日中，是為『孝仙王』。元炁為至道於月中，是為『孝道明王』。</p><p>玄炁為孝道於斗中，是為『孝悌王』。夫孝至於天，日月為之明；孝至於地，萬物為之生；孝至於民，王道為之成。是故舜文至孝，鳳凰來翔。姜詩王祥，得魚奉母。即此論之，上自天子，下至庶人，孝道所至，異類皆應。先生修養三世，行滿功成，當得元炁於月中，而為孝道明王。四百年後，晉代有一真仙許遜出世，傳吾孝道之宗，是為眾仙之長，得始炁於日中，而為孝仙王也。」自是孝悌王，悉將仙家妙訣，及金丹寶鑑、銅符鐵券，並上清靈章、飛步斬邪之法，一一傳授與蘭公。</p><p>又囑道：「此道不可輕傳，惟丹陽黃堂者，有一女真諶母，德性純全，汝可傳之，可令諶母傳授與晉代學仙童子許遜，許遜復傳吳猛諸徒，則淵源有自，超凡入聖者，不患無門矣！」孝悌王言罷，足起祥雲，沖霄而去！蘭公拜而送之。自此以後，將金符鐵券秘訣逐一參悟，遂擇地修煉仙丹。</p></div><div class="modern"><h4>白话 · 7</h4><p>却说西汉时，有个人姓兰名期，字子约，家乡在兖州曲阜县高平乡九原里。他已活了二百岁，一头白发，面貌却像孩子一样。他带领全家一百多口人，一心修习孝道，用善行感化别人，待人接物都问心无愧。当时人不敢直叫他的名字，全尊称他为兰公。那时孩子们还唱着一首歌谣：“兰公啊兰公，上头跟天通，赤龙下来接，名字列在北斗中。”大家都知道他一定会成仙。
+有一天，兰公靠着小几坐着，忽然来了一个人，头戴逍遥巾，身披道袍，脚穿云头鞋，手里拿着一副渔鼓简板，潇洒自在，缓步而来。</p><p>兰公看他一派神仙气度，忙下台阶迎接，两人分宾主坐定。喝罢茶，兰公便问：“仙翁尊姓大名？”来人答道：“我是北斗星中的仙人孝悌王，从上清天界下来，遨游人间。久闻先生专心修习孝道，特地前来拜访。”兰公一听，赶紧低头下拜道：“我老汉是个凡夫俗子，勉力行孝，也不过能使自己一人向善，不能为四海之人作表率，有什么功德，竟能感动神仙！”
+孝悌王伸手扶起兰公，说：“请坐！我讲一讲孝顺父母、敬爱兄长的道理给你听。”</p><p>兰公欠身站起，答道：“愿听指教！”孝悌王说：“始气在太阳中化为大道，便是‘孝仙王’。元气在月亮中化为至道，便是‘孝道明王’。玄气在北斗中化为孝道，便是‘孝悌王’。孝心感通上天，日月因此明亮，孝心感通大地，万物因此生长，孝心感通百姓，帝王的仁政便因此得以实现。所以舜帝和周文王孝到了极处，感动得凤凰飞来翱翔。姜诗和王祥孝心感天，都得了鱼奉养母亲。就这些事来说，上至天子，下至平民，孝心所感，连飞禽水族也都来响应。</p><p>先生已经修养了三世，德行圆满，功业告成，应当到月亮里得到元气，做孝道明王。四百年后，到了晋朝，有一位真仙许逊出世，继承我这孝道一派的宗旨，成为众仙之长。他会在太阳中得到始气，做孝仙王。”
+于是孝悌王把仙家的奥妙口诀，还有金丹宝鉴、铜符铁券以及上清灵章、飞步斩邪的法术，一样一样传授给兰公。又叮嘱道：“这道法不可轻易传人。只有丹阳黄堂那地方，有个女真人谌母，德性纯正完备，你可以传给她，再让谌母传授给晋朝来学仙的童子许逊。</p><p>许逊再传给吴猛等徒弟。这样有源有流，想要超凡入圣的人，就不愁找不到入门的路了！”孝悌王说完，脚下涌起祥云，直冲云霄而去！兰公下拜相送。从此他把金符、铁券上的秘诀一一参详领会，便挑选地方，修炼仙丹。</p></div></div><div class="pair" id="jsty-40-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>其法云：</p></div><div class="modern"><h4>白话 · 8</h4><p>炼丹的法诀是这样说的：</p></div></div><div class="pair" id="jsty-40-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>黑鉛天之精，白金地之髓。
+黑隱水中陽，白有火之沴。
+黑白往來蟠，陰陽歸正位。
+二物俱含性，丹經號同類。
+黑以白為天，白以黑為地。
+陰陽混沌時，朵朵金蓮翠。
+寶月滿丹田，霞光照靈慧。
+休閉通天竅，莫洩混元氣。
+精奇口訣功，火候文武意。
+凡中養聖孫，萬般只此貴。
+一日生一男，男男各有配。</p></div><div class="modern"><h4>白话 · 9</h4><p>黑铅是天的精华，白金是地的精髓。
+黑的藏着水里的阳气，白的含有火的猛烈之气。
+黑白往来盘旋交缠，阴阳各自回到正位。
+两样东西都含着内在的本性，丹经上称它们为同类。
+黑把白当作天，白把黑当作地。
+阴阳浑然融为一体时，一朵朵金莲透着翠色。
+宝月的光辉充满丹田，云霞照亮了灵明的智慧。
+别堵住通往上天的孔窍，别泄去浑然一体的元气。
+功夫的精奇全在口传的秘诀，火候的文武缓急也要用心体会。
+从凡俗的身躯里养出圣胎，千般万般，数这一件最珍贵。
+一天生出一个男儿，每个男儿都有自己的配偶。</p></div></div><div class="pair" id="jsty-40-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>蘭公煉丹已成，舉家服之，老者髮白反黑，少者辟穀無飢，遠近聞之，皆知其必飛昇上清也。時有火龍者，係洋子江中孽畜，神通廣大，知得蘭公成道，法教流傳，後來子孫必遭殲滅。乃率領黿帥、蝦兵、蟹將，統領黨類，一齊奔出潮頭，將蘭公宅上團團圍住，喊殺連天。蘭公聽得，不知災從何來，開門一看，好驚人哩！但見：一片黑煙，萬團烈火。卻是紅孩兒身中四十八萬毛孔，一齊迸出；又是華光將手裏三十六塊金磚，一併燒揮。</p><p>咸陽遇之，烽焰三月不絕；崑山遇之，玉石一旦俱焚。疑年少周郎赤壁鏖戰，似智謀諸葛博望燒屯。那火，也不是天火，也不是地火，也不是人火，也不是鬼火，也不是雷公霹靂火，卻是那洋子江中一個火龍吐出來的。驚得蘭公家人，叫苦不迭。蘭公知是火龍為害，問曰：「你這孽畜無故火攻我家，卻待怎的？」孽龍道：「我只問你取金丹寶鑑、銅符鐵券並靈章等事。你若獻我，萬事皆休，不然，燒得你一門盡絕！」</p><p>蘭公曰：「金丹寶鑑等乃斗中孝悌王所授，我怎肯胡亂與你？」只是那火光中，閃出一員黿帥，形容古怪，揹負團牌，揚威耀武。蘭公睜仙眼一看，原來是個黿鼉，卻不在意下。又有那蝦兵亂跳，蟹將橫行，一個個身披甲冑，手執鋼叉。蘭公又舉仙眼一看，原來都是蝦蟹之屬，轉不著意了。遂剪下一個中指甲來，約有三寸多長，呵了一口仙氣，念動真言，化作個三尺寶劍。</p></div><div class="modern"><h4>白话 · 10</h4><p>兰公炼成仙丹，全家都服了。老人白发转黑，年轻人不吃五谷也不觉得饿。远近的人听了，都知道他一定会飞升上清仙境。那时有一条火龙，是扬子江里的孽畜，神通广大，得知兰公修成大道，心想他这门道法一流传开，自己的后代子孙将来必定要被斩尽杀绝。于是率领鼋帅、虾兵、蟹将，统带一众同党，一齐冲上潮头，团团围住兰公的宅院，喊杀声震天。
+兰公听见，不知祸从何来，开门一看，好吓人哪！</p><p>只见黑烟一片，烈火万团。像是红孩儿身上四十八万个毛孔一齐喷出火来，又像华光将军把手里三十六块金砖全都烧红了抡将起来。咸阳遇上这火，三个月火焰不熄，昆山遇上这火，美玉石头一天全都烧尽。疑是年轻的周郎在赤壁鏖战，又像足智多谋的诸葛亮在博望坡火烧营屯。这火既不是天火，也不是地火，不是人火，也不是鬼火，更不是雷公的霹雳火，原来是扬子江里那一条火龙吐出来的。吓得兰公家里人连连叫苦。</p><p>
+兰公知道是火龙作怪，问道：“你这孽畜，无缘无故用火攻打我家，想干什么？”孽龙说：“我只向你讨金丹宝鉴、铜符铁券和灵章这些东西。你要献给我，什么事都好说，否则，一把火把你全家烧个精光！”兰公说：“金丹宝鉴等物，是北斗星中的孝悌王传给我的，怎么肯随随便便交给你？”
+只见火光中闪出一员鼋帅，模样古怪，背着一面圆盾牌，耀武扬威。兰公睁开仙眼一瞧，原来是个大鼋一类的水怪，便没放在心上。</p><p>又有那些虾兵乱跳，蟹将横行，一个个身披铠甲，头戴战盔，手拿钢叉。兰公再用仙眼一瞧，原来全是些虾蟹之类，越发不放在心上。便剪下一片中指甲，约有三寸多长，呵上一口仙气，念动真言，化成一把三尺长的宝剑。</p></div></div><div class="pair" id="jsty-40-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>有歌為證：</p></div><div class="modern"><h4>白话 · 11</h4><p>有一首歌可以作证：</p></div></div><div class="pair" id="jsty-40-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>非鋼非鐵體質堅，化成寶劍光凜然。
+不須鍛鍊洪爐煙，稜稜殺氣欺龍泉。
+光芒顏色如霜雪，見者諮嗟嘆奇絕。
+琉璃寶匣吐蓮花，查鏤金環生明月。
+此劍神仙流金精，干將莫邪難比倫。
+閃閃爍爍青蛇子，重重片片綠龜鱗，騰出寒光逼星斗，響聲一似蒼龍吼。
+今朝揮向烈炎中，不識蛟螭敢當否？</p></div><div class="modern"><h4>白话 · 12</h4><p>这东西既非钢也非铁，质地却坚硬，化成宝剑，寒光凛然。
+不必进大火炉受烟熏锤炼，森森杀气已经胜过龙泉宝剑。
+光芒颜色像霜雪，看见的人连声赞叹，称奇叫绝。
+琉璃宝匣里吐出莲花，雕镂的金环上升起一轮明月。
+这把剑是神仙流转的金气精华，干将、莫邪也比不上它。
+闪闪烁烁像游动的青蛇，层层片片像绿龟的鳞甲，
+腾起的寒光直逼天上星斗，响声就像苍龙怒吼。
+今天要把它挥向熊熊烈火里，不知那些蛟龙螭怪敢不敢抵挡？</p></div></div><div class="pair" id="jsty-40-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>蘭公將所化寶劍望空擲起，那劍刮喇喇，就似翻身樣子一般，飛入火焰之中，左一衝右一擊，左一挑右一剔，左一砍右一劈，那些孽怪如何當抵得住！只見黿帥遇著縮頭縮腦，負一面團牌急走，他卻走在那裏？直走在峽江口深巖裏躲避，至今尚不敢出頭哩。那蝦兵遇著，拖著兩個鋼叉連跳連跳，他卻走在那裏？直走在洛陽橋下石縫子裏面藏身，至今腰也不敢伸哩。那蟹將遇著，雖有全身堅甲，不能濟事，也拖著兩鋼叉橫走直走，他須有八隻腳兒更走不動，卻被「撲礱松」寶劍一劈，分為兩半。你看他腹中不紅不白不黃不黑，似膿卻不是膿，似血卻不是血，遍地上滾將出來，真個是：</p></div><div class="modern"><h4>白话 · 13</h4><p>兰公把这柄变化出来的宝剑朝天一掷，那剑哗啦啦一响，像翻了个身似的，飞进火焰之中，左一冲，右一击，左一挑，右一剔，左一砍，右一劈，那些妖怪哪里抵挡得住！只见鼋帅一碰上，吓得缩头缩脑，背着圆盾牌急急逃跑。你道它逃到哪里去了？一直跑到峡江口深深的岩洞里躲了起来，到今天还不敢出头呢。
+虾兵一碰上，拖着两把钢叉，连蹦带跳地逃。你道它逃到哪里去了？一直逃到洛阳桥下的石缝里藏了身，到今天还不敢把腰伸直呢。蟹将一碰上，虽有一身硬甲，也不顶事，拖着两把钢叉，横着跑，直着跑，饶它有八只脚，也跑不动了。只听扑隆松一声，宝剑劈下来，把它斩成两半。你瞧它肚子里的东西，不红不白，不黄不黑，像脓又不是脓，像血又不是血，骨碌碌流了一地。真所谓：</p></div></div><div class="pair" id="jsty-40-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>但將冷眼觀螃蟹，看你橫行得幾時？</p></div><div class="modern"><h4>白话 · 14</h4><p>只管冷眼看着这只螃蟹，
+看你还能横行到几时！</p></div></div><div class="pair" id="jsty-40-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>那火龍自知蘭公法大，難以當抵，嘆曰：「『兒孫自有兒孫福。』我後來子孫，福來由他去享，禍來由他去當，我管他則甚？」遂奔入洋子江中，萬丈深潭底藏身去了。自是蘭公舉家數十口拔宅昇天，玉帝封蘭公為孝明王，不在話下。</p></div><div class="modern"><h4>白话 · 15</h4><p>那条火龙自知兰公法力高强，抵挡不住，叹道：“‘儿孙自有儿孙福。’我将来的子孙，有福由他们去享，有祸由他们去当，我管这些做什么？”就逃进扬子江里，躲到万丈深潭底下藏身去了。此后兰公全家几十口人，连宅子一起升了天，玉帝封兰公为孝明王，暂且不表。</p></div></div><div class="pair" id="jsty-40-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>卻說金陵丹陽郡，地名黃堂，有一女真字曰嬰。潛通至道，忘其甲子，不知幾百年歲。鄉人累世見之，齒髮不衰，皆以諶母呼之。一日偶過市上，見一小兒伏地悲哭，問其來歷，說：「父母避亂而來，棄之於此。」諶母憐其孤苦，遂收歸撫育。漸已長成，教他讀書，聰明出眾，天文地理，無所不通。有東鄰耆老，欲以女娶之，諶母問兒允否。兒告曰：「兒非浮世之人，乃月中孝道明王，領斗中孝悌王仙旨，教我傳道與母。</p><p>今此化身為兒，度脫我母，何必更議婚姻。但可高建仙壇，傳付此道，使我母飛昇上清也。」諶母聞得此言，且驚且喜，遂於黃堂建立壇宇，大闡孝悌王之教。諶母已得修真之訣，於是孝明王仍以孝悌王所授金丹寶鑑、銅符鐵券靈章，及正一斬邪三五飛步之術，悉傳與諶母。諶母乃為孝明王曰：「論昔日恩情，我為母，君為子；論今日傳授，君為師，我為徒。」遂欲下拜。孝明王曰：「只論子母，莫論師徒。」</p><p>乃不受其拜，惟囑之曰：「此道宜深秘，不可輕洩！後世晉代有二人學仙，一名許遜，一名吳猛，二人皆名登仙籍，惟許遜得傳此道。按《玉皇玄譜》仙籍品秩，吳猛位居元郡御史，許遜位居都仙大使，兼高明太史，總領仙部，是為眾仙之長。老母可將此道傳與許遜，又著許遜傳與吳猛，庶品秩不紊矣！」明王言罷，拜辭老母，飛騰太空而去。</p></div><div class="modern"><h4>白话 · 16</h4><p>再说金陵丹阳郡有个地方叫黄堂，那里有一位女真人，字婴。她潜心体会，已经通晓了至高的道理，连自己的生年也忘了，不知道是几百岁了。乡里人一代代都见过她，她的牙齿头发从来不显衰老，大家都叫她谌母。
+一天，谌母偶然经过集市，看见一个孩子趴在地上哭得伤心，问他从哪里来，他说：“爹娘逃难来到这里，把我扔下了。”谌母可怜他孤苦伶仃，就收留了他，带回家抚养。孩子渐渐长大，谌母教他读书，他聪明过人，天文地理，没有不通晓的。</p><p>东邻有位老人，想把女儿嫁给他。谌母问儿子愿不愿意。
+儿子告诉她：“孩儿并不是尘世间的人，我是月宫里的孝道明王，领受了北斗星中孝悌王的仙旨，叫我把道法传给母亲。如今我化身做了您的儿子，是为着度母亲成仙，何必再议什么婚事？只要高高建起一座仙坛，好让我传授道法，使母亲飞升上清仙境就是了。”谌母听了这话，又惊又喜，便在黄堂修建坛宇，大力宣扬孝悌王的教法。谌母已经得了修真的秘诀，孝明王便将孝悌王当初授给自己的金丹宝鉴、铜符、铁券、灵章，以及正一斩邪、三五飞步的法术，全都传给了谌母。</p><p>
+谌母对孝明王说：“论往日的恩情，我是母亲，您是儿子。论今日传授道法，您是师父，我是徒弟。”说着就要拜下去。孝明王说：“只论母子，不论师徒。”不肯受她的礼，只嘱咐道：“这道法应当严守秘密，不可轻易泄露！后世到了晋朝，有两个人来学仙，一个名叫许逊，一个名叫吴猛，两人的名字都登上了仙籍，只有许逊该从您这里得到这道法。依照《玉皇玄谱》里仙籍记载的官阶，吴猛的职位是元郡御史，许逊的职位是都仙大使，兼任高明太史，统领仙部，是众仙之长。老母亲可以把这道法传给许逊，再叫许逊传给吴猛，这样品级次序才不会乱！”明王说罢，拜别老母，腾空飞去。</p></div></div><div class="pair" id="jsty-40-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>有詩為證：</p></div><div class="modern"><h4>白话 · 17</h4><p>有首诗唱的就是这件事：</p></div></div><div class="pair" id="jsty-40-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>出入無車只駕雲，塵凡自是不同群。
+明王恐絕仙家術，告戒叮嚀度後人。</p></div><div class="modern"><h4>白话 · 18</h4><p>出入不用车马，只驾白云，
+跟尘世里的凡人自然不同。
+明王担心仙家的道法失传，
+反复叮咛嘱咐，别忘了度化后人。</p></div></div><div class="pair" id="jsty-40-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>卻說漢靈帝時，十常侍用事，忠良黨錮，讒諂橫行，毒流四海，萬民嗟怨。</p></div><div class="modern"><h4>白话 · 19</h4><p>再说东汉灵帝时，十常侍专权当政，忠臣良士被指为结党，遭到禁锢，进谗献媚的人横行无忌，祸害遍及天下，百姓无不唉声叹气，怨声载道。</p></div></div><div class="pair" id="jsty-40-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>那怨氣感動了上蒼，降下兩場大災，久雨之後，又是久旱。那雨整整的下了五個月，直落得江湖滿目，廚灶無煙。及至水退了，又經年不雨。莫說是禾苗槁死，就是草木也乾枯了。可憐那一時的百姓，吃早膳先愁晚膳，縫夏衣便作冬衣。正是：</p></div><div class="modern"><h4>白话 · 20</h4><p>这股怨气惊动了上天，接连降下两场大灾，久雨之后，又是久旱。那场雨整整下了五个月，直下得到处汪洋一片，家家灶里不见炊烟。等水退了，又一年到头不下雨。别说庄稼苗全枯死了，就连野草树木也干枯了。可怜那时候的百姓，吃着早饭就先愁起了晚饭，缝一件夏衣还得拿来当冬衣穿。正是：</p></div></div><div class="pair" id="jsty-40-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>朝有奸臣野有賊，地無荒草樹無皮。</p></div><div class="modern"><h4>白话 · 21</h4><p>朝里有奸臣，乡野有盗贼，
+地上没了野草，树上没了皮。</p></div></div><div class="pair" id="jsty-40-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>壯者散於四方，老者死於溝壑。時許都有一人，姓許，名琰，字汝玉，乃潁陽許田之後；為人慈仁，深明醫道，擢太醫院醫官。感饑荒之歲，乃罄其家資，置丸藥數百斛，名曰「救飢丹」，散與四方食之。每食一丸，可飽四十餘日。饑民賴以不死者甚眾。至獻帝初平年間，黃巾賊起，天下大亂，許都又遭大荒，斗米千錢，人人菜色，個個鵠形。時許琰已故，其子許肅，家尚豐盈，將自己倉谷盡數周給各鄉，遂挈家避亂江南，擇居豫章之南昌。</p><p>有鑑察神將許氏世代積善，奏知玉帝：「若不厚報，無以勸善！」玉帝準奏，即仰殿前掌判仙官，將《玄譜》仙籍品秩，逐一查檢，看有何仙輪當下世。仙官檢看畢，奏曰：「晉代江南，當出一孽龍精，擾害良民，生養蛟黨繁盛。今輪系玉洞天仙降世，傳受女真諶母飛步斬邪之法，斬滅蛟黨以除民害。」玉帝聞奏，即降旨，宣取玉洞天仙，令他身變金鳳，口銜寶珠，下降許肅家投胎。</p></div><div class="modern"><h4>白话 · 22</h4><p>年轻力壮的逃散到四方，年老的死在沟壑里。那时许都有一个人，姓许，名琰，字汝玉，是颍阳许田的后代。他心地慈善仁厚，精通医术，被提拔做了太医院医官。眼看闹起饥荒，他拿出全部家产，置办了几百斛药丸，名叫“救饥丹”，分给各地的人吃。吃一丸，就能顶四十多天不饿。靠这药丸活下来的灾民多得很。
+到汉献帝初平年间，黄巾军起事，天下大乱，许都又碰上大饥荒，一斗米卖到一千文，人人面带菜色，个个瘦得只剩皮包骨头。</p><p>这时许琰已死，他儿子许肃家里还很富足，便把自家仓里的粮食全部拿出来周济各乡百姓，随后带着全家到江南避乱，挑了豫章的南昌住下。
+有位监察人间的神灵，把许家世世代代积德行善的事，奏报给玉帝，说：“要是不重重报答，就没法劝人向善了！”玉帝准了，立刻命殿前掌管簿籍、判定等次的仙官，把《玄谱》仙籍上列着的各等仙职逐一查过，看轮到哪一位神仙下凡了。仙官查完，奏道：“晋朝时，江南该有一条孽龙精出世，骚扰残害百姓，生出许多蛟龙，党羽日渐兴盛。</p><p>这回轮到玉洞天仙降世，跟女真人谌母学得飞步斩邪的法术，斩灭蛟龙一党，为民除害。”玉帝听罢，立即下旨召来玉洞天仙，叫他变成一只金凤凰，嘴里衔一颗宝珠，下凡到许肃家投胎。</p></div></div><div class="pair" id="jsty-40-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>有詩為證：</p></div><div class="modern"><h4>白话 · 23</h4><p>有诗可以作证：</p></div></div><div class="pair" id="jsty-40-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>御殿親傳玉帝書，祥雲藹藹鳳銜珠。
+試看凡子生仙種，積善之家慶有餘。</p></div><div class="modern"><h4>白话 · 24</h4><p>宝殿上亲自领受玉帝的诏书，
+祥云缭绕中，凤凰口衔明珠。
+试看凡人家里生下神仙的种子，
+积德行善的人家，福庆还要留给后人。</p></div></div><div class="pair" id="jsty-40-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>卻說吳赤烏二年三月，許肅妻何氏，夜得一夢。夢見一隻金鳳飛降庭前，口內銜珠，墜在何氏掌中，何氏喜而玩之，含於口中，不覺溜下肚子去了，因而有孕。許肅一則以喜，一則以懼：喜的是年過三十無嗣，今幸有孕；懼的是何氏自來不曾生育，恐臨產艱難。那廣潤門有個占卦先生，混名「鬼推」，決斷如神。不免去問他個吉凶，或男或女，看他如何？許肅整頓衣帽，竟望廣潤門來。只見那先生忙忙的，佔了又斷，斷了又佔，撥不開的人頭，移不動腳步。</p><p>許員外站得個腿兒痠麻，還輪他不上，只得叫上一聲：「鬼推先生！」那先生聽知叫了他的混名，只說是箇舊相識，連忙的說道：「請進，請進！」許員外把兩隻手排開了眾人，方才捱得進去。相見禮畢，許員外道：「小人許肅敬來問個六甲，生男生女，或吉或兇？請先生指教。」那先生就添上一炷香，唱上一個喏，口唸四句：「虔叩六丁神，文王卦有靈；吉凶含萬象，切莫順人情！」通陳了姓名意旨，把銅錢擲了六擲，佔得個「地天泰」卦。</p><p>先生道：「恭喜，好一個男喜！」遂批上幾句云：「福德臨身旺，青龍把世持；秋風生桂子，坐草卻無虞。」許員外聞言甚喜，收了卦書，遂將幾十文錢謝了先生。回去對渾家說了，何氏心亦少穩。</p></div><div class="modern"><h4>白话 · 25</h4><p>再说东吴赤乌二年三月，许肃的妻子何氏，夜里做了个梦。梦见一只金凤凰飞落院中，嘴里衔着一颗珠子，掉在何氏掌心。何氏欢喜地把玩着，又放在嘴里含着，不知不觉就滑到肚子里去了，从此有了身孕。许肃一半欢喜，一半害怕。欢喜的是，自己年过三十还没有孩子，如今妻子幸而怀了孕。害怕的是，何氏从来没生过孩子，怕到临盆时不好生。
+广润门那里有个算卦先生，绰号“鬼推”，断卦像神仙一样准。</p><p>少不得去请他算一算是吉是凶，生男生女，且看他怎么说。许肃整好衣帽，直奔广润门。只见那先生忙个不停，占了就断，断了又占，人头挤得拨不开，脚也挪不动。许员外站得两腿酸麻，还轮不上他，只好高声叫了句：“鬼推先生！”那先生听见有人喊他绰号，只当是老相识，连忙说：“请进，请进！”许员外伸出两手分开众人，才挤了进去。
+两人见过礼，许员外说：“小人许肃，特地来问问妻子这胎怀得怎么样，生男还是生女，是吉还是凶？</p><p>请先生指教。”先生便添上一炷香，拱手行了个礼，嘴里念了四句：“虔诚叩请六丁神，文王的卦有灵验。吉凶里包含着万千变化，千万别顺着人情说话！”报上许肃的姓名和所求的事，把铜钱一连抛了六回，占得一卦，叫作“地天泰”。先生说：“恭喜，好一个生儿子的大喜兆！”随即写下几句断语：
+“福德之气正旺，降临到你身上，青龙吉神守着代表你的世爻。
+秋风起时便会喜得贵子，临盆分娩也没有危险。”
+许员外听了十分欢喜，收起卦书，拿几十文钱谢了先生。回到家里对妻子说了，何氏心里也稍稍安稳些了。</p></div></div><div class="pair" id="jsty-40-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>光陰似箭，忽到八月十五中秋，其夜天朗氣清，現出一輪明月，皎潔無翳。許員外與何氏玩賞，貪看了一會，不覺二更將盡，三鼓初傳。忽然月華散彩，半空中仙音嘹亮，何氏只一陣腹痛，產下個孩兒，異香滿室，紅光照人。真個是：</p></div><div class="modern"><h4>白话 · 26</h4><p>光阴似箭，转眼到了八月十五中秋节。这天夜里天朗气清，现出一轮明月，皎洁明亮，连片云也没遮着。许员外和何氏一同赏月，贪看了一会儿，不觉二更将尽，刚听见报三更的鼓声。忽然月亮放出彩光，半空里传来嘹亮的仙乐，何氏肚子只痛了一阵，就生下一个孩子，满屋奇香，红光照在人身上。真个是：</p></div></div><div class="pair" id="jsty-40-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>五色雲中呈鸑鷟，九重天上送麒麟。</p></div><div class="modern"><h4>白话 · 27</h4><p>五色祥云里现出祥瑞的凤凰，
+九重天上送来了麒麟般的贵子。</p></div></div><div class="pair" id="jsty-40-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>次早鄰居都來賀喜。所生即真君也，形端骨秀，穎悟過人，年甫三歲，即知禮讓。父母乃取名遜，字敬之。年十歲，從師讀書，一目十行俱下，作文寫字，不教自會，世俗無有能為之師者。真君遂棄書不讀，慕修養學仙之法，卻沒有師傳，心常切切。忽一日，有一人姓胡，名雲，字子元，自幼與真君同窗，情好甚密，別真君日久，特來相訪。真君倒屣趨迎，握手話舊。子元見真君談吐間有馳慕神仙之意，乃曰：「老兄少年高才，乃欲為雲外客乎？」</p><p>真君曰：「惶愧，自思百年旦暮，欲求出世之方，恨未得明師指示！」子元曰：「兄言正合我意，往者因訪道友雲陽詹𣆡先生，言及西寧州有一人，姓吳，名猛，字世雲，曾舉孝廉，仕吳為洛陽令。後棄職而歸，得傳異人丁義神方，日以修煉為事。又聞南海太守鮑靚有道德，往師事之，得其秘法。回至豫章，江中風濤大作，乃取所執白羽扇畫水成路，徐行而渡，渡畢，路復為水。觀者大駭，於是道術盛行，弟子相從者甚眾。</p><p>區區每欲拜投，奈母老不敢遠離。兄若不惜勞苦，可往師之。」真君聞言，大喜曰：「多謝指教！」真君待子元別去，即拜辭父母，收拾行李，竟投西寧，尋訪吳君，有詩讚曰：</p></div><div class="modern"><h4>白话 · 28</h4><p>第二天一早，邻居们都来贺喜。生下的这孩子就是许真君。他相貌端正，骨骼清秀，悟性过人，才满三岁就知道礼貌谦让。父母便给他取名逊，字敬之。十岁跟老师读书，一眼就能看下十行字，做文章、写字，不用人教，自己就会了，尘世间竟找不出能做他老师的人。真君索性搁下书本不读了，一心向往修养身心、学道成仙的法门，却没有师父传授，心里时常挂着这件事。
+忽然有一天，来了一个人，姓胡，名云，字子元，从小跟真君同窗读书，交情很深。</p><p>和真君分别已久，特地来探望他。真君高兴得鞋都穿倒了，赶忙出来迎接，拉着手叙旧。子元从真君的言谈中听出他有向往神仙的意思，便说：“老兄少年才高，竟想做个云天以外的逍遥客吗？”真君说：“惭愧！我自己想，人活百年，也不过朝夕之间的事，所以想求一个超脱尘世的法子，只恨还没遇上高明的老师指点。”
+子元说：“老兄的话正合我的心意。先前我去拜访一位道友，云阳詹𣆡先生，他说起西宁州有个人，姓吴，名猛，字世云，曾被举荐为孝廉，在吴国做过洛阳县令。</p><p>后来弃官回乡，得到一位异人丁义传授的神奇方术，天天专心修炼。又听说南海太守鲍靓有道行有德望，便去拜他为师，学到了他的秘法。回豫章时，江上风浪大作，他拿手里那把白羽扇，往水面上一划，便划出一条路来。他从容地走过去，等他走完，那条路又变回了江水。旁观的人无不大为惊骇。从此他的道术广为流传，跟着他的弟子很多。我每每想去投师，无奈母亲年老，不敢离家太远。老兄若不怕吃苦，可以去拜他为师。”
+真君听了，大喜道：“多谢指教！”等子元一告辞，真君就拜别父母，收拾行李，直奔西宁，寻访吴君。有诗赞道：</p></div></div><div class="pair" id="jsty-40-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>無影無形仙路難，未經師授莫躋攀；
+胡君幸賜吹噓力，打破玄元第一關。</p></div><div class="modern"><h4>白话 · 29</h4><p>仙路无影又无形，想走上去实在难，
+没有师父传授，休想向上攀登。
+幸亏胡先生出力指点，
+这才破了玄妙大道的第一重关。</p></div></div><div class="pair" id="jsty-40-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>話說真君一念投師，辭不得路途辛苦。不一日得到吳君之門，寫一個門生拜帖，央道童通報。吳君看是「豫章門生許遜」，大驚曰：「此人乃有道之士！」即出門迎接。此時吳君年九十一歲，真君年四十一歲，真君不敢當客禮，口稱：「仙丈，願受業於門下。」吳君曰：「小老粗通道術，焉能為人之師？但先生此來，當盡剖露，豈敢自私，料不敢以先生在弟子列也。」自此每稱真君為「許先生」，敬如賓友，真君亦尊吳君而不敢自居。</p><p>一日二人坐清虛堂，共談神仙之事。真君問曰：「人之有生必有死，乃古今定理。吾見有壯而不老，生而不死者，不知何道可致？」吳君曰：「人之有生，自父母交壒，二氣相合，陰承陽生，氣隨胎化。三百日形圓靈光，人體與母分離。五千日氣足，是為十五童男，此時陰中陽半，可以比東日之光。過此以往，不知修養則走失元陽，耗散真氣。氣弱則有病老死苦之患。」真君曰：「病老死苦，將何卻之？」</p><p>吳君曰：「人生所免病老死苦，在人中修仙，仙中昇天耳。」真君曰：「人死為鬼，道成為仙，仙中昇天者，何也？」吳君曰：「純陰而無陽者，鬼也；純陽而無陰者，仙也；陰陽相離者，人也。惟人可以為仙，可以為鬼。仙有五等，法有三成，持修在人而已。」真君曰：「何謂法有三成，仙有五等？」吳君曰：「法有三成者，小成、中成、大成；仙有五等者，鬼仙、人仙、地仙、神仙、天仙。所謂鬼仙者，少年不修，恣情縱欲，形如枯木，心若死灰，以致病死，陰靈不散，成精作怪，故曰鬼仙。</p><p>鬼仙不離於鬼也。所謂人仙者，修真之士，不悟大道，惟小用功。絕五味者，豈知有六氣？忘七情者，豈知有十戒？行嗽咽者，哂吐納之為錯；著採補者，笑清靜以為愚。採陰取婦人之氣者，與縮金龜者不同。蓋陽食女子之乳者，與鍊金丹不同。此等之流，止是於大道中得一法一術成功，但能安樂延壽而已，故曰人仙。人仙不離於人也。所謂地仙者，天仙之半，神仙之中，亦止小成之法，識坎離之交配，悟龍虎之飛騰，煉成丹藥得以長生住世，故曰地仙。</p><p>地仙不離於地也。所謂神仙者，以地仙厭居塵世，得中成之法，抽鉛添汞，金精煉頂，玉液還丹，五氣朝元，三陽聚頂，功滿忘形，胎生自化，陰盡陽純，身外有身，脫質昇仙，超凡入聖，謝絕塵世，以歸三島，故曰神仙。神仙不離於神也。所謂天仙者，以神仙厭居三島，得大成之法，內外丹成，道上有功，人間有行，功行滿足，授天書以返洞天，是曰天仙。天仙不離於天也。然修仙之要，煉丹為急。吾有《洞仙歌》二十二首，君宜謹記之：</p></div><div class="modern"><h4>白话 · 30</h4><p>话说真君一心要去投师，哪还顾得路上辛苦。不多几天，便到了吴君门前，写了一张自称门生的拜帖，托道童进去通报。吴君看见帖子上写着“豫章门生许逊”，大为吃惊，说：“这是一位有道之士啊！”立刻出门迎接。那时吴君九十一岁，真君四十一岁。真君不敢受他的宾客之礼，口中说：“老仙长，我愿在您门下学道。”吴君说：“小老儿只略通一点道术，哪里能做人的老师？不过先生既然来了，我一定尽数讲给您听，怎么敢藏私。</p><p>可我无论如何不敢把先生列在弟子当中。”从此总叫真君“许先生”，像敬重宾客朋友一样敬重他。真君也很尊敬吴君，不敢自高。
+一天，两人坐在清虚堂里，谈论神仙的事。真君问道：“人有生就必有死，这是古往今来的定理。我却见有人永远壮健，不会衰老，有人生而不死，不知靠什么办法能做到？”吴君说：“人之所以有生命，始于父母交合，阴阳二气相合，阴气承接，阳气生发，气便随着胎儿的形成而变化。</p><p>三百天，形体完备，灵性显现，人的身体就同母亲分离。五千天，气就充足了，这就是十五岁的童男。此时阴中阳气已占一半，可以比作东方初升的日光。从此往后，要是不懂修养，就会流失本来的阳气，耗散真气。气一弱，就有了疾病、衰老、死亡和痛苦这些灾患。”
+真君问：“疾病、衰老、死亡、痛苦，怎么才能避开？”吴君说：“人要免去病老死苦，只有从人中修成仙，再从仙中升上天。”真君说：“人死了做鬼，修成道做仙，仙中升天的，又是什么呢？”</p><p>吴君说：“纯阴没有阳的，是鬼，纯阳没有阴的，是仙，阴阳二气还会彼此分离的，是人。只有人既能成仙，又能成鬼。仙有五等，修法有三等成就，能不能坚持修炼，只在自己。”真君说：“什么叫修法有三等成就，仙有五等？”
+吴君说：“修法的三等成就，是小成、中成、大成。仙的五等，是鬼仙、人仙、地仙、神仙、天仙。所谓鬼仙，是年轻时不修炼，尽情纵欲，弄得身体像枯木，心如死灰，终于病死，阴魂却不散，成了精怪，所以叫鬼仙。</p><p>鬼仙还离不开鬼这一类。”
+“所谓人仙，是修真的人没能领悟大道，只在小处用功。戒绝五味的人，哪里知道还有六气？忘却七情的人，哪里知道还有十戒？练漱津咽液的，讥笑吐故纳新的做法不对，专门讲究采补的，又笑清静无为是愚蠢。采阴、取妇人之气的，跟练‘缩金龟’、收缩男根的各有各的办法，靠吃妇人的乳汁来补养阳气的，又跟炼金丹的不同。这些人在大道中，只学会一门功法、一种方术，顶多能过得安乐，延长寿命，所以叫人仙。</p><p>人仙还离不开人这一类。”
+“所谓地仙，是够得上天仙的一半，身在神仙之列，用的也还只是小成的法门。他懂得坎水、离火怎样交合，领悟了龙虎二气如何飞腾，炼成丹药，从此能长久地活在世上，所以叫地仙。地仙还离不开大地。”
+“所谓神仙，是地仙厌倦了住在尘世，得到了中成的法门，抽出铅，添进汞，用金精炼至头顶，使玉液还成丹药，五气归到本元，三阳聚在头顶。功夫圆满，连自身的形体也忘了，就能生出仙胎，自行变化。</p><p>阴气消尽，只剩纯阳，身体以外另有一身，脱离凡胎，升为仙人，超出凡俗，进入圣境，辞别尘世，回归海上三座仙岛，所以叫神仙。神仙还离不开神灵的境界。”
+“所谓天仙，是神仙厌倦了住在三座仙岛，得了大成的法门，内丹外丹都已炼成，修道有功，在人间又有善行，功成果满，受了天书，返回洞天，这就叫天仙。天仙便离不开天界了。只是修仙的要务，最紧要的是炼丹。我有《洞仙歌》二十二首，您要牢牢记住。”</p></div></div><div class="pair" id="jsty-40-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>丹之始，無上元君授聖主。法出先天五太初，遇元修煉身衝舉。
+丹之祖，生育三才運今古。隱在鄱湖山澤間，志士採來作丹母。
+丹之父，曉來飛上扶桑樹。萬道霞光照太虛，調和兔髓可烹煮。
+丹之母，金晶瑩潔夜三五。烏兔搏搦不終朝，煉成大藥世無比。
+丹之胎，烏肝兔髓毓真胚。一水三汞三砂質，四五三成明自來。
+丹之兆，三日結胎方入妙。萬丈紅光貫斗牛，五音六律隨時奏。
+丹之質，紅紫光明人莫識。</p><p>元自虛無黍米珠，色即是空空即色。
+丹之靈，十月脫胎丹始成。一粒一服百日足，改換形骨身長生。
+丹之聖，九年煉成五霞鼎。藥力加添水火功，枯骨立起孤魂醒。
+丹之室，上弦七兮下弦八，中虛一寸號明堂，產出靈苗成金液。
+丹之釜，垣廓壇爐須堅固。內外護持水火金，日丁金胎產盤古。
+丹之灶，鼎曲相通似蓬島。上安垣廓護金爐，立煉龍膏並虎腦。
+丹之火，一日時辰十二個。文兮武兮要合宜，抽添進退莫太過。</p><p>
+丹之水，器憑勝負斯為美。不潮不濫致中和，滋產靈苗吐金蕊。
+丹之威，紅光耿耿衝紫薇。七星燦燦三臺爛，天丁地甲皆皈依。
+丹之竅，天地人兮各有奧。紫薇嶽濆及明君，三界精靈皈至道。
+丹之彩，依方逐位安排派。青紅赤白黃居中，攝瑞招祥神自在。
+丹之用，真土真鉛與真汞。黑中取白赤中青，全憑水火靜中動。
+丹之融，陰陽配合在雌雄。龍精虎髓鼎中烹，造化抽添火候功。
+丹之理，龍膏虎髓靈無比。</p><p>二家交壒仗黃精，屯蒙進退全終始。
+丹之瑞，小無其內大無外。放彌六合退藏密，三界收來黍珠內。
+丹之完，玉皇捧祿要天緣。等閒豈許凡人洩，萬劫之中始一傳。</p></div><div class="modern"><h4>白话 · 31</h4><p>炼丹的开端，是无上元君把方法传给圣主。法门出于天地开辟前的五太之初，遇上本元之气来修炼，便能举身飞升。
+丹的始祖，生出天、地、人三才，从古至今运行不息。它隐藏在鄱阳湖的山林水泽之间，有志的人采来当炼丹的根本。
+丹的父亲，清早飞上东方的扶桑树。万道霞光照遍天空，调入月中玉兔的精髓就可烹煮。
+丹的母亲，十五之夜金光晶莹皎洁。日中的金乌和月中的玉兔交搏，不用一个早晨，便炼成举世无双的大药。</p><p>
+丹的胎儿，由金乌的肝和玉兔的髓养出真胚。用一份水、三份汞、三份丹砂的质料，四、五、三这几个数一成，光明自然到来。
+丹的征兆，三天结成胎，才进入妙境。万丈红光直贯斗、牛二宿，五音六律随时奏响。
+丹的本质，红紫的光明世人认不得。原本是虚无中一颗黍米大的珠子，形色就是空，空也就是形色。
+丹的灵验，十个月脱胎，丹才炼成。一回服一粒，一百天便足够，能把形体骨骼换过，得到长生。</p><p>
+丹的神圣，花九年功夫炼成五霞鼎。药力再加上水火的功效，枯骨立即站起，孤魂也能苏醒。
+丹的居室，上弦取七，下弦取八。当中空出一寸，叫作明堂，从这里生出灵苗，化成金液。
+丹的锅釜，围墙、坛台、炉子都得坚固。内外护住水、火、金，日丁与金胎孕育出盘古。
+丹的炉灶，鼎里弯曲的通道彼此连通，像蓬莱仙岛。上头安设围墙护住金炉，随即炼起龙膏和虎脑。
+丹的火候，一天共有十二个时辰。</p><p>该用文火还是武火，都要恰到好处，抽减、添补、推进、退火，样样不能过头。
+丹所用的水，要看器中彼此的强弱，调得好才算美。不涌潮，不泛滥，达到中和平衡，滋养出灵苗，吐出金色的花蕊。
+丹的威力，明亮的红光直冲紫微。北斗七星光灿灿，三台星也明亮，天上地下的神兵都来归顺。
+丹的窍门，天、地、人各有奥妙。天上紫微、地上山水、人间明君，三界的精灵全都皈依至高的大道。
+丹的色彩，依照方位一一排列。</p><p>青、红、赤、白，黄色位居中央，招来吉祥瑞气，神灵自在安然。
+丹的用料，真土、真铅还要加上真汞。从黑里取白，从赤里取青，全靠水火在静中发动。
+丹的融合，阴阳配合在于雌雄相应。龙的精华、虎的骨髓放进鼎里烹煮，变化生成全靠增减火候的功夫。
+丹的道理，龙膏和虎髓灵妙无比。两家交合要借助黄精，按屯、蒙两卦的道理有进有退，贯穿始终。
+丹的祥瑞，小到里面再也容不下什么，大到外面再也没有边际。</p><p>放开来充满天地四方，收回来深藏隐密，三界都能收进这颗黍米大的珠子里。
+丹的圆满，能蒙玉皇赐下禄位，还得有天缘。这样的奥秘，哪能轻易许凡人泄露，经历万劫才得传授一回。</p></div></div><div class="pair" id="jsty-40-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>真君曰：「多謝指迷。敢問仙丈，五仙之中，已造到何仙地位？」吳君曰：「小老山野愚蒙，功行殊欠，不過得小成之功，而為地仙耳。若於神仙天仙，雖知門路，無力可攀。」遂將燒煉秘訣，並白雲符書，悉傳與真君。</p></div><div class="modern"><h4>白话 · 32</h4><p>真君说：“多谢您指点迷津。请问老仙长，五等仙人当中，您已经修到哪一等了？”吴君说：“小老儿不过是山野愚人，功德修行还差得远，只得了小成的功夫，做了个地仙罢了。至于神仙、天仙，虽然也知道个门路，可没力量爬到那上头去。”说罢，便把烧炼丹药的秘诀和白云符书，全都传给了真君。</p></div></div><div class="pair" id="jsty-40-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>真君頓首拜謝，相辭而歸，回至家中，厭居鬧市，欲尋名山勝地，以為棲身之所。聞知汝南有一人，姓郭，名璞，字景純，明陰陽風水之道，遨遊江湖。真君敬訪之。璞一日早起，見鴉從東南而鳴，遂佔一課，斷曰：「今日午時，當有一仙客許姓者，到我家中，欲問擇居之事。」至日中，家童果報客至。璞慌忙出迎，禮罷，分賓而坐。璞問曰：「先生非許姓，為卜居而來乎？」真君曰：「公何以知之？」璞曰：「某今早卜卦如此，未知然否？」</p><p>真君曰：「誠然。」因自敘姓名，並道卜居之意。璞曰：「先生儀容秀偉，骨骼清奇，非塵中人物；富貴之地，不足居先生，居先生者，其神仙之地乎？」真君曰：「昔呂洞賓居廬山而成仙，鬼谷子居雲夢而得道，今或無此吉地麼？」璞曰：「有！但當遍歷耳。」於是命童僕收拾行囊，與真君同遊江南諸郡，採訪名山。一日行至廬山，璞曰：「此山嵯峨雄壯，湖水還東，紫雲蓋頂，累代產昇仙之士。但山形屬土，先生姓許，羽音屬水，水土相剋，不宜居也。</p><p>但作往來遊寓之所則可矣。」又行至饒州鄱陽，地名傍湖，璞曰：「此傍湖富貴大地，但非先生所居。」真君曰：「此地氣乘風散，安得擬大富貴耶？」璞曰：「相地之法，道眼為上，法眼次之。道眼者，憑目力之巧，以察山河形勢；法眼者，執天星河圖紫薇等法，以定山川。吉兇富貴之地，天地所秘，神物所護，苟非其人，見而不見。俗云：『福地留與福人來』，正謂此也。」真君曰：「今有此等好地，先生何不留一記，以為他日之驗？」</p><p>郭璞乃題詩一首為記，云：「行盡江南數百州，惟有傍湖出石牛。雁鵝夜夜鳴更鼓，魚鱉朝朝拜冕旒。離龍隱隱居乾位，巽水滔滔入艮流。後代福人來遇此，富貴綿綿八百秋。」</p></div><div class="modern"><h4>白话 · 33</h4><p>真君叩头拜谢，辞别吴君回家。到了家里，厌倦住在闹市，就想找个名山胜地，作为安身修炼的地方。听说汝南有个人，姓郭名璞，字景纯，精通阴阳风水之道，往来游历于江湖之间。真君便恭恭敬敬前去拜访。
+一天清早，郭璞起身，见乌鸦从东南方飞来啼叫，随即占了一卦，断道：“今天午时，应当有位姓许的仙客到我家里来，想问问怎么选个地方居住。”到了正午，家童果然进来通报有客人到了。郭璞慌忙出去迎接，行过礼，两人分宾主坐下。</p><p>郭璞问：“先生可是姓许，为求个住处来的？”真君说：“您怎么知道？”郭璞说：“我今早占了一卦，卦里这么说，不知对不对？”真君说：“确实如此。”便报上自己的姓名，说了想择地安居的意思。
+郭璞说：“先生容貌俊伟，骨相清奇，绝不是尘世中人。那些招富贵的地方不配让先生住，配得上先生的，该是个神仙住的地方吧？”真君说：“从前吕洞宾住在庐山修成了仙，鬼谷子住在云梦修成了道，难道如今就没有这样的吉地了吗？”</p><p>郭璞说：“有！只是得四处走遍才行。”于是吩咐童仆收拾行囊，跟真君一同走访江南各郡，寻查名山。
+一天走到庐山，郭璞说：“这座山高峻雄壮，湖水回旋向东，紫云笼罩山顶，历代都出过飞升成仙的人。只是山形在五行里属土，先生姓许，按五音归在羽音，属水，水土相克，不宜定居。不过当作来往游玩、暂住的地方倒还可以。”又走到饶州鄱阳一处名叫傍湖的地方，郭璞说：“这傍湖可是块能出大富大贵之人的宝地，只是也不适合先生居住。”</p><p>真君说：“这里的地气一遇风就散，怎么说能出大富大贵的人呢？”
+郭璞说：“看风水的本事，道眼最高，法眼次一等。所谓道眼，凭的是眼力精巧，能察看山河的形势。所谓法眼，是拿天星、河图、紫微等法门来判断山川的好坏。地里藏的吉凶富贵，是天地秘藏、神物护持的机密，若遇不上该得它的人，便是看见了也跟没看见一样。俗话说‘福地留给有福的人来’，说的就是这个道理。”真君说：“既然有这样一块好地，先生何不留个记号，等日后来验证？”</p><p>郭璞便题了一首诗作记：
+“走遍江南几百州，只有傍湖能出石牛。
+雁鹅夜夜啼叫报更，鱼鳖朝朝来拜戴着皇冠的天子。
+离方来的龙脉隐隐落在乾位，巽方的流水滔滔奔入艮方。
+后世有福的人遇上这片地方，富贵就能绵延八百年。”</p></div></div><div class="pair" id="jsty-40-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>許郭二人離了鄱陽，又行至宜春棲梧山下，有一人姓王，名朔，亦善通五行歷數之書。見許郭二人登山采地，料必異人，遂迎至其家，詢姓名已畢，朔留二人宿於西亭，相待甚厚。真君感其殷勤，乃告之曰：「子相貌非凡，可傳吾術。」遂密授修煉仙方。郭璞曰：「此居山水秀麗，宜為道院，以作養真之地。」王朔從其言，遂蓋起道院，真君援筆大書「迎仙院」三字，以作牌額。王朔感戴不勝，二人相辭而去。</p><p>遂行至洪都西山，地名金田，則見：嵯嵯峨峨的山勢，突突兀兀的峰巒；活活潑潑的青龍，端端正正的白虎；圓圓淨淨的護沙，灣灣環環的朝水。山上有蒼蒼鬱鬱的虯髯美松，山下翠翠青青的鳳尾修竹，山前有軟軟柔柔的龍鬚嫩草，山後有古古怪怪的鹿角枯樟。也曾聞華華采采的鸞吟，也曾聞昂昂藏藏的鶴唳，也曾聞咆咆哮哮的虎嘯，也曾聞呦呦詵詵的鹿鳴。這山呵！比浙之天台更生得奇奇絕絕，比閩之武夷更生得岧岧嶢嶢，比池之九華更生得迤迤邐邐，比蜀之峨眉更生得秀秀麗麗，比楚之武當更生得尖尖圓圓，比陝之終南更生得巧巧妙妙，比魯之泰山更生得蜿蜿蜒蜒，比廣之羅浮更生得蒼蒼奕奕。真個是天下無雙勝境，江西第一名山。</p></div><div class="modern"><h4>白话 · 34</h4><p>许、郭二人离开鄱阳，又走到了宜春栖梧山下。这里有个人姓王名朔，也精通五行历数一类的书。他见许、郭两人上山察看地势，料想必是异人，便迎到家中。问过姓名，王朔留两人在西亭过夜，招待得十分周到。真君感激他的殷勤，对他说：“你相貌不凡，我的法术可以传给你。”便秘密地传授给他修炼成仙的方术。郭璞说：“这住处山清水秀，适合盖一座道院，作为修真养性的地方。”王朔听了他的话，盖起道院，真君提笔写了“迎仙院”三个大字，拿来做匾额。</p><p>王朔感激不尽，两人告辞而去。
+接着走到洪都西山，一个名叫金田的地方，只见山势高高耸起，群峰突兀拔地。左边的青龙山势活灵活现，右边的白虎端端正正，四周护卫的小山圆润齐整，朝面前流来的水弯弯绕绕。山上长着浓密苍翠、枝条像卷须一样的美松，山下生着青青翠翠、叶子像凤尾一样的修竹。山前有轻柔绵软、细如龙须的嫩草，山后有枝杈如鹿角、形状古怪的枯樟。时而听见鸾鸟清美华丽的吟唱，时而听见仙鹤高昂嘹亮的长鸣，时而听见猛虎咆哮，时而又听见群鹿呦呦相呼。</p><p>
+这山啊！比浙江的天台山还长得奇绝，比福建的武夷山还长得高峻，比池州的九华山还绵延起伏，比蜀中的峨眉山还秀丽多姿。跟楚地的武当山比，尖峰圆顶更见变化，跟陕西的终南山比，形势更显奇巧，跟山东的泰山比，山脉更见蜿蜒，跟岭南的罗浮山比，气色更显苍翠焕发。真是天下无双的胜境，江西第一的名山。</p></div></div><div class="pair" id="jsty-40-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>萬古精英此處藏，分明是個神仙宅。</p></div><div class="modern"><h4>白话 · 35</h4><p>千秋万古的精华，都藏在这地方，
+分明就是一处神仙的宅院。</p></div></div><div class="pair" id="jsty-40-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>卻說郭璞先生，行到山麓之下，前觀後察，左顧右盼，遂將羅經下針，審了方向，撫掌大笑曰：「璞相地多矣，未有如此之妙！若求富貴，則有起歇；如欲棲隱，大合仙格。觀其岡阜厚圓，位坐深邃，三峰壁立，四環雲拱，內外勾鎖，無不合宜。大凡相地兼相其人，觀君表裏正與地符。且西山屬金，以五音論之，先生之姓，羽音屬水，金能生水，合得長生之局，舍此無他往也。但不知此地誰人為主？」傍有一樵夫指曰：「此地乃金長者之業。」</p><p>真君曰：「既稱長者，必是善人。」二人徑造其家。金公欣然出迎，歡若平生。金公問曰：「二位仙客，從何而至？」郭璞曰：「小子姓郭，名璞，略曉陰陽之術。因此位道友姓許，名遜，欲求棲隱之地，偶採寶莊，正合仙格，欲置一舍，以為修煉之所，不知尊翁肯慨諾否？」金公曰：「第恐此地褊小，不足以處許君，如不棄，並寒莊薄地數畝悉當相贈。」真君曰：「願訂價多少？惟命是從。」金公曰：「大丈夫一言，萬金不易，愚老拙直，平生不立文券。」</p><p>乃與真君索大錢一文，中破之，自收其半，一半付還真君。真君叩頭拜謝，三人分別而去。於是真君辭了郭璞，擇取吉日，挈家父母妻子，凡數十口，徙於西山，築室而居焉。金公後封為地主真官。金氏之宅，即今玉隆萬壽宮是也。</p></div><div class="modern"><h4>白话 · 36</h4><p>再说郭璞先生走到山脚下，前后察看，左右端详，摆下罗盘定好指针，仔细辨明方向，拍手大笑道：“我郭璞看过的地方多了，还从没见过这样妙的！要是求富贵，在这里还有兴有衰，要是想栖身隐居，倒跟神仙的格局完全相合。你看那山冈土丘丰厚圆润，坐落的位置幽深，三座山峰像墙壁一样直立，四面山环云拥，内外层层勾连锁住，没有一样不合适。大凡看地，还要兼看这个人。我看先生的外表和内在，恰恰跟这块地相符。</p><p>况且西山属金，按五音来说，先生的姓是羽音，属水，金能生水，正合长生的格局。除了这里，再也不必往别处去了。只是不知这里是谁家的产业？”
+旁边有个砍柴人指着说：“这地方是金长者的产业。”真君说：“既然称他长者，想必是个善人。”两人就径直到他家去。金公满心欢喜地出来迎接，亲热得像多年老友。金公问道：“两位仙客从何处来？”郭璞说：“晚辈姓郭名璞，略懂得一点阴阳之术。</p><p>这位道友姓许，名逊，想找个栖身隐居的地方，偶然寻到贵庄，正合神仙的格局，想在这里置一所房子，做个修炼的去处，不知老先生肯不肯慷慨应允？”
+金公说：“只怕地方太小，委屈了许君。他要是不嫌弃，我愿把这座小庄子连同几亩薄田全都奉送。”真君说：“您想定多少价钱？全听您的。”金公说：“大丈夫说出一句话，一万两金子也换不回来。我这老头子笨拙直爽，一辈子没立过契据。”便向真君要了一枚大铜钱，从中间分成两半，自己留下一半，另一半还给真君。</p><p>真君叩头拜谢，三人就此分别。
+于是真君辞别了郭璞，选个吉日，带着父母、妻儿全家几十口人，搬到西山，盖起房子住下。金公后来受封为地主真官。金家的宅院，就是如今的玉隆万寿宫。</p></div></div><div class="pair" id="jsty-40-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>卻說真君日以修煉為事，煉就金丹，用之可以點石為金，服之可以卻老延年。於是賙濟貧乏，德義彰播。時晉武帝西平蜀，東取吳，天下一統，建元太康。從吏部尚書山濤之奏，詔各郡保舉孝廉賢能之士。豫章郡太守范甯，見真君孝養二親，雍睦鄉里，輕財利物，即保舉真君為孝廉。武帝遣使臣束帛齎詔，取真君為蜀郡旌陽縣令。真君以父母年老，不忍遠離，上表辭職。武帝不允，命本郡守催迫上任。捱至次年，真君不得已辭別父母妻子，只得起程。</p><p>真君有二姊，長姊事南昌盱君，夫早喪，遺下一子𥃳烈，字道微，事母至孝。真君慮其姊孀居無倚，遂築室於宅之西，奉姊居之，於是母子得聞妙道。真君臨行，謂姊曰：「吾父母年邁，妻子尚不知世務，賢姊當代弟掌治家事。如有仙翁隱客相過者，可以禮貌相待。汝子盱烈，吾嘉其有仁孝之風，使與我同往任所。」𥃳母曰：「賢弟好去為官，家下一應事體為姊的擔當，不勞遠念！……」言未畢，忽有一少年上堂，長揖言曰：「吾與𥃳烈哥哥，皆外甥也，何獨與𥃳兄同行，而不及我？」</p><p>真君視其人，乃次姊之子，複姓鍾離，名嘉，字公陽，新建縣象牙山西里人也。父母俱早喪，自幼依於真君。為人氣象恢弘，德性溫雅，至是欲與真君同行，真君許之。於是二甥得薰陶之力，神仙器量，從此以立。真君又呼其妻周夫人告之曰：「我本無心功名，奈朝遷屢聘，若不奉行，恐抗君命。自古忠孝不能兩全，二親老邁，汝當朝夕侍奉，調護寒暑，克盡汝子婦之道！且兒女少幼，須不時教訓，勤以治家，儉以節用，此是汝當然事也。」周夫人答曰：「謹領教！」言畢，拜別而行，不在話下。</p></div><div class="modern"><h4>白话 · 37</h4><p>再说真君天天专心修炼，炼成了金丹，拿来点石头，能把石头变成金子，服下去，能防止衰老，延长寿命。于是他用来周济穷人，仁德义行远近传扬。那时晋武帝往西平定了蜀地，向东攻取了吴国，天下统一，改用太康年号。他依从吏部尚书山涛的奏请，下诏叫各郡保举孝顺、廉洁、贤明能干的人。豫章郡太守范宁见真君孝顺奉养父母，与乡里和睦相处，看轻钱财，乐于助人，便保举他为孝廉。武帝派使臣带了成束的丝帛，捧着诏书，征召真君做蜀郡旌阳县令。</p><p>真君因父母年老，不忍远离，上表辞谢。武帝不准，命本郡太守催他上任。拖到第二年，真君实在没法子，只得辞别父母妻儿，准备动身。
+真君有两个姐姐，大姐嫁给南昌一位姓盱的人，丈夫早死，留下一个儿子叫盱烈，字道微，对母亲极为孝顺。真君怕姐姐守寡无依，就在自家住宅西边另盖了房子，接姐姐来住，母子俩这才有机会听他讲起修道的妙理。临行前真君对姐姐说：“咱们爹娘年事已高，我妻子儿女还不懂人情世故，烦姐姐替弟弟主持家事。</p><p>要是有仙翁隐士来拜访，请以礼相待。你的儿子盱烈，我喜欢他有仁爱孝顺的品行，想让他跟我一起到任上去。”盱母说：“贤弟安心去做官，家里一切事情，自有做姐姐的担着，别在远处惦记！……”
+话没说完，忽有个少年来到堂上，深深作了一揖，说：“我跟盱烈哥哥都是您的外甥，怎么单叫盱哥哥跟您一道去，倒没我的份？”真君看时，原来是二姐的儿子，复姓钟离，名嘉，字公阳，是新建县象牙山西里人。</p><p>父母都死得早，从小依靠真君长大。他为人胸怀开阔，性情温和文雅，如今想跟真君同行，真君便答应了。从此两个外甥得到真君的熏陶，做神仙的胸襟气度，也就从这时养成了。
+真君又把妻子周夫人叫来，嘱咐她说：“我原本无心求功名，无奈朝廷屡次征聘，要是不去，只怕是违抗君命。自古忠孝不能两全，父母年纪大了，你要早晚侍奉，按天气冷热好好照料，尽到你做儿媳妇的本分。还有儿女年幼，得随时教导。</p><p>勤快地操持家务，俭省地过日子，这都是你应当做的事。”周夫人答道：“我会牢牢记住！”说完，真君拜别家人，动身上路，暂且不提。</p></div></div><div class="pair" id="jsty-40-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>話說真君未到任之初，蜀中饑荒，民貧不能納租。真君到任，上官督責甚嚴，真君乃以靈丹點瓦石為金，暗使人埋於縣衙後圃，一旦拘集貧民未納租者，盡至階下，真君問曰：「朝廷糧稅，汝等緣何不納？」貧民告曰：「輸納國稅，乃理之常，豈敢不遵。奈因饑荒，不能納爾。」真君曰：「既如此，吾罰汝等在於縣衙後圃，開鑿池塘，以作工數，倘有所得，即來完納。」民皆大喜，即往後圃開鑿池塘，遂皆拾得黃金，都來完納，百姓遂免流移之苦。</p><p>鄰郡聞風者，皆來依附，遂至戶口增益。按《一統志》旌陽縣屬漢州，真君飛昇後，改為德陽，以表真君之德及民也。其地賴真君點金，故至今尚富，這話休題。那時民間又患瘟疫，死者無數，真君符咒所及，即時痊癒。又憐他郡病民，乃插竹為標，置於四境溪上，焚符其中，使病者就而飲之，無不痊可。其老幼婦女尫羸不能自至者，令人汲水歸家飲之，亦復安痊。</p></div><div class="modern"><h4>白话 · 38</h4><p>话说真君还没到任以前，蜀中闹饥荒，百姓穷得交不起租税。真君一上任，上司又催逼得极严。他便用灵丹把碎瓦石块点化成金子，暗地里叫人埋在县衙后花园里。一天，他把欠着租税没交的穷人全都传到堂下，问道：“朝廷的粮税，你们为什么不交？”穷人们回答说：“向国家纳税是理所当然的事，我们哪敢不遵从？实在是因为闹饥荒，交不出来。”真君说：“既然如此，我罚你们到县衙后花园挖池塘，给你们记上工数，倘若挖出什么来，就来交清租税。”</p><p>百姓一听，都十分欢喜，立刻去后花园挖池塘，果然人人都捡到了金子，都来交清了租税，就此免去了流离失所的苦处。邻郡的人听到风声，也都来投奔，县里的人口就此多了起来。
+按《一统志》的记载，旌阳县属汉州。真君飞升以后，改名德阳，为的是表彰真君施给百姓的恩德。那地方仰仗真君点石成金，直到如今还富足，这话且放下。那时民间又闹起瘟疫，死的人数不清。凡是真君施到符咒的地方，病人立刻就好。</p><p>他又可怜别郡的病人，就在四面交界的溪流上插竹竿做记号，把符烧在水里，让病人到那里喝水，没有不好的。老人、孩子、妇女中，身子瘦弱，没法自己前来的，叫人打了水回家给他们喝，也都恢复了健康。</p></div></div><div class="pair" id="jsty-40-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>郡人有詩讚曰：</p></div><div class="modern"><h4>白话 · 39</h4><p>本郡的人有首诗称赞他：</p></div></div><div class="pair" id="jsty-40-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>百里桑麻知善政，萬家煙井沐仁風。
+明懸藻鑑秋陽暴，清逼冰壺夜月溶。
+符置江濱驅痼病，金埋縣圃起民窮。
+真君德澤於今在，廟祀巍巍報厥功。</p></div><div class="modern"><h4>白话 · 40</h4><p>百里田间的桑树麻禾，见证了他施政有方，
+万户人家的炊烟井水，都沐浴在他的仁爱之风里。
+他的明察像高悬的明镜，又像秋日的阳光照遍一切，
+他的清廉能比得过盛冰的玉壶、夜间融融的月色。
+把符放到江边，驱除了难治的旧病，
+把金子埋进县衙后园，解救了百姓的穷困。
+真君的恩德，到今天还留在人间，
+人们建起高大的庙宇祭祀他，报答他的功劳。</p></div></div><div class="pair" id="jsty-40-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>卻說成都府有一人，姓陳，名勳，字孝舉。因舉孝廉，官居益州別駕。聞真君傳授吳猛道法，今治旌陽，恩及百姓，遂來拜謁，願投案下，充為書吏，使朝夕得領玄教。真君見其人，氣清色潤，遂付以吏職。既而見勳有道骨，乃引勳居門下為弟子，看守藥爐。又有一人姓周，名廣，字惠常，廬陵人也。乃吳都督周瑜之後，遊巴蜀雲臺山，粗得漢天師驅精斬邪之法。至是聞真君深得仙道，特至旌陽縣投拜真君為師，願垂教訓。真君納之，職掌雷壇。二人自是得聞仙道之妙。真君任旌陽既久，弟子漸眾，每因公餘無事，與眾弟子講論道法。</p></div><div class="modern"><h4>白话 · 41</h4><p>再说成都府有个人，姓陈，名勋，字孝举，因被举荐为孝廉，做了益州别驾。听说真君得了吴猛传授的道法，如今治理旌阳，恩惠遍及百姓，便赶来拜见，情愿到他案头底下当个办文书的小吏，好早晚听他讲授玄妙的道法。真君见他神气清朗，面色润泽，便给了他个吏员的差事。过了些时日，看出陈勋生有修道的根骨，就把他收到门下做弟子，叫他看守药炉。
+又有个人姓周，名广，字惠常，庐陵人，是吴国都督周瑜的后代。他游历巴蜀的云台山，略微学得了汉代张天师驱除精怪、斩灭妖邪的法术。这时听说真君深通仙道，特地来到旌阳县，拜真君为师，请他指点教导。真君收下他，叫他掌管雷坛。从此两人都有机会听到仙道的奥妙。真君在旌阳做官日久，弟子渐多，每逢办公之余闲来无事，就和众弟子讲论道法。</p></div></div><div class="pair" id="jsty-40-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>卻說晉朝承平既久，外有五胡強橫，濁亂中原，那五胡？匈奴劉淵居晉陽，羯戎石勒居上黨，羌人姚弋仲居扶風，氐人符洪居臨渭，鮮卑慕容廆居昌黎。先是漢魏以來，收服夷狄，諸胡多居塞內。太子洗馬江統勸武帝徙於邊地，免後日夷狄亂華之禍，武帝不聽。至是果然侵亂晉朝。太子惠帝愚蠢，賈后橫恣，殺戮大臣。真君乃謂弟子曰：「吾聞君子有道則見，無道則隱。」遂解官東歸，百姓聞知，扳轅臥轍而留，泣聲震地。真君亦泣下，謂其民曰：「吾非肯舍汝而去，奈今天下不久大亂，吾是以為保身之計。爾等子民，各務生業！」百姓不忍，送至百里之外，或數百里，又有送至家中，不肯回者。真君至家，拜見父母妻子，閤家相慶，喜不自勝。即於宅東空地結茅為屋，狀如營壘，令蜀民居之。蜀民多改其氏族，從真君之姓，故號許氏營。</p></div><div class="modern"><h4>白话 · 42</h4><p>再说晋朝太平日子过久了，外有五胡势力强盛，扰乱中原。哪五胡呢？匈奴的刘渊住在晋阳，羯族的石勒住在上党，羌族的姚弋仲住在扶风，氐族的符洪住在临渭，鲜卑的慕容廆住在昌黎。早先从汉魏以来，朝廷收服边疆各族，许多胡人就住到了关塞以内。太子洗马江统曾劝武帝把他们迁往边境，免得日后发生边族扰乱中原的祸事，武帝没有听从。到了这时，果然进犯晋朝，天下大乱。当初做太子的惠帝愚蠢无知，贾皇后专横放肆，杀戮朝中大臣。</p><p>
+真君便对弟子们说：“我听说，君子在天下有道时就出来做事，天下无道时就该退隐。”于是辞去官职，向东回乡。百姓听到消息，有的攀住车辕，有的躺在车轮前，苦苦挽留，哭声震地。真君也落下泪来，对百姓说：“我哪里舍得丢下你们走，只因眼看天下不久就要大乱，我得想个保全自己的法子。各位父老子弟，都要用心经营好自己的生计！”
+百姓舍不得他，一直送到百里以外，有的送了几百里，还有的一直送到他家里，不肯回去。</p><p>真君到家，拜见父母，会过妻儿，全家互相庆贺，真是说不尽的欢喜。随即在住宅东边的空地上盖起茅屋，一排排像座营垒，给蜀地跟来的百姓居住。这些蜀人不少改了自家的姓，随着真君姓许，所以那地方就叫许氏营。</p></div></div><div class="pair" id="jsty-40-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>卻說真君之妻周夫人對真君言：「女姑年長，當擇佳配。」真君曰：「吾久思在心矣。」遍觀眾弟子中，有一人姓黃，名仁覽，字紫庭，建城人也。乃御史中丞黃輔之子。其人忠信純篤，有受道之器。真君遂令弟子周廣作媒，仁覽稟於父母，擇吉備禮，在真君宅上成婚。滿月後，稟於真君同仙姑歸家省親。仙姑克盡婦道，仁覽分付其妻在家事奉公姑，復拜辭父母，敬從真君求仙學道。</p></div><div class="modern"><h4>白话 · 43</h4><p>再说真君的妻子周夫人对他说：“女儿年纪大了，该给她挑个好女婿。”真君说：“这事我在心里想了很久了。”他把众弟子细看一遍，其中有个人，姓黄，名仁览，字紫庭，建城人，是御史中丞黄辅的儿子。这人忠诚守信，纯朴厚道，有领受大道的资质。真君就叫弟子周广作媒，仁览禀明父母，选好吉日，备齐礼物，在真君家里成了亲。成亲满一个月，仁览禀明真君，和仙姑一同回家探望父母。仙姑尽心尽力做好媳妇的本分。仁览嘱咐妻子留在家里侍奉公婆，自己又拜别父母，恭恭敬敬跟着真君求仙学道去了。</p></div></div><div class="pair" id="jsty-40-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>卻說吳真君猛時年一百二十餘歲矣，聞知真君解綬歸家，自西安來相訪。真君整衣出迎，坐定敘闊，命築室於宅西以居之。一日忽大風暴作，吳君即書一符，擲於屋上，須臾見有一青鳥銜去，其風頓息。真君問曰：「此風主何吉凶？」吳君曰：「南湖有一舟經過，忽遇此風，舟中有一道人呼天求救，吾以此止之。」不數日，有一人深衣大帶，頭戴幅巾，進門與二君施禮曰：「姓彭，名抗，字武陽，蘭陵人也。自少舉孝廉，官至晉朝尚書左丞。因見天下將亂，託疾辭職，聞許先生施行德惠，參悟仙機，特來拜投為師。昨過南湖，偶遇狂風大作，舟幾覆，吾乃呼天號救，俄有一青鳥飛來，其風頓息。今日得拜仙顏，實乃萬幸！」真君即以吳君書符之事告之，彭抗拜謝不勝，遂挈家居豫章城中。既而見真君一子未婚，願將女勝娘為配，真君從之。自後待彭抗以賓禮，盡以神仙秘術付之。東明子有詩云：</p></div><div class="modern"><h4>白话 · 44</h4><p>再说吴真君吴猛，当时已经一百二十多岁，听说许真君交还官印回家，便从西安前来探望。真君整好衣裳出门迎接，两人坐下叙说别后情形。真君吩咐人在住宅西边另盖房子，请吴君住下。一天忽然刮起狂风，吴君当即画了一道符，扔到屋顶上。转眼间，只见一只青鸟把符衔了去，风立刻平息了。真君问：“这阵风预示着什么吉凶？”吴君说：“南湖上有条船经过，忽然遇上这阵风，船上有位学道的人呼天求救，我就用这道符把风止住了。”</p><p>
+没过几天，来了一个人，穿着深衣，腰束宽带，头裹方巾，进门向两位真君行礼道：“我姓彭，名抗，字武阳，是兰陵人。年轻时就被举荐为孝廉，在晋朝做官做到尚书左丞。眼看天下将乱，托病辞了官。听说许先生广施恩惠，参透了神仙的玄机，特来投奔，想拜您为师。前些天经过南湖，碰巧遇上狂风，船几乎翻了，我就呼天求救。不一会儿，有只青鸟飞来，风立刻平息。今日能拜见二位仙长，实在是万幸！”</p><p>
+真君当即把吴君画符的事告诉他。彭抗拜谢不尽，后来就带着全家住到了豫章城里。过些时候，见真君有个儿子尚未成婚，愿把女儿胜娘许配给他，真君答应了。从此真君用接待贵宾的礼节待彭抗，把神仙秘术全部传给了他。东明子有首诗说：</p></div></div><div class="pair" id="jsty-40-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>二品高官職匪輕，一朝拋卻拜仙庭；
+不因懿戚情相厚，彭老安能得上升？</p></div><div class="modern"><h4>白话 · 45</h4><p>堂堂二品高官，职分可不轻，
+却一朝抛开，去拜在神仙门庭。
+若不是结成姻亲，彼此情分又深又厚，
+彭老先生怎么能有飞升上天的福分？</p></div></div><div class="pair" id="jsty-40-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>此時真君傳得吳猛道術，猶未傳諶母飛步斬邪之法。有太白金星奏聞玉帝：「南昌郡孽龍將為民害，今有許遜原係玉洞真仙降世，應在此人收伏，望差天使齎賜斬妖神劍，付與許遜，助斬妖精，免使黎民遭害。」玉帝聞奏，即宣女童二人將神劍二口，齎至地名柏林，獻於許遜，宣上帝之命，教他斬魅除妖，濟民救世。真君拜而受之，回顧女童，已飛昇雲端矣。後人有詩嘆曰：堅金烈火煉將成，削鐵吹毛耀日明。玉女捧來離紫府，江湖從此水流腥。</p></div><div class="modern"><h4>白话 · 46</h4><p>这时许真君已经得了吴猛传授的道术，却还没学到谌母飞步斩邪的法门。太白金星奏报玉帝：“南昌郡的孽龙即将祸害百姓。如今有个许逊，原是玉洞真仙下凡，理当由他来收伏。请陛下派天使赐下斩妖的神剑，交给许逊，助他斩杀妖精，免得百姓受害。”玉帝听罢，立刻召来两个女童，叫她们拿上两口神剑，送到一个名叫柏林的地方，献给许逊，传达上帝的旨意，叫他斩除鬼魅妖邪，救济百姓，拯救世人。真君下拜，接过宝剑，回头再看两位女童，已经飞上云端了。后人有诗感叹道：
+“坚硬的金属在烈火里锤炼成剑，削得断铁，吹根毛上去也立刻断开，阳光下光芒耀眼。
+玉女捧着宝剑离开神仙的紫府，江湖间的流水从此要带上血腥。”</p></div></div><div class="pair" id="jsty-40-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>且說江南有一妖物，號曰「孽龍」。初生人世，為聰明才子，姓張，名酷。因乘船渡江，偶值大風，其船遂覆。張酷溺於水中，彼時得附一木板，隨水漂流，泊於沙灘之上。肚中正餓，忽見明珠一顆，取而吞之。那珠不是別的珠，乃是那火龍生下的卵。吞了這珠卻不餓了，就在水中能遊能泳，過了一月有餘，脫胎換骨，遍身盡生鱗甲，止有一個頭，還是人頭。其後這個畜生，只好在水中戲耍，或跳入三級巨浪，看魚龍變化；或撞在萬丈深潭，看蝦鱉潛游。不想火龍見了，就認得是他兒子，噓了一氣，教以神通。那畜生走上岸來，即能千變萬化，於是呼風作雨，握霧撩雲。喜則化人形而淫人間之女子，怒則變精怪而興陸地之波濤。或壞人屋舍，或食人精血，或覆人舟船，取人金珠，為人間大患。誕有六子，數十年間，生息蕃盛，約有千餘。兼之族類蛟黨甚多，常欲把江西數郡滾出一個大中海。</p></div><div class="modern"><h4>白话 · 47</h4><p>再说江南有个妖物，号称“孽龙”。最初生在人世，原是个聪明的才子，姓张名酷。有一次坐船渡江，碰上大风，船就翻了。张酷落进水里，幸而攀住了一块木板，随着江水漂流，最后搁在沙滩上。肚子正饿，忽然看见一颗明珠，拿起来就吞下去了。那珠子不是别的，恰是先前那条火龙产下的卵。他吞了这颗珠子，肚子就不饿了，还能在水中自在游动。过了一个多月，竟脱胎换骨，浑身长满鳞甲，只剩一颗脑袋还是人头。</p><p>
+后来这畜生只爱在水中嬉戏，有时跳进一连三重的巨浪里，看鱼化为龙，有时一头钻进万丈深潭，看虾鳖潜游。没想到火龙看见了，一眼认出这是自己的儿子，就朝他吹了一口气，教给他种种神通。那畜生一上岸，便能千变万化，呼风唤雨，弄雾拨云。高兴时变成人形，奸淫人间女子，发怒时现出精怪模样，在平地上掀起波涛。有时毁人房屋，有时吸人精血，有时掀翻船只，夺取人家的金银珠宝，成了人间一大祸患。</p><p>他生下六个儿子，几十年间，子孙繁衍，足有一千多个，又有许多同类蛟龙结党，时常想掀起大水，把江西几个郡搅成一片漫无边际的大海。</p></div></div><div class="pair" id="jsty-40-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>一日，真君煉丹於艾城之山，有蛟黨輒興洪水，欲漂流其丹室。真君大怒，即遣神兵擒之，釘於石壁，今釘蛟石猶在。又揮起寶劍，將一蛟斬訖。不想那孽龍知道殺了他的黨類，一呼百集，老老少少，大大小小，都打做一團兒。孽龍道：「許遜恁般可惡，欲誅吾黨，不報此仇，生亦枉然！」內有一班孽畜，有叫孽龍做公公的，有叫做伯伯的，有叫做叔叔的，有叫做哥哥的，說道：「不消費心，等我們去，把那許遜抓將來，碎屍萬段，以洩其恨。」</p><p>孽龍道：「聞得許遜傳授了吳猛的法術，甚有本事，還要個有力量的去才好。」內有一長蛇精說道：「哥哥，等我去來。」孽龍道：「賢弟到去得。」於是長蛇精帶了百十個蛟黨，一齊衝奔許氏之宅，一字陣兒擺開，叫道：「許遜敢與我比勢麼？」真君見是一夥蛟黨，仗劍在手問云：「你這些孽畜，有甚本事，敢與我相比？」長蛇精道：「你聽我說：鱗甲稜層氣勢雄，神通會上顯神通。開喉一旦能吞象，伏氣三年便化龍。</p><p>巨口張時偏作霧，高頭昂處便呼風。身長九萬人知否，繞遍崑崙第一峰。」長蛇精恃了本事，耀武揚威，眾蛟黨一齊踴躍，聲聲口口說道：「你不該殺了我家人，定不與你干休！」真君曰：「只怕你這些孽畜逃不過我手中寶劍。」那長蛇精就弄他本事，放出一陣大風，又只見：視之無影，聽之有聲，噫大塊之怒號，傳萬竅之跳叫。一任他𮀠々磅磅，慄慄烈烈，撼天闕，搖地軸，九天仙子也愁眉；那管他青青白白，紅紅黃黃，翻大海，攪長江，四海龍王同縮頸。</p><p>雷轟轟，電閃閃，飛的是沙，走的是石，直恁的滿眼塵霾春起早；雲慘慘，霧騰騰，折也喬林，不也古木，說甚麼前村燈火夜眠遲。忽喇喇前呼後叫，左奔右突，就是九重龍樓鳳閣，也教他萬瓦齊飛；吉都都橫衝直撞，亂卷斜拖，即如千丈虎狼穴，難道是一毛不拔。縱宗生之大志，不敢謂其乘之而浪破千層；雖列子之泠然，吾未見其御之而旬有五日。</p></div><div class="modern"><h4>白话 · 48</h4><p>有一天，真君正在艾城的山中炼丹，有蛟龙一党兴起洪水，想把他的丹房漂走。真君大怒，立即派神兵把作怪的蛟龙擒来，钉在石壁上，到今天那块钉蛟石还在。他又挥起宝剑，斩了一条蛟。没想到孽龙听说同党被杀，一声招呼，应者上百，老老少少，大大小小，全聚成一团。孽龙说：“许逊这般可恶，要将咱们一伙全都杀光，不报这个仇，活着也是白活！”
+里面有一群孽畜，有的叫孽龙爷爷，有的叫伯伯，有的叫叔叔，有的叫哥哥，纷纷说道：“不用费心，等我们去，把许逊抓来，碎尸万段，出一出这口恶气。”</p><p>孽龙说：“听说许逊得了吴猛传授的法术，很有些本领，还是派个有力气、有能耐的去才好。”其中有个长蛇精说：“哥哥，等我去走一趟。”孽龙说：“贤弟倒是去得的。”
+于是长蛇精带了百十个蛟党，一齐冲到许家宅院前，摆开一字长阵，叫道：“许逊，你敢跟我比比高低吗？”真君看是一伙蛟龙，手执宝剑，问道：“你们这些孽畜有什么本领，敢跟我比？”长蛇精说：“你听我讲：
+鳞甲层层竖起，气势何等雄壮，到了斗法的场合，自会显出神通。</p><p>
+喉咙一开，转眼就能吞下一头象，屏住气息修上三年，便能化成龙。
+张开巨口就能腾起大雾，高高昂头便可唤来狂风。
+我的身子足有九万长，你知道吗？能绕遍昆仑山的第一高峰。”
+长蛇精仗着本领耀武扬威，众蛟党一齐跳起来，七嘴八舌地叫：“你不该杀了我们自家人，定不跟你善罢甘休！”真君说：“只怕你们这些孽畜，逃不过我手里这把宝剑。”长蛇精当即施展本领，放出一阵大风。又只见：
+用眼看不见影，用耳听却有声。</p><p>大地一吐气便怒号，千万个孔窍一齐呼啸尖叫。任它砰砰磅磅，凛冽逼人，撼动天门，摇晃地轴，连九天的仙女也皱起眉头。哪管它青的白的，红的黄的，掀翻大海，搅动长江，四海的龙王一齐缩起脖子。雷声轰轰，电光闪闪，飞起来的是沙，滚起来的是石，纵使春天早起，满眼也只有尘霾。阴云惨淡，浓雾翻腾，折断的是高林，倒下的是古木，还说什么前村点着灯火，夜深才睡！
+忽喇喇前呼后啸，左奔右突，哪怕是九重宫里的龙楼凤阁，也要叫它吹得万瓦齐飞。</p><p>咕嘟嘟横冲直撞，乱卷斜拖，就算在千丈深的虎狼洞里，身上还能有一根毛不被拔去吗？纵有宗悫那样的壮志，也不敢说能乘这阵风破开千层巨浪。即便列子那样轻灵飘逸，我也不信他能驾着这阵风，一连飞上十五天。</p></div></div><div class="pair" id="jsty-40-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>正是：</p></div><div class="modern"><h4>白话 · 49</h4><p>这正是：</p></div></div><div class="pair" id="jsty-40-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>萬里塵沙陰晦暝，幾家門戶響敲推！
+多情折盡章臺柳，底事掀開社屋茅？</p></div><div class="modern"><h4>白话 · 50</h4><p>万里尘沙遮天蔽日，一片昏暗，
+多少人家的门户被敲得推得砰砰响！
+你倒多情，把章台的杨柳都折尽了，
+又为什么掀开土地庙屋顶的茅草？</p></div></div><div class="pair" id="jsty-40-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>真個好一陣大風也！</p></div><div class="modern"><h4>白话 · 51</h4><p>真是一阵好大的风啊！</p></div></div><div class="pair" id="jsty-40-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>真君按劍在手，叱曰：「風伯等神，好將此風息了！」須臾之間，那風寂然不動。誰知那些孽怪，又弄出一番大雨來，則見：石燕飛翔，商羊鼓舞。滂沱的雲中瀉下，就似傾盆；忽喇的空裏注來，豈因救旱。逼逼剝剝，打過那園林焦葉，東一片，西一片，翠色闌珊；淋淋篩篩，滴得那池沼荷花，上一瓣，下一瓣，紅妝零亂。溝面洪盈，倏忽間漂去高鳳庭前麥；簷頭長溜，須臾裏洗卻周武郊外兵。這不是鞭將蜥蜴，碧天上祈禱下的甘霖；這卻是驅起鯨鯢，滄海中噴將來的唾沫。</p></div><div class="modern"><h4>白话 · 52</h4><p>真君手按宝剑，大喝道：“风伯各位神灵，快叫这阵风停下来！”转眼工夫，风声寂然，连一丝也不动了。谁知那群妖怪又弄出一场大雨来。只见报雨的石燕展翅飞翔，能预知大雨的商羊鸟也跳起舞来。雨水哗哗地从云中泻下，像打翻了水盆，呼啦啦从空中灌下来，哪里是为了救旱！
+噼噼啪啪，打在园林里的芭蕉叶上，东一片，西一片，满眼翠绿快要凋尽。淋淋洒洒，滴在池塘里的荷花上，上一瓣，下一瓣，红艳艳的一身妆扮全给打乱了。沟里顷刻涨满洪水，一下子就能把专心读书的高凤家院里晒的麦子全漂走。屋檐下挂起长长的水帘，转眼就能把周武王郊外大军的兵器全洗干净。这可不是鞭打蜥蜴求雨，从碧蓝天上求下来的甘霖，却是驱使大鲸鱼，从沧海里喷出来的唾沫。</p></div></div><div class="pair" id="jsty-40-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>正是：</p></div><div class="modern"><h4>白话 · 53</h4><p>这正是：</p></div></div><div class="pair" id="jsty-40-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>茅屋人家煙火冷，梨花庭院夢魂驚；
+渠添濁水通魚入，地秀蒼苔滯鶴行。</p></div><div class="modern"><h4>白话 · 54</h4><p>茅屋人家灶火熄灭，一片冷清，
+梨花开满的院子里，人从梦中惊醒。
+沟渠里添了浑水，连鱼儿也能游进来，
+地上冒出青苔，绊住白鹤的脚步。</p></div></div><div class="pair" id="jsty-40-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>真個好一陣大雨也！</p></div><div class="modern"><h4>白话 · 55</h4><p>真是好一场倾盆大雨！</p></div></div><div class="pair" id="jsty-40-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>真君又按劍叱曰：「雨師等神，好將此雨止了！」那雨一霎時間半點兒也沒了。真君乃大顯法力，奔往長蛇精陣中，將兩口寶劍揮起，把長蛇精揮為兩段。那夥蛟黨，見斬了蛇精，各自逃生，真君趕上，一概誅滅。徑往群蛟之所，尋取孽龍。那孽龍聞得斬了蛇精，傷了許多黨類，心裏那肯干休。就呼集一黨蛟精，約有千百之眾，人多口多，罵著真君；「騷道，野道，你不合這等上門欺負人！」於是呼風的呼風，喚雨的喚雨，作霧的作霧，興雲的興雲，攫煙的攫煙，弄火的弄火，一齊奔向前來。真君將兩口寶劍，左砍右斫，那蛟黨多了，怎生收伏得盡。況真君此時未傳得諶母飛騰之法，只是個陸地神仙。那孽龍到會變化，衝上雲霄，就變成一個大鷹兒。真個：</p></div><div class="modern"><h4>白话 · 56</h4><p>真君又按着宝剑喝道：“雨师各位神灵，快把这场雨停下来！”那雨一霎时就停得半滴也不剩了。真君大显法力，直奔长蛇精阵中，挥起两口宝剑，把长蛇精斩成两段。那伙蛟党见蛇精被杀，各自逃命，真君赶上去，杀了个干净。随即径直到群蛟聚居的地方，去找孽龙。
+孽龙听说蛇精被斩，死伤了那么多同党，心里哪里肯罢休！立刻召集起一群蛟精，约有千百之众，仗着人多嘴多，一齐骂真君：“臭道士，野道士！你不该这样打上门来欺负人！”于是呼风的呼风，唤雨的唤雨，作雾的作雾，兴云的兴云，抓烟的抓烟，弄火的弄火，一齐冲上前来。真君挥舞两口宝剑，左砍右劈，无奈蛟党太多，怎么收伏得完！何况当时真君还没得到谌母传授的飞腾之术，只是个陆地神仙。那孽龙倒会变化，往云霄里一冲，就变成了一只大鹰。真个是：</p></div></div><div class="pair" id="jsty-40-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>爪似銅釘快利，嘴似鐵鑽堅剛。
+展開雙翅欲飛揚，好似大鵬模樣。
+雲裏叫時聲大，林端立處頭昂。
+紛紛鳥雀盡潛藏，那個飛禽敢擋！</p></div><div class="modern"><h4>白话 · 57</h4><p>爪子像铜钉一样锋利，嘴像铁钻一样坚硬。
+展开双翅就要高飞，活脱脱是只大鹏。
+在云中啼叫，声音响亮，立在树梢，头昂得老高。
+成群的鸟雀争着躲藏，哪一只飞禽敢来抵挡！</p></div></div><div class="pair" id="jsty-40-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>只見那鷹兒在半空展翅，忽喇地撲將下來，到把真君臉上撾了一下，撾得血流滿面。真君忙揮劍斬時，那鷹又飛在半空中去了。真君沒奈何，只得轉回家中。那些蛟黨見傷得性命多了，亦各收陣回自去。</p></div><div class="modern"><h4>白话 · 58</h4><p>只见那鹰在半空中展开翅膀，呼啦一下扑了下来，反在真君脸上抓了一爪，抓得他满脸是血。真君忙挥剑去斩，那鹰又飞回半空里去了。真君没了办法，只好转身回家。那群蛟党见死伤太多，也各自收了阵势回去了。</p></div></div><div class="pair" id="jsty-40-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>卻說真君見孽龍神通廣大，敬來吳君處相訪，求其破蛟之策。吳君曰：「孽龍久為民害，小老素有翦除之心。但恨道法未高，莫能取勝。汝今既擒蛟黨，孽龍必然忿怒，愈加殘害，江南休矣。」真君曰：「如此奈何？」吳君曰：「我近日聞得鎮江府丹陽縣，地名黃堂，有一女真諶母，深通道術，吾與汝同往師之，叩其妙道，然後除此妖物，未為晚也。」真君聞言大喜，遂整行囊與吳君共往黃堂，謁見諶母。</p><p>諶母曰：「二公何人？到此有何見諭？」真君曰：「弟子許遜、吳猛，今因江南有一孽龍精，大為民害，吾二人有心殄滅，奈法術殊欠。久聞尊母道傳無極，法演先天，徑來懇求，望指示仙訣，實乃平生之至願也！」言訖，拜伏於地。諶母曰：「二公請起，聽吾言之。君等乃夙稟奇骨，名在天府。昔者孝悌王自上清下降山東曲阜縣蘭公之家，謂蘭公曰：『後世晉代當出一神仙，姓許，名遜，傳吾至道，是為眾仙之長。』</p><p>遂留下金丹寶鑑、銅符鐵券，並飛步斬邪之法，傳與蘭公。復令蘭公傳我，蘭公又使我收掌，以待汝等，積有四百餘年矣。子今既來，吾當傳授於汝。」於是選擇吉日，依科設儀付出銅符鐵券、金丹寶鑑，並正一斬邪之法、三五飛騰之術，及諸靈章秘訣，並各樣符籙，悉以傳諸許君。今淨明法五雷法之類，皆諶母所傳也。諶母又謂吳君曰：「君昔者以神方為許君之師，今孝悌王之道，唯許君得傳，汝當退而反師之也。」</p><p>真君傳道已畢，將欲辭歸，心是暗想：「今幸得聞諶母之教，每歲必當謁拜，以盡弟子之禮。」此意未形於言，諶母已先知矣，乃對真君曰：「我今還帝鄉，子不必再來謁也。」乃取香茅一根，望南而擲，其茅隨風飄然。諶母謂真君曰：「子於所居之南數十裏，看香茆落於何處，其處立吾廟宇，每歲逢秋，一至吾廟足矣！」諶母言罷，空中忽有龍車鳳輦來迎，諶母即凌空而去。其時吳、許二君望空拜送，即還本部。</p><p>遂往尋飛茆之跡，行至西山之南四十里，覓得香茆，已叢生茂盛，二君遂於此地建立祠宇，亦以黃堂名之。令匠人塑諶母寶像，嚴奉香火，期以八月初三日，必往朝謁。即今崇真觀是也，朝謁之禮猶在。真君亦於黃堂立壇，悉依諶母之言，將此道法傳授吳君；吳君反拜真君為師。自此二人始有飛騰變化之術。回至小江，寓客店，主人宋氏見方外高人，不索酒錢，厚具相待，二君感其恭敬，遂求筆墨畫一鬆樹於其壁上而去。</p><p>自二君去後，其松青鬱如生，風動則其枝搖搖，月來則其彩淡淡，露下則其色溼溼，往來觀者，日以千計。去則皆留錢謝之，宋氏遂至鉅富。後江漲堤潰，店屋俱漂，惟松壁不壞。</p></div><div class="modern"><h4>白话 · 59</h4><p>再说真君见孽龙神通广大，恭恭敬敬地来到吴君住处拜访，向他请教破蛟的计策。吴君说：“孽龙祸害百姓已久，老夫早就有心铲除它。只恨道法不高，赢不了它。你如今既已擒杀蛟党，孽龙一定会发怒，害人更凶，江南可就完了。”真君问：“这可怎么办？”吴君说：“我近来听说镇江府丹阳县有个地方叫黄堂，那里有位女真人谌母，精通道术。我跟你一起去拜她为师，请教她的妙法，回来再除这妖物，也还不迟。”</p><p>
+真君听了大喜，便收拾行囊，和吴君一同来到黄堂，拜见谌母。谌母问：“二位是什么人？到这里来有何见教？”真君说：“弟子许逊、吴猛，只因如今江南有条孽龙精，成了百姓的大祸害，我们两个有心消灭它，无奈法术还差得远。久闻尊母的道法传自无极，能演化天地未开之前的妙术，特地前来恳求，望您指点成仙的秘诀，这实在是我们平生最大的心愿！”说完，拜倒在地。
+谌母说：“二位请起，听我说。</p><p>你们生来骨相非凡，天府里早就有了你们的名字。先前孝悌王从上清天界降到山东曲阜县兰公家，对兰公说：‘将来到了晋朝，会出一位神仙，姓许名逊，继承我这至高的大道，做众仙的领袖。’于是留下金丹宝鉴、铜符铁券和飞步斩邪的法术，传给兰公。又叫兰公传给我，兰公又让我保管好，等着你们来，算来也有四百多年了。你如今既然来了，我就该传授给你。”
+于是挑选吉日，依照道门仪式，取出铜符铁券、金丹宝鉴，连同正一斩邪的法门、三五飞腾的方术，以及种种灵章秘诀、各样符箓，全都传给了许君。</p><p>如今的净明法、五雷法之类，都是谌母传下来的。谌母又对吴君说：“你从前凭着神仙方术，做了许君的老师。如今孝悌王的道法，只有许君能从我这里得传，你该退一步，反过来拜他为师了。”
+真君受完道法，正要辞别回去，心里暗想：“今天幸而听到了谌母的教导，往后每年都一定要来拜见，尽做弟子的礼数。”这念头还没说出口，谌母早已知道了，就对真君说：“我现在要回天上去了，你不必再到这里来见我。”</p><p>说完，取来一根香茅，往南一扔，茅草就随风飘走了。谌母对真君说：“你到住处以南几十里的地方，看这根香茅落在哪里，就在哪里给我建一座庙。每年到了秋天，到我庙里来一回就够了！”谌母话音刚落，空中忽有龙车凤辇前来迎接，谌母便凌空而去。
+当时吴、许二君朝天拜送，随即返回本地。他们一路去寻找飞走的茅草，走到西山以南四十里，找到了那根香茅，已经长成茂盛的一丛。两人便在这里建起祠庙，也取名黄堂。</p><p>请工匠塑了谌母的神像，恭恭敬敬地供奉香火，约定每年八月初三一定来朝拜。这就是现在的崇真观，朝拜的礼俗至今还在。真君也在黄堂设坛，完全依照谌母的嘱咐，把这门道法传给吴君，吴君反过来拜真君为师。从此两人才有了飞腾变化的法术。
+回程走到小江，两人住进一家客店。店主人姓宋，见他们是世外高人，不收酒钱，还备了丰盛的酒食招待。二人感激他的恭敬，便要来笔墨，在墙上画了一棵松树才走。</p><p>自从两人走后，那棵松树青葱茂密，像活的一样。风吹来，枝条便摇摆，月光照来，色彩便淡雅，露水降下，松色便湿润。来来往往看画的人，一天有好几千，走时都留些钱致谢，宋家就此发了大财。后来江水暴涨，冲垮堤岸，整座客店都漂走了，唯独那堵画松树的墙没坏。</p></div></div><div class="pair" id="jsty-40-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>卻說孽龍精被真君斬其族類，心甚怒。又聞吳君同真君住黃堂學法，於是命蛟黨行入吳君所居地方，殘害生民，為災降禍。真君回至西寧，聞蛟孽腥風襲人，責備社伯：「汝為一縣鬼神之主，如何縱容他為害？」社伯答曰：「妖物神通廣大，非小神能制。」再三謝罪。忽孽龍精見真君至，統集蛟黨，湧起十數丈水頭。那水波濤泛漲，怎見得好狠？只聽得潺潺聲振谷，又見那滔滔勢漫天！雄威響若雷奔走，猛湧波如雪卷顛。千丈波高漫道路，萬層濤激泛山岩。泠泠如漱玉，滾滾似鳴弦。觸石滄滄噴碎玉，回湍渺渺漩渦圓。低低凸凸隨流蕩，大勢瀰漫上下連。</p></div><div class="modern"><h4>白话 · 60</h4><p>再说孽龙精因为真君杀了它的同类，心里恨得很。又听说吴君同真君去黄堂学法，便命蛟党闯进吴君居住的地方，残害百姓，兴灾降祸。真君回到西宁，听说蛟妖兴风，腥气直扑人面，便责问本地社神：“你身为一县鬼神之主，怎么纵容它作恶？”社神答道：“妖物神通广大，小神实在制服不了。”再三赔罪。
+忽然孽龙精见真君来了，集合蛟党，涌起十几丈高的水头。那水波涛泛滥，怎么见得厉害？只听潺潺水声震动山谷，又见滔滔水势漫到天边！声威雄壮，响起来像雷霆奔走，猛浪汹涌，翻起来像白雪滚卷。千丈高的波浪漫过道路，万层激荡的浪涛淹上山岩。清泠泠像珠玉相击，滚滚而来如琴弦齐鸣。撞上石头，阵阵水花像碎玉喷溅，急流回转，一片迷蒙里打着圆圆的漩涡。低洼的高起的全随波荡漾，浩浩荡荡一片汪洋，上下连成一体。</p></div></div><div class="pair" id="jsty-40-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>真君見了這等大水，恐損壞了居民屋宇田禾，急將手中寶劍，望空書符一道，叫道：「水伯，急急收水！」水伯收得水遲，真君大怒。水伯道：「常言潑水難收，且從容些！」真君欲責水伯，水伯大懼，須臾間將水收了，依舊是平洋陸地。真君提著寶劍徑斬孽龍，那孽龍變作一個巡海夜叉，持槍相迎，這一場好殺：真君劍砍，妖怪槍迎；劍砍霜光噴烈火，槍迎銳氣迸愁雲。一個是洋子江生成的惡怪，一個是靈霄殿差下的仙真。那一個揚威耀武欺天律，這一個御暴除災轉法輪。真仙使法身驅霧，魔怪爭強浪滾塵。兩家努力爭功績，皆為洪都百萬民。</p></div><div class="modern"><h4>白话 · 61</h4><p>真君见这么大的水，怕冲坏百姓的房屋和田里庄稼，连忙拿手里宝剑向空中画了一道符，叫道：“水伯，赶快把水收回去！”水伯收水慢了，真君大怒。水伯说：“常言道，泼出去的水难收，且容我慢慢来！”真君正要责罚他，水伯吓坏了，转眼就把水收得干干净净，依旧是一片平坦的陆地。
+真君提起宝剑，直向孽龙砍去。那孽龙变成一个巡海夜叉，挺枪迎战。好一场厮杀！
+真君挥剑砍，妖怪举枪迎。剑砍下来，霜一样的寒光里喷出烈火，枪迎上去，锐利的锋芒里迸出愁云。一个是扬子江里长成的凶恶精怪，一个是凌霄殿上派下来的得道仙真。那一个耀武扬威，藐视天上的律令，这一个转动法轮，抵御强暴，消除灾殃。真仙施展法身，驱散迷雾，魔怪一心争强，卷起浪涛尘土。两家竭尽全力，争个胜负，为的都是洪都百万百姓。</p></div></div><div class="pair" id="jsty-40-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>那些蛟黨見孽龍與真君正殺得英雄，一齊前來助戰。忽然弄出一陣怪砂來，要把真君眼目矇蔽，只見：似霧如煙初散漫，紛紛藹藹下天涯；白茫茫到處難開眼，昏暗暗飛時找路差；打柴的樵子失了伴，採藥的仙童不見家；細細輕飄如麥面，粗粗翻覆似芝麻；世間朦朧山頂暗，長空迷沒太陽遮；不比塵囂隨駿馬，難言輕軟襯香車；此沙本是無情物，登時颳得眼生花。此時飛沙大作，那蛟黨一齊吶喊，真君呵了仙氣一口，化作一陣雄風，將沙刮轉。</p><p>吳君在高阜之上，觀看妖孽，更有許大神通；於是運取掌心蠻雷，望空打去。雖風雲雷雨，乃蛟龍所喜的，但此係吳君法雷，專打妖怪，則見：運之掌上，震之雲間，虺虺&lt;口虩&gt;々可畏，轟轟劃劃初聞。燒起謝仙之火烈，推轉阿香之車輪。音赫赫，就似撞八荒之鼓，音聞天地；聲喤々，又如放九邊之炮，響振軍屯。使劉先主失了雙箸，教蔡元中繞遍孤墳。聞之不及掩耳，當之誰不銷魂！真個天仙手上威靈振，蛟魅胸中心膽傾。</p></div><div class="modern"><h4>白话 · 62</h4><p>这些蛟党见孽龙跟真君正在大显身手，杀得难分难解，便一齐上前助战。忽然弄出一阵怪沙来，想蒙住真君的眼睛，只见：
+初起时像雾像烟，四处弥漫，纷纷扬扬，铺天盖地落下来。白茫茫，到处叫人睁不开眼，昏沉沉，沙子一飞，找路就要走错。打柴的樵夫失了同伴，采药的仙童看不见自家。细的像面粉，轻轻飘扬，粗的像芝麻，上下翻滚。人间一片朦胧，山顶暗下来，长空迷蒙，太阳也被遮没。哪像骏马后面扬起的那点尘土，更别说轻软得能衬托美人的香车。</p><p>这沙本来就是无情物，一转眼就刮得人两眼发花。
+这时飞沙大作，蛟党一齐呐喊。真君呵出一口仙气，化成一阵强风，把沙子倒刮了回去。吴君站在高高的土丘上观战，见妖怪还有这么大的神通，便运起掌心蛮雷，向空中打去。风云雷雨虽是蛟龙所喜爱的，可这是吴君用法术发出的雷，专打妖怪。只见：
+从手掌上运起，在云层里震响，隆隆震动，叫人害怕，初听是轰轰隆隆、喀喇喀喇。像点起了雷神谢仙的熊熊烈火，又像推转了阿香的雷车轮子。</p><p>声势赫赫，如同敲响震动八方的大鼓，天地间都听得见。响声訇訇，又像九边同时放炮，震得军营发颤。能让刘备吓得掉了双筷子，叫蔡元中绕着孤坟奔走。听到时连捂住耳朵都来不及，迎面挨上，谁能不吓掉魂！真是天仙手上显威灵，蛟怪胸中心胆裂。</p></div></div><div class="pair" id="jsty-40-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>那些群孽，聞得這個法雷，驚天動地之聲，倒海震山之怒，唬得魂不附體。更見那真君兩口寶劍，寒光閃閃，殺氣騰騰，孽龍當抵不住，就收了夜叉之形，不知變了個甚麼物件，潛蹤遁走。真君乃舍了孽龍，追殺蛟黨，蛟黨四散逃去。真君追二蛟至鄂渚，忽然不見。路逢三老人侍立，真君問曰：「吾追蛟孽至此，失其蹤跡，汝三老曾見否？」老人指曰：「敢伏在前橋之下？」真君聞言，遂至橋側，仗劍叱之，蛟黨大驚，奔入大江，藏於深淵。</p><p>真君乃即書符數道，敕遣符使驅之。蛟孽不能藏隱，乃從上流奔出，真君揮劍斬之，江水俱紅，此二蛟皆孽龍子也。今鄂渚有三聖王廟，橋名伏龍橋，淵名龍窩，斬蛟處名上龍口。真君復回至西寧，怒社伯不能稱職，乃以銅鎖貫其祠門，禁止民間不許祭享。今分寧縣城隍廟正門常閉，居民祭祀者亦少。乃令百姓崇祀小神，其人姓毛，兄弟三人，即指引真君橋下斬蛟者。今封葉佑侯，血食甚盛。真君見吳君曰：「孽龍潛逃，蛟黨奔散，吾欲遍尋蹤跡，一併誅之。」</p><p>吳君曰：「君自金陵遠回，令椿萱大人，且須問省。吾諒此蛟孽，有師尊在，豈能復恣猖狂，待徐徐除之！」於是二君回過豐城縣杪針洞。真君曰：「後此洞必有蛟螭出入，吾當鎮之。」遂取大杉木一根，書符其上以為楔，至今其楔不朽。又過奉新縣，地名藏溪，又名蛟穴，其中積水不竭。真君曰：「此溪乃蛟龍所藏之處。」遂舉神劍劈破溪傍巨石，書符鎮之，今鎮蛟石猶在。又過新建縣，地名嘆早湖，湖中水蛭甚多，皆是蛟黨奴隸，散入田中，啑人之血。真君惡之，遂將藥一粒，投於湖中，其蛭永絕。今名藥湖。復歸郡城，轉西山之宅。回見父母，一傢俱慶，不在話下。</p></div><div class="modern"><h4>白话 · 63</h4><p>那群孽畜听到法雷惊天动地的响声，感到它翻江倒海、震撼山岳的怒威，吓得魂不附体。又见真君两口宝剑寒光闪闪，杀气腾腾，孽龙抵挡不住，收了夜叉的形状，不知变成什么东西，悄悄溜走了。真君便暂且撇下孽龙，追杀蛟党。蛟党四散奔逃，真君追着两条蛟到了鄂渚，忽然不见了踪影。
+路上碰见三位老人在旁边站着，真君问：“我追着蛟妖到这里，跟丢了踪迹，你们三位老人可曾看见？”老人指着前面说：“怕是藏在前面那座桥底下吧？”</p><p>真君一听，便走到桥旁，举剑大喝。蛟妖大吃一惊，逃进大江，藏在深潭里。真君立刻画了几道符，下令派遣符使去把它们赶出来。蛟怪躲不住，从上游蹿了出来，真君挥剑斩下，江水全都染红了。这两条蛟都是孽龙的儿子。如今鄂渚有座三圣王庙，那座桥叫伏龙桥，那口深潭叫龙窝，斩蛟的地方叫上龙口。
+真君又回到西宁，恼怒社神不称职，就用铜锁锁上他的祠门，严禁百姓祭祀供奉。如今分宁县城隍庙的正门常年关着，居民前去祭祀的也很少。</p><p>真君叫百姓改为尊奉几位小神，他们姓毛，兄弟三人，就是指引真君到桥下斩蛟的那几位。如今受封叶佑侯，享用的祭品很是丰盛。
+真君见了吴君，说：“孽龙偷偷逃走，蛟党四散奔命，我打算到处寻访它们的踪迹，一并杀掉。”吴君说：“您从金陵大老远回来，两位老人家跟前，还得先去问个安。我料想这些蛟怪，有师尊在这里，哪能再任意猖狂？咱们慢慢除它们就是！”
+于是二人回去，路过丰城县杪针洞。</p><p>真君说：“日后这个洞一定有蛟龙螭怪出入，我该把它镇住。”就取来一根大杉木，在上面画了符，当作楔子钉进去，那楔子至今不烂。又经过奉新县一个叫藏溪的地方，又叫蛟穴，里面长年积水不干。真君说：“这条溪正是蛟龙藏身的地方。”随即举起神剑，劈开溪边的大石，画符镇住，至今镇蛟石还在。又经过新建县一个叫叹早湖的地方，湖里有许多蚂蟥，全是蛟党的奴仆，散到水田里吸人血。真君厌恶它们，就把一粒药投入湖中，从此那些蚂蟥绝了种。如今这地方叫药湖。他们又回到郡城，转往西山家中。真君回来见过父母，全家欢庆，这里暂且不表。</p></div></div><div class="pair" id="jsty-40-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>卻說真君屢敗孽龍，仙法愈顯，德著人間，名傳海內。時天下求為弟子者不下千數，真君卻之不可得，乃削炭化為美婦數百人，夜散群弟子寢處。次早驗之，未被炭婦汙染者得十人而已。先受業者六人：陳勳，字孝舉，成都人。周廣，字惠常，廬陵人。黃仁覽，字紫庭，建城人，真君之婿。彭抗，字武陽，蘭陵人，其女配真君之子。𥃳烈，字道微，南昌人，真君外甥。鍾離嘉，字公陽，新建人，真君外甥。</p><p>後相從者四人：曾亨，字典國，泗水人。骨秀神慧，孫登見而異之，及潛心學道，遊於江南，居豫章之豐城真陽觀，聞真君道法，投於門下。時荷，字道陽，鉅鹿人。少出家，居東海沐陽院奉仙觀，修老子之教。因入四明山遇神人授以胎息導引之術，頗能辟穀，亦能役使鬼神。慕真君之名，徒步踵門，願充弟子。甘戰，字伯武，豐城人。性喜修真，不求聞達，徑從真君學道。施岑，字太玉，沛郡人。其父施朔仕吳，因移居於九江赤烏縣。</p><p>岑狀貌雄傑，勇健多力，時聞真君斬蛟立功，喜而從之。真君使與甘戰各持神劍，常侍左右。這弟子十人，不被炭婦染汙。真君嘉之，凡周遊江湖，誅蛟斬蛇，時刻相從，即異時上升諸徒也。其餘被炭婦所汙者，往往自愧而去。今炭婦市猶在。真君謂施岑、𥃳烈曰：「目今妖孽為害，變化百端，無所定向。汝二人可向鄱陽湖中追而尋之。」施、𥃳欣然領命，仗劍而去。夜至鄱陽湖中，登石臺之上望之，今饒河口有眺臺，俗呼為釣臺，非也，此蓋施𥃳眺望妖蜃出沒之所耳。</p><p>其時但見一物隱隱如蛇，昂頭擺尾，橫亙數十里。施岑曰：「妖物今在此乎？」即拔劍揮之，斬其腰。至次日天明視之，乃蜈蚣山也。至今其山斷腰，仙蹟猶在。施岑謂𥃳烈曰：「黑夜吾認此山，以為妖物，今誤矣，與汝尚當盡力追尋！」</p></div><div class="modern"><h4>白话 · 64</h4><p>再说真君接连几次打败孽龙，仙法越发显赫，德行彰显在人间，名声传遍了四海。当时天下来求做他弟子的人，不下千人，真君推辞不掉，就拿木炭削出几百个美貌妇人来，施法使她们活了，趁夜分头走进众弟子的卧房。第二天一早查验，身上没有被炭妇沾黑的，只有十个人。
+先前拜师学道的有六个。陈勋，字孝举，成都人。周广，字惠常，庐陵人。黄仁览，字紫庭，建城人，是真君的女婿。彭抗，字武阳，兰陵人，女儿嫁给了真君的儿子。</p><p>盱烈，字道微，南昌人，是真君的外甥。钟离嘉，字公阳，新建人，也是真君的外甥。
+后来跟随真君的有四个。曾亨，字典国，泗水人。骨骼清秀，神情聪慧，孙登见了他就觉得非同常人。后来他潜心学道，游历江南，住在豫章丰城的真阳观里，听说真君道法高明，便投到他门下。时荷，字道阳，钜鹿人。年轻时就出了家，住在东海沐阳院奉仙观，修习老子的教法。后来进四明山，遇上神人传授胎息、导引的法术，颇能不吃五谷，也能驱使鬼神。</p><p>仰慕真君的名声，便徒步登门，愿做弟子。甘战，字伯武，丰城人。生性爱好修真，不求出名做官，径自跟着真君学道。施岑，字太玉，沛郡人。他父亲施朔在吴国做官，因而搬到九江赤乌县居住。施岑相貌雄伟，身体强健，勇猛有力。当时听说真君斩蛟立功，欢欢喜喜来跟随他。真君叫他跟甘战各拿一把神剑，常在身边左右侍候。
+这十位弟子身上都没沾到炭妇的污痕。真君很赞许他们，凡是周游江湖、杀蛟斩蛇，时时刻刻都有他们跟随，就是后来一起飞升的那些徒弟。</p><p>其余沾上炭妇污痕的，大多羞愧地自行离去。如今炭妇市这个地方还在。
+真君对施岑、盱烈说：“眼下妖怪四处作恶，千变万化，去向不定。你们两个可到鄱阳湖里去追寻它的下落。”施岑和盱烈欣然领命，提剑去了。夜里到了鄱阳湖中，登上石台，向四面眺望。如今饶河口还有座眺台，俗称“钓台”，叫错了，这原是施、盱二人眺望蜃怪出没的地方。当时只见一个东西隐隐约约像条蛇，昂着头，摆着尾，横在那里有几十里长。</p><p>施岑说：“妖怪如今在这里吗？”当即拔剑一挥，拦腰斩了下去。等第二天天亮仔细一看，原来是蜈蚣山。直到今天，这座山还拦腰断着，仙人的遗迹还在。施岑对盱烈说：“黑夜里我错把这山当成了妖怪，如今看来弄错了。我跟你还得尽力去找！”</p></div></div><div class="pair" id="jsty-40-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>卻說孽龍精被真君殺敗，更傷了二子，並許多族類，咬牙嚼齒，以恨真君。聚集眾族類商議，欲往小姑潭求老龍報仇。眾蛟黨曰：「如此甚好！」孽龍乃奔入小姑潭深底。那潭不知有幾許深，諺云：「大姑闊萬丈，小姑深萬丈。」所以叫做小姑潭。那孽龍到萬丈潭底，只見：水泛泛漫天，浪層層拍岸。江中心有一座小姑山，雖是個中流砥柱，江下面有一所老龍潭，卻似個不朽龍宮。那龍宮蓋的碧磷磷鴛鴦瓦，圍的光閃閃孔雀屏，垂的疏朗朗翡翠簾，擺的彎環環虎皮椅。只見老龍坐在虎椅之上，龍女侍在堂下，龍兵繞在宮前，夜叉立在門邊，龍子龍孫列在階上。真是個江心渺渺無雙景，水府茫茫第一家。</p></div><div class="modern"><h4>白话 · 65</h4><p>再说孽龙精被真君打败，又折了两个儿子和许多同族，恨真君恨得咬牙切齿。他召集同族商量，打算到小姑潭去求老龙替他报仇。众蛟党都说：“这样最好！”孽龙就直奔小姑潭深处。那潭也不知有多深，俗话说：“大姑宽万丈，小姑深万丈。”所以叫小姑潭。
+那孽龙到了万丈深的潭底，只见水势浩浩漫天，波浪层层拍岸。江心有一座小姑山，稳得像立在中流的砥柱，江面下有一座老龙潭，活像一所永不朽坏的龙宫。那座龙宫，顶上盖着碧波闪闪的鸳鸯瓦，四下围着光芒耀眼的孔雀屏，垂着一道道疏朗的翡翠帘，摆着一把把椅背弯成圆弧的虎皮椅。只见老龙坐在虎皮椅上，龙女在堂下侍候，龙兵环绕宫前，夜叉站在门边，龙子龙孙排列在台阶上。真是渺渺江心无双的景致，茫茫水府第一等人家。</p></div></div><div class="pair" id="jsty-40-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>說那老龍出處，他原是黃帝荊山鑄鼎之時，騎他上天。他在天上貪毒，九天玄女拿著他送與羅墮闍尊者。尊者養他在缽盂裏，養了千百年，他貪毒的性子不改，走下世來，就吃了張果老的驢，傷了周穆王的八駿。朱漫泙心懷不忿，學就個屠龍之法，要下手著他，他又藏在巴蜀地方一人家後園之中橘子裏面。那兩個著棋的老兒想他做龍脯，他又走到葛陂中來，撞著費長房打一棒，他就忍著疼奔走華陽洞去。那曉得吳綽的斧子又利害些，當頭一劈，受了老大的虧苦，頭腦子雖不曾破，卻失了項下這一顆明珠，再也上天不得。因此上拜了小姑娘娘，求得這所萬丈深潭，蓋造個龍宮，恁般齊整。</p></div><div class="modern"><h4>白话 · 66</h4><p>要说这老龙的来历，当初黄帝在荆山铸鼎，骑着上天的就是它。它在天上贪婪凶狠，九天玄女捉住它，送给罗堕阇尊者。尊者把它养在钵盂里，养了千百年，它那贪婪狠毒的性子还是不改。跑到人世间，就吃了张果老的驴，又伤了周穆王的八匹骏马。朱漫泙心中不平，学会了一套屠龙的本事，正要向它下手，它又躲到巴蜀地方一户人家后花园里的一只橘子里面。
+橘子里那两个下棋的老头儿想拿它做龙肉干，它又逃到葛陂来，碰上费长房当头给了一棒，只得忍着痛逃到华阳洞去。哪知道吴绰的斧子更厉害，迎头一劈，让它吃了个大亏，脑袋虽没劈破，却丢了脖子底下那一颗明珠，再也上不了天。因此它便去拜求小姑娘娘，讨到了这口万丈深潭，盖起一座龙宫，收拾得这般齐整。</p></div></div><div class="pair" id="jsty-40-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>卻說那孽龍奔入龍宮之內，投拜老龍，哭哭啼啼，告訴前情。說道許遜斬了他的兒子，傷了他的族類，苦苦還要擒他。言罷，放聲大哭，那龍宮大大小小，那一個不淚下。老龍曰：「兔死狐悲，物傷其類。許遜既這等可惡，待我拿來與你復仇！」孽龍曰：「許遜傳了諶母飛步之法，又得了玉女斬邪之劍，神通廣大，難以輕敵。」老龍曰：「他縱有飛步之法，飛我老龍不過；他縱有斬邪之劍，斬我老龍不得！」</p><p>於是即變作個天神模樣，三頭六臂，黑臉獠牙，則見：身穿著重重鐵甲，手提著利利鋼叉。頭戴著金盔，閃閃耀紅霞，身跨著奔奔騰騰的駿馬。雄糾糾英風直奮，威凜凜殺氣橫加。一心心要與人報冤家，古古怪怪的好怕。那老龍打扮得這個模樣，巡江夜叉、守宮將卒，人人喝采，個個稱奇，道：「好一個妝束！」孽龍亦搖身一變，也變作天神模樣，你看他怎生打扮？則見：面烏烏趙玄壇般黑，身挺挺鄧天王般長；手持張翼德丈八長槍，就好似斗口靈官的形狀；口吐出葛仙真君騰騰火焰，頭放著華光菩薩的閃閃豪光；威風凜凜貌堂堂，不比前番模樣。</p><p>那孽龍打扮出來，龍宮之內，可知人人喝采，個個誇奇。兩個龍妖一齊打個旋風，奔上岸來。老龍居左，孽龍居右，蛟黨列成陣勢，準備真君到來迎敵。不在話下。</p></div><div class="modern"><h4>白话 · 67</h4><p>再说孽龙闯进龙宫，拜见老龙，哭哭啼啼把前面的事诉说了一遍。说许逊杀了它的儿子，伤了它的同族，还苦苦追着非要捉它不可。说罢放声大哭，龙宫里大大小小，哪一个不掉眼泪？老龙说：“兔子死了狐狸也要悲伤，谁不痛惜自己的同类？许逊既然这样可恨，等我去捉他来替你报仇！”孽龙说：“许逊学了谌母飞步的法术，又得了玉女送的斩邪宝剑，神通广大，不能轻敌。”老龙说：“他就算有飞步的法术，也飞不过我老龙。</p><p>他就算有斩邪的宝剑，也斩不了我老龙！”
+于是立刻变出一副天神模样，三头六臂，黑脸獠牙。只见：
+身披一层层铁甲，手提锋利的钢叉。头戴金盔，闪闪映着红霞，胯下骑着奔腾跳跃的骏马。雄赳赳英气直冲，威凛凛杀气横生。一心一意要替人报仇雪恨，模样古怪，真叫人害怕。
+老龙打扮成这样，巡江的夜叉、守宫的将士，人人喝彩，个个称奇，都说：“好一身装束！”孽龙也摇身一变，变成天神的模样。</p><p>你看它是怎么打扮的？只见：
+一张脸乌黑得像赵玄坛，身子挺拔，跟邓天王一样高。手里拿着张飞那杆丈八长枪，活像斗口灵官的模样。嘴里吐出葛仙真君那样腾腾的火焰，头上放出华光菩萨那样闪闪的毫光。威风凛凛，相貌堂堂，跟前回大不相同。
+孽龙打扮出来，龙宫里自然又是人人喝彩，个个夸奇。两个龙妖一起刮起一阵旋风，直奔岸上。老龙居左，孽龙居右，蛟党摆好阵势，只等真君来了迎战，这里暂且不提。</p></div></div><div class="pair" id="jsty-40-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>施岑與𥃳烈從高阜上一望見那妖氣彌天，他兩個少年英勇，也不管他勢頭來得大，也不管他黨類來得多，就掣手中寶劍跳下高阜來，與那些妖怪大殺一場。施𥃳二人，雖傳得真君妙訣，終是寡不敵眾，三合之中，當抵不住，敗陣而走。老龍與孽龍隨後趕殺，施岑大敗，回見真君，具說前事。真君大怒，遂提著兩口寶劍，命甘戰、時荷二人同去助陣，駕一朵祥雲，徑奔老龍列陣之所。那孽龍見了，自古「仇人相見，分外眼睜」，就提那長槍，徑來槍著真君，老龍亦舉起鋼叉徑來叉著真君。</p><p>好一個真君，展開法力，就兩口寶劍，左遮右隔，只見：這一邊揮寶劍，對一枝長槍，倍增殺氣；那一邊揮寶劍，架一管鋼叉，頓長精神。這一邊砍將去，就似那呂梁瀉下的狂瀾，如何當抵？那一邊斫將去，就似那蜀山崩了的土塊，怎樣支撐？這一邊施高強武藝，殺一個鶻入鴉群；那一邊顯凜烈威風，殺一個虎奔羊穴。這一邊用一個風掃殘紅的法子，殺得他落花片片墜紅泥；那一邊使一個浪滾陸地的勢兒，殺得他塵土茫茫歸大海。真個是：</p></div><div class="modern"><h4>白话 · 68</h4><p>施岑和盱烈从高地上一望，只见妖气弥漫天空。两个年轻人血气方刚，勇猛过人，也不管对方来势有多大，同党有多少，拔出手中宝剑，跳下高地，就跟那群妖怪大杀一场。施、盱二人虽得了真君传授的妙诀，终究寡不敌众，才打三个回合，便抵挡不住，败下阵来，掉头就跑。老龙和孽龙随后追杀。施岑吃了大败仗，回来见真君，讲明前后经过。真君大怒，提起两口宝剑，叫甘战、时荷两人同去助阵，驾起一朵祥云，直奔老龙摆阵的地方。</p><p>
+那孽龙一见真君，自古道“仇人相见，分外眼红”，提起长枪，直向真君刺来。老龙也举起钢叉，直向真君叉来。好一个真君，施展法力，凭着两口宝剑，左遮右挡。只见：
+这一边挥动宝剑，对上一杆长枪，杀气倍增。那一边抡起宝剑，架住一柄钢叉，精神陡长。这边一剑砍去，就像从吕梁直泻下来的狂澜，如何抵挡？那边一剑劈去，就像蜀山崩塌时滚落的土石，怎么支撑？这边施展高强武艺，杀进去像一只鹞鹰冲入了乌鸦群，那边显出凛冽威风，杀过去像一头猛虎奔进了羊窝。这边使一招秋风扫残花，杀得对方如落花片片掉进了红泥，那边使一招大浪滚平地，杀得漫天尘土全都卷进了大海。真个是：</p></div></div><div class="pair" id="jsty-40-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>撥開覆地翻天手，要斬興波作浪邪。</p></div><div class="modern"><h4>白话 · 69</h4><p>使开那一双翻天覆地的手，
+要斩掉兴风作浪的妖邪。</p></div></div><div class="pair" id="jsty-40-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>二龍與真君混戰，未分勝敗，忽翻身騰在半空，卻要呼風喚雨，飛砂走石，來捉真君。此時真君已會騰雲駕霧，遂趕上二龍，又在半空中殺了多時，後落下平地又戰。那些蛟黨，見真君法大，二龍漸漸當抵不住，一齊掩殺過來。時荷、甘戰二人，乃各執利劍，亦殺入陣中。你看那師徒們橫衝直撞，那些妖孽怎生抵敵得住？那老龍力氣不加，三頭中被真君傷了一頭，六臂中被真君斷了一臂，遂化陣清風去了。</p><p>孽龍見老龍敗陣，心中慌張，恐被真君所捉，亦化作一陣清風望西而去。其餘蛟黨，各自逃散。有化作螽斯，在麥隴上逼逼剝剝跳的；有化作青蠅，在棘樹上嘈嘈雜雜鬧的；有化作蚯蚓，在水田中扭扭屹屹走的；有化作蜜蜂，在花枝上擾擾嚷嚷採的；有化作蜻蜓，在雲霄裏輕輕款款飛的；有化作土狗子，不做聲，不做氣，躲在田傍下的。彼時真君追趕妖孽，走在田傍上經過，忽失了一足，把那田傍踹開。只見一道妖氣，迸將出來。</p><p>真君急忙看時，只見一個土狗子躲在那裏。真君將劍一揮，砍成兩截，原來是孽龍第五子也。後人有詩嘆曰：自笑蛟精不見機，苦同仙子兩相持；今朝揮起無情劍，又斬親生第五兒。</p></div><div class="modern"><h4>白话 · 70</h4><p>两条龙跟真君混战一场，没分出胜负，忽然翻身腾到半空，想要呼风唤雨，卷起飞沙走石，捉住真君。这时真君已经会腾云驾雾，就追上两条龙，在半空里又厮杀了好一阵，后来落回平地再战。那些蛟党见真君法力高强，两条龙渐渐抵挡不住，一齐冲杀过来。时荷、甘战两人也各握利剑，杀进阵中。你看这师徒几人横冲直撞，那些妖孽哪里抵挡得住？
+老龙渐渐没了力气，三个头里叫真君伤了一个，六条胳膊里叫真君砍断了一条，便化一阵清风走了。</p><p>孽龙见老龙败了阵，心里慌张，怕被真君拿住，也化成一阵清风，向西逃去。其余蛟党，各自逃散。有的变成螽斯，在麦田垄上噼噼啪啪地跳，有的变成青头苍蝇，在荆棘树上嗡嗡乱闹，有的变成蚯蚓，在水田里扭扭曲曲地爬，有的变成蜜蜂，在花枝上乱哄哄地采蜜，有的变成蜻蜓，在高空里轻盈缓慢地飞，还有的变成土狗子，也就是蝼蛄，一声不出，一动不动，藏在田埂底下。
+那时真君追赶妖怪，从田埂上走过，忽然一脚踩空，把田埂踩塌了一块。</p><p>只见一股妖气从里面迸出来。真君赶忙看时，见有一只土狗子躲在那里。他把剑一挥，砍作两截，原来是孽龙的第五个儿子。后人有诗感叹道：
+“可笑蛟精不识时机，偏要苦苦跟神仙相持。
+今日无情的宝剑挥起，又斩了它亲生的第五个儿子。”</p></div></div><div class="pair" id="jsty-40-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>卻說真君斬了孽龍第五子，急忙追尋孽龍，不見蹤影。遂與二弟子且回豫章。吳君謂真君曰：「目今蛟黨還盛，未曾誅滅，孽龍有此等助威添勢，豈肯罷休！莫若先除了他的黨類，使他勢孤力弱，一舉可擒，此所謂射人先射馬之謂也。」真君曰：「言之有理。」遂即同施岑、甘戰、陳勳、盱烈、鍾離嘉群弟子隨己出外追斬蛟黨。猶恐孽龍精潰其郡城，留吳君、彭抗在家鎮之。於是真君同群弟子，或登高山，或往窮谷，或經深潭，或詣長橋，或歷大湖等處，尋取蛟黨滅之。</p><p>真君一日至新吳地方，忽見一蛟，變成一水牛，欲起洪水，渰沒此處人民。噓氣一口，漲水一尺，噓氣二口，長水二尺。真君大怒，揮劍欲斬之。那蛟孽見了真君，魂不附體，遂奔入潭中而去。真君即立了石碑一片，作鎮蛟之文以禁之，其文曰：「奉命太玄，得道真仙。劫終劫始，先地先天。無量法界，玄之又玄。勤修無遺，白日升仙。神劍落地，符法昇天。妖邪喪膽，鬼精逃潛。」其潭至今名曰鎮龍潭，石碑猶存。</p></div><div class="modern"><h4>白话 · 71</h4><p>再说真君斩了孽龙的第五个儿子，忙去追寻孽龙，已不见踪影。就和两个弟子暂且回到豫章。吴君对真君说：“如今蛟党势力还盛，不曾消灭，孽龙有这么一伙帮着助威壮胆的，哪里肯罢休！不如先除掉它的党羽，叫它势单力薄，一举就能擒住。这就是常说的射人先射马。”真君说：“有道理。”随即带着施岑、甘战、陈勋、盱烈、钟离嘉等弟子外出追斩蛟党。又怕孽龙精发大水冲垮郡城，就留下吴君、彭抗在家镇守。</p><p>
+于是真君带着众弟子，或登高山，或入深谷，或过深潭，或到长桥，或走遍大湖，一路寻找蛟党，杀了它们。一天，真君来到新吴地界，忽见一条蛟变作一头水牛，正要发起洪水，淹没当地百姓。吹一口气，水涨一尺，吹两口气，水涨两尺。真君大怒，挥剑要斩。那蛟妖一见真君，吓得魂不附体，急忙钻进潭里去了。真君便立了一块石碑，写下镇蛟的文字，将它禁在里面。碑文写道：
+“奉太玄之命，做得道的真仙。</p><p>
+历过劫数的终结和开端，生在大地和苍天以前。
+无量无边的法界，深奥之中还藏着深奥。
+勤修不懈，无所遗漏，白日便能升天成仙。
+神剑降到地上，符法直达天庭。
+妖邪吓破胆，鬼怪精灵逃走潜藏。”
+那口潭至今叫镇龙潭，石碑还在。</p></div></div><div class="pair" id="jsty-40-p72"><div class="original" lang="zh-Hant"><h4>原文 · 72</h4><p>一日，真君又行至海昏之上，聞有巨蛇據山為穴，吐氣成雲，長有數里，人畜在氣中者，即被吞吸。江湖舟船，多遭其覆溺，大為民害。施岑登北嶺之高而望之，見其毒氣漲天，乃嘆曰：「斯民何罪，而久遭其害也？」遂稟真君，欲往誅之。真君曰：「吾聞此畜，妖氣最毒，搪突其氣者，十人十死，百人百亡，須待時而往。」良久，俄有一赤烏飛過，真君曰：「可矣。」言赤烏報時，天神至，地神臨，可以誅妖。後於其地立觀，名候時觀，又號赤烏觀。</p></div><div class="modern"><h4>白话 · 72</h4><p>有一天，真君又来到海昏一带，听说有条巨蛇占据山头做巢穴，吐出的气聚成云，绵延好几里，人和牲口一进这股气里，就会被它吸进去吞掉。江湖上许多船只都叫它掀翻，船上的人溺死，成了百姓的大祸害。施岑登上北岭高处远望，只见毒气弥漫到天上，不由叹道：“这里的百姓犯了什么罪，叫他们长年受这畜生的害？”便禀告真君，想去杀了它。真君说：“我听说这畜生的妖气毒得很，冒冒失失撞上那股气，十个人去死十个，一百个人去死一百，得等到时候再去。”等了好久，忽然飞过一只红乌鸦，真君说：“可以了。”意思是赤乌来报时，天神到了，地神也来了，可以动手除妖了。后来就在那地方建了一座道观，名叫候时观，又叫赤乌观。</p></div></div><div class="pair" id="jsty-40-p73"><div class="original" lang="zh-Hant"><h4>原文 · 73</h4><p>且說那時真君引群弟子前至蛇所，其蛇奮然躍出深穴，舉首高數十丈，眼若火炬，口似血盆，鱗似金錢，口中吐出一道妖氣，則見：冥冥濛濛，比蚩尤迷敵的大霧；昏昏暗暗，例元規汙人的飛塵。飛去飛來，卻似那漢殿宮中結成的黑塊；滾上滾下，又似那泰山岩裏吐出的頑雲。大地之中，遮蔽了峰巒嶺岫；長空之上，隱藏了日月星辰。瀰瀰漫漫，漲將開千有百里；霏霏拂拂，當著了十無一生。正是：</p></div><div class="modern"><h4>白话 · 73</h4><p>且说那时真君带着众弟子来到巨蛇的巢穴前，那蛇猛地从深洞里蹿了出来，抬起头足有几十丈高，眼睛像两支火把，嘴像一只血盆，鳞片像一枚枚金钱。嘴里吐出一道妖气，只见：
+迷迷蒙蒙，比得上蚩尤用来迷惑敌军的浓雾，昏昏暗暗，好比庾元规扬起来弄脏人衣服的飞尘。飞来飞去，活像汉朝宫殿里凝成的黑团，滚上滚下，又好像泰山岩洞里吐出来的浓云。大地上，遮住了高峰、山峦、岭脊、岩岫，长空里，藏起了太阳、月亮、满天星辰。漫漫地扩散出去，铺开足有上千里，飘飘洒洒地拂过来，撞上的十个人没一个能活命。正是：</p></div></div><div class="pair" id="jsty-40-p74"><div class="original" lang="zh-Hant"><h4>原文 · 74</h4><p>妖蛇吐氣三千丈，千里猶聞一陣腥。</p></div><div class="modern"><h4>白话 · 74</h4><p>妖蛇一吐气，毒雾伸出三千丈，
+离了千里还能闻到一阵腥。</p></div></div><div class="pair" id="jsty-40-p75"><div class="original" lang="zh-Hant"><h4>原文 · 75</h4><p>真君呼一口仙風，吹散其氣。率弟子各揮寶劍，鄉人摩旗擂鼓，吶喊振天相助。妖蛇全無懼色，奔將過來，真君運起法雷，劈頭打去，兼用神劍一指，蛇乃卻步。施岑、甘戰二人，奮勇飛步縱前，施踏其首，甘踹其尾，真君先以劍劈破其顙，陳勳再引劍當中腰斬之，蛇腹遂爾裂開。忽有一小蛇自腹中走出，長有數丈，施岑欲斬之，真君曰：「彼母腹中之蛇，未曾見天日，猶不曾加害於民，不可誅之。」遂叱曰：「畜生好去，我放汝性命，毋得害人！」</p><p>小蛇懼怯，奔行六七里，聞鼓譟之聲，猶反聽而顧其母。此地今為蛇子港。群弟子再請追而戮之，真君曰：「既放其生而又追戮之，是心無惻隱也。」蛇子遂得入江。今有廟在新建吳城，甚是靈感。宋真宗敕封「靈順昭應安濟惠澤王」，俗呼曰小龍王廟是也。大蛇既死，其骨聚而成洲，今號積骨洲。真君入海昏，經行之處，皆留壇靖，凡有六處。通候時之地為七，一曰進化靖，二曰節奏靖，三曰丹符靖，四曰華表靖，五曰紫陽靖，六曰霍陽靖，七曰列真靖，其勢布若星斗之狀，蓋以鎮壓其後也。</p><p>其七靖今皆為宮觀，或為寺院。巨蟒既誅，妖血汙劍，於是洗磨之，且削石以試其鋒，今新建有磨劍池，試劍石猶在。真君謂諸徒曰：「蛟黨除之莫盡，更有孽龍精通靈不測，今知我在此，若伺隙潰我郡城，恐吳、彭二人莫能懾服，莫若棄此而歸。」施岑是個勇士，謂曰：「此處妖孽甚多，再尋幾日，殺幾個回去卻好！」真君曰：「吾在外日久，恐吾郡蛟黨又聚作一處，可速歸除之！」於是悉離海昏而行。海昏鄉人感真君之德，遂立生祠，四時享祭，不在話下。</p></div><div class="modern"><h4>白话 · 75</h4><p>真君吹出一口仙风，吹散了那股妖气，率领弟子们各自挥起宝剑。乡民们挥旗擂鼓，呐喊助威，喊声震天。妖蛇毫无惧色，迎面冲来。真君运起法雷，劈头打下去，同时拿神剑一指，巨蛇这才往后退。施岑、甘战两人奋勇飞身上前，施岑踏住蛇头，甘战踩住蛇尾。真君先用剑劈开蛇的脑门，陈勋接着拔剑，从当中拦腰一斩，蛇腹顿时裂开。
+忽然有条小蛇从肚子里钻出来，长有几丈。施岑要斩它，真君说：“这蛇一直待在母亲肚子里，连天日也没见过，更不曾加害百姓，不能杀它。”</p><p>便对它喝道：“畜生，走好！我放你一条性命，不许害人！”小蛇吓得直跑，逃了六七里，听到身后还有擂鼓呐喊的声音，仍不忘转头听听，回望自己的母亲。这地方如今叫蛇子港。众弟子又请求追上去杀掉它，真君说：“既已放它活命，又追上去杀它，这就没有一点怜悯之心了。”小蛇这才得以入江。如今新建吴城有它的一座庙，十分灵验。宋真宗下诏封它为“灵顺昭应安济惠泽王”，民间叫作小龙王庙的就是了。</p><p>
+大蛇死后，蛇骨堆积成一片沙洲，如今叫积骨洲。真君进海昏以后，走过的地方都留下祭坛道场，一共有六处。加上候时的地方是七处，第一叫进化靖，第二叫节奏靖，第三叫丹符靖，第四叫华表靖，第五叫紫阳靖，第六叫霍阳靖，第七叫列真靖。这些道场分布得像北斗七星，原是为了镇住后来的妖怪。这七靖如今都成了道宫道观，或者改成了寺院。巨蟒杀掉以后，妖血弄脏了宝剑，真君便把剑洗净磨亮，又削石头来试剑锋。</p><p>如今新建还有磨剑池，试剑石也还在。
+真君对众徒弟说：“蛟党一时除不干净，何况有个孽龙精，通灵变化，难以捉摸。它如今知道我在这里，若是趁机冲垮咱们的郡城，只怕吴、彭二人镇伏不了，不如暂且离开这里，回去吧。”施岑是个勇士，说：“这地方的妖怪很多，再找几天，多杀几个再回去才好！”真君说：“我出门日子久了，只怕咱们郡里的蛟党又聚到一起，得赶快回去除掉它们！”于是众人一齐动身，离开海昏。海昏乡民感激真君的恩德，便在他生前就立了祠堂，一年四季祭祀供奉，这里暂且不提。</p></div></div><div class="pair" id="jsty-40-p76"><div class="original" lang="zh-Hant"><h4>原文 · 76</h4><p>且說孽龍精果然深恨真君，乘其遠出，欲將豫章郡滾成一海，以報前仇。遂聚集敗殘蛟黨，尚有七八百餘。孽龍曰：「昨夜月離於畢，今夜酉時，主天陰晦暝，風雨大作，我與爾等，趁此機會，把豫章郡一滾而沉，有何不可？」此時正是午牌時分，吳君猛與彭君抗恰從西山高處，舉目一望，只見妖氣漫天，乃曰：「許師往外誅妖，不想妖氣盡聚於此……」言未畢，忽見豫章郡社伯並土地等神，來見吳君說：「孽龍又聚了八百餘蛟黨，欲攪翻江西一郡，變作滄海，只待今夜酉牌時分風雨大作之時，就要下手。</p><p>有等居民，聞得此信，皆來小神廟中，叩頭磕腦，叫小神保他。我想江西不沉卻好，若沉了時節，正是『泥菩薩落水，自身難保』，還保得別人？伏望尊仙怎生區處！」吳君聽說此事，到吃了一大驚，遂與彭君急忙下了山頭。吳君謂彭君曰：「爾且仗劍一口，驅使神兵，先往江前、江後尋邏！」彭君去了，吳君乃上了一座九星的法壇，取過一個五雷的令牌，仗了一口七星的寶劍，註上一碗五龍吐的淨水，唸了幾句「乾羅恆那九龍破穢真君」的神咒，捏了一個三臺的真訣，步了一個八卦的神罡。</p><p>乃飛符一道，徑差年值功曹，送至日宮太陽帝君處投下，叫那太陽帝君把這個日輪兒緩緩的沉下，卻將酉時翻作午時，就要如魯陽揮以長戈，即返三舍，虞公指以短劍，卻轉幾分的日子。又飛符一道，徑差月值功曹，送至月宮太陰星君處投下，叫那太陰星君把這個月輪兒緩緩的移上，卻將亥時翻作酉時，就要如團團離海角，漸漸出雲衢，此夜一輪滿，清光何處無。又飛符一道，徑差日值功曹，送至風伯處投下，叫那風伯今晚將大風息了，一氣不要吹噓，萬竅不要怒叫，切不可過江掇起龍頭浪，拂地吹開馬足塵；就樹撮將黃葉落，入山推出白雲來。</p><p>又飛符一道，徑差時值功曹，送至雨師處投下，叫那雨師今晚收了雨腳，休得要點點滴滴打破芭蕉，淋淋漓漓洗開苔蘚；頹山黑霧傾濃墨，倒海衝風瀉急湍；勢似陽侯誇溟海，聲如項羽戰章邯。又飛符一道，差那律令大神，逕到雷神處投下，叫那雷神今晚將五雷藏著，休得要驅起那號令，放出那霹靂，轟轟烈烈，使一鳴山嶽震，再鼓禹門開；響激天關轉，身從地穴來。又飛符一道，差著急腳大神，送至雲師處投下，叫他今晚捲起雲頭，切不可氤氤氳氳，遮掩天地；渺渺漠漠，矇蔽江山。</p><p>使那重重翼鳳飛層漢，疊疊從龍出遠波；太行遊子思親切，巫峽襄王入夢多。吳君遣符已畢，又差那社伯等神，火速報知真君，急回豫章郡，懾伏群妖，毋得遲誤。吳君調撥已畢，遂親自仗劍，鎮壓群蛟，不在話下。</p></div><div class="modern"><h4>白话 · 76</h4><p>再说孽龙精果然恨透了真君，趁他远出，想把整个豫章郡卷进大水里，淹成一片海，好报当初的仇。便把残兵败将一般的蛟党召集起来，还有七八百多个。孽龙说：“昨夜月亮靠近毕宿，预示着今晚酉时，天色阴沉昏暗，风雨大作。我跟你们就趁这个机会，把豫章郡一举卷进水底，有什么不可以？”
+这时正是午时，吴猛与彭抗恰好在西山高处，举目一望，只见妖气漫天，便说：“许师父到外头去杀妖，没想到妖气倒全聚到这里来了……”话还没说完，忽见豫章郡的社神和土地等神前来拜见吴君，说：“孽龙又聚集了八百多个蛟党，想把江西这一个郡搅翻，变成沧海，只等今晚酉时风雨大作就要下手。</p><p>有些居民听到消息，都来小神庙里，磕头磕得咚咚响，叫小神保佑他们。我想江西不沉还好，真要是沉了，正是‘泥菩萨落水，自身难保’，还能保得了别人？恳求上仙拿个主意吧！”
+吴君一听，倒吃了一大惊，忙和彭君下了山头。吴君对彭君说：“你且拿一口宝剑，调动神兵，先去江前江后巡视！”彭君去了。吴君登上一座九星法坛，取过一面五雷令牌，拿起一口七星宝剑，倒上一碗五龙吐出的净水，念了几句“乾罗恒那九龙破秽真君”的神咒，手掐三台真诀，脚踏八卦神罡，按方位走起步来。</p><p>
+他先飞出一道符，径直派当年值班的功曹，送到日宫太阳帝君那里投下，叫太阳帝君把太阳放慢些落下去，把酉时变成午时。就要像鲁阳公挥动长戈，太阳立刻退回三个星次，虞公用短剑一指，日头就往回转了几分。
+又飞出一道符，径直派当月值班的功曹，送到月宫太阴星君那里投下，叫太阴星君让月亮慢慢往上移，把亥时变成酉时。就要像诗里说的：“圆圆的明月离开海角，一点点走上云间的天路。</p><p>今夜一轮圆月满，哪里没有清亮的月光？”
+又飞出一道符，径直派当天值班的功曹，送到风伯那里投下，叫风伯今晚把大风停了，一口气也不要吹，千万个孔窍都不要怒号。千万别刮过大江掀起龙头大浪，扫过地面吹开马蹄扬起的尘土，也别往树上抓落黄叶，进山把白云推出来。
+又飞出一道符，径直派当时值班的功曹，送到雨师那里投下，叫雨师今晚收住雨脚。别点点滴滴打破芭蕉，淋淋漓漓冲开苔藓。</p><p>别让黑雾压倒山头，像泼下浓墨，让狂风掀翻大海，像倾泻急流。更别让声势大得像波神阳侯在大海里逞能，响得像项羽大战章邯。
+又飞出一道符，派律令大神径直到雷神那里投下，叫雷神今晚把五雷藏好，别发出号令，放出霹雳，轰轰烈烈，闹得一声响山岳就震动，再敲一下连禹门也震开，响声激得天门转动，雷神自己也从地穴里钻出来。
+又飞出一道符，派急脚大神送到云师那里投下，叫他今晚把云头卷起来。</p><p>千万别云气弥漫，遮天盖地，苍苍茫茫，蒙住江山。别叫层层云彩伴着凤凰飞上高空，朵朵云彩跟着蛟龙从远处的波浪里涌出，惹得太行山上的游子望云思亲，巫峡里的楚襄王频频入梦。
+吴君发完了符，又派社神等火速去禀报真君，请他赶紧回豫章郡镇伏群妖，不得延误。吴君调遣安排完毕，便亲自执剑，前去镇压群蛟，暂且不说。</p></div></div><div class="pair" id="jsty-40-p77"><div class="original" lang="zh-Hant"><h4>原文 · 77</h4><p>卻說孽龍精只等待日輪下去，月光上來的酉牌時分，就呼風喚雨，驅雲使雷，把這豫章一郡滾沉。不想長望短望，日頭只在天上照耀，叫他下去，那日頭就相似縛下一條繩子，再也不下去。孽龍又招那月輪上來，這月輪就相似有人扯住著他，再也不上來。孽龍怒起，也不管酉時不酉時，就命取蛟黨，大家呼著風來。誰知那風伯遵了吳君的符命，半空中叫道：「孽龍！你如今學這等歪，卻要放風，我那個聽你！」</p><p>孽龍呼風不得，就去叫雷神打雷。誰知那雷神遵了吳君的符命，半下兒不響。孽龍道：「雷公，雷公！我往日喚你，少可有千百聲，今日半點聲氣不做，敢害啞了？」雷神道：「我到不害啞，只是你今日害顛。」孽龍見雷公不響，無如之奈，只得叫聲：「雲師快興雲來！」那雲師遵了吳君的符命，把那千巖萬壑之雲，只卷之退藏於密，那肯放之彌於六合。只見玉宇無塵，天清氣朗，那雲師還在半空中唱一個「萬里長江收暮雲」耍子哩。孽龍見雲師不肯興雲，且去問雨師討雨。誰知那雨師亦遵了吳君的符命，莫說是千點萬點灑將下來，就是半點兒也是沒有的。</p></div><div class="modern"><h4>白话 · 77</h4><p>再说孽龙精只等太阳落下、月亮升起的酉时一到，就呼风唤雨，驱云使雷，把豫章一郡卷进水里淹没。不料左盼右盼，太阳只管在天上照耀。叫它下去，那太阳倒像叫人用一条绳子拴住了，怎么也不下去。孽龙又招月亮上来，月亮也像有人扯住它，怎么也不上来。
+孽龙火了，也不管是不是酉时，传令蛟党，一起呼风。谁知风伯遵了吴君的符命，在半空叫道：“孽龙！你如今学得这样邪门，还想叫我放风，我才不听你的！”</p><p>孽龙呼不来风，就去叫雷神打雷。谁知雷神也遵了吴君的符命，连半声也不响。孽龙说：“雷公，雷公！往日我一叫你，少说也要响上千百声，今天半点声气也没有，莫不是害了哑病？”雷神说：“我倒没害哑病，只是你今天害了疯病。”
+孽龙见雷公不响，无可奈何，只得喊道：“云师，快兴起云来！”云师遵了吴君的符命，把千岩万壑间的云彩全卷起来，收进隐密之处藏好，哪里肯放开来，铺满天地四方？</p><p>只见天空一尘不染，天清气朗，那云师还在半空里唱着一句“万里长江上，暮云都收尽了”取乐呢。孽龙见云师不肯兴云，又去向雨师讨雨。谁知雨师也遵了吴君的符命，别说千点万点地洒下来，就连半滴雨也没有。</p></div></div><div class="pair" id="jsty-40-p78"><div class="original" lang="zh-Hant"><h4>原文 · 78</h4><p>孽龍精望日日不沉，招月月不上，呼風風不至，喚雨雨不來，驅雷雷不響，使云云不興。直激得怒從心上起，惡向膽邊生！遂謂眾蛟黨曰：「我不要風、雲、雷、雨，一小小豫章郡終不然滾不成海？」遂聳開鱗甲，翻身一轉，把那江西章江門外，就沉了數十餘丈。吳君看見，即忙飛起手中寶劍，駕起足下祥雲，直取孽龍。孽龍與吳君廝戰，彭君亦飛劍助敵，在江西城外大殺一場。孽龍招取黨類，一湧而至，在上的變成無數的黃蜂，撲頭撲腦亂丁；在下的變成滾滾的長蛇，遍足亂繞。</p><p>孽龍更變作個金剛菩薩，長又長，大又大，手執金戈，與吳君彭君混戰。好一個吳君！又好一個彭君！上殺個雪花蓋頂，戰住狂蜂；下殺個枯樹盤根，戰住長蛇；中殺個鷂子翻身，抵住孽龍。自未時殺起，殺近黃昏。忽真君同著諸弟子到來，大喝一聲：「許遜在此！孽畜敢肆害麼？」諸蛟皆有懼色。孽龍見了真君，咬定牙根，要報前仇。乃謂群蛟曰：「今日遭此大難，我與爾等，生死存亡，在此一舉！」諸蛟踴躍言曰：「父子兄弟，當拚命一戰，勝則同生，敗則同死！」</p><p>遂與孽龍精力戰真君，怎見得利害：愁雲蔽日，殺氣漫空，地覆天翻，神愁鬼哭。仙子無邊法力，妖精許大神通。一個萬丈潭中孽怪，舞著金戈；一個九重天上真仙，飛將寶劍。一個稜稜層層甲鱗竦動，一個變變化化手段高強。一個呵一口妖氣，霧漲雲迷；一個吹一口仙風，天清氣朗。一個領蛟子蛟孫戰真仙，恰好似八十萬曹兵鏖赤壁；一個同仙徒仙弟收妖孽，卻好似二十八漢將鬧昆陽。一個翻江流，攪海水，重重疊疊湧波濤；一個撼乾樞，搖坤軸，烈烈轟轟運霹靂。一個要為族類報了冤仇，一個要為生民除將禍害。</p></div><div class="modern"><h4>白话 · 78</h4><p>孽龙精盼太阳，太阳不下山，招月亮，月亮不升起，呼风，风不到，唤雨，雨不来，催雷，雷不响，叫云，云不起。直气得怒火冲上心头，恶念从胆边生起！就对众蛟党说：“我不要风、云、雷、雨，难道就不能把小小一个豫章郡搅成大海？”当即竖起一身鳞甲，翻身打了个滚，江西章江门外的地面就沉下去几十丈。
+吴君一见，急忙飞起手里的宝剑，驾起脚下的祥云，直取孽龙。孽龙跟吴君厮杀，彭君也飞起宝剑助战，在江西城外好一场恶斗。</p><p>孽龙招呼同党，大伙儿一拥而上。上面的变成无数黄蜂，扑头盖脸地乱蜇，下面的变成滚滚长蛇，绕着两人的脚乱缠。孽龙自己又变成一个金刚菩萨，身子又高又大，手拿金戈，跟吴君、彭君混战。好一个吴君！又好一个彭君！往上使一招“雪花盖顶”，挡住了发狂的蜂群，往下使一招“枯树盘根”，截住长蛇，当中使一招“鹞子翻身”，抵住孽龙。从未时开战，一直杀到将近黄昏。
+忽然真君带着众弟子赶到，大喝一声：“许逊在此！</p><p>孽畜还敢肆意害人吗？”众蛟都露出惧色。孽龙一见真君，咬紧牙关，定要报了前仇。便对群蛟说：“今天遭逢这场大难，我跟你们是生是死，是存是亡，全在这一仗了！”众蛟踊跃地说：“咱们父子兄弟，应当拼命一战。胜了就一同活，败了就一同死！”于是跟着孽龙精，拼尽全力大战真君。怎么见得厉害？
+愁云遮日，杀气满天，天翻地覆，神愁鬼哭。仙人的法力无边，妖精的神通也大。一个是万丈深潭里的孽怪，挥舞着金戈，一个是九重天上的真仙，放出了飞剑。</p><p>一个浑身棱角分明的层层鳞甲竖起抖动，一个变化多端，手段高强。一个呵出一口妖气，浓雾弥漫，阴云迷眼，一个吹出一口仙风，天色澄清，空气明朗。一个领着蛟子蛟孙大战真仙，恰似八十万曹兵鏖战赤壁，一个率领修仙的弟子收伏妖孽，又像二十八员汉将在昆阳大显神威。一个翻动江流，搅起海水，重重叠叠涌出波涛，一个撼动天枢，摇晃地轴，轰轰烈烈发动霹雳。一个要为同族报冤仇，一个要为百姓除祸害。</p></div></div><div class="pair" id="jsty-40-p79"><div class="original" lang="zh-Hant"><h4>原文 · 79</h4><p>正是：</p></div><div class="modern"><h4>白话 · 79</h4><p>这正是：</p></div></div><div class="pair" id="jsty-40-p80"><div class="original" lang="zh-Hant"><h4>原文 · 80</h4><p>兩邊齊角力，一樣顯神機；
+到頭分勝敗，畢竟有雄雌！</p></div><div class="modern"><h4>白话 · 80</h4><p>两边一起较量力气，双方都施展神奇本领，
+到头来总要分出胜败，终究有个高下！</p></div></div><div class="pair" id="jsty-40-p81"><div class="original" lang="zh-Hant"><h4>原文 · 81</h4><p>卻說孽龍精奮死來戰真君，真君正要拿住他，以絕禍根。那些蛟黨終是心中懼怯，真君的弟子們，各持寶劍，或斬了一兩個的，或斬了三四個的，或斬了五六個的，噴出腥血，一片通紅。周廣一劍，又將孽龍的第二子斬了。其餘蛟黨一個個變化走去，只有孽龍與真君獨戰，回頭一看，蛟黨無一人在身傍，也只得跳上雲端，化一陣黑風而走。真君急追趕時，已失其所在，乃同眾弟子迴歸。真君謂吳猛曰：「此番若非君之法力，數百萬生靈，盡葬于波濤中矣！」吳君曰：「全仗尊師殺退蛟孽，不然，弟子亦危也。」</p></div><div class="modern"><h4>白话 · 81</h4><p>再说孽龙精拼死跟真君厮杀，真君也正想抓住它，断绝祸根。那些蛟党到底心里胆怯，真君的弟子们各持宝剑，有的斩了一两个，有的斩了三四个，有的斩了五六个，腥血四处喷溅，眼前一片通红。周广又是一剑，把孽龙的第二个儿子斩了。其余蛟党一个个变化逃走，只剩孽龙独自跟真君作战。它回头一看，身边一个蛟党也没了，也只得跳上云端，化成一阵黑风逃走。
+真君急忙去追，已经不见它的去向，就跟众弟子一同回来。真君对吴猛说：“这一回若不是你的法力，几百万条性命都要葬送在波涛里了！”吴君说：“全仗师父杀退蛟怪，要不然，弟子自己也危险了。”</p></div></div><div class="pair" id="jsty-40-p82"><div class="original" lang="zh-Hant"><h4>原文 · 82</h4><p>卻說孽龍屢敗，除殺死族類外，六子之中，已殺去四子。眾蛟黨恐真君誅己，心怏怏不安，盡皆變去。止有三蛟未變，三蛟者：二蛟係孽龍子，一蛟係孽龍孫，藏於新建洲渚之中。其餘各變形為人，散於各郡城市鎮中，逃躲災難。一日，有真君弟子曾亨入於城市，見二少年，狀貌殊異，鞠恭長揖，向曾亨問曰：「公非許君高門乎？」曾亨曰：「然。」既而問少年曰：「君是何人也？」少年曰：「僕家居長安，累世崇善。</p><p>遠聞許公深有道術，誅邪斬妖，必仗神劍，願聞此神劍，有何功用？」曾亨曰：「吾師神劍，功用甚大，指天天開，指地地裂，指星辰則失度，指江河則逆流。萬邪不敢當其鋒，千妖莫能攖其銳。出匣時，霜寒雪凜；耀光處，鬼哭神愁，乃天賜之至寶也！」少年曰：「世間之物，不知亦有何物可當賢師神劍，而不為其所傷？」曾亨戲謂之曰：「吾師神劍，惟不傷冬瓜、葫蘆二物耳，其餘他物皆不能當也。」</p><p>少年聞言，遂告辭而去。曾亨亦不知少年乃是蛟精所變也。蛟精一聞冬瓜、葫蘆之言，盡說與黨類知悉。真君一日以神劍授弟子施岑、甘戰，令其遍尋蛟黨誅之。蛟黨以甘、施二人尋追甚緊，遂皆化為葫蘆、冬瓜，泛滿江中。真君登秀峰之巔，運神光一望，乃呼施岑、甘戰謂曰：「江中所浮者，非葫蘆、冬瓜，乃蛟精餘黨也，汝二人可履水內斬之！」於是施岑、甘戰飛步水上，舉劍望葫蘆亂砍。那冬瓜、葫蘆乃是輕浮之物，一砍即入水中，不能得破。</p><p>正懊惱之間，忽有過往大仙在虛空中觀看，遂令社伯之神，變為一八哥鳥兒，在施岑、甘戰頭上叫曰：「下剔上，下剔上。」施岑大悟，即舉劍自下剔上，滿江蛟黨，約有七百餘性命，連根帶蔓，悉無噍類。江中碧澄澄流水，變為紅滾滾波濤。止有三蛟未及變形者，因而獲免。真君見蛟黨盡誅，遂封那八哥鳥兒頭上一冠，所以至今八哥兒頭上，皆有一冠。真君斬盡蛟黨，後人有詩嘆曰：神劍稜稜闢萬邪，碧波江上砍葫瓜。孽龍黨類思翻海，不覺江心殺自家。</p></div><div class="modern"><h4>白话 · 82</h4><p>再说孽龙接连打败仗，除了死去的同族，六个儿子当中也已经死了四个。众蛟党怕真君杀到自己头上，整天惶惶不安，全都变了模样逃走。只有三条蛟没变，这三条蛟里，两个是孽龙的儿子，一个是孽龙的孙子，都藏在新建县水中的小洲上。其余的各自变成人，分散到各郡的城市、集镇里，逃避灾难。
+一天，真君的弟子曾亨进城上街，见两个少年，相貌很不寻常，向他躬身长揖，问道：“您可是许真君的高徒？”</p><p>曾亨说：“正是。”随即问少年：“你们是什么人？”少年说：“我家住在长安，世世代代崇尚善行。远远听说许公道术高深，驱邪斩妖，必定仰仗神剑，想请教一下，这神剑有什么功用？”曾亨说：“我师父的神剑，功用大得很！指天，天开，指地，地裂，指到星辰，星辰就偏离轨道，指到江河，江河就倒流。万种邪魔不敢抵挡它的锋芒，千般妖怪不能碰它的锐气。出剑匣时，寒气如霜雪，光芒照到哪里，哪里就鬼哭神愁，实在是上天赐下的至宝！”</p><p>
+少年说：“不知道世间可有什么东西，能挡得住令师的神剑，又不被它伤着？”曾亨开玩笑说：“我师父的神剑，唯独不伤冬瓜和葫芦这两样东西，别的什么都挡不住。”少年听了，就告辞走了。曾亨哪里知道这两个少年是蛟精变的！蛟精一听说冬瓜、葫芦，便把这话告诉了所有同党。
+一天，真君把神剑交给弟子施岑、甘战，叫他们到处搜寻蛟党，找到就杀。蛟党见甘、施二人追得很紧，就全都化成葫芦、冬瓜，浮得满江都是。</p><p>真君登上秀峰顶，用神光一望，便叫过施岑、甘战说：“江面上漂着的那些，哪里是葫芦、冬瓜，都是残余的蛟精。你们两个到水面上去斩了它们！”于是施岑、甘战飞步踏上水面，举起剑来，对着葫芦一阵乱砍。那冬瓜、葫芦都是轻飘飘浮在水上的，一砍就沉进水里，怎么也砍不破。
+正懊恼时，恰好有位路过的大仙在空中看见，就叫社神变成一只八哥，在施岑、甘战头顶上叫：“下剔上！下剔上！”施岑恍然大悟，立刻举剑从下往上挑。</p><p>满江的蛟党，大约七百多条性命，连根带蔓，全都杀尽，一个活口没留。江里碧澄澄的流水，变作红滚滚的波涛。只有那三条没来得及变化的蛟，因此逃过一劫。真君见蛟党全被杀了，就赏给那只八哥一顶头冠，所以一直到今天，八哥头上都有一顶冠。真君斩尽蛟党，后人有诗感叹道：
+“神剑寒光凛凛，能扫荡万种妖邪，却在碧波荡漾的江面上劈砍葫芦冬瓜。
+孽龙一伙妄想掀翻大海，哪知自己反在江心送了命。”</p></div></div><div class="pair" id="jsty-40-p83"><div class="original" lang="zh-Hant"><h4>原文 · 83</h4><p>且說孽龍精所生六子，已誅其四。蛟黨千餘，俱被真君誅滅。止有第三子，與第六子，並有一長孫藏於新建縣洲渚之中，尚得留命。及聞真君盡誅其蛟類，乃大哭曰：「吾父未知下落，今吾等兄弟六人，傳有子孫六七百，並其族類，共計千餘。今皆被許遜剿滅，止留我兄弟二人，並一侄在此。吾知許遜道法高妙，豈肯容我叔侄們性命？不如前往福建等處，逃躲殘生，再作區處。」正欲起行，忽見真君同弟子甘戰、施岑卒至，三蛟急忙逃去。</p><p>真君見一道妖氣沖天而起，乃指與甘、施二人曰：「此處有蛟黨未滅，可追去除之，以絕其根！」真君遂與甘、施二人，飛步而行，躡蹤追至半路，施岑飛劍斬去一尾。追至福建延平府，地名𦴶洋九里潭，其一蛟即藏於深潭之中。真君召鄉人謂曰：「吾乃豫章許遜，今追一蛟精至此，伏於此潭，吾今將竹一根，插於潭畔石壁之上，以鎮壓之，不許殘害生民。汝等居民，勿得砍去！」言畢，即將竹插之，囑曰：「此竹若罷，許汝再生；此竹若茂，不許再出！」</p><p>至今潭畔，其竹母若凋零，則復生一筍，成竹替換復茂，今號為「許真君竹」。至今其竹一根在。往來舟船，有商人見其蛟者，其蛟無尾。更有一蛟被真君與甘、施二人，趕至福建建寧府崇安縣。有一寺名懷玉寺，其寺有一長老，法名全善禪師，在法堂誦經，忽見一少年走入寺中，哀告曰：「吾乃孽龍之子，今被許遜剿滅全家，追趕至此，望賢師憐憫，救我一命，後當重報！」長老曰：「吾聞豫章許遜道法高妙，慧眼通神，吾此寺中，何處可躲？」</p><p>少年曰：「長老慈悲為念，若肯救拔小人，小人當化作粟米一粒藏於賢師掌中，待許遜到寺，賢師只合掌誦經，方保無事。」長老允諾，少年即化為粟米一粒，入於長老掌中躲訖。真君與甘戰、施岑二人，趕入寺中，謂長老曰：「吾乃豫章許遜，趕一蛟精至此，今在何處？可令他出來見我！」長老也不答應，只管合掌拱手，口唸真經。真君不知藏在長老掌中，遍尋不見，遂往寺外前後各處尋之，並不見蹤跡。施岑曰：「想蛟精去矣，吾等合往他處尋趕！」</p></div><div class="modern"><h4>白话 · 83</h4><p>且说孽龙精亲生的六个儿子，已经被杀了四个。蛟党一千多个，也叫真君剿灭了。只剩下第三个儿子和第六个儿子，还有一个长孙，躲在新建县水中的小洲上，才保住性命。听说真君把蛟类斩杀殆尽，就放声大哭，说：“咱们的父亲还不知下落。我们兄弟六人，传下六七百个子孙，加上同族，总共一千多个。如今全被许逊杀了，只剩下咱们兄弟两个和一个侄子在这儿。我知道许逊道法高明，怎么肯留下咱们叔侄的性命？</p><p>不如到福建一带去，先逃出条残命，再作打算。”
+正要动身，忽见真君带着弟子甘战、施岑突然赶到，三条蛟慌忙逃走。真君看见一道妖气直冲上天，便指给甘、施二人看，说：“这里还有没除尽的蛟党，快去追上杀掉，断了祸根！”真君便跟甘、施二人一同飞步前行，循着踪迹追到半路，施岑飞起一剑，斩断了一条蛟的尾巴。追到福建延平府一个叫𦴶洋九里潭的地方，其中一条蛟钻进深潭藏了起来。真君召来当地乡民说：“我是豫章许逊，今天追一条蛟精到这里，它就躲在这潭里。</p><p>我现在要把一根竹子插在潭边石壁上，镇住它，不许它残害百姓。你们当地人千万不要把竹子砍掉！”
+说完，就把竹子插在石壁上，又嘱咐蛟精说：“这根竹子要是不再生长，就许你再出来活动。这竹子若是长得茂盛，就不许你再出来！”直到如今，潭边这根竹子，每逢老竹将要枯萎，就会再生出一棵笋，长成新竹来替换它，又长得茂盛起来。如今叫作“许真君竹”，到现在那里还只有一根竹子。来去的船上，有商人看见过那条蛟，那蛟果然没有尾巴。</p><p>
+又有一条蛟叫真君和甘、施二人追到福建建宁府崇安县。那里有一座寺，名叫怀玉寺，寺里有位长老，法名全善禅师。那时长老正在法堂上念经，忽见一个少年跑进寺里，苦苦哀求说：“我是孽龙的儿子，如今许逊剿灭了我全家，又追我到这里。求大师可怜可怜我，救我一条性命，日后一定重重报答！”长老说：“我听说豫章许逊道法高明，慧眼通神，我这寺里，哪里躲得住你？”少年说：“长老要是发慈悲肯搭救我，我就化成一粒小米，藏在大师手心里。</p><p>等许逊到了寺里，大师只管合起手掌念经，这样才能保我无事。”长老答应了，少年立刻化成一粒小米，钻进长老掌心藏好。
+真君跟甘战、施岑两人赶进寺里，对长老说：“我是豫章许逊，追一条蛟精到这里，它如今在哪里？请让它出来见我！”长老也不答话，只管双手合十，口念真经。真君不知道蛟精藏在长老手心里，寺里找遍了也没找着，又到寺外前前后后各处去找，仍不见踪迹。施岑说：“想是蛟精走了，咱们该往别处追寻去！”</p></div></div><div class="pair" id="jsty-40-p84"><div class="original" lang="zh-Hant"><h4>原文 · 84</h4><p>卻說蛟精以真君去寺已遠，乃復化為少年，拜謝長老曰：「深蒙賢師活命之恩，無可報答，望賢師分付寺中，著令七日七夜不要撞鐘擂鼓，容我報答一二。」長老依言，分付師兄師弟，徒子徒孫等訖。及至三日，只見寺中前後狂風頓起，冷氣颼颼，土木自動。長老大驚，謂僧眾曰：「吾觀孽龍之子，本是害人之物，得我救命，教我等七日七夜不動鐘鼓。今止三日，風景異常，想必是他把言語哄我，若不打動鐘鼓，莫承望他報恩，此寺反遭其害，那時悔之晚矣！」於是即令僧眾撞起那東樓上華鍾，那鍾兒響了一百單八聲，榮榮汪汪，正是：</p></div><div class="modern"><h4>白话 · 84</h4><p>再说蛟精料想真君已经离寺远去，便又变回少年，拜谢长老说：“多蒙大师救命之恩，实在没什么可以报答。只望大师吩咐寺里，七天七夜不要撞钟击鼓，好容我略略报答这份恩情。”长老照他的话，吩咐了师兄师弟、徒子徒孙。到了第三天，只见寺前寺后突然刮起狂风，冷气飕飕，泥土木石都自己动了起来。
+长老大惊，对众僧人说：“我看这孽龙的儿子，本就是个害人的东西。我救了它的性命，它叫咱们七天七夜不动钟鼓。如今才过三天，情形就这样反常，想必它是拿话哄骗我。要是再不敲动钟鼓，别指望它报恩，咱们这座寺反倒要遭它的毒手，到那时后悔就晚了！”于是马上叫众僧撞起东楼上的大钟。那口钟一连响了一百零八声，嗡嗡地回荡不绝，正是：</p></div></div><div class="pair" id="jsty-40-p85"><div class="original" lang="zh-Hant"><h4>原文 · 85</h4><p>梵王宮裏鯨聲吼，商客舟中夜半聞。</p></div><div class="modern"><h4>白话 · 85</h4><p>佛寺里大钟响起，像巨鲸长吼，
+半夜里，连船上的客商也听得清。</p></div></div><div class="pair" id="jsty-40-p86"><div class="original" lang="zh-Hant"><h4>原文 · 86</h4><p>又打起那西樓上畫鼓，那鼓兒響了一個三起三煞，叮叮咚咚，正是：</p></div><div class="modern"><h4>白话 · 86</h4><p>又叫人敲响西楼上那面彩绘大鼓，那鼓声三起三收，叮叮咚咚响个不住，正是：</p></div></div><div class="pair" id="jsty-40-p87"><div class="original" lang="zh-Hant"><h4>原文 · 87</h4><p>儼若雷鳴雲漢上，恍疑鼉吼海濤中。</p></div><div class="modern"><h4>白话 · 87</h4><p>活像天河之上雷声震响，
+又像海浪之中鼍龙在吼叫。</p></div></div><div class="pair" id="jsty-40-p88"><div class="original" lang="zh-Hant"><h4>原文 · 88</h4><p>那蛟精聞得鐘鼓之聲，吃了一驚，即轉身又化為少年，回到寺中，來見長老言曰：「吾前日分付寺中，七日勿動鍾鼓，意欲將寺門外前後高山峻嶺，滾成萬畝良田，報答我師活命之恩。今才三日，止將高山上略蕩得平些，滾有泉出，未及如數，而吾師即動鐘鼓，其故何也？」長老以狂風頓起，山動地動為對。那少年不勝嘆息。長老乃令人往寺外前後觀之，但見高峻之處，皆蕩得坦平，滾滾泉流不竭。至今懷玉寺中，不止千頃平坦良田，蓋亦蛟精報恩所致。</p></div><div class="modern"><h4>白话 · 88</h4><p>那蛟精一听见钟鼓声，吃了一惊，立刻转身又化成少年，回到寺里来见长老，说：“前天我托您吩咐寺里，七天不要动钟鼓，原想把寺门外前前后后的高山峻岭，滚压成一万亩好田，报答大师救我一命的恩情。如今才过三天，我只把高山略略荡平了些，滚出了泉水，还没开够数目，大师怎么就动起钟鼓来了？”长老把狂风突起、山摇地动的情形说了。少年听了，叹息不止。长老就叫人到寺外前后去看，只见原来高峻的地方，全都荡得平平坦坦，泉水滚滚流个不停。到今天，怀玉寺里有不止一千顷平坦的好田，也就是蛟精当初报恩得来的。</p></div></div><div class="pair" id="jsty-40-p89"><div class="original" lang="zh-Hant"><h4>原文 · 89</h4><p>卻說真君離了寺門，遍尋不見蛟精，乃復回高處望之，只見妖氣依原還在寺中。乃與甘、施二人，又來寺中尋覓。其蛟精知真君復來，即先化為一僧，拜辭長老言曰：「吾族中有眾千餘，皆被許遜誅滅，兄弟六人，已亡其四，吾父又未知存亡何如，吾今悔改前非，修行悟道。」言畢垂淚而別。真君果復至寺中，只見妖氣出外，遂乃躡跡追至建陽，地名葉墩。遙見一僧，知是蛟精所變。乃令甘、施二弟子，追趕至近，甘施意欲斬之，真君連忙喝住曰：「不可，此物雖是害人，今化為僧，量必改惡遷善。」</p><p>遂叱曰：「孽畜，我今赦汝前去，汝務要從善修行，勿害生民！吾有諦語，分付與汝，勞心記著：『逢湖則止，逢仰則住。』」分付已畢，遂縱之而去。甘戰叱曰：「孽畜，我師父饒了你性命，再不要害人。」施岑亦叱曰：「孽畜，你若不遵我師父諦語，再若害人，我擒汝就如反掌之易。」那僧含羞亂竄而去。脫離了葉墩地方，來至一村，前有一山，遇一牧童，其僧乃問曰：「此處是何地方？」牧童答曰：「此處地方貴湖，前面一山，名曰仰山。」</p><p>僧聞牧童之言，乃大喜曰：「適間承真君分付：『逢湖則止，逢仰則住。』今到此處，合此二意，可以在此居住矣！」遂憩於路旁水田之間。其中間泉水，四時不竭，此地名龍窟，後乃名離龍窟。龍僧即於仰山修行，法名古梅禪師。遂建一寺，名仰山寺，其寺當時乏水，古梅將指頭在石壁上亂指，皆有泉出。其寺田糧亦廣，至今猶在。真君即於葉墩立一觀，名曰：真君觀，遙與仰山相對，以鎮壓之。其觀至今猶存。</p></div><div class="modern"><h4>白话 · 89</h4><p>再说真君离了寺门，到处找不见蛟精，又回到高处去望，只见妖气依旧在寺里。便和甘战、施岑二人又到寺里寻找。蛟精知道真君又来了，抢先变成一个和尚，向长老拜别道：“我同族有一千多个，都被许逊剿灭了。兄弟六个，死了四个，父亲如今又不知是死是活。我从今以后要悔改过去的罪过，修行悟道。”说完，流着泪走了。
+真君果然又到了寺里，只见妖气往寺外去了，便循着踪迹一直追到建阳一个名叫叶墩的地方。</p><p>远远望见一个和尚，知道是蛟精变的，叫甘、施两位弟子追赶。追到跟前，甘、施正要挥剑去斩，真君连忙喝止道：“不可！这东西从前虽害过人，如今变成和尚，想必有心改恶向善。”便喝道：“孽畜，我如今饶了你，放你前去。你务必一心向善，好好修行，不得残害百姓！我有两句真言嘱咐你，用心记牢了，‘逢湖则止，逢仰则住’，遇到‘湖’字就停步，遇到‘仰’字就住下。”说完放它走了。甘战也喝道：“孽畜，我师父饶了你一条命，再不许害人。”</p><p>施岑也喝道：“孽畜，你要是不遵我师父的真言，再敢害人，我要捉你，就跟把手掌翻过来一样容易。”
+那和尚羞愧得东奔西窜，离开叶墩，到了一个村庄。前面有座山，恰好遇上一个牧童，和尚问：“这里是什么地方？”牧童回答：“这地方叫贵湖，前面一座山叫仰山。”和尚一听，大喜道：“刚才蒙真君吩咐，‘逢湖则止，逢仰则住’，如今到了这里，两句都合上了，我可以在这里住下了！”就在路旁水田里歇息。</p><p>那里有股泉水，一年四季从不枯竭，这地方叫龙窟，后来改名离龙窟。
+这位龙变的和尚就在仰山修行，法名古梅禅师。后来建了一座寺，名叫仰山寺。起初寺里缺水，古梅用手指在石壁上随处指点，指到哪里，哪里就有泉水涌出。这寺里的田地和粮食也很多，直到今天还在。真君就在叶墩建了一座道观，名叫真君观，远远地和仰山相对，用来镇住蛟精。这座道观至今还在。</p></div></div><div class="pair" id="jsty-40-p90"><div class="original" lang="zh-Hant"><h4>原文 · 90</h4><p>卻說真君又追一蛟精，其蛟乃孽龍第一子之子，孽龍之長孫也。此蛟直走至福州南臺躲避，潛其蹤跡。真君命甘、施二弟子，遍處尋索，乃自立於一石上，垂綸把釣，忽覺釣絲若有人扯住一般，真君乃站在石上，用力一扯，石遂裂開。石至今猶在，因名為釣龍石。只見扯起一個大螺，約有二三丈高大，螺中有一女子現出，真君曰：「汝妖也！」那女子雙膝跪地告曰：「妾乃南海水侯第三女。聞尊師傳得仙道，欲求指教修真之路。故乘螺舟特來相叩。」真君乃指以高蓋山，可為修煉之所，且曰：「此山有苦參甘草，上有一井，汝將其藥投於井中，日飲其水，久則自可成仙。」遂命女子復入螺中，用巽風一口，吹螺舟浮於水面，直到高蓋山下。女子乘螺於此，其螺化為大石，至今猶在。遂登山採取苦參甘草等藥，日於井中投之，飲其井泉，後女子果成仙而去。至今其鄉有病者，汲井泉飲之，其病可愈。</p></div><div class="modern"><h4>白话 · 90</h4><p>再说真君又去追另一条蛟精。这条蛟是孽龙大儿子的儿子，也就是孽龙的长孙。它一口气逃到福州南台，躲了起来，藏得不露踪迹。真君叫甘、施两位弟子四处搜寻，自己站在一块石头上，垂下钓丝钓鱼。忽觉钓丝像叫人拽住了一般，真君便站在石上用力一扯，脚下的石头竟裂开了。这块石头至今还在，因此得名钓龙石。
+只见钓上来一只大海螺，约有两三丈高，螺壳里现出一个女子来。真君说：“你是个妖怪！”</p><p>那女子双膝跪地，禀告说：“我是南海水侯的第三个女儿。听说大师得了神仙道法的真传，想请您指点修真的门路，所以乘着螺船，特地来向您请教。”真君便指点她，高盖山可以用来修炼，又说：“这山上长着苦参和甘草，山上还有一口井。你把这些草药投进井里，天天饮用井水，日子久了，自然能成仙。”
+真君叫女子重新进到螺壳里，吹起一口东南风，把螺船吹得浮在水面上，一直送到高盖山下。女子乘螺到了这里，那海螺就变成一块大石，如今还在。</p><p>女子上山采来苦参、甘草等药，每天往井里投，喝那井里的泉水，后来果然成仙飞去了。直到现在，当地有人生了病，打井水来喝，病就能好。</p></div></div><div class="pair" id="jsty-40-p91"><div class="original" lang="zh-Hant"><h4>原文 · 91</h4><p>卻說施岑、甘戰回見真君，言蛟精無有尋處。真君登高山絕頂以望，見妖氣一道，隱隱在福州城開元寺井中噴出，乃謂弟子曰：「蛟精已入在井中矣！」遂至其寺中，用鐵佛一座，置於井上壓之。其鐵佛至今猶在。真君收伏三蛟已畢，遂同甘戰、施岑復回豫章，再尋孽龍誅之。後人有詩嘆曰：迢迢千里到南閩，尋覓蛟精駕霧雲。到年留名留異跡，今人萬古仰真君。</p></div><div class="modern"><h4>白话 · 91</h4><p>再说施岑、甘战回来见真君，说是哪儿都找不到蛟精。真君登上高山顶峰，举目望去，隐约见到一道妖气从福州城里开元寺的水井中喷出，便对弟子说：“蛟精已经钻到井里去了！”于是来到寺里，拿一座铁佛，放在井口上压住它。那座铁佛至今还在。真君把三条蛟都收伏了，便同甘战、施岑回豫章去，再找孽龙来斩杀。后人有诗感叹道：
+“千里迢迢来到福建南边，腾云驾雾寻找蛟精。
+当年留下声名，也留下神奇的遗迹，直到今天，人们世世代代景仰真君。”</p></div></div><div class="pair" id="jsty-40-p92"><div class="original" lang="zh-Hant"><h4>原文 · 92</h4><p>卻說孽龍既不能滾沉豫章，其族黨變為瓜、葫，一概被真君所滅。所生六子，斬了四子，只有二子一孫，猶未知下落。越思越惱，只得又奔往洋子江中，見了火龍父親，哭訴其事。火龍曰：「四百年前，孝悌明王傳法與蘭公，卻使蘭公傳法與諶母，諶母傳法與許遜。吾知許遜一生，汝等有此難久矣！故我當時就令了黿帥，統領蝦兵蟹將，要問他追了金丹寶鑑、銅符鐵券之文。誰知那蘭公將我等殺敗。我彼時少年精壯，也奈何蘭公不得，今日有許多年紀，筋力憔悴，還奈得許遜何！</p><p>這憑你自去。」孽龍嘆曰：「今有人說，父不顧子的世界，果然，果然！」火龍罵曰：「畜生，我滿眼的孫子，今日被你不長進，敗得一個也沒了，還來怨我父親！」遂打將孽龍出來。孽龍見父親不與他做主，遂在江岸上放聲大哭。驚動了南海龍王敖欽第三位太子。彼時太子領龍王鈞旨，同巡江夜叉全身披掛，手執鋼刀，正在此巡邏長江。認得是火龍的兒子，即忙問曰：「你在此哭甚事？」孽龍道：「吾族黨千餘，皆被許遜誅滅，父親又不與我作主，我今累累然若喪家之狗，怎的由人不哭。」</p><p>太子曰：「自古道：『家無全犯。』許遜怎麼就殺了你家許多人？他敢欺我水府無人麼？老兄且寬心，待我顯個手段，擒他報取冤仇！」孽龍道：「許遜傳了諶母飛步之法，仙女所賜寶劍，其實神通廣大，難以輕敵。」太子曰：「我龍宮有一鐵杵，叫做如意杵；有一鐵棍，叫做如意棍。這個杵這個棍，欲其大，就有屋桷般大；欲其小，只如金針般小；欲其長，就有三四丈長；欲其短，只是一兩寸短，因此名為如意。</p><p>此皆父王的寶貝，那棍兒被孫行者討去，不知那猴子打死了千千萬萬的妖怪。只有這如意杵兒，未曾使用，今帶在我的身邊。試把來與許遜弄一弄，他若當抵得住，真有些神通。」孽龍問道：「這杵是那一代鑄的？」</p></div><div class="modern"><h4>白话 · 92</h4><p>再说孽龙没能把豫章郡卷进水里淹掉，同族党羽变成冬瓜、葫芦，也全叫真君杀了。亲生的六个儿子，斩了四个，只剩下两个儿子、一个孙子，还都不知下落。它越想越恼，只好又跑到扬子江里，见了父亲火龙，哭诉这件事。
+火龙说：“四百年前，孝悌明王把道法传给兰公，又叫兰公传给谌母，谌母再传给许逊。我早就知道许逊一出世，你们就有这场大难！所以我当时就叫鼋帅统领虾兵蟹将，去逼兰公交出金丹宝鉴和铜符铁券上的文字。</p><p>谁知那兰公把我们杀败了。我当时年轻力壮，尚且奈何不了兰公，如今年纪一大把，筋疲力衰，还能拿许逊怎么样！这事你自己看着办吧。”孽龙叹道：“如今有人说，这是个做父亲的不顾儿子的世道，果然，果然！”火龙骂道：“畜生！我眼前原有那么多孙子，如今叫你这不争气的东西，败得一个也没了，倒还来埋怨我做父亲的！”说罢，把孽龙打了出来。
+孽龙见父亲不肯替自己做主，就在江岸上放声大哭，惊动了南海龙王敖钦的三太子。</p><p>那时太子奉了龙王的命令，跟巡江夜叉一道，披挂齐全，手执钢刀，正在这里巡视长江。他认得这是火龙的儿子，连忙问：“你在这里哭什么？”孽龙说：“我同族党羽一千多个，都被许逊剿灭了，父亲又不给我做主，如今我狼狈不堪，像条丧家狗，怎能叫人不哭！”
+太子说：“自古道，‘一家人哪能个个都是罪犯。’许逊怎么把你家这么多人都杀了？他敢欺负我水府里没人吗？老兄且放宽心，等我显一显本领，抓住他替你报仇！”</p><p>孽龙说：“许逊得了谌母飞步之法的真传，又有仙女赐下的宝剑，神通实在广大，不能轻敌。”太子说：“我龙宫里有一根铁杵，叫作如意杵，又有一根铁棍，叫作如意棍。这根杵、这根棍，要它大，就跟屋椽一样粗，要它小，就跟金针一样细，要它长，便有三四丈长，要它短，就只有一两寸短，因此叫作如意。这都是父王的宝贝。那根棍子叫孙行者讨去了，不知那猴子拿它打死了几千几万的妖怪。只有这根如意杵，还没用过，如今就带在我身边。且拿来跟许逊比试比试，他要是抵挡得住，才真算有些神通。”孽龙问道：“这杵是哪一代铸的？”</p></div></div><div class="pair" id="jsty-40-p93"><div class="original" lang="zh-Hant"><h4>原文 · 93</h4><p>太子道：「這杵是乾坤開闢之時，有一個盤古王，鑿了那崑崙山幾片稜層石，架了一座的紅爐；砍了廣寒宮一株娑婆樹，燒了許多的黑炭；取了須彌山幾萬斤的生鐵；用了太陽宮三味的真火；叫了那煉石的女媧，煉了七七四十九個日頭。卻命著雨師灑雨，風伯煽風，太乙護爐，祝融看火，因此上煉得這個杵兒。要大就大，要小就小，要長就長，要短就短，且此杵有些妙處，拋在半空之中，一變十，十變百，百變千，千變萬，更會變化哩！」</p><p>孽龍問曰：「如今那鐵杵放在那裏？」太子即從耳朵中拿將出來，向風中幌一幌，就有屋桷般大；幌兩幌，就有竹竿般長。孽龍大喜曰：「這樣東西，要長就長，要大則大，那許遜有些法力，尚可當抵一二。徒弟們皆是後學之輩，禁得幾杵？」夜叉見太子欲與孽龍報仇，乃諫曰：「爺爺沒有鈞旨，太子怎敢擅用軍器？恐爺爺知道，不當穩便。」太子曰：「吾主意已定，你肯輔我，便同去；如不肯輔我，任你先轉南海去罷！」</p><p>夜叉不肯相助自去了。那太子殺奔豫章，要拿許遜，與孽龍報仇。卻怎生打扮，則見：重疊疊「鱉甲」堅固，整齊齊「海帶」飛斜。身騎著「海馬」號三花，好一似「天門冬」將軍披掛。走起了磊磊落落「滑石」，飛將來溟溟漠漠「辰砂」。索兒絞的是「天麻」，要把「威靈仙」拿下。</p></div><div class="modern"><h4>白话 · 93</h4><p>太子说：“这杵是开天辟地的时候，有一位盘古王，在昆仑山凿下几片棱角嶙峋的石头，架起一座通红的火炉，又砍了广寒宫里一棵娑婆树，烧出许多黑炭，从须弥山取来几万斤生铁，用太阳宫里的三昧真火，叫那炼石补天的女娲一连炼了七七四十九天。还命雨师洒雨，风伯扇风，太乙护炉，祝融看火，这才炼出了这根杵。要大就大，要小就小，要长就长，要短就短。还有一件妙处，往半空中一抛，一变十，十变百，百变千，千变万，还会变化呢！”</p><p>
+孽龙问：“如今那根铁杵收在哪儿？”太子当即从耳朵里取了出来，迎风晃一晃，就跟屋椽一样粗，晃上两晃，就跟竹竿一样长。孽龙大喜道：“有这么样东西，想长就长，想大就大，许逊有点儿法力，或许还挡得住一两下。他那群徒弟全是后学晚辈，能挨得几杵？”
+夜叉见太子要替孽龙报仇，便劝道：“龙王爷没有下令，太子怎么敢擅自动用兵器？只怕龙王爷知道了，这事不大妥当。”太子说：“我主意已定，你肯帮我，就一起去，不肯帮我，随你先回南海去吧！”</p><p>夜叉不肯相助，独自走了。太子便杀奔豫章，要捉许逊，替孽龙报仇。他是怎样一身装束？且看：
+一层层“鳖甲”坚硬结实，一条条“海带”整齐斜飞。
+胯下的“海马”名叫三花，活像“天门冬”将军披挂上阵。
+走起来卷动了一块块“滑石”，飞过来扬起漫天迷蒙的“辰砂”。
+绳索是拿“天麻”拧的，专要把“威灵仙”捉下。</p></div></div><div class="pair" id="jsty-40-p94"><div class="original" lang="zh-Hant"><h4>原文 · 94</h4><p>卻說真君同著弟子甘戰、施岑等各仗寶劍，正要去尋捉孽龍，忽見龍王三太子叫曰：「許遜，許遜！你怎麼這等狠心，把孽龍家千百餘人一概誅戮！你敢小覷我龍宮麼？我今日與你賭賽一陣，才曉得我的本事。」真君慧眼一看，認得是南海龍王的三太子，喝曰：「你父親掌管南海，素稱本分，今日怎的出你們不肖兒子？你好好回去，免致後悔！」太子道：「你殺人之父，人亦殺其父；殺人之兄，人亦殺其兄。</p><p>孽龍是我水族中一例之人，我豈肯容你這等欺負！」於是舉起鋼刀，就望真君一砍。真君亦舉起寶劍來迎，兩個大殺一場。則見：一個是九天中神仙領袖，一個是四海內龍子班頭。一個的道法精通，卻會吞雲吸霧；一個的武藝慣熟，偏能掣電驅雷。一個呼諶母為了師傅，最大神通，一個叫龍王做了父親，盡高聲價。一個飛寶劍，前挑後剔，光光閃閃，就如那大寒陸地凜嚴霜；一個拋鐵杵，直撞橫衝，&lt;王吉&gt;々璫璫，就如那除夜人家燒爆竹。</p><p>真個是棋逢敵手，終朝勝負難分；卻原來陣遇對頭，兩下高低未辨。真君與那太子刀抵劍，劍對刀，自巳牌時分，戰至午時，不分勝敗。施岑謂眾道友曰：「此龍子本事盡高，恐師父不能拿他，可大家一齊掩殺！」那太子見真君弟子一齊助戰，遂在耳朵中，取出那根鐵杵來，幌了兩三幌，望空拋起，好一個鐵杵！一變作十，十變作百，百變作千，千變作萬，半天之中，就如那紛紛柳絮顛狂舞，滾滾蜻蜓上下飛。</p><p>滿空撞得砅𥒷響，恰是潘丞相公子打擂槌。你看那真君的弟子們，才把那腦上的杵兒撇開，忽一杵在腦後一打；才把那腦後的杵兒架住，忽一杵在心窩一篤；才把心窩的杵兒一抹，忽一杵在肩膀上一錐。那些弟子們怕了那杵，都敗陣而走。好一個真君，果有法術，果有神通，將寶劍望東一指，杵從東落；望西一指，杵從西開；望南一指，杵從南墜；望北一指，杵從北散。</p></div><div class="modern"><h4>白话 · 94</h4><p>再说真君和弟子甘战、施岑等人，各自提着宝剑，正要去寻拿孽龙，忽见龙王三太子叫道：“许逊，许逊！你怎么这样狠心，把孽龙家上千百口人全都杀了！你敢瞧不起我龙宫吗？今天我跟你比一场，你才知道我的本事。”真君用慧眼一看，认出是南海龙王的三太子，喝道：“你父亲掌管南海，素来出了名的安分守己，今天怎么出了你们这样的不肖儿子？你好好地回去，免得后悔！”太子说：“你杀人家的父亲，人家也会杀你的父亲。</p><p>你杀人家的兄长，人家也会杀你的兄长。孽龙跟我同属水族，我怎肯容你这么欺负它！”
+当即举起钢刀，朝真君一刀砍去。真君也举起宝剑迎战，两人好一场厮杀。只见：
+一个是九天之上神仙的领袖，一个是四海之内龙子的头领。一个精通道法，能吞云吸雾，一个武艺纯熟，会引闪电、驱雷霆。一个拜谌母为师，神通最大，一个称龙王为父，身价极高。一个飞起宝剑，前挑后剔，寒光闪闪，就像大寒天平地上凛冽的严霜，一个抛出铁杵，直撞横冲，叮叮当当，就像除夕夜人家燃放的爆竹。</p><p>真是棋逢对手，斗上整整一个早晨也难分胜负，阵前遇见劲敌，双方一时辨不出高低。
+真君跟太子刀抵剑，剑架刀，从巳时一直战到午时，还没分出胜败。施岑对众位道友说：“这位龙子本事着实高，只怕师父拿不下他，咱们大伙儿一起冲上去！”太子见真君的弟子一齐前来助战，就从耳朵里取出那根铁杵，晃了两三晃，朝空中一抛。好一根铁杵！一变十，十变百，百变千，千变万，半天里就像柳絮纷纷，颠狂乱舞，又像成群的蜻蜓上上下下翻飞。</p><p>满空撞得乒乒砰砰响，恰似潘丞相家的公子在擂台上使锤。
+你看真君那些弟子，刚把头顶的铁杵拨开，忽然一杵从脑后打来，刚把脑后的杵架住，忽然一杵在心窝上重重一戳，刚把心窝的杵抹开，忽然一杵又在肩膀上一锥。众弟子叫铁杵打怕了，全都败下阵来，转身逃走。好一个真君，果然有法术，果然有神通！把宝剑向东一指，铁杵从东边落下，向西一指，铁杵从西边让开，向南一指，铁杵从南边坠下，向北一指，铁杵从北边散开。</p></div></div><div class="pair" id="jsty-40-p95"><div class="original" lang="zh-Hant"><h4>原文 · 95</h4><p>真君雖有這等法力，爭奈千千萬萬之杵，一杵去了，一杵又來，卻未能取勝。忽觀世音菩薩空中聞得此事，乃曰：「敖欽龍王十分仁厚，生出這個不肖兒子，助了蛟精。我若不去收了他如意杵寶貝，許遜縱有法力，無如之何。」於是駕起祥雲，在半空之中，解下身上羅帶，做成一個圈套兒丟將起來，把那千千萬萬之杵盡皆套去。那太子見有人套去他的寶貝，心下慌張，敗陣而走。孽龍接見，問曰：「太子與許遜征戰得大勝否？」</p><p>太子曰：「我戰許遜正在取勝之際，不想有一婦人使一個圈套，把我那寶貝套去了。我今沒處討得！」孽龍曰：「套寶貝者，非是別人，乃是觀世音菩薩……」言未畢，真君趕至，孽龍望見，即化一陣黑風走了。太子心中不忿，又提著手中鋼刀，再來交戰。此是敗兵之將，英勇不加，兩合之中，被真君左手一劍架開鋼刀，卻將右手一劍來斬太子。忽有人背後叫曰：「不可，不可！」真君舉眼一看，見是觀音，遂停住寶劍。</p><p>觀音曰：「此子是敖欽龍王的第三子，今無故輔助孽龍，本該死罪。奈他父親素是仁厚，今我在此，若斬了此子，龍王又說我不救他，體面上不好看。」真君方才罷手。</p></div><div class="modern"><h4>白话 · 95</h4><p>真君虽有这样的法力，无奈那铁杵千千万万，一杵过去，一杵又来，到底还赢不了。忽然观世音菩萨在空中听说这件事，便说：“敖钦龙王为人十分仁厚，倒生了这么个不肖儿子，来帮蛟精。我若不去收走他那件宝贝如意杵，许逊纵有法力，也奈何不了他。”便驾起祥云，到了半空，解下身上的罗带，结成一个绳圈儿，抛了出去，把那千千万万根铁杵一齐套走了。
+太子见有人套走了宝贝，心里慌张，败下阵来，转身就跑。</p><p>孽龙迎上来问：“太子跟许逊交战，可是大获全胜？”太子说：“我跟许逊打得正要取胜，不料有个妇人用个绳圈，把我那宝贝套走了。我如今没处讨回来了！”孽龙说：“套去宝贝的不是别人，正是观世音菩萨……”话还没说完，真君已经追到，孽龙远远一见，立刻化作一阵黑风逃走。
+太子心里不服，又提起钢刀，回身再战。可他到底是个败军之将，勇气已经提不上来。不到两个回合，真君左手一剑架开钢刀，右手一剑直向太子斩去。</p><p>忽听背后有人叫道：“使不得，使不得！”真君抬眼一看，见是观音，便把宝剑停住。观音说：“这孩子是敖钦龙王的第三个儿子，今天无缘无故帮着孽龙，本来该处死罪。可是他父亲一向仁厚，如今我又在场，若是斩了这孩子，龙王又要说我见死不救，面子上不好看。”真君这才罢手。</p></div></div><div class="pair" id="jsty-40-p96"><div class="original" lang="zh-Hant"><h4>原文 · 96</h4><p>卻說那巡江夜叉迴轉龍宮，將太子助孽龍之事，一一稟知龍王。龍王頓足罵曰：「這畜生恁的不肖！」彼時東海龍王龍順、西海龍王敖廣、北海龍王敖潤同聚彼處。亦曰：「這畜生今日去戰許遜，就如那葛伯與湯為仇；輔助孽龍就如那崇侯助紂為虐，容不得他！」敖欽曰：「這樣兒子要他則甚！」遂取過一口利劍，敕旨一道，令夜叉將去叫太子自刎而亡。夜叉領了敕旨，齎了寶劍，徑來見著三太子。太子聞知其故，唬得魂不著體，遂跪下觀音叫道：「善菩薩！</p><p>沒奈何，到我父王處保過這次！」觀音道：「只怕你父親難饒你死罪，你不如到蛇盤谷中鷹愁澗躲避，三百年後，等唐三藏去西天取經，罰你變做個騾子，徑往天竺國馱經過來，那時將功贖罪，我對你父親說過，或可留你。」太子眼淚汪汪，拜辭觀世音，往鷹愁澗而去。觀音復將所收鐵杵付與夜叉，教夜叉交付與龍王去訖。真君亦辭了觀音迴轉豫章，不在話下。</p></div><div class="modern"><h4>白话 · 96</h4><p>再说那巡江夜叉回到龙宫，把太子帮助孽龙的事，一一禀报龙王。龙王跺脚骂道：“这畜生竟这样不成器！”那时东海龙王龙顺、西海龙王敖广、北海龙王敖润正好聚在这里，也说：“这畜生今天去跟许逊交战，就像葛伯跟商汤结仇。帮助孽龙，就像崇侯帮着纣王作恶，不能容他！”敖钦说：“这样的儿子，要他干什么！”便取来一口利剑，下一道旨意，命夜叉带去，叫太子自己割颈而死。
+夜叉领了旨，拿了宝剑，径直来见三太子。</p><p>太子一听缘故，吓得魂不附体，赶紧跪在观音面前喊道：“慈悲的菩萨！实在没办法了，求您到父王那里，保我过了这一关！”观音说：“只怕你父亲难饶你死罪。你不如先到蛇盘谷的鹰愁涧躲一躲。三百年后，等唐三藏去西天取经，罚你变做一头骡子，直到天竺国，把经书驮回来。那时你立功赎罪，我再去跟你父亲说一说，或许能留下你这条命。”太子眼泪汪汪地拜别观世音，往鹰愁涧去了。观音又把收走的铁杵交给夜叉，叫他带回去交还龙王。真君也辞别观音，返回豫章，这里暂且不说。</p></div></div><div class="pair" id="jsty-40-p97"><div class="original" lang="zh-Hant"><h4>原文 · 97</h4><p>卻說觀音菩薩，別了真君，欲回普陀巖去，孽龍在途中投拜，欲求與真君講和，後當改過前非，不敢為害，言辭甚哀。觀音見其言語懇切，乃轉豫章，來見真君。真君問曰：「大聖到此，復有何見諭？」觀音曰：「吾此一來，別無甚事，孽龍欲與君講和，今後改惡遷善，不知君允否？」真君曰：「他既要講和，限他一夜滾百條河，以雞鳴為止；若有一條不成，吾亦不許！」觀音辭真君而去。弟子吳猛諫曰：「孽畜原心不改，不可許之。」真君曰：「吾豈不知，但江西每逢春雨之時，動輒淹浸，吾欲其開成百河，疏通水路耳，非實心與之和也。吾今分付社伯，阻撓其功，勿使足百條之數，則其罪難免，亦不失信於觀音矣！」</p></div><div class="modern"><h4>白话 · 97</h4><p>再说观音菩萨跟真君分别，正想回普陀岩去，孽龙半路前来拜求，想托她跟真君讲和，说今后一定改掉从前的过错，再也不敢为害，话说得十分可怜。观音见它言语恳切，便折回豫章，来见真君。真君问：“大圣又到这里来，还有什么指教？”观音说：“我这趟来没别的事。孽龙想跟你讲和，从今以后改恶向善，不知你答不答应？”真君说：“它既要讲和，就限它一夜滚出一百条河，以鸡叫为止。只要缺了一条，我也不答应！”
+观音辞别真君去了。弟子吴猛劝道：“这孽畜本性不改，不能答应它。”真君说：“我哪会不知道？只因江西每逢春雨季节，动不动就遭水淹，我想借它开出一百条河，疏通水路罢了，并非真心跟它讲和。我现在就吩咐社神，从中阻拦，不叫它凑足一百条。这样一来，它的罪还是免不了，我也没对观音失信！”</p></div></div><div class="pair" id="jsty-40-p98"><div class="original" lang="zh-Hant"><h4>原文 · 98</h4><p>卻說孽龍接見觀音，問其所以。觀音將真君所限之事，一一說與。孽龍大喜，是夜用盡神通，連滾連滾，恰至四更，社伯扣計其數，已滾九十九條。社伯心荒，乃假作雞鳴，引動眾雞皆鳴，孽龍聞得大驚，自知不能免罪，乃化為一少年，未及天明，即遁往湖廣躲避去訖。真君至天明，查記河數，止欠一條，雞聲盡鳴，乃知是社伯所假也。遂令弟子計功受賞。真君急尋孽龍之時，已不知其所在。後來遂於河口立縣，即今之南康湖口縣是焉。</p></div><div class="modern"><h4>白话 · 98</h4><p>再说孽龙迎见观音，打听事情的结果。观音把真君定的条件，一条条说给它听。孽龙大喜，当夜使尽神通，不停地滚，接连滚出一条条河来。刚到四更，社神仔细一数，已经滚出九十九条了。社神心慌，便假装公鸡啼叫，引得所有的鸡都叫起来。孽龙一听大惊，自知免不了罪，便变成一个少年，不等天亮，已经逃到湖广躲起来了。
+真君到了天亮，清点记录河道的数目，见只差一条，鸡就全叫了，便知道是社神学的鸡叫。于是叫弟子们按功劳大小领取赏赐。真君赶紧去找孽龙时，已经不知它的去向了。后来便在河口立了个县，就是如今南康府的湖口县。</p></div></div><div class="pair" id="jsty-40-p99"><div class="original" lang="zh-Hant"><h4>原文 · 99</h4><p>卻說孽龍遁在黃州府黃岡縣地方，變作個少年的先生求館。時有一老者姓史，名仁，家頗饒裕，有孫子十餘人，正欲延師開館。孽龍至其家，自稱：「豫章曾良，聞君家有館，特來領教。」史老見其人品清高，禮貌恭敬，心竊喜之，不知其學問何如，遂謂曰：「敝鄉舊俗，但先生初來者，或考之以文，或試之以對，然後啟帳。卑老有一對，欲領尊教何如？」孽龍曰：「願聞。」史老曰：「曾先生腰間加四點，魯邦賢士。」孽龍曰：「我就把令孫為對。」遂答曰：「史小子頭上著一橫，吏部天官。」史老見先生對得好，不勝之喜，乃曰：「先生高才邃養，奈寒舍學俸微少，未可輕屈。」孽龍道：「小子借寓讀書，何必計利。」史老遂擇日啟館，叫諸孫具贄見之儀，行了拜禮，遂就門下受業。孽龍教授那些生徒，辨疑解惑，讀書說經，明明白白，諸生大有進益，不在話下。</p></div><div class="modern"><h4>白话 · 99</h4><p>再说孽龙逃到黄州府黄冈县地界，变成个年轻的读书人，四处找人家教书。当时有个老人，姓史名仁，家里很富裕，有十几个孙子，正想聘请先生，开设家塾。孽龙来到他家，自报姓名说：“我是豫章曾良，听说贵府有个教书的席位，特来领教。”
+史老见他人品清高，举止恭敬有礼，暗地里很喜欢，只是不知他学问怎么样，便说：“我们乡下的老规矩，先生刚来，有的考他一篇文章，有的试他一副对子，然后才开馆授课。</p><p>老汉有个上联，想向先生请教，好不好？”孽龙说：“愿听上联。”史老说：“曾先生腰间加四点，鲁邦贤士。”孽龙说：“我就拿令孙来对。”随即答道：“史小子头上着一横，吏部天官。”上联说在“曾”字腰间添四点，借字形凑成了鲁国的“魯”字，点出鲁国的贤士曾参，下联说给“史”字头上添一横，就成了吏部尚书的“吏”字。
+史老见先生对得好，欢喜不尽，又说：“先生才华出众，学问精深，只怕寒舍付的学俸太薄，不敢轻易委屈了您。”</p><p>孽龙说：“晚辈只求借个地方读书，何必计较报酬。”史老便选了日子开馆，叫孙子们备好初见先生的礼物，行了拜师礼，就在他门下读书。孽龙教起这些学生来，替他们分辨疑难，解答困惑，带着他们读书，讲解经文，样样明明白白，学生们大有长进，暂且不表。</p></div></div><div class="pair" id="jsty-40-p100"><div class="original" lang="zh-Hant"><h4>原文 · 100</h4><p>卻說真君以孽龍自滾河以後，遍尋不見，遂同甘戰、施岑二人，逕到湖廣地面尋覓蹤跡。忽望妖氣在黃岡縣鄉下姓史的人家，乃與二弟子徑往其處。至一館中，知是孽龍在此，變作先生，教訓生徒。真君乃問其學生曰：「先生那裏去了？」學生答云：「先生洗浴去了。」真君曰：「在那裏洗浴？」學生曰：「在澗中。」真君曰：「這樣十一月天氣，還用冷水洗浴？」學生曰：「先生是個體厚之人，不論寒天熱天，常要水中去浸一浸。</p><p>若浸得久時，還有兩三個時辰才回來。」真君乃與弟子坐在館中，等他回時，就下手拿著。忽舉頭一看，見柱壁上有對聯云：「趙氏孤兒，切齒不忘屠岸賈；伍員烈士，鞭屍猶恨楚平王。」又壁上題有詩句云：「自嘆年來運不齊，子孫零落卻無遺。心懷東海波瀾闊，氣壓西江草樹低。怨處咬牙思舊恨，豪來揮筆記新詩。男兒不展風雲志，空負天生八尺軀。」真君看詩對已畢，大驚，謂弟子曰：「此詩此對，皆是復仇之詩！</p><p>若此孽不除，終成大患。汝等務宜勉力擒之。」言未畢，忽史老來館中，看孫子功書。時盛冬天氣，史老身上披領羊裘，頭上戴頂暖帽，徐徐而來。及見真君丰姿異常，連忙施禮，問曰：「先生從何而來？」真君曰：「小生乃豫章人，特來訪友。」史老謂孫子曰：「客在此，何不通報？」遂邀真君與二弟子至家下告茶。茶畢，史老問真君姓名，真君曰：「小生姓許名遜，此二徒，一姓施名岑，一姓甘名戰。」</p><p>史老曰：「聞得許君者，法術甚妙，誅滅蛟精，敢是足下否？」真君曰：「然。」史老遂下拜。真君以其年老，連忙答禮。史老問曰：「仙駕臨此，欲何為？」真君曰：「尊府教令孫者，乃孽龍精也，變形於此，吾尋蹤覓跡，特來擒之。」史老大驚曰：「怪道這個先生無問寒天暑天，日從澗中洗浴。浴水之處，往時淺淺的，今成一潭，深不可量。」</p></div><div class="modern"><h4>白话 · 100</h4><p>再说真君自从孽龙滚出那些河道以后，到处找它不见，就跟甘战、施岑两人，径直到湖广地界寻找踪迹。忽见黄冈县乡下一户姓史的人家有妖气，便带两个弟子直奔那里。到了家塾，知道孽龙在这里变作先生，教学生读书。真君便问学生：“先生到哪儿去了？”学生回答：“先生洗澡去了。”真君问：“在哪儿洗？”学生说：“在山涧里。”真君说：“十一月这样的天气，还用冷水洗澡？”学生说：“先生身子壮实，不管冷天热天，总要到水里去泡一泡。</p><p>要是泡得久，过上两三个时辰才回来呢。”
+真君便跟弟子在学堂里坐着，打算等它一回来就动手捉拿。忽然抬头一看，只见墙柱上写着一副对联：
+“赵家的孤儿，咬牙切齿忘不了仇人屠岸贾，
+刚烈的伍子胥，掘墓鞭尸还解不了对楚平王的恨。”
+墙上又题着一首诗：
+“自叹这些年命运不顺，子孙凋零，一个也没剩下。
+胸怀有东海的波澜那样辽阔，怒气压得西江的草木都低下头来。
+含怨时咬紧牙关，想着旧恨，豪兴来时提起笔，写下新诗。</p><p>
+男儿若不能施展叱咤风云的志向，白白辜负了天生的八尺身躯。”
+真君看完了诗和对联，大吃一惊，对弟子说：“这诗，这对联，写的都是报仇的心思！此妖不除，终究要成大患。你们务必尽力把它擒住。”
+话没说完，史老忽然来学堂，查看孙子们读书的功课。那时正值隆冬，史老身上披件羊皮袄，头戴一顶暖帽，慢慢走了过来。见真君风度非凡，忙上前行礼，问道：“先生从哪里来？”真君说：“小生是豫章人，特来访友。”</p><p>史老对孙子们说：“有客人在这里，怎么不来通报？”便请真君和两个弟子到家里喝茶。
+喝过茶，史老问真君的姓名。真君说：“小生姓许，名逊。这两个徒弟，一个姓施名岑，一个姓甘名战。”史老说：“听说有位许君，法术十分高明，斩杀了蛟精，莫非就是您？”真君说：“正是。”史老便拜倒在地。真君见他年纪大，连忙还礼。史老问：“仙长大驾光临，有什么事？”真君说：“在贵府教您孙子读书的，就是孽龙精，变了人形躲在这里。</p><p>我循着踪迹，专程来捉它。”史老大惊道：“难怪这位先生不论严寒酷暑，每天都在山涧里洗澡。他洗澡的地方，原先水很浅，如今竟成了一口潭，深得没法量到底。”</p></div></div><div class="pair" id="jsty-40-p101"><div class="original" lang="zh-Hant"><h4>原文 · 101</h4><p>真君曰：「老翁有緣，幸遇小生相救。不然今日是個屋舍，後日是個江河，君家且葬魚腹矣！」史老曰：「此蛟精怎的拿他？」真君曰：「此孽千變萬化，他若提防於我，擒之不易。幸今或未覺，縱要變時，必資水力。可令公家凡水缸水桶洗臉盆，及碗盞之類，皆不可注水，使他變化不去，我自然拿了他。」史老分付已畢，孽龍正洗浴回館，真君見了，大喝一聲：「孽畜走那裏去？」孽龍大驚，卻待尋水而變，遍處無水，惟硯池中有一點餘水未傾，遂從裏面變化而去，竟不知其蹤跡。</p><p>後人有詩嘆曰：堪嘆蛟精玄上玄，墨池變化至今傳。當時若肯心歸正，卻有金書取上天。史老見真君趕去孽龍，甚是感謝，乃留真君住了數日，極其款曲。真君曰：「此處孽龍居久，恐有沉沒之患，汝可取杉木一片過來，吾書符一道，打入地中，庶可以鎮壓之！」真君鎮符已畢。感史老相待殷勤，更取出靈丹一粒，點石一片，化為黃金，約有三百餘兩，相謝史老而去。施岑曰：「孽龍今不知遁在何處，可從此湖廣上下，遍處尋覓誅之。」</p><p>真君曰：「或此孽瞰我等在此，又往豫章，欲沉郡城土地，未可知也。莫若且回家中，覓其蹤跡，如果不在，再往外獲之未晚。」於是師弟們一路迴歸。</p></div><div class="modern"><h4>白话 · 101</h4><p>真君说：“老先生有缘，幸亏遇见小生来搭救。要不然，今天这里还是房子，过两天就成了河道，您全家都得葬身鱼腹！”史老问：“这蛟精要怎么捉它？”真君说：“这孽畜千变万化，要是它防着我，捉起来就不容易了。好在它现在也许还没察觉。它要变化，一定得借助水的力量。请吩咐家里，凡是水缸、水桶、洗脸盆，还有碗盏之类，一概别盛水。叫它没法变化逃走，我自然就捉住它了。”
+史老刚刚吩咐完，孽龙恰好洗完澡回到学堂，真君一见，大喝一声：“孽畜，往哪里跑？”</p><p>孽龙大惊，正要找水变化，偏偏到处都没有水，唯独砚台的水池里还剩下一点残水没倒掉，它就借着那一点水变化逃走了，竟不知逃到了哪里。后人有诗感叹道：
+“可叹蛟精的变化玄妙又玄妙，借着砚池遁走的事至今还在流传。
+当时它要是肯回心向善，自会有金书降下，接它上天。”
+史老见真君赶走了孽龙，十分感激，便留真君住了几天，招待得极周到。真君说：“孽龙在这里住久了，只怕这地方有沉下去的危险。</p><p>你去拿一片杉木来，我在上面画道符，打进地里，或许就能镇住了！”真君安放好镇符，又感激史老招待殷勤，取出灵丹一粒，在一块石头上一点，化成黄金，约有三百多两，送给史老致谢，才告辞上路。
+施岑说：“如今不知道孽龙逃到哪里躲着了，不如从这里起，把湖广上上下下找遍，找到就杀了它。”真君说：“说不定这孽畜见咱们在这里，又跑到豫章去，想把郡城一带沉到水底，也未可知。不如先回家去找它的踪迹，要是果真不在，再到外头去捉它也不迟。”于是师徒们一路回家。</p></div></div><div class="pair" id="jsty-40-p102"><div class="original" lang="zh-Hant"><h4>原文 · 102</h4><p>卻說孽龍精硯池變去，又化為美少男子，逃往長沙府。聞知刺史賈玉家生有一女，極有姿色，怎見得：眉如翠羽，肌如凝脂，齒如瓠犀，手如柔荑。臉襯桃花瓣，鬟堆金鳳絲。秋波湛湛妖嬈態，春筍纖纖妖媚姿。說甚麼漢苑王嬙，說甚麼吳宮西施，說甚麼趙家飛燕，說甚麼楊家貴妃。柳腰微擺鳴金珮，蓮步輕移動玉肢。月裏嫦娥難比此，九天仙子怎如斯！孽龍遂來結拜刺史賈玉，賈玉問曰：「先生何人也？」</p><p>答曰：「小人姓慎，名郎，金陵人氏。自幼頗通經典，不意名途淹滯，莫能上達，今作南北經商之客耳。因往廣南販貨，得明珠數斛，民家無處作用，特來獻與使君，伏望笑留。」賈使君曰：「此寶乃先生心力所求，況汝我萍水相逢，豈敢受此厚賜。」再三推拒，慎郎獻之甚切，使君不得已而受之。留住數日，使君見慎郎禮貌謙恭，丰姿美麗，琴棋書畫，件件皆能，弓矢干戈，般般慣熟，遂欲以女妻之。慎郎鞠躬致謝，復將珍寶厚賄使君親信之人，悉皆稱贊慎郎之德。使君乃擇吉日，將其女與慎郎成親，不在話下。</p></div><div class="modern"><h4>白话 · 102</h4><p>再说孽龙精从砚池里变化逃走，又化作一个俊美的年轻男子，逃到长沙府。打听到刺史贾玉家有个女儿，长得十分美貌，怎么见得？
+双眉像青翠的鸟羽，肌肤像凝结的白脂，牙齿像葫芦里洁白整齐的籽儿，手指像刚抽出的柔嫩茅芽。脸颊衬着桃花瓣，发髻上堆着金凤丝饰。眼里秋水盈盈，说不尽妖娆的情态，十指像春笋尖尖，道不尽妩媚的姿容。还说什么汉宫里的王昭君，还说什么吴宫里的西施，还说什么赵家的飞燕、杨家的贵妃！</p><p>柳腰轻轻一摆，金佩叮咚作响，莲步轻轻一移，玉一样的身体跟着摇动。月宫里的嫦娥都难比得上，九天之上的仙女又怎么赶得上她！
+孽龙便去拜见刺史贾玉，有心结交。贾玉问：“先生是什么人？”答道：“小人姓慎，名郎，金陵人。从小颇读过些经书，不料求取功名的路上一直不顺，没法出头，如今只做个走南闯北的客商罢了。这次去广南贩货，得了几斛明珠，普通百姓家里用不上，特地拿来献给使君，望您笑纳。”</p><p>
+贾使君说：“这些宝物都是先生费了心血求来的，何况你我萍水相逢，怎么敢收这样重的礼？”再三推辞，慎郎却献得十分恳切，使君不得已收下了。留他住了几天，使君见慎郎谦逊有礼，风度俊美，琴棋书画样样精通，弓箭兵器件件使得纯熟，便想把女儿嫁给他。慎郎躬身道谢，又拿出珍宝，重重地贿赂使君身边的亲信，人人都称赞慎郎的德行。使君于是选个吉日，让女儿跟慎郎成了亲，暂且不表。</p></div></div><div class="pair" id="jsty-40-p103"><div class="original" lang="zh-Hant"><h4>原文 · 103</h4><p>卻說慎郎在賈府成婚以後，歲遇春夏之時，則告稟使君，託言出遊江湖，經商買賣。至秋冬之時，則重載船隻而歸，皆是奇珍異寶。使君大喜曰：「吾得佳婿矣！」蓋不知其為蛟精也。所得資財寶貨，皆因春夏大水，覆人舟船，搶人財寶，裝載而歸。慎郎入贅年，復生三子。一日慎郎尋思起來，不勝忿怒曰：「吾家世居豫章，子孫族類，一千餘眾，皆被許遜滅絕；破我巢穴，使我無容身之地。雖然潛居此地，其實怨恨難消。</p><p>今既歲久，諒許遜不復知有我也。我今欲回豫章，大興洪水，潰沒城郡，仍滅取許遜之族，報復前仇，方消此恨！」言罷，來見使君。使君問曰：「賢婿有何話說？」慎郎曰：「方今春風和暖，正宜出外經商，特來拜辭岳父而去。家中妻子，望岳丈看顧。」使君曰：「賢婿放心前去，不必多憂。若得充囊之利，早圖返棹。」言罷，分別而去。時晉永嘉七年，真君與其徒甘戰、施岑周覽城邑，遍尋蛟孽，三年間，杳無蹤跡，已置之度外去了。</p><p>不想這孽龍自來送死。忽一日，道童來報，有一少年子弟，丰姿美貌，衣冠俊偉，來謁真君。真君命入，問曰：「先生何處人也？」少年曰：「小生姓慎，名郎，金陵人氏。久聞賢公有斡旋天地之手，懾伏孽龍之功，海內少二，寰中寡雙，小生特來過訪，欲遂識荊之願，別無他意。」真君曰：「孽精未除，徒負虛名，可愧，可愧！」真君言罷，其少年告辭而出，真君送而別之。甘、施二弟子曰：「適間少年，是何人也？」</p><p>真君曰：「此孽龍也，今來相見，探我虛實耳！」甘施曰：「何以知之？」真君曰：「吾觀其人妖氣尚在，腥風襲人，是以知之。」甘施曰：「既如此，即當擒而誅之，何故又縱之使去也？」真君曰：「吾四次擒拿，皆被變化而去，今佯為不知，使彼不甚提防，庶可隨便擒之耳！」施岑乃問曰：「此時不知逃躲何處？吾二人願往殺之！」真君舉慧眼一照，乃曰：「今在江滸，化為一黃牛，臥於郡城沙磧之上。</p><p>我今化為一黑牛，與之相鬥，汝二人可提寶劍，潛往窺之。侯其力倦，即拔劍而揮之，蛟必可誅也！」言罷，遂化一黑牛，奔躍而去，真個：</p></div><div class="modern"><h4>白话 · 103</h4><p>再说慎郎在贾府成亲以后，每年一到春夏之交，就禀告使君，借口要出外走江湖，做买卖。到了秋冬，便满载着一船东西回来，全是奇珍异宝。使君大喜道：“我真得了个好女婿！”哪里知道他是个蛟精。那些钱财宝货，都是趁春夏涨大水，掀翻别人的船只，抢了人家的财宝，再装船带回来的。慎郎入赘贾家这些年，又生了三个儿子。
+一天，慎郎想起旧事，不禁满怀愤恨，说：“我家世世代代住在豫章，子孙同族一千多个，全被许逊杀尽。</p><p>他又毁了我的巢穴，叫我连个容身之地都没有。虽说眼下躲在这里住着，心里的怨恨实在难消。如今已经过了这么多年，料想许逊再也记不起有我了。我这就回豫章去，发起大洪水，冲垮城墙，淹没全郡，再把许逊一家斩尽杀绝，报了当初的仇，才能消我这口气！”
+说完，来见使君。使君问：“贤婿有什么话说？”慎郎说：“如今春风和暖，正好出外做生意，特来拜别岳父。家中的妻儿，还请岳丈多多照看。”</p><p>使君说：“贤婿只管放心去，不必多操心。赚足了一口袋钱，就早点打算开船回来。”说完，各自分别。
+那时是晋朝永嘉七年。真君和徒弟甘战、施岑走遍城镇，到处寻找蛟妖，三年里一点踪迹也没有，早已把这事搁在一边。哪知这孽龙竟自己送死来了。一天忽有道童来报，说有个年轻公子，相貌俊美，衣冠不凡，前来拜见真君。真君命人请进来，问：“先生是哪里人？”少年说：“小生姓慎，名郎，金陵人。</p><p>久闻贤公有扭转天地的手段，有镇伏孽龙的功劳，四海之内再难找出第二位，天下无人可与你相比。小生特地前来拜访，只为了一偿仰慕已久、想认识您的心愿，并没有别的意思。”真君说：“妖精还没除掉，白白担了个虚名，惭愧，惭愧！”话说完，少年起身告辞，真君送他出门道别。
+甘、施两个弟子问：“刚才那个少年是什么人？”真君说：“就是那条孽龙，今天来见我，不过是探探我的虚实！”甘、施问：“您怎么知道？”</p><p>真君说：“我看那人身上的妖气还在，又有一股腥风扑过来，所以知道。”甘、施说：“既然如此，就该当场把它抓住杀掉，为什么又放它走了？”真君说：“我先后四次捉它，都被它变化逃走了。如今假装没认出它，让它不大提防，或许就能找个机会抓住它！”施岑又问：“眼下不知它逃到哪里躲着了？我们俩愿意去杀它！”
+真君睁开慧眼一照，说：“如今它在江边，变成一头黄牛，躺在郡城旁的沙滩上。</p><p>我这就变成一头黑牛，去跟它斗。你们两个提着宝剑，暗地里去窥看，等它斗得没了力气，立即拔剑去砍，蛟精一定杀得了！”说完，就化作一头黑牛，蹦跳着奔去。真个是：</p></div></div><div class="pair" id="jsty-40-p104"><div class="original" lang="zh-Hant"><h4>原文 · 104</h4><p>四蹄堅固如山虎，兩角崢嶸似海龍；
+今向沙邊相牴觸，神仙變化果無窮。</p></div><div class="modern"><h4>白话 · 104</h4><p>四蹄坚实有力，像山中的猛虎，
+两角高高突起，像海里的蛟龙。
+如今要上沙滩去跟黄牛顶角相斗，
+神仙的变化果然无穷无尽。</p></div></div><div class="pair" id="jsty-40-p105"><div class="original" lang="zh-Hant"><h4>原文 · 105</h4><p>真君化成黑牛，早到沙磧之上，即與黃牛相鬥。恰鬥有兩個時辰，甘、施二人，躡跡而至，正見二牛相鬥。黃牛力倦之際，施岑用劍一揮，正中黃牛左股。甘戰亦揮起寶劍斬及一角，黃牛奔入城南井中，其角落地。今馬當相對，有黃牛洲，此角日後成精，常變牛出來，害取客商船隻，不在話下。</p></div><div class="modern"><h4>白话 · 105</h4><p>真君变成黑牛，早已跑到沙滩上，便跟黄牛斗了起来。恰好斗了两个时辰，甘、施二人循着踪迹赶到，正看见两头牛相斗。趁黄牛力竭，施岑挥剑一砍，正中黄牛左腿。甘战也挥起宝剑，斩到它一只角上。黄牛逃进城南一口井里，那只角掉在地上。如今跟马当遥遥相对的地方，有个黄牛洲。那只角后来也成了精，常变成黄牛出来，祸害过往客商的船只，这里且不说它。</p></div></div><div class="pair" id="jsty-40-p106"><div class="original" lang="zh-Hant"><h4>原文 · 106</h4><p>卻說真君謂甘、施曰：「孽龍既入井中，諒巢穴在此。吾遣符使吏兵導我前進，汝二人可隨我之後，躡其蹤跡，探其巢穴，擒而殺之，以絕後患！」言罷，真君乃跳入井。施、甘二人，亦跳入井中。符使護引真君前進，只見那個井，其口上雖是狹的，到了下面，別是一個乾坤。這邊有一個孔，透著那一個孔；那邊有一個洞，透著那一個洞。就似杭州城二十四條花柳巷，巷巷相穿；又似龍窟港三十六條大灣，灣灣相見。</p><p>常人說道井中之蛙，所見甚小，蓋未曾到這個所在，見著許大世界。真君隨符使一路而行，忽見有一樣物件，不長不短，圓圓的相似個擂槌模樣，甘戰拾起看時，乃是一車轄。問於真君曰：「此井中怎的有此車轄？」真君道：「昔前漢有一人，姓陳，名遵，每大會賓客，輒閉了門，取車轄投於井中，雖有急事，不得去。必飲罷，才撈取車轄還人。後有一車轄，再撈不起，原來水蕩在此處來了。」又行數里，忽見有一個四方四角，新新鮮鮮的物件，施岑檢將起來一看，原來是個印匣兒。</p><p>問於真君，真君曰：「昔後漢有宦官張讓劫遷天子，北至河上，將傳國玉璽投之井中，再無人知覺。後洛陽城南驪宮井有五色氣一道直衝上天，孫堅認得是寶貝的瑞氣，遂命人浚井，就得了這一顆玉璽。璽便得去，卻把這個匣兒遺在這裏。」又行數里，忽見有一物件，光閃閃，白淨淨，嘴灣灣，腹大大的，甘戰卻拾將起來一看，原來是個銀瓶。甘戰又問於真君，真君曰：「曾聞有一女子吟云：『石上磨玉簪，玉簪欲成中央折；井底引銀瓶，銀瓶欲上絲繩絕。』</p><p>想這個銀瓶，是那女子所引的，因斷了繩子，故流落在此。」符使稟曰：「孽龍多久遁去，真仙須急忙追趕，途路之上，且不要講古。」真君於是命弟子趲步而行，只見水族之中，見了的，唬得魂不附體，鯰魚兒只把口張，團魚兒只把頸縮，蝦子兒只顧拱腰，鯽魚兒只顧搖尾，真君都置之不問。</p></div><div class="modern"><h4>白话 · 106</h4><p>再说真君对甘、施二人说：“孽龙既已逃进井里，想来巢穴就在这里。我派符使和神兵神吏在前引路，你们两个可跟着我，循它踪迹，查探它的巢穴，捉住杀了，永绝后患！”说完，真君跳进井里。施岑、甘战也跳了进去。符使护着真君，领他往前走。只见这口井上面井口虽窄，底下却另有一番天地。这边一个孔，通到那一个孔，那边一个洞，又通到另一个洞。就像杭州城里的二十四条花街柳巷，巷巷相通，又像龙窟港的三十六道大湾，湾湾相望。</p><p>人们常说井底的青蛙见识浅，想来是没到过这地方，没见过这么大的世界。
+真君随符使一路前行，忽然看见一样东西，不长不短，圆圆的像根鼓槌。甘战捡起来一看，原来是根卡住车轮的车辖。他问真君：“这井里怎么会有车辖？”真君说：“从前西汉有个人，姓陈名遵，每逢大宴宾客，总要关上大门，把人家车上的车辖拆下来扔进井里，叫人就是有急事也走不了。一定要等酒喝完，才捞起车辖来还人家。</p><p>后来有一根车辖，怎么也捞不起来，原来是被水荡到这里来了。”
+又走了几里，忽见一件东西，方方正正有四个角，样子还很新。施岑捡起一看，原来是个装印的匣子。他问真君，真君说：“从前东汉有个宦官张让，劫持天子向北逃到黄河边，把传国玉玺投进井里，竟没人发觉。后来洛阳城南骊宫的井里，有一道五色气直冲上天。孙坚认得是宝物发出的瑞气，就叫人淘井，果然得了这颗玉玺。玺倒是拿走了，却把这个匣子落在了这里。”</p><p>
+又走了几里，忽见一样东西，闪闪发光，洁白干净，嘴儿弯弯，肚子大大。甘战捡起来一看，原来是一只银瓶。甘战又问真君，真君说：“我听说有个女子吟过这样的诗：‘石头上磨玉簪，玉簪快磨成了却从中间折断。井底下提银瓶，银瓶快提上来时丝绳却断了。’想来这只银瓶，就是那女子打水时用的，因为绳子断了，才流落到这里。”
+符使禀告道：“孽龙都逃走好一阵了，真仙得赶紧追呀，路上暂且别讲古了。”</p><p>真君这才叫弟子们加快脚步。只见水族中凡是看见他们的，都吓得魂不附体，鲇鱼只管张着大嘴，团鱼只管缩着脖子，虾米只顾弓着腰，鲫鱼只顾摆着尾巴，真君一概不去理会。</p></div></div><div class="pair" id="jsty-40-p107"><div class="original" lang="zh-Hant"><h4>原文 · 107</h4><p>卻說那符使引真君再轉一灣抹一角，正是行到山窮水盡處，看看在長沙府賈玉井中而出。真君曰：「今得其巢穴矣！」遂辭了符使回去，自來抓尋。</p></div><div class="modern"><h4>白话 · 107</h4><p>再说符使领着真君又转过一道弯，绕过一个角，正走到山穷水尽之处，眼看便从长沙府贾玉家的一口井里钻了出来。真君说：“这下找到它的巢穴了！”便辞别符使，叫他们回去，自己来搜寻捉拿。</p></div></div><div class="pair" id="jsty-40-p108"><div class="original" lang="zh-Hant"><h4>原文 · 108</h4><p>卻說孽龍精既出其井，仍變為慎郎，入於賈使君府中。使君見其身體狼狽，舉家大驚，問其緣故。慎郎答曰：「今去頗獲大利，不幸回至半途，偶遇賊盜，資財盡劫。又被殺傷左股，疼痛難忍！」使君看其刀痕，不勝隱痛，令家僮請求醫士療治。真君乃扮作一醫士，命甘、施二人，扮作兩個徒弟跟隨。這醫士呵：道明賢聖，藥辨君臣。遇病時，深識著望聞問切；下藥處，精知個功巧聖神。戴唐巾，披道服，飄飄揚揚；搖羽扇，背葫蘆，瀟瀟灑灑。診寸關尺三部脈，辨邪審痼，奚煩三折肱；療上中下三等人，起死回生，只是一舉手。真個是東晉之時，重生了春秋扁鵲；卻原來西江之地，再出著上古神農。</p></div><div class="modern"><h4>白话 · 108</h4><p>再说孽龙精出了这口井，仍变成慎郎，进了贾使君府中。使君见他伤痕累累，狼狈不堪，全家都大吃一惊，问他出了什么事。慎郎回答：“这回出去赚了不少钱，不幸回来走到半路，撞上强盗，钱财全被抢光了。左腿又挨了一刀，痛得实在忍不住！”使君看了刀伤，心疼不已，叫家童去请医生来治。
+真君便扮作医生，叫甘、施二人扮成两个徒弟跟着。这位医生啊：
+圣贤的医理，他明白得很，药物里哪味是主药，哪味是辅药，他分得清清楚楚。</p><p>遇到病人，望闻问切无不精通，到了下药，手段高明，技巧神妙。戴一顶唐巾，披一身道服，衣袂飘飘，摇一把羽扇，背一个葫芦，潇洒自在。诊寸、关、尺三处的脉搏，分辨外邪，查明久病，哪里还用自己折上三回胳膊才懂医术？不论上中下三等人，到了他手里，只要一抬手，就能叫死人活过来。真像是东晋时候，春秋的名医扁鹊又投胎出世，原来在西江一带，上古尝百草的神农又来了。</p></div></div><div class="pair" id="jsty-40-p109"><div class="original" lang="zh-Hant"><h4>原文 · 109</h4><p>萬古共稱醫國手，一腔都是活人心。</p></div><div class="modern"><h4>白话 · 109</h4><p>千秋万代人人都称他是医道上的国手，
+满腔里装的都是救人活命的心。</p></div></div><div class="pair" id="jsty-40-p110"><div class="original" lang="zh-Hant"><h4>原文 · 110</h4><p>卻說真君扮了醫士，賈府僮僕見了，相請而去，進了使君宅上，相見禮畢。使君曰：「吾婿在外經商，被盜賊殺傷左額左股，先生有何妙藥，可以治之？容某重謝。」真君曰：「寶劍所傷，吾有妙法，手到即愈。」使君大喜，即召慎郎出來醫治。當時蛟精臥於房中，問僮僕曰：「醫士只一人麼？」僮僕曰：「兼有兩個徒弟。」蛟精卻疑是真君，不敢輕出。其妻賈氏催促之，曰：「醫人在堂，你何故不出？」</p><p>慎郎曰：「你不曉事，醫得我好也是這個醫士，醫得不好也是這個醫士。」賈氏竟不知所以。使君見慎郎不出，親自入房召之，真君乃隨使君之後，直至房中厲聲叱曰：「孽畜再敢走麼？」孽龍計窮勢迫，遂變出本形，蜿蜒走出堂下。不想真君先設了天羅地網，活活擒之。又以法水噴其三子，悉變為小蛟，真君拔劍並誅之。賈玉之女，此時亦欲變幻，施岑活活擒住。使君大驚！真君曰：「慎郎者，乃孽龍之精，今變作人形，拜爾為岳丈。</p><p>吾乃豫章許遜，追尋至此擒之。爾女今亦成蛟，合受吾一劍！」賈使君乃與其妻跪於真君之前，哀告曰：「吾女被蛟精所染，非吾女之罪，伏望憐而赦之！」真君遂給取神符與賈女服之，故得不變。真君謂使君曰：「蛟精所居之處，其下即水。今汝舍下深不逾尺，皆是水泉。可速徙居他處，毋自蹈禍。」使君舉家驚惶，遂急忙遷居高處。原住其地，不數日果陷為淵潭，深不可測，今長沙府昭潭是也。施岑卻從天羅地網中取出孽龍，欲揮劍斬之，真君曰：「此孽殺之甚易，擒之最難。</p><p>我想江西係是浮地，下面皆為蛟穴。城南一井其深無底，此井與江水同消長，莫若鎖此畜迴歸，吾以鐵樹鎮之井中，繋此孽畜於鐵樹之上，使後世倘有蛟精見此畜遭厥磨難，或有警惕，不敢為害！」甘戰曰：「善！」遂鎖了孽龍，徑回豫章。於是驅使神兵，鑄鐵為樹，置之郡城南井中。下用鐵索鉤鎖，鎮其地脈，牢繋孽龍於樹，且祝之曰：「鐵樹開花，其妖若興，吾當復出。鐵樹居正，其妖永除，水妖屏跡，城邑無虞。」又留記云：「鐵樹鎮洪州，萬年永不休！天下大亂，此處無憂。天下大旱，此處薄收。」又元朝吳全節有詩云：</p></div><div class="modern"><h4>白话 · 110</h4><p>再说真君扮成医生，贾府的僮仆遇见了，就把他请到使君家中。双方见过礼，使君说：“我女婿在外经商，叫强盗砍伤了左额和左腿，先生有什么妙药可以治好他？我一定重谢。”真君说：“宝剑砍的伤，我有妙法，保管手到病除。”使君大喜，立刻叫慎郎出来医治。
+这时蛟精躺在房里，问僮仆：“医生就一个人吗？”僮仆说：“还带着两个徒弟。”蛟精疑心是真君，不敢轻易出去。妻子贾氏催他，说：“医生在堂上等着，你为什么不出去？”</p><p>慎郎说：“你哪里明白，能治好我的，是这个医生，治得我好不了的，也是这个医生。”贾氏全然不懂这话的意思。
+使君见慎郎不出来，亲自进房去叫。真君紧跟在使君背后，直闯进房，厉声喝道：“孽畜，还敢再跑吗？”孽龙计策用尽，情势紧迫，只好现出原形，蜿蜒爬到堂下。不料真君早就布下天罗地网，把它活活擒住。又拿法水一喷它那三个儿子，全都变成小蛟，真君拔剑一并杀了。贾玉的女儿这时也要变形，被施岑一把活捉。</p><p>使君惊得不知如何是好！
+真君说：“这慎郎就是孽龙精，变成人形，拜你做了岳父。我是豫章许逊，一路追到这里来捉它。你的女儿也成了蛟，理当挨我一剑！”贾使君跟妻子忙跪在真君面前，哀求道：“我们女儿是受了蛟精沾染，罪不在她，求您可怜可怜，饶了她吧！”真君便拿出一道神符，给贾家女儿服下，这才保住她不再变形。真君对使君说：“蛟精住过的地方，底下就是水。如今你们家里，往下挖还不到一尺深，全是泉水。</p><p>快搬到别处去住，别自己撞进祸里。”使君全家惊慌不已，连忙搬到高处。原来住的地方，没过几天果真塌陷成了一口大潭，深不可测，就是如今长沙府的昭潭。
+施岑把孽龙从天罗地网里提出来，想挥剑斩掉。真君说：“这孽畜杀它容易，捉它最难。我想江西这片地方浮在水上，底下全是蛟龙的洞穴。城南有一口井，深不见底，井水跟江水一同涨落。不如把这畜生锁了带回去，我拿一棵铁树镇在井里，把这孽畜拴在铁树上。</p><p>日后要是再有蛟精，见了这畜生受的这些磨难，或许会有所警惕，不敢再害人！”甘战说：“好！”师徒们便锁了孽龙，径直回到豫章。
+真君调来神兵，用铁铸成一棵树，安放在郡城南边那口井里。底下用铁链钩连锁住，镇定这里的地脉，又把孽龙牢牢拴在树上，对它念道：
+“铁树开花时，若有妖怪再兴起，我一定再出来。铁树堂堂正正立在这里，妖祸永远消除。水妖藏踪绝迹，城中百姓平安无事。”</p><p>
+又留下几句话说：
+“铁树镇住洪州城，万年永不停歇！天下大乱，这里没有忧患。天下大旱，这里还能有一点收成。”
+元朝吴全节另有一首诗说：</p></div></div><div class="pair" id="jsty-40-p111"><div class="original" lang="zh-Hant"><h4>原文 · 111</h4><p>八索縱橫維地脈，一泓消長定江流；
+豫章勝地由天造，砥柱中天億萬秋。</p></div><div class="modern"><h4>白话 · 111</h4><p>八条铁索纵横交错，牢牢维系着地脉，
+一井清水随江水涨落，镇定了滔滔江流。
+豫章这片胜地，是上天造就，
+铁树像砥柱一样撑住半空，屹立亿万年。</p></div></div><div class="pair" id="jsty-40-p112"><div class="original" lang="zh-Hant"><h4>原文 · 112</h4><p>真君又鑄鐵為符，鎮於鄱陽湖中。又鑄鐵蓋覆於廬陵元潭，今留一劍在焉。又立府靖於岧嶢山頂，皆所以鎮壓後患也。真君既擒妖孽，功滿乾坤。時晉明帝太寧二年，大將軍王敦，字處仲，出守武昌，舉兵內向，次洞庭湖。真君與吳君同往說之，蓋欲止敦而存晉室也。是時郭景純亦在王敦幕府，因此三人得以相會。景純謂真君曰：「公斬馘蛟精，功行圓滿；況曩時西山之地，靈氣鍾完，公不日當上升矣！」</p><p>真君感謝。一日景純同真君、吳君來謁王敦，敦見三人同至，大喜，遂令左右設宴款待。酒至半酣，敦問曰：「我昨宵得一夢，夢見一木破天，不知主何吉凶？」真君曰：「木上破天，乃未字也，公未可妄動！」吳君曰：「吾師之言，灼有先見，公謹識之！」王敦聞二君言，心甚不悅。乃令郭璞卜之，璞曰：「此數用克體，將軍此行，幹事不成也。」王敦不悅曰：「我之壽有幾何？」璞曰：「將軍若舉大事，禍將不久；若遂還武昌，則壽未可量。」</p><p>王敦怒曰：「汝壽幾何？」璞曰：「我壽盡在今日。」王敦大怒，令武士擒璞斬之。真君與吳君舉懷擲起，化為白鶴一雙，飛繞樑棟之上，王敦舉眼看鶴，已失二君所在。</p></div><div class="modern"><h4>白话 · 112</h4><p>真君又用铁铸成一道符，镇在鄱阳湖中。又铸了一面铁盖，盖在庐陵的元潭上，至今那里还留着一把剑。又在岧峣山顶设立府靖道场，这都是为了镇住妖怪，防止日后再出祸患。真君既已擒住妖孽，功德充满了天地。
+那时是晋明帝太宁二年，大将军王敦，字处仲，出镇武昌，举兵向朝廷进攻，驻扎在洞庭湖。真君和吴君同去劝说他，想阻止王敦起兵，保全晋室。那时郭景纯也在王敦幕府里，因此三个人得以相会。</p><p>景纯对真君说：“您斩杀蛟精，大功告成，德行圆满。何况当年选的西山那块地方，天地灵气汇聚齐全，您不久就该飞升了！”真君向他道谢。
+一天，景纯跟真君、吴君同去拜见王敦。王敦见三人一齐来到，十分高兴，便叫左右设宴款待。酒喝到半酣，王敦问道：“昨天晚上我做了个梦，梦见一根木头把天捅破了，不知预示什么吉凶？”真君说：“一个‘木’字往上捅破了‘天’字，正是个‘未’字。您眼下还未可轻举妄动！”</p><p>吴君说：“我师父的话，确实有先见之明，请您牢牢记住！”
+王敦听了两人的话，心中很不高兴，便叫郭璞占上一卦。郭璞说：“这一卦，主事的用卦克制代表自身的体卦，将军此去，想办的事成不了。”王敦不悦地问：“我的寿命还有多长？”郭璞说：“将军要是发动大事，大祸不久就到。若是就此回武昌，寿数便难以估量。”王敦发怒道：“你自己还有多少寿命？”郭璞说：“我的寿命就到今天为止。”</p><p>王敦大怒，下令武士捉住郭璞，把他斩了。真君和吴君举杯向上一掷，两只酒杯化成一对白鹤，在屋梁上盘旋飞翔。王敦抬头看鹤，再一看，两位真君早就不知去向。</p></div></div><div class="pair" id="jsty-40-p113"><div class="original" lang="zh-Hant"><h4>原文 · 113</h4><p>且說郭璞既死，家人備辦衣衾、棺槨，殮畢，越三日，市人見璞衣冠儼然，與親友相見如故。王敦知之不信，令開棺視之，果無屍骸，始知璞脫質昇仙也。自後王敦行兵果敗，遂還武昌而死，卒有支解之刑，蓋不聽三君之諫，以至於此。</p></div><div class="modern"><h4>白话 · 113</h4><p>再说郭璞死后，家里人备好寿衣、被褥和内外棺木，把他收殓完毕。过了三天，街市上却有人看见郭璞衣冠整齐，照常跟亲友见面。王敦听说了不信，叫人打开棺材一看，果然没有尸首，这才知道郭璞已经脱去凡胎，飞升成仙了。后来王敦出兵，果然打了败仗，回到武昌就死了，死后还受了肢解的刑罚。都是因为不听三位先生的劝告，才落到这个地步。</p></div></div><div class="pair" id="jsty-40-p114"><div class="original" lang="zh-Hant"><h4>原文 · 114</h4><p>再說吳君邀真君同下金陵，遨遊山水。既而欲買舟上豫章，打頭風不息，舟中人曰：「當此仲夏，南風浩蕩，舟船難進奈何？」真君曰：「我代汝等駕之，汝等但要瞑目安坐，切勿開眼窺視！」吳君乃立於船頭，真君親自把船，遂召黑龍二尾，挾舟而行。經池陽之地，以先天無極都雷府之印，印西崖石壁上以闢水怪，今有印紋。舟漸漸凌空而起，須臾，過廬山之巔，至雲霄峰，二君欲觀洞府景緻，故其船梢刮抹林木之表，戛戛有聲。</p><p>舟人不能忍，皆偷眼窺之，忽然舍舟於層巒之上，折桅於深澗之下，今號鐵船峰，其下有斷石，即其桅也。真君謂舟人曰：「汝等不聽吾言，以至如此，今將何所歸乎？」舟人懇拜，願求濟度之法。真君教以服餌靈藥，遂得辟穀不飢，盡隱於紫霄峰下。二君乃各乘一龍，回至豫章，遂就舊時隱居，終日與諸弟子講究真詮，乃作《思仙之歌》云：「天運循環兮，疾如飛，人生世間兮，欲何為？爭名奪利兮，徒丘墟，風月滋味兮，有誰知？</p><p>不如且進黃金卮，一飲一唱日沉西。丹砂養就玉龍池，小口世界寬無涯。世人莫道是愚痴，酩然一笑天地齊。」又作《八寶垂訓》曰：「忠孝廉謹，寬裕容忍。忠則不欺，孝則不悖，廉而罔貪，謹而勿失；修身如此，可以成德。寬則得眾，裕然有餘，容而翕受，忍則安舒；接人以禮，怨咎滌除。凡我弟子，動靜勤篤，念茲在茲，當守其獨！有喪厥心，三官考戮。」</p></div><div class="modern"><h4>白话 · 114</h4><p>再说吴君邀真君一同顺流而下，到金陵游山玩水。后来想雇船逆流回豫章，迎头的风偏偏刮个不停。船上的人说：“眼下正是盛夏，南风这样大，船开不动，怎么办？”真君说：“我来替你们驾船，你们只管闭上眼睛坐稳，千万别睁眼偷看！”吴君便站在船头，真君亲自掌舵，召来两条黑龙，一边一条，夹着船前行。经过池阳时，真君拿出先天无极都雷府的大印，往西边悬崖的石壁上一盖，驱避水怪。如今那里还有印纹。</p><p>
+船渐渐腾空飞起，转眼越过庐山顶，到了云霄峰。两位真君想看看神仙洞府的景致，船梢就擦着树梢飞过，刮得嘎嘎作响。船上的人忍不住，全都偷偷睁眼去看。忽然间，船给撂在了重重山岭上，桅杆摔断，落在深涧底下。如今那里叫铁船峰，峰下有一块断石，就是那根桅杆。真君对船上的人说：“你们不听我的话，弄成这样，如今打算往哪里去呢？”船上众人再三叩拜，求他想法子救他们。真君教他们服用灵药的法子，从此他们不吃五谷也不饿，全都隐居在紫霄峰下。</p><p>
+两位真君便各自乘一条龙，回到豫章，仍在从前隐居的地方住下，整天和弟子们讲究大道的真义。真君于是作了一首《思仙之歌》，唱道：
+“天道循环运转啊，快得像飞，
+人活在世上啊，究竟想做什么？
+争名夺利啊，终究只剩一座荒坟，
+清风明月的好滋味啊，有几个人懂得？
+不如且举起这只黄金酒杯，
+一边喝，一边唱，直到太阳沉落西边。
+在玉龙池里把丹砂养成，
+小小一方天地，宽广得无边无涯。</p><p>
+世人别说我愚笨痴傻，
+醉里一笑，也就能跟天地并肩了。”
+又作了《八宝垂训》，教诫弟子说：
+“忠、孝、廉、谨，宽、裕、容、忍。忠，就不欺骗人，孝，就不违逆父母，廉，就不贪取财物，谨，就不出差错。能这样修养自身，就可以成就品德。宽厚，便能赢得众人的心，宽裕，便处处留有余地，能容人，就能包容接纳，能忍耐，就能平安舒心。待人有礼，怨恨过失便可洗除。凡我门下弟子，一举一动都要勤勉笃实，时时记着这几句话，独处无人看见的时候，更要守住本心！有人丧失这点良心，天、地、水三官自会查办惩处。”</p></div></div><div class="pair" id="jsty-40-p115"><div class="original" lang="zh-Hant"><h4>原文 · 115</h4><p>卻說天地水府三元三品三官大帝，及太白金星，因言真君原是玉洞天仙下降，今除蕩妖孽，惠及生靈，德厚功高。其弟子吳猛等，扶同真君，共成至道，皆宜推薦，以至天庭。商議具表，奏聞玉帝。玉帝准奏，乃授許遜九天都仙大使，兼高明大使之職，封孝先王。遠祖祖父，各有職位。先差九天採訪使崔子文、叚丘仲捧詔一道，諭知許遜，預示飛昇之期，以昭善報。採訪二仙捧詔下界，時晉孝武寧康二年，甲戍，真君時年一百三十六歲。</p><p>八月朔旦，見雲仗自天而下，導從者甚眾，降於庭中。真君迎接拜訖，二仙曰：「奉玉皇敕命，賜子寶詔，子可備香花燈燭，整頓衣冠，俯伏階下，以聽宣讀！」詔曰：「上詔學仙童子許遜：卿在多劫之前，積修至道，勤苦悉備。天經地緯，悉已深通；萬法千門，罔不師歷。救災拔難，除害蕩妖，功濟生靈，名高玉籍。眾真推薦，宜有甄升，可受九州都仙大使，兼高明大使、孝先王之職。賜紫彩羽袍瓊旌寶節各一事。</p><p>期以八月十五午時，拔宅上昇。詔書到日，信詔奉行。」讀罷，真君再拜，遂登階受詔畢，乃揖二仙上坐，問其姓名。一仙曰：「餘乃崔子文、叚丘仲，俱授九天採訪使之職。」真君曰：「愚蒙有何德能，感動天帝，更勞二仙下降？」二仙曰：「公修己利人，功行已滿。昨者群真保奏，升入仙班，相迎在邇，先命某等捧詔諭知。」言畢，遂乘龍車而去。真君既得天書之後，門弟子吳猛等，與鄉中耆老，及諸親眷，皆知行期已近，朝夕會飲，以敘別情。</p><p>真君謂眾人曰：「欲達神仙之路，在先行其善而後立其功。吾去後一千二百四十年間，豫章之境，五陵之內，當出地仙八百餘人。其師出於豫章，大闡吾教。以吾壇前松樹枝垂覆拂地，郡江心中，忽生沙洲掩過井口者，是其時也。」後人有言：「龍沙會合，真仙必出。」按龍沙在章江西岸畔，與郡城相對，事見《龍沙記》。潘清逸有《望龍沙》五言詩云：</p></div><div class="modern"><h4>白话 · 115</h4><p>再说掌管天、地、水三府的三元三品三官大帝和太白金星，谈起真君本是玉洞天仙下凡，如今扫除了妖孽，施恩于一切生灵，德行深厚，功劳显著。弟子吴猛等人扶助真君，一同成就了至高的大道，都该举荐上天庭。于是商议写了一道表章，奏明玉帝。玉帝准奏，授许逊九天都仙大使，兼任高明大使，封为孝先王。从远祖到祖父也各有职位。先派九天采访使崔子文、段丘仲捧一道诏书，下去告知许逊，预先说明飞升的日期，昭示行善有好报。</p><p>
+两位采访使捧诏下界，时当晋孝武帝宁康二年，甲戌年，真君这一年一百三十六岁。八月初一清晨，只见云中一队仪仗从天而降，开道随从的人很多，落在庭院里。真君迎接拜见过后，两位仙人说：“奉玉皇大帝敕命，赐你宝诏。你可备好香花灯烛，整顿衣冠，伏在阶下，听候宣读！”诏书说：
+“上天诏告学仙童子许逊。你在许多劫以前，就已积累功行，修习至高的大道，勤苦备尝。天地间运行的规律，你都已深深通晓，千万种法门，也全都有过师承历练。</p><p>你救人于灾难之中，除祸害，荡妖邪，功劳惠及众生，声名高列仙籍。如今众位真人推荐，理当甄选提升，可授你九州都仙大使，兼任高明大使、孝先王的职分。赐紫彩羽袍、琼玉旌旗、宝节各一件。定于八月十五日午时，连同宅院一起升天。诏书一到，即须依诏奉行。”
+读完，真君拜了两拜，登上台阶接过诏书，随即作揖请两位仙人上座，请教他们的姓名。一位仙人说：“我们是崔子文、段丘仲，都担任九天采访使。”</p><p>真君说：“我这愚昧的人，有什么德行能耐，竟感动天帝，还劳动两位仙长亲自下凡？”两位仙人说：“您修养自身，造福于人，功德已经圆满。前几天众位真人联名保荐您，奏请将您升入仙班。前来迎接的日子就在眼前，先叫我等捧诏来通知您。”说完，乘上龙车去了。
+真君接到天书以后，门下弟子吴猛等人、乡里老人和各家亲眷都知道他动身的日子近了，早晚相聚饮酒，叙说惜别之情。真君对大家说：“要走通成仙的路，得先做善事，然后建立功业。</p><p>我走以后一千二百四十年间，在豫章境内、五陵一带，应当会出地仙八百多人。他们的师父就出在豫章，要把我的教法大大弘扬开来。等到我坛前松树的枝条垂下来，盖住地面，拂着泥土，郡城外的江心又忽然长出一片沙洲，盖过井口，那就是时候了。”
+后人有句话说：“龙沙一会合，真仙必定出世。”查起来，龙沙在章江西岸边，跟郡城相对，这事见于《龙沙记》。潘清逸有首五言诗《望龙沙》，诗里说：</p></div></div><div class="pair" id="jsty-40-p116"><div class="original" lang="zh-Hant"><h4>原文 · 116</h4><p>五陵無限人，密視松沙記。
+龍沙雖未合，氣象已虛異。
+昔時雲浪遊，半作桑麻地。
+地形帶江轉，山勢若連契。</p></div><div class="modern"><h4>白话 · 116</h4><p>五陵一带无数的人，
+都在暗暗察看那松树、沙洲的预兆。
+龙沙虽然还没会合，
+景象已经显出奇异。
+当年云影波浪流动的地方，
+如今有一半成了种桑种麻的田地。
+地形绕着江流转弯，
+山势相连，好像两半符契正好合拢。</p></div></div><div class="pair" id="jsty-40-p117"><div class="original" lang="zh-Hant"><h4>原文 · 117</h4><p>是時八月望日，大營齋會，遍召里人，及諸親友，並門弟子，長少畢集。至日中，遙聞音樂之聲，祥雲繚繞，漸至會所。羽蓋龍車，仙童綵女，官將吏兵，前後擁護。前採訪使崔子文、叚丘仲二仙又至，真君拜迎。二仙復宣詔曰：「上詔學仙童子許遜：功行圓滿，已仰潛山司命官，傳金丹於下界，返子身於上天。及家口廚宅，一併拔之上升。著令天丁力士與流金火鈴，照闢中間，無或散漫。仍封遠祖許由，玉虛僕射；又封曾祖許琰，太微兵衛大夫，曾祖母太微夫人；其父許肅，封中嶽仙官，母張氏封中嶽夫人。</p><p>欽此欽遵，詔至奉行！」真君再拜受詔畢。崔子文曰：「公門下弟子雖眾，惟陳勳、曾亨、周廣、時荷等外，黃仁覽與其父，𥃳烈與其母，共四十二口，合當從行。餘者自有升舉之日，不得皆往也。」言罷，揖真君上了龍車，仙眷四十二口同時升舉。里人及門下弟子，不與上升者，不捨真君之德，攀轅臥轍，號泣振天，願相隨而不可得。真君曰：「仙凡有路可通，汝等但能遵行孝道，利物濟民，何患無報耶！」</p><p>真君族孫許簡哀告曰：「仙翁拔宅衝升，後世無所考驗，可留下一物，以為他日之記。」真君遂留下修行鍾一口，並一石函，謂之曰：「世變時遷，此即為陳跡矣！」真君有一僕名許大者，與其妻市米於西嶺，聞真君飛昇，即奔馳而歸。行忙車覆，遺其米於地上，米皆復生，今有覆米岡、生米鎮猶在。比至哀泣，求其從行。真君以彼無有仙分，乃授以地仙之術，夫婦皆隱於西山。仙仗既舉，屋宇雞犬皆上升，惟鼠不潔，天兵推下地來。</p><p>一跌腸出，其鼠遂拖腸不死。後人或有見之者，皆為瑞應。又墜下藥臼一口，碾轂一輪，又墜下雞籠一隻，於宅之東南十里。又許氏仙姑，墜下金釵一股，今有許氏墜釵洲猶在。時人以其拔宅上昇，有詩嘆美云：慈仁共羨許旌陽，惠澤生民耿不忘；拔宅上昇成至道，陽功陰德感蒼蒼。仙駕飛空漸遠，望之不可見，惟見祥雲彩霞，瀰漫上谷百里之內，異香芬馥。忽有紅錦帷一幅飛來，旋繞故地之上。</p></div><div class="modern"><h4>白话 · 117</h4><p>到了八月十五，真君大办斋会，遍请乡亲、亲朋好友和门下弟子，老少全都到齐。到了正午，远远听见奏乐的声音，祥云缭绕，渐渐到了聚会的地方。羽饰华盖、龙拉的车子，有仙童彩女、官员将士、神吏天兵前后簇拥护卫。先前来过的两位采访使崔子文、段丘仲又到了，真君上前拜迎。两位仙人再次宣读诏书：
+“上天诏告学仙童子许逊。你功德修行已经圆满，现已命潜山司命官将金丹传到下界，接你返回上天。</p><p>你的家人和厨房屋宅，也一并拔地飞升。命天丁力士带着流金火铃，沿途照明开道，不得有一人一物散落。另封远祖许由为玉虚仆射，再封曾祖许琰为太微兵卫大夫，曾祖母为太微夫人。父亲许肃封为中岳仙官，母亲张氏封为中岳夫人。务须敬谨遵从，诏书一到，立即奉行！”
+真君拜了两拜，接过诏书。崔子文说：“您门下的弟子虽多，这一回除了陈勋、曾亨、周广、时荷等人，还有黄仁览和他父亲、盱烈和他母亲，总共四十二口，应当跟随您一道走。</p><p>其余的人各自有飞升的日子，不能这次全去。”说罢，作揖请真君登上龙车，神仙眷属四十二口同时升起。
+乡里人和没能随行的弟子，舍不得真君的恩德，有的攀住车辕，有的躺在车轮前，哭声震天，想跟去却不能如愿。真君说：“神仙和凡人之间自有路相通。你们只要能遵行孝道，帮助万物，救济百姓，还怕没有好报吗？”真君的族孙许简苦苦哀求：“仙翁连宅子一同飞上天去，后世的人无从查考验证，求您留下一样东西，给将来做个记号。”</p><p>真君便留下一口修行钟和一只石匣，对他说：“等世事变化，年代久远，这就是当年的遗迹了！”
+真君有个仆人名叫许大，和妻子去西岭买米，听说真君飞升，立刻飞奔回家。赶得太急，车子翻了，米撒在地上，那些米竟又都生长起来。如今还有覆米冈、生米镇这两处地方。夫妻俩赶到时，哭着哀求，要跟真君同行。真君因他没有升天的仙缘，就传给他修地仙的法术，夫妻俩后来都隐居在西山。
+神仙仪仗升起时，房屋、鸡犬也全都升了天。</p><p>只有老鼠身上不干净，叫天兵推回地面。这一摔，肠子都跌出来了，老鼠却拖着肠子不死。后世偶尔有人见过，都当作吉祥的征兆。又掉下来一只捣药的臼、一个药碾的轮子，还掉下一只鸡笼，落在住宅东南十里处。许家仙姑又掉了一股金钗，如今还有许氏坠钗洲。
+当时人见他连宅院一齐飞升，作诗赞美道：
+“人人都仰慕许旌阳的慈悲仁爱，他施给百姓的恩惠，永远铭记不忘。
+连宅院一齐飞升，修成至高的大道，是他明处的功劳、暗中的德行感动了苍天。”</p><p>
+仙车在空中越飞越远，渐渐望不见了，只见上谷方圆百里内，祥云彩霞弥漫，奇香馥郁。忽然有一幅红锦帷帐飞来，在原先宅院的上空盘旋环绕。</p></div></div><div class="pair" id="jsty-40-p118"><div class="original" lang="zh-Hant"><h4>原文 · 118</h4><p>卻說真君仙駕經過袁州府宜春縣棲梧山，真君乃遣二青衣童子下告王朔，具以玉皇詔命，因來相別。王朔舉家瞻拜，告曰：「朔蒙尊師所授道法，遵奉已久，乞帶從行！」真君曰：「子仙骨未充，止可延年得壽而已，難以帶汝同行。」乃取香茆一根擲下，令二童子授與王朔，教之曰：「此茆味異，可栽植於此地，久服長生。甘能養肉，辛能養節，苦能養氣，鹹能養骨，滑能養膚，酸能養筋，宜調和美酒飲之，必見功效。」</p><p>言訖而別。王朔依真君之言，即將此茆栽植，取來調和酒味服之，壽三百歲而終。今臨江府玉虛觀即其地也，仙茆至今猶在。真君飛昇之後，里人與其族孫許簡，就其地立祠，以所遺詩一百二十首，寫於竹簡之上，載之巨筒，令人探取，以決休咎。其修行鍾、藥轂、藥臼、石函等事，並寶藏於祠。後改為觀，因空中有紅錦帷飛來旋繞，故名曰遊帷觀。真君既至天庭，玉帝升殿，崔子文、叚丘鍾二仙引真君與弟子等聽候玉旨。</p><p>玉帝宣入朝見，真君揚麈拜舞，俯伏金階下，上表奏曰：「臣許遜庸才劣質，雖有咒水行符馘毒之功，蓋亦賴眾弟子十一人之力。今弟子之中止有陳勳、曾亨、周廣、時荷、黃仁覽、𥃳烈六人，已蒙聖恩超升天界。更有吳猛、施岑、甘戰、鍾離嘉、彭抗五人，未蒙拔擢，誠為缺典。望乞一視同仁，宣至天庭，同歸至道。」玉帝見奏，即傳玉旨差周廣為使，齎傳詔旨，令吳猛等五人同日上升。周廣即拜辭玉帝，齎詔下宣，是時乃晉寧康二年，九月初一日也。</p><p>吳猛時年一百八十六歲，見真君上升，己不與從，心曲怏怏。正與施岑、甘戰、鍾離嘉、彭抗四道友同歸西寧，聚義修煉。只見周廣齎詔自天而下，眾相見畢，動問其下界之故。周廣曰：「吾師朝見玉帝，奏上帝，諸位仙友多助仙功，未得上升，懇求玉帝超擢。玉帝即差廣齎詔旨令五君上升，同歸至道。」五人聽言大喜，各乘白鹿車，白晝衝升。今有吳仙村吳仙觀，是其飛昇之處。然真君所從遊者三千餘人，其有功有行而得上升者，通吳君十有一人焉耳。</p><p>真君領弟子朝見玉帝畢，玉帝各授以仙職，遂率群弟子拜謁太師祖孝悌明王衛弘、師祖孝明王蘭公、師傅諶母已畢，又謝了三官金星保奏之功。真君又薦舉故人許都胡云、雲陽詹𣆡二人，皆有道之士，玉帝皆封真人之號，不在話下。</p></div><div class="modern"><h4>白话 · 118</h4><p>再说真君的仙车经过袁州府宜春县栖梧山，真君派两个青衣童子下去告诉王朔，详细讲了玉皇降诏的事，说特地来跟他告别。王朔全家仰头朝拜，王朔禀告道：“我承蒙师父传授道法，依教奉行已经很久了，求您带我一同走吧！”真君说：“你的仙骨还没长足，只能延年益寿，难以带你同行。”就取来一根香茅扔下去，叫两个童子交给王朔，教他说：“这茅草的滋味很特别，可以在这里栽种，长久服食，就能长生。</p><p>甘味能养肌肉，辛味能养关节，苦味能养气，咸味能养骨，滑润能养皮肤，酸味能养筋。宜调入美酒里饮用，必见功效。”说完，便辞别而去。王朔照真君的话，栽下这根茅草，取来调在酒里服用，活到三百岁才去世。如今临江府玉虚观就是那地方，仙茅至今还在。
+真君飞升以后，乡里人和他的族孙许简，就在原来的地方立了祠堂，把他留下的一百二十首诗，分别写在竹签上，放进大签筒里，让人伸手进去抽取，用来判断吉凶祸福。</p><p>那口修行钟，以及药碾轮、药臼、石匣等物，都当作宝贝珍藏在祠堂里。后来改成道观，因为当初空中有红锦帷帐飞来环绕，所以取名游帷观。
+真君到了天庭，玉帝升殿，崔子文、段丘仲两位仙人领着真君和弟子们，听候玉帝的旨意。玉帝传他们入朝相见。真君扬起拂尘，行了拜舞大礼，俯伏在金阶下，上表奏道：“臣许逊才能平常，资质低劣，虽有念咒施水、行符除害的一点功劳，其实也全靠门下十一位弟子出力。</p><p>如今弟子中，只有陈勋、曾亨、周广、时荷、黄仁览、盱烈六人，已经蒙受圣恩，超升天界。还有吴猛、施岑、甘战、钟离嘉、彭抗五人，没能一同得到提拔，按表功的典章说，实在是个缺憾。恳求陛下一视同仁，把他们也召到天庭，一同归入至高的大道。”
+玉帝看过奏章，立刻降旨，派周广做使者，带诏书下去，命吴猛等五人同一天飞升。周广当即拜别玉帝，带诏书下凡宣读。这时是晋朝宁康二年九月初一。</p><p>吴猛那年一百八十六岁，见真君升天，自己没能跟去，心里闷闷不乐。正跟施岑、甘战、钟离嘉、彭抗四个道友一起回到西宁，相聚修炼。只见周广捧着诏书从天而降。众人相见已毕，问他为什么又回到下界。周广说：“师父朝见玉帝，奏明各位仙友为成就仙功出了许多力，却还没能升天，恳求玉帝破格提拔。玉帝就派我周广带诏书来，命五位升天，同归大道。”五人听了大喜，各自乘上白鹿车，大白天直冲上天。</p><p>如今的吴仙村、吴仙观，就是他们飞升的地方。
+跟随真君学道的一共有三千多人，其中有功德、有修行，得以升天的，连吴君在内，也只有十一人罢了。真君领着弟子们朝见玉帝完毕，玉帝分别授给他们仙职。真君便带领众弟子，拜见太师祖孝悌明王卫弘、师祖孝明王兰公、师父谌母，又向三官大帝和太白金星道谢，感谢他们保荐上奏。真君又举荐了老友许都胡云和云阳詹𣆡，说两人都是有道之士，玉帝都封了他们真人的称号，这里不再细说。</p></div></div><div class="pair" id="jsty-40-p119"><div class="original" lang="zh-Hant"><h4>原文 · 119</h4><p>卻說真君自昇仙後，屢顯神通。隋煬帝無道，燒燬佛祠，乃將遊帷觀廢毀。唐高宗永淳年間，遂命真人胡惠超重新建之。至宋太宗仁宗皆賜御書，真宗時賜改遊帷觀曰玉隆宮。至宋代政和二年，徽宗忽得重疾，面生惡瘡。晝寢恍然一夢，見東華門有一道士，戴九華冠，披絳章服，左右童子，持劍導前，來至丹墀稽首。帝疑非人間道士，因問曰：「卿是何人？」道士對曰：「吾為許旌陽，權掌九天司職。上帝詔往西瞿耶國按察，經由故國，知主上患疾，特來顧之。」</p><p>帝曰：「朕患毒瘡，諸藥不能愈，卿有藥否？」道士即取小瓢子傾藥一粒，如綠豆子大，呵氣抹於徽宗瘡上，遂揖而去。且曰：「吾洪都西山弊舍，久已零落，乞望聖眼一瞻為幸！」帝豁然而寤，覺滿面清涼，以手摩之，瘡遂愈矣。乃令近臣將圖經考之，見洪州西山有許旌陽遺蹟，詔造許真君行宮，改修玉隆宮，仍添「萬壽」二字。塑真君新像，尊號曰神功妙濟真君。許真君所遺之物，皆有神護守，不可觸犯。</p><p>如殿前手植柏樹，其榮瘁常兆本宮盛衰，翦葉煮湯，諸病可愈。井中鐵樹，唐嚴撰作洪州牧，心內不信，令人掘發，俄然天變，忽有迅雷烈風，江波泛溢，城郭震動。撰懼，叩頭悔謝，久之而後止。又強取修行鍾，置之僧寺，擊之聲啞如土木。撰坐寐，見神人叱責，醒覺，而送鍾還宮。又碾輪、藥臼，州牧徐登令取至府觀之，猶未及觀，遂乃飛去還宮。又石函，唐朝張善安竊據洪州，強鑿開其蓋，內冊朱書數字云：「五百年後強賊張善安開鑿之。」</p><p>善安看畢，恐懼，遂磨洗其字，終不泯滅。因藏其蓋，其字尚留函底。宋高宗建炎間，金人寇江左，欲焚燬宮殿。俄而水自楹桷噴出，火不能燒，虜酋大驚，乃徹兵而去。皇明列聖，元加寅奉，敕賜重修宮殿，真君屢出護國行醫。正德戊寅年間，寧府陰謀不軌，親詣其宮，真君降箕筆云：「三三兩兩兩三三，殺盡江南一簷耽；荷葉敗時黃菊綻，大明依舊鎮江山。」後來果敗。諸靈驗不可盡述。</p></div><div class="modern"><h4>白话 · 119</h4><p>再说真君自从升仙以后，屡次显出神通。隋炀帝昏庸无道，焚毁佛寺祠庙，把游帷观也废掉拆了。到了唐高宗永淳年间，朝廷命真人胡惠超重新建起。宋太宗和宋仁宗都曾赐下亲笔题字，宋真宗时赐名，将游帷观改称玉隆宫。
+到了宋朝政和二年，徽宗忽然得了重病，脸上长出恶疮。一天白天睡觉，恍惚做了个梦，见东华门来了一个道士，头戴九华冠，身穿大红的礼服，左右童子持剑前导，来到殿前的红台阶下，叩头行礼。</p><p>皇帝疑心他不是人间的道士，就问：“你是什么人？”道士回答：“我是许旌阳，暂时掌管九天的职事。上帝命我到西瞿耶国巡察，路过故土，知道陛下患病，特来探望。”皇帝问：“朕患了毒疮，各种药都治不好，你有药吗？”道士当即拿出一个小瓢，倒出一粒绿豆大小的药丸，呵了口气，抹在徽宗的疮上，随即作揖告辞，又说：“我在洪都西山的旧居，荒废很久了，若蒙陛下垂顾，看上一眼，实在万幸！”</p><p>
+皇帝猛然醒来，觉得满脸清凉，用手一摸，疮已经好了。就叫身边的大臣取来附有地图的地方志书查考，见洪州西山确有许旌阳的遗迹，便下诏建造许真君行宫，改修玉隆宫，又添上“万寿”两个字。另给真君塑了新像，加上“神功妙济真君”的尊号。
+许真君留下的东西，都有神灵守护，不能冒犯。譬如殿前那棵真君亲手种的柏树，它的茂盛或枯萎，常常预示着宫观的兴衰。当地传说剪下叶子煮水，种种疾病都能治好。</p><p>再如井里的铁树，唐朝严撰做洪州长官，心里不信，派人去掘开查看。顷刻间天色突变，迅雷烈风突然袭来，江水翻涌泛滥，整座城都震动起来。严撰害怕，连忙叩头认错，过了好久才平息。
+他又强行取走修行钟，安放在一座佛寺里，敲起来声音发哑，就像敲在泥土木头上。严撰坐着打盹，见一位神人厉声斥责，醒来就把钟送回宫里。还有药碾轮、药臼，州官徐登叫人取到府里来观赏，自己还没来得及看，它们就飞回了宫里。</p><p>再说那只石匣，唐朝张善安占据洪州时，硬把匣盖凿开，里面的册子上用朱笔写着几个字：“五百年后，强盗张善安来凿开此匣。”张善安看完，心里害怕，就去磨洗那些字，怎么也磨不掉。他把匣盖藏起来，那行字仍旧留在石匣底上。
+宋高宗建炎年间，金兵侵犯江南，想烧毁宫殿。忽然殿柱屋椽里喷出水来，火怎么也烧不起来，金兵将领大惊，撤兵走了。到了本朝大明，历代皇帝越发恭敬供奉，下旨重修宫殿，真君也屡次显灵，护卫国家，给人治病。</p><p>正德戊寅年，宁王府暗中图谋造反，宁王亲自来到真君宫里，真君降神扶乩，写下几句：
+“三三两两，又是两三三，杀遍江南，一担全担。
+等荷叶枯败、黄菊开放，大明依旧坐镇江山。”
+后来宁王果然失败。其余种种灵验的事，说也说不尽。</p></div></div><div class="pair" id="jsty-40-p120"><div class="original" lang="zh-Hant"><h4>原文 · 120</h4><p>後人有詩嘆云：</p></div><div class="modern"><h4>白话 · 120</h4><p>后人有诗感叹说：</p></div></div><div class="pair" id="jsty-40-p121"><div class="original" lang="zh-Hant"><h4>原文 · 121</h4><p>金書玉檢不能留，八字遺言可力求；
+試看真君功行滿，三千弱水自通舟。</p></div><div class="modern"><h4>白话 · 121</h4><p>金书玉册这样的仙家宝物留不住，
+真君留下的八个字，却是人人可以努力做到的。
+试看看真君的德行功业一旦圆满，
+纵有三千里托不起船的弱水，自然也能行舟。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B739.html#jsty-39">上一篇 · 福禄寿三星度世</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

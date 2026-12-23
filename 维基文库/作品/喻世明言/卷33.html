@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷三十三 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷三十三</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-33">张古老种瓜娶文女</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-33">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC33%E5%8D%B7&amp;oldid=1566600" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-33" tabindex="-1"><p class="kicker">喻世明言 · 卷三十三</p><h2>张古老种瓜娶文女</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E9%9B%AA%E4%B8%AD%E7%94%9C%E7%93%9C">雪中甜瓜</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E4%BB%99%E5%87%A1%E5%A9%9A%E5%A7%BB">仙凡婚姻</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%AF%BB%E5%A6%B9%E5%85%A5%E5%B1%B1">寻妹入山</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E4%BB%99%E5%A2%83%E5%BC%82%E6%97%B6">仙境异时</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E4%B9%98%E9%B9%A4%E9%A3%9E%E5%8D%87">乘鹤飞升</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-33">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC33%E5%8D%B7&amp;oldid=1566600" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-33">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>梁武帝的御马雪夜走失，管马的韦恕一家因此结识了能在雪中摘甜瓜的八十岁张公。韦恕想用十万贯小铜钱的聘礼难住前来求亲的张公，不料张公如数送到。女儿文女想起幼时吟过的诗，答应了婚事。</p><p>文女的哥哥韦义方认定张公是妖人，挥剑砍他，反折了宝剑。次日瓜园和人都不见了，义方追到茅山桃花庄，撞见张公审判城隍、山神。文女为哥哥求情，张公给他一顶旧席帽作取钱凭证，命人送他下山。山中一日，人间已过二十年，家人早已飞升。义方凭帽子领得十万贯，修桥济贫。后来重逢张公，才知他是上仙张古老，奉命来接天上玉女文女回去。义方因杀心太重，只得了扬州城隍都土地的神职。</p></section><p class="note">第二段“撒盐空中差可疑”据意按“差可拟”译，诗词署名沿用话本。第三十一段问答均作“张媒”，不擅改名。第三十四段“银揲子”形制未详，暂译银饰。第五十二、五十四段写牧童骑驴，第五十三段诗却写骑牛，分别保留。第六十段“球路亭隔”按球纹窗格理解。第六十三段先说“十万钱”后说“十万贯”，各从原文。第六十四段以梁普通七年至隋大业二年为二十年，与年号实际间隔不合，仍照故事叙述。第六十八段“茖荖”依上文药柜译作格子。第六十九段“文”“钱”交替使用，照录。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-33-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>長空萬里彤雲作，迤邐祥光遍齋閣。未教柳絮舞千毬，先使梅花開數萼。入簾有韻自颼颼，點水無聲空漠漠。夜來閣向古松梢，向曉朔風吹不落。</p></div><div class="modern"><h4>白话 · 1</h4><p>万里长空涌起彤云，祥光渐渐洒遍书斋楼阁。
+还没到千团柳絮飞舞的时节，先叫梅花开了几朵。
+穿帘而入，飕飕声自有一番韵致，落到水面，寂静无声，一片茫茫。
+夜里积在老松的枝梢上，天快亮了，北风也吹不落。</p></div></div><div class="pair" id="ysmy-33-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這八句詩題雪。那雪下，相似三件物事：似鹽，似柳絮，似梨花。雪怎地似鹽？謝靈運曾有一句詩詠雪道：「撒鹽空中差可疑。」蘇東坡先生有一詞，名《江神子》：</p></div><div class="modern"><h4>白话 · 2</h4><p>这八句诗写的是雪。那雪下起来，像三样东西，像盐，像柳絮，又像梨花。雪怎么像盐呢？谢灵运曾有一句咏雪的诗，说“倒有几分像把盐撒向空中”。苏东坡先生有首词，词牌叫《江神子》。</p></div></div><div class="pair" id="ysmy-33-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>「黃昏猶自雨纖纖，曉開簾，玉平簷。江闊天低，無處認青帘。獨坐閒吟誰伴我？呵凍手，撚衰髯。</p></div><div class="modern"><h4>白话 · 3</h4><p>黄昏时分，还飘着细细的雨丝。
+清早揭开帘子，白玉般的雪已跟屋檐齐平。
+江面辽阔，天幕低垂，哪里还认得出酒家的青布幌子？
+我独坐闲吟，有谁作伴？
+只有给冻僵的手呵口热气，捻一捻稀疏的胡须。</p></div></div><div class="pair" id="ysmy-33-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>使君留客醉懨懨，水晶鹽，為誰甜？手把梅花，東望憶陶潛。雪似古人人似雪，雖可愛，有人嫌。」</p></div><div class="modern"><h4>白话 · 4</h4><p>太守留客饮酒，醉意昏沉。
+这水晶般的白盐，尝在谁嘴里甜？
+手里拿着梅花，向东遥望，想起了陶潜。
+雪像这位古人，古人也像这雪，
+虽说可爱，偏也有人嫌。</p></div></div><div class="pair" id="ysmy-33-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>這雪又怎似柳絮？謝道韞曾有一句詠雪道：「未若柳絮因風起。」黃魯直有一詞，名《踏莎行》：</p></div><div class="modern"><h4>白话 · 5</h4><p>雪又怎么像柳絮呢？谢道韫咏雪有这么一句，“还不如说是柳絮乘风飞了起来”。黄鲁直有首《踏莎行》。</p></div></div><div class="pair" id="ysmy-33-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>「堆積瓊花，鋪陳柳絮，曉來已沒行人路。長空尤未綻彤雲，飄颻尚逐回風舞。</p></div><div class="modern"><h4>白话 · 6</h4><p>白玉花堆了起来，柳絮铺了满地，
+早晨一看，行人走的路都埋住了。
+长空里彤云还没裂开，
+雪花还在追着旋风，飘飘荡荡地舞。</p></div></div><div class="pair" id="ysmy-33-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>對景銜杯，迎風索句，回頭卻笑無言語。為何終日未成吟？前山尚有青青處。」</p></div><div class="modern"><h4>白话 · 7</h4><p>对着美景举杯，迎着风苦想诗句，
+回头一笑，还是一句话都没有。
+怎么一整天都没吟成诗？
+只因前山还有几处露着青色呢。</p></div></div><div class="pair" id="ysmy-33-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>又怎見得雪似梨花？李易安夫人曾道：「行人舞袖拂梨花。」晁叔用有一詞，名《臨江仙》：</p></div><div class="modern"><h4>白话 · 8</h4><p>又怎么见得雪像梨花呢？李易安夫人曾说过：“路上行人挥动衣袖，拂去落在身上的梨花。”晁叔用有首《临江仙》。</p></div></div><div class="pair" id="ysmy-33-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>「萬里彤雲密布，長空瓊色交加。飛如柳絮落泥沙。前村歸去路，舞袖拂梨花。</p></div><div class="modern"><h4>白话 · 9</h4><p>彤云密布万里，满天白玉飞扬。
+雪花像柳絮一样，飘飘落到泥沙上。
+往前村回去的路上，
+行人挥舞衣袖，拂去朵朵梨花。</p></div></div><div class="pair" id="ysmy-33-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>此際堪描何處景？江湖小艇漁家。旋斟香醞過年華。披簑乘遠興，頂笠過溪沙。」</p></div><div class="modern"><h4>白话 · 10</h4><p>这当口，哪里的景致最值得画下来？
+江湖上一叶小艇，艇上的渔家。
+随时斟上一杯香酒，悠悠过日子。
+披上蓑衣，乘兴远游，
+头顶斗笠，走过溪边沙滩。</p></div></div><div class="pair" id="ysmy-33-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>雪似三件物事，又有三個神人掌管。那三個神人？姑射真人、周瓊姬、董雙成。周瓊姬掌管芙蓉城；董雙成掌管貯雪琉璃淨瓶，瓶內盛著數片雪；每遇彤雲密布，姑射真人用黃金箸敲出一片雪來，下一尺瑞雪。當日紫府真人安排筵會，請姑射真人、董雙成，飲得都醉。把金箸敲著琉璃淨瓶，待要唱隻曲兒，錯敲破了琉璃淨瓶，傾出雪來，當年便好大雪。曾有隻曲兒，名做《憶瑤姬》：</p></div><div class="modern"><h4>白话 · 11</h4><p>雪像三样东西，又有三位神仙管着。哪三位呢？姑射真人、周琼姬、董双成。周琼姬掌管芙蓉城，董双成看管装雪的琉璃净瓶，瓶里只放着几片雪。每逢彤云密布，姑射真人用黄金筷子敲出一片来，人间就下一尺瑞雪。那天，紫府真人摆下筵席，请姑射真人和董双成赴宴，几位都喝醉了。董双成拿金筷子敲着琉璃净瓶，正要唱个曲儿，一不留神把瓶子敲破，雪全倒了出来。那一年好一场大雪！曾有支曲子，名叫《忆瑶姬》。</p></div></div><div class="pair" id="ysmy-33-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>姑射真人，宴紫府，雙成擊破瓊苞。零珠碎玉，被蕋宮仙子，撒向空拋。乾坤皓彩中宵，海月流光色共交。向曉來，銀壓琅玕，數枝斜墜玉鞭梢。</p></div><div class="modern"><h4>白话 · 12</h4><p>姑射真人赴宴紫府，双成敲破了藏雪的玉瓶。
+零珠碎玉，叫蕊宫的仙女们一把把抛向空中。
+半夜里天地一片皎洁，海上明月流泻的清光，与雪色交相辉映。
+到天亮时，白银压弯了青竹，几根竹梢像玉鞭斜斜垂下。</p></div></div><div class="pair" id="ysmy-33-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>荊山隈，碧水曲，際晚飛禽，冒寒歸去無巢。簷前為愛成簪箸，不許兒童使杖敲。待傚他當日袁安、謝女，才詞詠嘲。</p></div><div class="modern"><h4>白话 · 13</h4><p>荆山的角落，碧水的转弯处，傍晚鸟儿冒寒飞回，已找不见巢。
+我爱檐前冰柱结得像簪子、像筷子，不许孩子们拿棍子去敲。
+我也想学当年的袁安雪中高卧，学谢家才女吟诗说笑。</p></div></div><div class="pair" id="ysmy-33-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>姑射真人是掌雪之神。又有雪之精，是一匹白騾子，身上抖下一根毛，下一丈雪。卻有個神仙是洪厓先生管著，用葫蘆兒盛著白騾子。赴罷紫府真人會，飲得酒醉，把葫蘆塞得不牢，走了白騾子，卻在番人界裏退毛。洪厓先生因走了白騾子，下了一陣大雪。且說一個官人，因雪中走了一匹白馬，變成一件蹊蹺神仙的事，舉家白日上昇，至今古跡尚存。</p></div><div class="modern"><h4>白话 · 14</h4><p>姑射真人是管雪的神。另外还有个雪精，是一头白骡子，身上抖落一根毛，人间就下一丈雪。有位神仙洪厓先生管着它，平常把白骡子装在一只葫芦里。洪厓先生赴完紫府真人的宴会，喝醉了酒，没塞紧葫芦口，跑了那头白骡子，偏跑到番人的地界上去换毛。洪厓先生丢了一头白骡子，闹出一场大雪。如今且说一位官人，因在雪地里跑了一匹白马，竟惹出一桩稀奇的神仙故事，全家大白天飞升上天，至今还有遗迹留着。</p></div></div><div class="pair" id="ysmy-33-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>蕭梁武帝普通六年，冬十二月，有個諫議大夫姓韋，名恕，因諫蕭梁武帝奉持釋教得罪，貶在滋生駟馬監做判院。這官人：</p></div><div class="modern"><h4>白话 · 15</h4><p>南朝梁武帝萧衍普通六年，冬天十二月，有位谏议大夫，姓韦名恕，因为劝谏梁武帝别一味崇奉佛教，得罪了皇帝，贬到滋生驷马监管事，做了判院。这位韦大人是怎样一个人呢？</p></div></div><div class="pair" id="ysmy-33-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>中心正直，秉氣剛強。有回天轉日之言，懷逐佞去邪之見。</p></div><div class="modern"><h4>白话 · 16</h4><p>心地正直，性情刚强。
+说起话来，能让天子回心转意，胸中自有驱逐奸佞、铲除邪恶的主张。</p></div></div><div class="pair" id="ysmy-33-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>這韋官人受得滋生駟馬監判院，這座監，在真州六合縣界上。蕭梁武帝有一匹白馬，名作「照殿玉獅子」：</p></div><div class="modern"><h4>白话 · 17</h4><p>韦大人接了滋生驷马监判院的差事，这座养马的官署就在真州六合县境内。梁武帝有匹白马，名字叫“照殿玉狮子”。你看这匹马。</p></div></div><div class="pair" id="ysmy-33-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>蹄如玉削，體若瓊妝。盪胷一片粉鋪成，擺尾萬條銀縷散。能馳能載，走得千里程途；不喘不嘶，跳過三重闊澗。渾似狻猊生世上，恰如白澤下人間。</p></div><div class="modern"><h4>白话 · 18</h4><p>四蹄像美玉削成，通身如白玉妆点。
+前胸起伏，像铺了一层白粉，长尾摆动，像散开万缕银丝。
+能奔驰，能负重，一跑就是千里路。
+不气喘，不嘶鸣，一跃能过三道宽涧。
+活像神兽狻猊降生世上，恰似白泽下到人间。</p></div></div><div class="pair" id="ysmy-33-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>這匹白馬，因為蕭梁武帝追趕達摩禪師，到今時長蘆界上有失，罰下在滋生駟馬監，教牧養。</p></div><div class="modern"><h4>白话 · 19</h4><p>梁武帝骑着这匹白马追赶达摩禅师，到了如今长芦一带出了差错，这马便受罚，发到滋生驷马监来放养。</p></div></div><div class="pair" id="ysmy-33-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>當日大雪下，早晨起來，只見押槽來稟覆韋諫議道：「有件禍事！昨夜就槽頭不見了那照殿玉獅子。」諕得韋諫議慌忙叫將一監養馬人來，卻是如何計結？就中一個押槽出來道：「這匹馬容易尋，只看他雪中腳跡，便知著落。」韋諫議道：「說得是。」即時差人隨著押槽，尋馬腳跡。迤邐間行了數里田地，雪中見一座花園，但見：</p></div><div class="modern"><h4>白话 · 20</h4><p>那天下着大雪，一早起来，管马槽的押槽便来禀报韦谏议：“出祸事了！昨晚那匹照殿玉狮子在槽头不见了！”韦谏议吓得赶紧把全监养马的人都叫来，商量该怎么办。里头一个押槽站出来说：“这匹马好找，只要顺着它留在雪里的蹄印看去，就知道它往哪儿去了。”韦谏议说：“有道理。”当即派人跟着押槽去找马蹄印。一路走了几里地，只见雪中有座花园。你看那园子。</p></div></div><div class="pair" id="ysmy-33-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>粉妝臺榭，瓊鎖亭軒。兩邊斜壓玉欄杆，一徑平鉤銀綬帶。太湖石陷，恍疑鹽虎深埋；松柏枝盤，好似玉龍高聳。逕裏草枯難辨色，亭前梅綻只聞香。</p></div><div class="modern"><h4>白话 · 21</h4><p>楼台水榭像搽了白粉，亭子轩窗全叫白玉封住。
+两旁白雪斜压着玉栏杆，中间小路弯弯伸展，像一条银白的绶带。
+太湖石陷在雪里，恍如盐雕的白虎深埋地下，松柏枝条盘曲，犹如玉龙高耸。
+小路上枯草辨不出颜色，亭前绽开的梅花也只能闻到香气。</p></div></div><div class="pair" id="ysmy-33-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>卻是一座籬園。押槽看著眾人道：「這匹馬在這莊裏。」即時敲莊門，見一個老兒出來。押槽相揖道：「借問則個。昨夜雪中滋生駟馬監裏，走了一匹白馬。這匹白馬是梁皇帝騎的御馬，名喚做『照殿玉獅子』。看這腳跡時，卻正跳入籬園內來。老丈若還收得之時，卻教諫議自備錢酒相謝。」老兒聽得，道：「不妨，馬在家裏。眾人且坐，老夫請你們食件物事了去。」眾人坐定，只見大伯子去到籬園根中，去那雪裏面，用手取出一個甜瓜來。看這瓜時，真個是：</p></div><div class="modern"><h4>白话 · 22</h4><p>原来是座围着篱笆的花园。押槽对众人说：“马就在这庄子里。”当下上去敲门，只见一个老头儿走了出来。押槽作了个揖，说：“借问一声，昨晚下大雪，滋生驷马监里跑了一匹白马。那是梁朝皇帝骑的御马，名叫照殿玉狮子。看这蹄印，正是跳进您这篱笆园里来了。老丈要是把马收留下了，我们一定请韦谏议亲自备了钱和酒来谢您。”
+老头儿听了说：“放心，马就在我家。各位且坐，老汉请你们吃样东西再走。”众人坐定，只见老大伯走到园子篱笆根下，伸手从雪里摸出一个甜瓜来。要说这瓜，真是好看。</p></div></div><div class="pair" id="ysmy-33-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>綠葉和根嫩，黃花向頂開。香從辛裏得，甜向苦中來。</p></div><div class="modern"><h4>白话 · 23</h4><p>绿叶连着根儿，一样鲜嫩，黄花还在顶上开。
+有了辛劳，才得这股清香，吃过苦头，才有这份甘甜。</p></div></div><div class="pair" id="ysmy-33-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>那甜瓜藤蔓枝葉都在上面。眾人心中道：「莫是大伯子收下的？」看那瓜，顏色又新鮮。大伯取一把刀兒，削了瓜皮，打開瓜頂，一陣異氣噴人。請眾人吃了一個瓜，又再去雪中取出三個瓜來，道：「你們做老拙傳話諫議，道張公教送這瓜來。」眾人接了甜瓜。大伯從籬園後地，牽出這匹白馬來，還了押槽。押槽攏了馬兒，謝了公公，眾人都回滋生駟馬監。見韋諫議，道：「可煞作怪！大雪中如何種得這甜瓜？」即時請出恭人來，和這十八歲的小娘子都出來，打開這瓜，合家大小都食了。恭人道：「卻罪過這老兒，與我收得馬，又送瓜來，著個甚道理謝他？」</p></div><div class="modern"><h4>白话 · 24</h4><p>甜瓜上的藤蔓枝叶全都还在。众人心想：“莫非是老大伯早先收存下来的？”再看那瓜，颜色又新鲜得很。大伯取来一把小刀，削去瓜皮，切开瓜顶，一股奇香扑面而来。请众人吃完一个瓜，又去雪里取出三个，说：“请你们替老汉捎句话给韦谏议，就说是张公叫人送这些瓜来的。”众人接过甜瓜，大伯从篱园后头的地里把白马牵出来，交还押槽。押槽拢住马缰，谢过老先生，大伙儿一同回到滋生驷马监。见了韦谏议，说：“真是怪事！这么大的雪里怎么种得出甜瓜来？”韦谏议立刻请出夫人，十八岁的女儿也跟着出来了。切开甜瓜，全家大小都尝了。夫人说：“真是多亏这位老人家，替咱们收留了马，又送瓜来，该怎么谢他才好？”</p></div></div><div class="pair" id="ysmy-33-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>撚指過了兩月，至次年春半，景色清明。恭人道：「今日天色晴和，好去謝那送瓜的張公，謝他收得馬。」諫議即時教安排酒樽食壘，暖盪撩鍋，辦幾件食次，叫出十八歲女兒來，道：「我今日去謝張公，一就帶你母子去遊翫閒走則個。」諫議乘著馬，隨兩乘轎子，來到張公門前，使人請出張公來。大伯連忙出來唱喏。恭人道：「前日相勞你收下馬，今目諫議置酒，特來相謝。」就草堂上鋪陳酒器，擺列杯盤，請張公同坐。</p><p>大伯再三推辭，掇條凳子，橫頭坐地。酒至三杯，恭人問張公道：「公公貴壽？」大伯言：「老拙年已八十歲。」恭人又問：「公公幾口？」大伯道：「孑然一身。」恭人說：「公公，也少不得個婆婆相伴。」大伯應道：「便是沒恁麼巧頭腦。」恭人道：「也是。說個七十來歲的婆婆？」大伯道：「年紀須老。道不得百歲光陰如撚指，人生七十古來稀。」恭人道：「也是。說一個六十來歲的？」大伯道：「老也。</p><p>月過十五光明少，人到中年萬事休。」恭人道：「也是。說一個五十來歲的？」大伯又道：「老也。三十不榮，四十不富，五十看看尋死路。」恭人忍不得，自道：「看我取笑他。」「公公，說個三十來歲的？」大伯道：「老也。」恭人說：「公公，如今要說幾歲的？」大伯擡起身來，指定十八歲小娘子道：「若得此女以為匹配，足矣。」韋諫議當時聽得說，怒從心上起，惡向膽邊生，卻不聽他說話，叫那當直的都來，要打那大伯。恭人道：「使不得。特地來謝他，卻如何打他？這大伯年紀老，說話顛狂，只莫管他。」收拾了酒器自歸去。</p></div><div class="modern"><h4>白话 · 25</h4><p>一转眼过了两个月，到了第二年仲春，天清景明。夫人说：“今天天气晴暖，正好去拜谢送瓜的张公，谢他替咱们收住那匹马。”韦谏议马上吩咐人备下酒壶、食盒、烫酒的锅具，做几样下酒菜，又叫出十八岁的女儿，说：“我今天去谢张公，顺便带你们娘儿俩去游玩散心。”韦谏议骑马，跟着两乘轿子来到张公门前，叫人去请张公出来。老大伯连忙迎出来唱喏行礼。夫人说：“前些日子劳烦您收留了马，今天谏议备下酒来，特意向您道谢。”</p><p>就在草堂上铺开酒具，摆好杯盘，请张公一同入座。大伯再三推辞，搬了条凳子，在桌子横头坐下。
+酒过三杯，夫人问张公：“老先生高寿？”大伯说：“老汉已经八十了。”夫人又问：“家里几口人？”大伯说：“孤零零的，就我一个。”夫人说：“老先生也少不得要有个老婆婆作伴。”大伯说：“就是没碰上这么合适的人。”夫人说：“也是。给您说个七十来岁的老婆婆，怎么样？”大伯说：“年纪可老了。</p><p>不是常说，百年光阴一弹指，人能活到七十岁，自古就少见吗？”夫人说：“也是。说个六十来岁的呢？”大伯说：“老了。月过十五，光就淡了，人到中年，万事也就完了。”夫人说：“也是。说个五十来岁的呢？”大伯又说：“老了。三十岁还没显荣，四十岁还没发财，到五十岁，眼看就要找死路了。”
+夫人忍不住了，心想：“看我来逗一逗他。”便问：“老先生，说个三十来岁的呢？”大伯说：“老了。”</p><p>夫人说：“那老先生到底想说个多大年纪的？”大伯直起身来，指着十八岁的小姐说：“要能娶这位姑娘做妻子，老汉就心满意足了。”韦谏议一听，怒火直往上冲，恶念也跟着冒了出来，哪里还肯听他说下去，叫来当差的就要打那大伯。夫人说：“使不得！咱们特地来谢他，怎么反倒打起他来？这大伯年纪大，说话疯疯癫癫，别理他就是了。”于是收起酒具，自回家去。</p></div></div><div class="pair" id="ysmy-33-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>話裏卻說張公，一併三日不開門。六合縣裏有兩個撲花的，一個喚做王三，一個喚做趙四，各把著大蒲簍來，尋張公打花。見他不開門，敲門叫他。見大伯一行說話，一行咳嗽，一似害癆病相思，氣絲絲地。怎見得？曾有一《夜遊宮》詞：</p></div><div class="modern"><h4>白话 · 26</h4><p>再说张公，一连三天没开门。六合县里有两个贩花的，一个叫王三，一个叫赵四，各提一个大蒲篓，来找张公采花。见他不开门，便上前敲门叫他。只听大伯一边答话，一边咳嗽，气息细弱，像是得了相思痨病。怎么看得出来？有首《夜游宫》唱得好。</p></div></div><div class="pair" id="ysmy-33-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>四百四病人皆有，只有相思難受。不疼不痛在心頭，魆魆教人瘦。</p></div><div class="modern"><h4>白话 · 27</h4><p>四百零四种病，人都可能得，
+唯有相思病最难受。
+不疼不痛，偏贴在心头，
+暗地里叫人一天天消瘦。</p></div></div><div class="pair" id="ysmy-33-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>愁逢花前月下，最怕黃昏時候。心頭一陣癢將來，一兩聲咳嗽、咳嗽。</p></div><div class="modern"><h4>白话 · 28</h4><p>花前月下惹人愁，最怕又到黄昏时候。
+心头一阵痒痒涌上来，
+只听得一两声咳嗽，咳嗽。</p></div></div><div class="pair" id="ysmy-33-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>看那大伯時，喉嚨啞颯颯地出來道：「罪過你們來，這兩日不歡。要花時，打些個去，不要你錢。有件事相煩你兩個：與我去尋兩個媒人婆子，若尋得來時，相贈二百足錢，自買一角酒吃。」二人打花了自去。一時之間，尋得兩個媒人來。這兩個媒人：</p></div><div class="modern"><h4>白话 · 29</h4><p>你看那老大伯，走出来哑着嗓子说：“劳烦你们来了。这两天我不大舒服。要花只管摘些去，不收你们的钱。有件事烦你们两位，替我去找两个媒婆来。找得来，送你们足足两百文钱，自己买一角酒喝。”两人摘了花就走了，不一会儿，便找了两个媒婆来。说到这两个媒婆的本领，可真了不得。</p></div></div><div class="pair" id="ysmy-33-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>開言成匹配，舉口合和諧。掌人間鳳隻鸞孤，管宇宙孤眠獨宿。折莫三重門戶，選甚十二樓中？男兒下惠也生心，女子麻姑須動意。傳言玉女，用機關把手拖來；侍香金童，下說辭攔腰抱住。引得巫山偷漢子，唆教織女害相思。</p></div><div class="modern"><h4>白话 · 30</h4><p>一开口就能配成对，一张嘴就能结好姻。
+人间孤鸾单凤归她们掌管，天下独宿孤眠都归她们过问。
+哪怕你深藏在三重大门里，哪管你高住在十二楼上？
+男人纵是坐怀不乱的柳下惠也要动心，女人纵是仙女麻姑也要动情。
+传话的玉女，她们能用巧计牵着手拉来，侍香的金童，她们能凭口舌拦腰抱住。
+能引得巫山神女去私会情郎，能挑得天上织女害起相思。</p></div></div><div class="pair" id="ysmy-33-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>叫得兩個媒婆來，和公公廝叫。張公道：「有頭親，相煩說則個。這頭親曾相見，則是難說。先各與你三兩銀子，若討得回報，各人又與你五兩銀子；說得成時，教你兩人撰個小小富貴。」張媒、李媒便問：「公公要說誰家小娘子？」張公道：「滋生駟馬監裏韋諫議有個女兒，年紀一十八歲，相煩你們去與我說則個。」兩個媒婆含著笑，笑接了三兩銀子出去。行半里田地，到一個土坡上，張媒看著李媒道：「怎地去韋諫議宅裏說？」</p><p>張媒道：「容易！我兩人先買一角酒吃，教臉上紅拂拂地，走去韋諫議門前旋一遭，回去說與大伯，只道說了，還未有回報。」道猶未了，則聽得叫道：「且不得去！」回頭看時，卻是那張公趕來，說道：「我猜你兩個買一角酒，吃得臉上紅拂拂地，韋諫議門前旋一遭回來，說與我道未有回報。還是恁地麼？你如今要得好，急速便去，千萬討回報。」兩個媒人見張公恁地說道，做著只得去。</p></div><div class="modern"><h4>白话 · 31</h4><p>两个媒婆叫了来，跟老先生见过礼。张公说：“有门亲事，要麻烦两位去说说。我跟这姑娘见过面，只是这门亲很难说成。先给你们一人三两银子，要是讨得一句回话，一人再给五两。真要说成了，保管叫你们两个发一笔小财。”张媒婆、李媒婆便问：“老先生想说哪家的姑娘？”张公说：“滋生驷马监韦谏议有个女儿，今年十八，劳烦两位去替我说说。”两个媒婆抿嘴直笑，笑着各接了三两银子，出了门。</p><p>
+走了半里地，来到一个土坡上，张媒婆看看李媒婆，说：“这话叫咱们怎么好到韦谏议家去说？”张媒婆说：“好办！咱们先买一角酒喝，喝得脸上红扑扑的，去韦谏议门前转一圈，回去告诉大伯，只说已经提过了，还没给回话。”话音未落，只听一声喊：“且慢走！”回头看时，竟是张公赶来，说：“我猜你们俩打算买一角酒，喝得脸上红扑扑的，去韦谏议门口转一圈回来，告诉我还没给回话。是不是这么回事？你们要想得好处，赶紧去，千万替我讨句回话。”两个媒婆见张公这么说，硬着头皮也只得去了。</p></div></div><div class="pair" id="ysmy-33-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>兩人同到滋生駟馬監，倩人傳報與韋諫議。諫議道：「教入來。」張媒、李媒見了，諫議道：「你兩人莫是來說親麼？」兩個媒人笑嘻嘻的，怕得開口。韋諫議道：「我有個大的兒子，二十二歲，見隨王僧辯征北，不在家中；有個女兒，一十八歲，清官家貧，無錢嫁人。」兩個媒人則在堦下拜，不敢說。韋諫議道：「不須多拜，有事但說。」張媒道：「有件事，欲待不說，為他六兩銀；欲待說，恐激惱諫議，又有些個好笑。」</p><p>韋諫議問：「如何？」張媒道：「種瓜的張老，沒來歷，今日使人來叫老媳婦兩人，要說諫議的小娘子。得他六兩銀子，見在這裏。」懷中取出那銀子，教諫議看，道：「諫議周全時，得這銀；若不週全，只得還他。」諫議道：「大伯子莫是風？我女兒纔十八歲，不曾要說親。如今要我如何周全你這六兩銀子？」張媒道：「他說來，只問諫議覓得回報，便得六兩銀子。」諫議聽得說，用指頭指著媒人婆道：「做我傳話那沒見識的老子：要得成親，來日辦十萬貫見錢為定禮，並要一色小錢，不要金錢准折。」教討酒來勸了媒人，發付他去。</p></div><div class="modern"><h4>白话 · 32</h4><p>两人一同到了滋生驷马监，托人向韦谏议通报。韦谏议说：“叫她们进来。”张媒婆、李媒婆见过礼，韦谏议问：“二位莫非是来说亲的？”两个媒婆笑嘻嘻的，却不敢开口。韦谏议说：“我有个大儿子，今年二十二，眼下跟着王僧辩北征，不在家。还有个女儿，今年十八。我做清官的家里穷，没钱嫁女儿。”两个媒婆只在台阶下一个劲儿拜，不敢说话。韦谏议说：“用不着行这么多礼，有事只管说。”
+张媒婆说：“有件事，想不说吧，又拿了人家六两银子。</p><p>想说吧，只怕惹恼谏议，还有点儿好笑。”韦谏议问：“怎么回事？”张媒婆说：“那个种瓜的张老头，真不知天高地厚，今天派人叫了我们两个老婆子去，要我们替他来说谏议家的小姐。他给的六两银子还在这儿呢。”便从怀里掏出银子给韦谏议看，说：“谏议肯成全，我们就能落下这银子，不肯成全，只好退给他。”韦谏议说：“那大伯莫不是疯了？我女儿才十八岁，还没打算说亲。你们这六两银子，要我怎么成全？”</p><p>张媒婆说：“他说了，只要讨得谏议一句回话，就能得这六两银子。”韦谏议听了，伸手指着媒婆说：“替我带句话给那没见识的老头！想成亲，明天备十万贯现钱做定礼，得清一色是小铜钱，不许拿金钱折抵。”又叫人拿酒来请媒婆喝了，打发她们走。</p></div></div><div class="pair" id="ysmy-33-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>兩個媒人拜謝了出來，到張公家，見大伯伸著項，一似望風宿鵝。等得兩個媒人回來，道：「且坐，生受不易！」且取出十兩銀子來，安在卓上，道：「起動你們，親事圓備。」張媒問道：「如何了？」大伯道：「我丈人說，要我十萬貫錢為定禮，並要小錢，方可成親。」兩個媒人道：「猜著了，果是諫議恁地說。公公，你卻如何對副？」那大伯取出一掇酒來開了，安在卓子上，請兩個媒人各吃了四盞。將這媒人轉屋山頭邊來，指著道：「你看！」兩個媒人用五輪八光左右兩點瞳人，打一看時，只見屋山頭堆垛著一便價十萬貫小錢兒。道：「你們看，先準備在此了。」只就當日，教那兩個媒人先去回報諫議，然後發這錢來。媒人自去了。</p></div><div class="modern"><h4>白话 · 33</h4><p>两个媒婆拜谢出来，到了张公家，只见大伯伸长脖子，活像只夜里望风的鹅。等到两个媒婆回来，便说：“请坐，辛苦二位，真不容易！”又取出十两银子放在桌上，说：“有劳两位，亲事办妥了。”张媒婆问：“怎么就妥了？”大伯说：“我那岳丈说，要我拿十万贯钱做定礼，还得全是小铜钱，才许成亲。”两个媒婆说：“给您猜着了！谏议果然这么说。老先生，您打算怎么应付？”
+大伯取出一小坛酒，开了封放在桌上，请两个媒婆各喝了四杯。又领她们转到屋子的山墙边，指着说：“你们瞧！”两个媒婆睁圆了两只亮闪闪的眼睛，定睛一看，只见山墙边堆得齐齐整整，足有十万贯小铜钱。大伯说：“你们看，早在这儿预备好了。”当天便叫两个媒婆先去给韦谏议回话，随后就把钱送去。媒婆们自去了。</p></div></div><div class="pair" id="ysmy-33-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>這裏安排車仗，從裏面叫出幾個人來，都著紫衫，盡戴花紅銀揲子，推數輛太平車：</p></div><div class="modern"><h4>白话 · 34</h4><p>这边张罗着车队，从里面叫出几个人来，个个穿着紫衫，戴着配有花红的银饰，推着几辆太平车。</p></div></div><div class="pair" id="ysmy-33-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>平川如雷吼，曠野似潮奔。猜疑地震天搖，彷彿星移日轉。初觀形象，似秦皇塞海鬼驅山；乍見威儀，若夏奡行舟臨陸地。滿川寒雁叫，一隊錦雞鳴。</p></div><div class="modern"><h4>白话 · 35</h4><p>车声在平川上像雷霆怒吼，在旷野里似潮水奔腾。
+直叫人疑心天摇地动，恍惚间日转星移。
+初看那阵势，像秦始皇填海，鬼神赶着山岭前来，
+乍见那威风，又如夏朝的大力士奡，竟把大船推上了陆地。
+车声又似满河滩的寒雁齐叫，一队锦鸡同鸣。</p></div></div><div class="pair" id="ysmy-33-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>車上旗兒插著，寫道：「張公納韋諫議宅財禮。」眾人推著車子，來到諫議宅前，喝起三聲喏來，排著兩行車子，使人入去，報與韋諫議。諫議出來看了車子，開著口則合不得。使人入去，說與恭人：「卻怎地對副？」恭人道：「你不合勒他討十萬貫見錢。不知這大伯如今那裏擘劃將來？待不成親，是言而無信；待與他成親，豈有衣冠女子，嫁一園叟乎？」夫妻二人倒斷不下。恭人道：「且叫將十八歲女兒前來，問這事卻是如何。」女孩兒懷中取出一個錦囊來。原來這女子七歲時，不會說話。一日，忽然間道出四句言語來：</p></div><div class="modern"><h4>白话 · 36</h4><p>车上插着小旗，写的是“张公送往韦谏议府上的聘礼”。众人推着车子来到韦家门口，齐声唱了三声喏，把车排成两行，叫人进去禀报韦谏议。韦谏议出来一看，惊得张开嘴就合不拢了，派人进去问夫人：“这下怎么应付？”夫人说：“你不该硬要人家十万贯现钱。也不知这大伯从哪里筹措来的。如今不给他成亲吧，成了说话不算数。要给他成亲吧，哪有官宦人家的女儿嫁给个看园老头的道理？”夫妻两个怎么也拿不定主意。夫人说：“且把咱们十八岁的女儿叫来，问问她这事怎么办。”女儿来了，从怀里掏出一个锦囊。原来她七岁时还不会说话，有一天忽然说出了四句来。</p></div></div><div class="pair" id="ysmy-33-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>「天意豈人知？應於南楚畿。寒灰熱如火，枯楊再生稊。」</p></div><div class="modern"><h4>白话 · 37</h4><p>老天的心意，凡人怎么知道？
+这事该应验在南方楚地的京畿。
+冷灰会像烈火一样烫，
+枯老的杨树会重新发出嫩芽。</p></div></div><div class="pair" id="ysmy-33-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>自此後便會行文，改名文女。當時著錦囊盛了這首詩，收十二年。今日將來教爹爹看道：「雖然張公年紀老，恐是天意，卻也不見得。」恭人見女兒肯，又見他果有十萬貫錢，此必是奇異之人。無計奈何，只得成親。揀吉日良辰，做起親來。張公喜歡。正是：</p></div><div class="modern"><h4>白话 · 38</h4><p>从此以后，她就会写文章了，便改名叫文女。当时用锦囊装了这首诗，一收就是十二年。今天取出来给父亲看，说：“张公年纪虽老，说不定这就是天意呢。”夫人见女儿肯嫁，又见张公果然拿得出十万贯钱，想来此人一定有过人之处。事到如今，也没别的办法，只好让他们成亲。选了吉日良辰，办起喜事来。张公可高兴了。正应了两句话。</p></div></div><div class="pair" id="ysmy-33-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>旱蓮得雨重生藕，枯木無芽再遇春。</p></div><div class="modern"><h4>白话 · 39</h4><p>旱地的莲花得了雨，又能结出新藕，
+不发芽的老树，也重新遇上了春天。</p></div></div><div class="pair" id="ysmy-33-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>做成了親事，捲帳回，帶那兒女歸去了。韋諫議戒約家人，不許一人去張公家去。</p></div><div class="modern"><h4>白话 · 40</h4><p>婚事办完，张公卷起帐幔，带着新娘子回去了。韦谏议严令家里人，谁也不许上张公家去。</p></div></div><div class="pair" id="ysmy-33-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>普通七年，夏六月間，諫議的兒子，姓韋，名義方，文武雙全，因隨王僧辯北征回歸，到六合縣。當日天氣熱，怎見得？</p></div><div class="modern"><h4>白话 · 41</h4><p>普通七年夏天六月，韦谏议的儿子韦义方，文武双全，跟着王僧辩北征回来，到了六合县。那天天气热得很。怎么个热法？</p></div></div><div class="pair" id="ysmy-33-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>萬里無雲駕六龍，千林不放鳥飛空。地燃石裂江湖沸，不見南來一點風。</p></div><div class="modern"><h4>白话 · 42</h4><p>太阳驾着六条龙，万里天空一片云也没有，
+千山林子里的鸟雀热得不肯飞上天。
+地像烧着了，石头晒裂了，江湖水都像开了锅，
+却不见南边吹来一丝风。</p></div></div><div class="pair" id="ysmy-33-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>相次到家中。只見路傍籬園裏，有個婦女，頭髮蓬鬆，腰繫青布裙兒，腳下拖雙靸鞋，在門前賣瓜。這瓜：</p></div><div class="modern"><h4>白话 · 43</h4><p>眼看快到家了，只见路旁篱笆园里有个女子，头发蓬松，腰间系条青布裙子，脚下拖着双便鞋，正在门口卖瓜。说起这瓜，有词为证。</p></div></div><div class="pair" id="ysmy-33-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>西園摘處香和露，洗盡南軒暑。莫嫌坐上適無蠅，只恐怕寒，難近玉壺冰。</p></div><div class="modern"><h4>白话 · 44</h4><p>西园摘下，清香里还带着露珠，
+一口就把南窗前的暑气洗得干干净净。
+别嫌座上恰好连只苍蝇也没有，
+只怕是让寒气吓住，不敢挨近这冰玉似的瓜。</p></div></div><div class="pair" id="ysmy-33-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>井花浮翠金盆小，午夢初回了。詩翁自是不歸來，不是青門，無地可移栽。</p></div><div class="modern"><h4>白话 · 45</h4><p>清早头一汲井水，浮着碧绿的瓜，连金盆也显小了，
+这时我才刚从午梦中醒来。
+那位老诗人自是不再回来，
+除了长安青门那块瓜地，别处哪里还能移栽？</p></div></div><div class="pair" id="ysmy-33-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>韋義方覺走得渴，向前要買個瓜吃。擡頭一覷，猛叫一聲道：「文女！你如何在這裏？」文女叫：「哥哥！我爹爹嫁我在這裏。」韋義方道：「我路上聽得人說道，爹爹得十萬貫錢，把你賣與賣瓜人張公，卻是如何？」那文女把那前面的來歷，對著韋義方從頭說一遍。韋義方道：「我如今要與他相見，如何？」文女道：「哥哥，要見張公，你且少待。我先去說一聲，卻相見。」文女移身，已挺腳步入去房裏，說與張公。</p><p>復身出來道：「張公道你性如烈火，意若飄風，不肯教你相見。哥哥，如今要相見卻不妨，只是勿生惡意。」說罷，文女引義方入去相見。大伯即時抹著腰出來。韋義方見了，道：「卻不尀耐！恁麼模樣，卻有十萬貫錢娶我妹子，必是妖人。」一會子掣出太阿寶劍，覷著張公，劈頭便剁將下去。只見劍靶掿在手裏，劍卻折做數段。張公道：「可惜！又減了一個神仙。」文女推那哥哥出來，道：「教你勿生惡意，如何把劍剁他？」</p><p>韋義方歸到家中，參拜了爹爹、媽媽，便問：「如何將文女嫁與張公？」韋諫議道：「這大伯是個作怪人。」韋義方道：「我也疑他：把劍剁他不著，到壞了我一把劍。」</p></div><div class="modern"><h4>白话 · 46</h4><p>韦义方走得口渴，上前想买个瓜吃。抬头一看，猛地叫了一声：“文女！你怎么在这儿？”文女也叫道：“哥哥！是爹爹把我嫁到这里来的。”韦义方说：“我在路上听人说，爹爹收了十万贯钱，把你卖给了卖瓜的张公，到底怎么回事？”文女就把前因后果从头说了一遍。韦义方问：“我这就想见见他，行不行？”文女说：“哥哥要见张公，且等一等。我先去通报一声，你们再见面。”
+文女转过身，迈步进房告诉张公。</p><p>转身出来说：“张公说你脾气像烈火，心思像狂风，一阵就起，不肯跟你见面。哥哥，如今见一面倒也不妨，只是千万别起恶念。”说完领义方进去相见。大伯当即束了束腰，走了出来。韦义方一见，心想：“真叫人忍不住！就这副模样，居然有十万贯钱娶我妹妹，一定是个会使妖术的人。”说时迟，那时快，拔出太阿宝剑，照准张公的脑袋迎头就砍。只见剑柄还握在手里，剑身却断成了好几截。张公说：“可惜！</p><p>又少了一个神仙。”
+文女把哥哥往外推，说：“叫你别起恶念，怎么倒拔剑砍起他来？”韦义方回到家中，拜见了爹娘，便问：“怎么把文女嫁给了张公？”韦谏议说：“这大伯是个古怪人。”韦义方说：“我也觉得他可疑。我拿剑砍他，没砍着，倒毁了我一把宝剑。”</p></div></div><div class="pair" id="ysmy-33-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>次日早，韋義方起來，洗漱罷，繫裹停當，向爹爹、媽媽道：「我今日定要取這妹子歸來。若取不得這妹子，定不歸來見爹爹、媽媽。」相辭了，帶著兩個當直，行到張公住處，但見平原曠口，蹤跡荒涼。問那當方住的人，道：「是有個張公，在這裏種瓜，住二十來年。昨夜一陣烏風猛雨，今日不知所在。」韋義方大驚！擡頭只見樹上削起樹皮，寫著四句詩道：</p></div><div class="modern"><h4>白话 · 47</h4><p>第二天一早，韦义方起来，洗漱完毕，穿戴整齐，向爹娘说：“我今天一定要把妹妹接回来。接不回妹妹，决不回来见爹娘！”辞别二老，带着两个随从来到张公住处，只见一片空旷的平地，四下荒凉，连个影儿都没了。问当地住户，人家说：“是有个张公，在这里种瓜，住了二十来年了。昨夜一阵黑风暴雨，今天就不知去哪儿了。”韦义方大吃一惊，抬头只见一棵树上削去一片树皮，写着四句诗。</p></div></div><div class="pair" id="ysmy-33-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>「兩枚篋袋世間無，盛盡瓜園及草廬。要識老夫居止處，桃花莊上樂天居。」</p></div><div class="modern"><h4>白话 · 48</h4><p>两只箱袋，世上再也找不出，
+连瓜园带草屋，都装得进去。
+要问老夫如今住在哪里，
+桃花庄上有座乐天居。</p></div></div><div class="pair" id="ysmy-33-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>韋義方讀罷了書，教當直四下搜尋。當直回來報道：「張公騎匹蹇驢，小娘子也騎著匹蹇驢兒，帶著兩枚篋袋，取真州路上而去。」韋義方和當直三人，一路趕上，則見路上人都道：「見大伯騎著蹇驢，女孩兒也騎驢兒。那小娘子不肯去，哭告大伯道：『教我歸去相辭爹媽。』那大伯把一條杖兒在手中，一路上打將這女孩兒去。好恓惶人！令人不忍見。」韋義方聽得說，兩條忿氣，從腳板灌到頂門；心上一把無明火，高三千丈，按捺不下。帶著當直，迤邐去趕。約莫去不得數十里，則是趕不上。直趕到瓜州渡口，人道見他方過江去。韋義方教討船渡江。直趕到茅山腳下。問人時，道他兩個上茅山去。韋義方吩咐了當直，寄下行李，放客店中了，自趕上山去。</p></div><div class="modern"><h4>白话 · 49</h4><p>韦义方读完树上的字，叫随从到四下里去找。随从回来禀报：“张公骑着一头瘦驴，小姐也骑着一头瘦驴，带着两只箱袋，往真州路上去了。”韦义方和两个随从一路追赶，只听路上的人都说：“看见个老大伯骑着瘦驴，姑娘也骑着头驴。那姑娘不肯走，哭着求大伯说：‘让我回去跟爹娘道个别吧！’那大伯手里拿着根棍子，一路打着姑娘往前走。真叫人心酸，看都不忍心看！”
+韦义方一听，两股怒气从脚底板直冲到头顶，心头一把无名火腾起三千丈高，怎么也按捺不住。带着随从顺路追去，约莫赶了还没几十里地，就是追不上。一直赶到瓜州渡口，人家说刚看见他们渡江过去。韦义方叫人找船渡江，直追到茅山脚下。问人，都说那两人上茅山去了。韦义方吩咐随从把行李寄放在客店里，自己赶上山去。</p></div></div><div class="pair" id="ysmy-33-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>行了半日，那裏見得桃花莊？正行之次，見一條大溪攔路，但見：</p></div><div class="modern"><h4>白话 · 50</h4><p>走了半天，哪里看得见桃花庄？正走着，一条大溪拦住去路。只见眼前一派景色。</p></div></div><div class="pair" id="ysmy-33-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>寒溪湛湛，流水冷冷。照人清影澈冰壺，極目浪花番瑞雪。垂楊掩映長堤岸，世俗行人絕往來。</p></div><div class="modern"><h4>白话 · 51</h4><p>寒溪深清，流水清冷。
+人影照在水里，清澈得像映在冰壶里，放眼望去，浪花翻起一片瑞雪。
+垂杨掩映着长长的堤岸，尘世的行人从来不曾到这里往还。</p></div></div><div class="pair" id="ysmy-33-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>韋義方到溪邊，自思量道：「趕了許多路，取不得妹子歸去，怎地見得爹爹、媽媽？不如跳在溪水裏死休。」遲疑之間，著眼看時，則見溪邊石壁上，一道瀑布泉流將下來，有數片桃花，浮在水面上。韋義方道：「如今是六月，怎得桃花片來？上面莫是桃花莊，我那妹夫張公住處？」則聽得溪對岸一聲哨笛兒響，看時，見一個牧童騎著蹇驢，在那裏吹這哨笛兒。但見：</p></div><div class="modern"><h4>白话 · 52</h4><p>韦义方来到溪边，心里盘算：“赶了这么远的路，接不回妹妹，怎么好回去见爹娘？不如跳进溪里死了算了！”正犹豫间，定睛看去，只见溪边石壁上，一道瀑布飞流直下，水面上漂着几片桃花。韦义方说：“如今是六月，哪来的桃花瓣？上头莫非就是桃花庄，我那妹夫张公住的地方？”忽听溪对岸一声哨笛响，望去，只见一个牧童骑着头瘦驴，正在那儿吹哨笛。好一幅画面。</p></div></div><div class="pair" id="ysmy-33-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>濃綠成陰古渡頭，牧童橫笛倒騎牛。笛中一曲《昇平樂》，喚起離人萬種愁。</p></div><div class="modern"><h4>白话 · 53</h4><p>古渡口上，浓绿的树叶连成一片荫凉，
+牧童倒骑着牛，横着笛子。
+笛子里吹出一曲《升平乐》，
+却勾起远离亲人的游子万般愁绪。</p></div></div><div class="pair" id="ysmy-33-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>牧童近溪邊來，叫一聲：「來者莫是韋義方？」義方應道：「某便是。」牧童說：「奉張真人法旨，教請舅舅過來。」牧童教蹇驢渡水，令韋官人坐在驢背渡過溪去。牧童引路，到一所莊院。怎見得？有《臨江仙》為證：</p></div><div class="modern"><h4>白话 · 54</h4><p>牧童走近溪边，叫道：“来的莫非是韦义方？”义方应声道：“正是我。”牧童说：“奉张真人法旨，请舅爷过溪去。”牧童叫瘦驴蹚过水来，让韦大人骑在驴背上过了溪。牧童在前面带路，来到一座庄院。庄院里是什么样子？有首《临江仙》为证。</p></div></div><div class="pair" id="ysmy-33-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>快活無過莊家好，竹籬茅舍清幽。春耕夏種及秋收，冬間觀瑞雪，醉倒被蒙頭。</p></div><div class="modern"><h4>白话 · 55</h4><p>天下最快活的莫过于庄户人家，竹篱茅屋清静幽雅。
+春天耕田，夏天播种，秋天收庄稼。
+冬天赏瑞雪，喝醉了倒头一睡，拉起被子蒙住头。</p></div></div><div class="pair" id="ysmy-33-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>門外多栽榆柳樹，楊花落滿溪頭。絕無閒悶與閒愁，笑他名利客，役役市廛游。</p></div><div class="modern"><h4>白话 · 56</h4><p>门外栽了好些榆树柳树，杨花落满溪头。
+一点闲闷闲愁也没有。
+好笑那些追名逐利的客人，成天在市井里奔波忙碌。</p></div></div><div class="pair" id="ysmy-33-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>到得莊前，小童入去。從籬園裏走出兩個朱衣吏人來，接見這韋義方，道：「張真人方治公事，未暇相待，令某等相款。」遂引到一個大四望亭子上，看這牌上寫著「翠竹亭」，但見：</p></div><div class="modern"><h4>白话 · 57</h4><p>到了庄前，小童先进去。从篱笆园里走出两个穿红衣的差役，迎接韦义方，说：“张真人正在办理公事，一时没空接待，叫我们两位先招待您。”说着把他引到一座四面都能远眺的大亭子里。看那匾额上写着“翠竹亭”，只见亭子周围是这样的景色。</p></div></div><div class="pair" id="ysmy-33-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>茂林鬱鬱，修竹森森。翠陰遮斷屏山，密葉深茂軒檻。煙鎖幽亭仙鶴唳，雲迷深谷野猿啼。</p></div><div class="modern"><h4>白话 · 58</h4><p>茂密的树林郁郁葱葱，修长的竹子森森挺立。
+一片浓荫遮住了屏风般的山峦，枝叶密密地掩着亭中的栏杆。
+轻烟笼罩幽亭，传来仙鹤长鸣，云雾迷蒙的深谷里，听得野猿啼叫。</p></div></div><div class="pair" id="ysmy-33-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>亭子上鋪陳酒器，四下裏都種夭桃豔杏，異卉奇葩，簇著這座亭子。朱衣吏人與義方就席飲宴。義方欲待問張公是何等人，被朱衣人連勸數杯，則問不得。及至筵散，朱衣相辭自去，獨留韋義方在翠竹軒，只教少待。</p></div><div class="modern"><h4>白话 · 59</h4><p>亭上摆好了酒具，四下里遍栽鲜艳的桃花、杏花，奇花异草簇拥着这座亭子。红衣差役陪义方入席饮酒。义方想问张公究竟是个什么人，两个红衣人却接连劝了好几杯酒，叫他一直没机会开口。等到宴席散了，红衣人告辞而去，单把韦义方留在翠竹轩，只叫他稍等。</p></div></div><div class="pair" id="ysmy-33-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>韋義方等待多時無信，移步下亭子來。正行之間，在花木之外，見一座殿屋，裏面有人說話聲。韋義方把舌頭舔開朱紅球路亭隔看時，但見：</p></div><div class="modern"><h4>白话 · 60</h4><p>韦义方等了许久，没一点消息，便举步走下亭子。正走着，忽见花木外面有座殿宇，里头传出说话声。义方走近那朱红色、饰着连环球纹的窗格，用舌尖舔开窗纸，往里一瞧，只见殿中好一番气象。</p></div></div><div class="pair" id="ysmy-33-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>朱欄玉砌，峻宇彫牆。雲屏與珠箔齊開，寶殿共瓊樓對峙。靈芝叢畔，青鸞彩鳳交飛；琪樹陰中，白鹿玄猿並立。玉女金童排左右，祥煙瑞氣散氤氳。</p></div><div class="modern"><h4>白话 · 61</h4><p>朱红的栏杆，白玉的台阶，高耸的屋宇，雕花的墙壁。
+云纹屏风和珍珠帘子一齐敞开，宝殿和玉楼相对耸立。
+灵芝丛旁，青鸾和彩凤交错飞翔，玉树荫下，白鹿和黑猿并肩站立。
+玉女金童分列两边，祥云瑞气弥漫四方。</p></div></div><div class="pair" id="ysmy-33-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>見這張公頂冠穿履，佩劍執圭，如王者之服，坐於殿上。殿下列兩行朱衣吏人，或神或鬼。兩面鐵枷，：上手枷著一個紫袍金帶的人，稱是某州城隍，因境內虎狼傷人，有失檢舉；下手枷著一個頂盔貫甲，稱是某縣山神，虎狼損害平人，部轄不前。看這張公書斷，各有罪名。韋義方就窗眼內望見，失聲叫道：「怪哉，怪哉！」殿上官吏聽得，即時差兩個黃巾力士，捉將韋義方來，驅至堦下。官吏稱韋義方不合漏泄天機，合當有罪。急得韋義方叩頭告罪。</p></div><div class="modern"><h4>白话 · 62</h4><p>只见张公头戴冠，脚穿礼鞋，腰间佩剑，手执玉圭，像帝王那样穿戴齐整，坐在殿上。殿下排列着两行红衣差役，有神也有鬼。还有两副铁枷，靠上首的一副枷着个紫袍金带的人，说是某州的城隍，因境内虎狼伤人，没能及时查报。靠下首的一副枷着个头戴盔、身穿甲的人，说是某县的山神，因虎狼伤害平民，他没能好好管束。只见张公提笔判案，分别给他们定了罪名。
+韦义方从窗眼里看到这里，失声叫道：“奇怪，真奇怪！”殿上的官吏听见，立即派了两个黄巾力士，捉住韦义方，赶到台阶下。官吏说韦义方不该泄露天机，理当治罪。急得韦义方一个劲儿叩头请罪。</p></div></div><div class="pair" id="ysmy-33-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>真人正恁麼說，只見屏風後一個婦人，鳳冠霧帔，珠履長裙，轉屏風背後出來，正是義方妹子文女，跪告張公道：「告真人，念是妾親兄之面，可饒恕他。」張公道：「韋義方本合為仙，不合以劍剁吾，吾以親戚之故，不見罪。今又窺覷吾之殿宇，欲泄天機，看你妹妹面，饒你性命。我與你十萬錢，把件物事與你為照去支討。」張公移身，已挺腳步入殿裏。去不多時，取出一個舊席帽兒，付與韋義方，教往楊州開明橋下，尋開生藥鋪申公，憑此為照，取錢十萬貫。張公道：「仙凡異路，不可久留。」令吹哨笛的小童：「送韋舅乘蹇驢，出這桃花莊去。」到溪邊，小童就驢背上把韋義方一推，頭掉腳掀，攧將下去。義方如醉醒夢覺，卻在溪岸上坐地。看那懷中，有個帽兒，似夢非夢，遲疑未決。且只得攜著席帽兒，取路下山來。</p></div><div class="modern"><h4>白话 · 63</h4><p>真人正说着，只见屏风后面转出一位妇人，头戴凤冠，肩披轻雾似的霞帔，脚穿珠鞋，身着长裙，正是义方的妹妹文女。她跪下求张公说：“求真人看在他是妾身亲哥哥的分上，饶了他吧！”张公说：“韦义方，你本该成仙，偏不该拿剑砍我。我看在亲戚的分上，没怪罪你。今天又来偷看我的宫殿，想泄露天机。看在你妹妹面上，饶你性命。我给你十万钱，再给你件东西，拿去做凭证支取。”
+张公转身迈步进了内殿，不多时拿出一顶旧席帽，交给韦义方，叫他去扬州开明桥下，找开生药铺的申公，凭这顶帽子支取十万贯钱。</p><p>张公说：“神仙和凡人各有各的去处，你不能久留。”吩咐吹哨笛的小童：“送韦舅爷骑瘦驴出桃花庄去。”到了溪边，小童把骑在驴背上的韦义方一推，义方头朝下，脚朝天，摔了下来。恍惚间像醉后醒来，又像一梦初醒，人却坐在溪岸上。往怀里一看，果真有顶帽子。像梦又不像梦，一时也拿不准，只得带上席帽，找路下山。</p></div></div><div class="pair" id="ysmy-33-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>回到昨所寄行李店中，尋兩個當直不見。只見店二哥出來，說道：「二十年前有個韋官，寄下行李，上茅山去擔閣。兩個當直等不得，自歸去了。如今恰好二十年，是隋煬帝大業二年。」韋義方道：「昨日纔過一日，卻是二十年！我且歸去六合縣滋生駟馬監，尋我二親。」便別了店主人。來到六合縣，問人時，都道：「二十年前，滋生駟馬監裏有個韋諫議，一十三口，白日上昇，至今昇仙臺古跡尚存。」道：「是有個直閣，去了不歸。」韋義方聽得說，仰面大哭：「二十年則一日過了，父母俱不見，一身無所歸。如今沒計奈何，且去尋申公討這十萬貫錢。」</p></div><div class="modern"><h4>白话 · 64</h4><p>回到昨天寄放行李的店里，怎么也找不到两个随从。只见店小二出来说：“二十年前，有位姓韦的官人把行李寄在这里，上茅山去一耽搁就没回来。两个随从等不下去，自己先回家去了。到如今恰好二十年，已经是隋炀帝大业二年了。”韦义方说：“昨天到今天才过了一天，怎么就二十年了！我还是先回六合县滋生驷马监去找爹娘吧。”
+当下别了店主人，回到六合县。问人，都说：“二十年前，滋生驷马监里有位韦谏议，一家十三口，大白天飞升上天，至今升仙台的古迹还在呢。”又说：“他家倒是有个做直阁的，出门以后就没回来。”韦义方听了，仰面大哭：“二十年竟像一天就过去了！爹娘都不见了，剩下我一个，无家可归。如今没别的办法，且去找申公讨这十万贯钱吧。”</p></div></div><div class="pair" id="ysmy-33-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>當時從六合縣取路，迤邐直到揚州，問人尋到開明橋下，果然有個申公，開生藥鋪。韋義方來到生藥鋪前，見一個老兒，生得形容古怪，裝束清奇：</p></div><div class="modern"><h4>白话 · 65</h4><p>当下从六合县上路，一路走到扬州，向人打听，找到了开明桥下，果然有个申公开着生药铺。韦义方来到药铺门前，只见一个老头儿，相貌古怪，打扮得清雅出奇。</p></div></div><div class="pair" id="ysmy-33-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>頷邊銀剪蒼髯，頭上雪堆白髮。鳶肩龜背，有如天降明星；鶴骨鬆形，好似化胡老子。多疑商嶺逃秦客，料是磻溪執釣人。</p></div><div class="modern"><h4>白话 · 66</h4><p>下巴上灰白的胡须像银丝剪成，头顶上满头白发像雪堆起来。
+肩头高耸像鹞鹰，背脊隆起像龟壳，活似天上的星宿降临。
+骨骼清奇如鹤，身姿挺拔如松，恰似西出关外教化胡人的老子。
+叫人疑心是当年避秦隐居商山的老人，又像是在磻溪垂钓的姜太公。</p></div></div><div class="pair" id="ysmy-33-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>在生藥鋪裏坐。韋義方道：「老丈拜揖！這裏莫是申公生藥鋪？」公公道：「便是。」韋義方著眼看生藥鋪廚裏：</p></div><div class="modern"><h4>白话 · 67</h4><p>那老人正坐在生药铺里。韦义方上前说：“老丈，请受我一礼！这里可是申公的生药铺？”老人说：“正是。”韦义方睁眼往铺子里的药柜看去。</p></div></div><div class="pair" id="ysmy-33-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>四個茖荖三個空，一個盛著西北風。</p></div><div class="modern"><h4>白话 · 68</h4><p>四个格子，三个空，
+还有一个装的是西北风。</p></div></div><div class="pair" id="ysmy-33-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>韋義方肚裏思量道：「卻那裏討十萬貫錢支與我？」且問大伯，買三文薄荷。公公道：「好薄荷！《本草》上說涼頭明目。要買幾文？」韋義方道：「回三錢。」公公道：「恰恨缺。」韋義方道：「回些個百藥煎。」公公道：「百藥煎能消酒麵，善潤咽喉。要買幾文？」韋義方道：「回三錢。」公公道：「恰恨賣盡。」韋義方道：「回些甘草。」公公道：「好甘草！性平無毒，能隨諸藥之性，解金石草木之毒，市語叫做『國老』。</p><p>要買幾文？」韋義方道：「問公公回五錢。」公公道：「好教官人知，恰恨也缺。」韋義方對著公公道：「我不來買生藥，一個人傳語，是種瓜的張公。」申公道：「張公卻沒事，傳語我做甚麼？」韋義方道：「教我來討十萬貫錢。」申公道：「錢卻有，何以為照？」韋義方去懷裏摸索一和，把出蓆帽兒來。申公看著青布簾裏，叫渾家出來看。青布簾起處，見個十七八歲的女孩兒出來，道：「丈夫叫則甚？」</p><p>韋義方心中道：「卻和那張公一般，愛娶後生老婆。」申公教渾家看這蓆帽兒，是也不是。女孩兒道：「前日張公騎著蹇驢兒，打門前過，蓆帽兒綻了，教我縫。當時沒皂線，我把紅線縫著頂上。」翻過來看時，果然紅線縫著頂。申公即時引韋義方入去家裏，交還十萬貫錢。韋義方得這項錢，把來修橋作路，散與貧人。</p></div><div class="modern"><h4>白话 · 69</h4><p>韦义方心里想：“他从哪儿弄十万贯钱给我？”姑且先试试，向大伯买三文钱薄荷。老人说：“薄荷好啊！《本草》上说能清凉头脑，明亮眼睛。要买几文？”韦义方说：“给我来三钱的。”老人说：“偏巧缺货。”韦义方说：“那就来点儿百药煎。”老人说：“百药煎能解酒，能消面食，最能润喉。要买几文？”韦义方说：“来三钱的。”老人说：“偏巧卖完了。”韦义方说：“来些甘草。”老人说：“甘草好啊！</p><p>药性平和，没有毒，能配合各种药的药性，能解金石草木的毒，行里人叫它‘国老’。要买几文？”韦义方说：“劳驾给我来五钱的。”老人说：“告诉官人，偏巧也缺了货。”
+韦义方对老人说：“我其实不是来买生药的，有个人托我带话给您，就是种瓜的张公。”申公说：“张公好端端的，托你带什么话给我？”韦义方说：“叫我来取十万贯钱。”申公说：“钱倒有，拿什么做凭证？”韦义方往怀里摸索一阵，把席帽拿了出来。</p><p>申公朝青布帘里望去，叫妻子出来认一认。青布帘一掀，只见一个十七八岁的姑娘走出来，问：“丈夫叫我做什么？”韦义方心想：“倒跟那张公一样，爱娶年轻老婆。”
+申公叫妻子看看，这顶席帽对不对。姑娘说：“前些天张公骑着头瘦驴打门前过，席帽开了线，叫我替他缝。当时找不着黑线，我拿红线在帽顶上缝了几针。”翻过来一看，帽顶果然是红线缝的。申公立刻领韦义方进屋，交给他十万贯钱。韦义方得了这笔钱，拿来修桥铺路，分给穷人。</p></div></div><div class="pair" id="ysmy-33-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>忽一日，打一個酒店前過，見個小童，騎隻驢兒。韋義方認得是當日載他過溪的，問小童道：「張公在那裏？」小童道：「見在酒店樓上，共申公飲酒。」韋義方上酒店樓上來，見申公與張公對坐，義方便拜。張公道：「我本上仙長興張古老。文女乃上天玉女，只因思凡，上帝恐被凡人點污，故令吾托此態取歸上天。韋義方本合為仙，不合殺心太重，止可受揚州城隍都土地。」道罷，用手一招，叫兩隻仙鶴。申公與張古老各乘白鶴，騰空而去。則見半空遺下一幅紙來，拂開看時，只見紙上題著八句詩，道是：</p></div><div class="modern"><h4>白话 · 70</h4><p>忽然有一天，韦义方从一家酒店门前经过，看见个小童骑着头驴。韦义方认得，正是那天送他过溪的，便问小童：“张公在哪里？”小童说：“这会儿正在酒店楼上，跟申公喝酒。”韦义方上楼，只见申公跟张公对面坐着，赶紧上前拜见。张公说：“我本是上仙，长兴的张古老。文女原是天上的玉女，只因动了下凡的念头，上帝怕她被凡人玷污，特地命我化作这副模样，娶她回天上去。韦义方，你本来也该成仙，偏偏杀心太重，只能授你扬州城隍都土地的神职。”说完一招手，唤来两只仙鹤。申公和张古老各骑一只白鹤，腾空而去。只见半空中飘下一张纸来，展开一看，纸上题了八句诗。</p></div></div><div class="pair" id="ysmy-33-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>一別長興二十年，鋤瓜隱蹟暫居廛。因嗟世上凡夫眼，誰識塵中未遇仙？授職義方封土地，乘鸞文女得昇天。從今跨鶴樓前景，壯觀維揚尚儼然。</p></div><div class="modern"><h4>白话 · 71</h4><p>离开长兴，一别就是二十年，
+种瓜锄地，隐去仙踪，暂住人间。
+可叹世上尽是凡人的眼光，
+谁认得尘世间尚未显露身份的神仙？
+授官给义方，封他做土地神，
+文女乘着鸾鸟，得以上天。
+从此楼前留下乘鹤飞升的胜景，
+扬州这番壮观，至今还历历在眼前。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B732.html#ysmy-32">上一篇 · 游酆都胡母迪吟诗</a> <a href="%E5%8D%B734.html#ysmy-34">下一篇 · 李公子救蛇获称心</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

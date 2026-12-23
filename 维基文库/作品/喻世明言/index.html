@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#volume-00">卷首 · 序</a></li><li><a href="#volume-01">卷一 · 蒋兴哥重会珍珠衫</a></li><li><a href="#volume-02">卷二 · 陈御史巧勘金钗钿</a></li><li><a href="#volume-03">卷三 · 新桥市韩五卖春情</a></li><li><a href="#volume-04">卷四 · 闲云庵阮三偿冤债</a></li><li><a href="#volume-05">卷五 · 穷马周遭际卖䭔媪</a></li><li><a href="#volume-06">卷六 · 葛令公生遣弄珠儿</a></li><li><a href="#volume-07">卷七 · 羊角哀舍命全交</a></li><li><a href="#volume-08">卷八 · 吴保安弃家赎友</a></li><li><a href="#volume-09">卷九 · 裴晋公义还原配</a></li><li><a href="#volume-10">卷十 · 滕大尹鬼断家私</a></li><li><a href="#volume-11">卷十一 · 赵伯升茶肆遇仁宗</a></li><li><a href="#volume-12">卷十二 · 众名姬春风吊柳七</a></li><li><a href="#volume-13">卷十三 · 张道陵七试赵升</a></li><li><a href="#volume-14">卷十四 · 陈希夷四辞朝命</a></li><li><a href="#volume-15">卷十五 · 史弘肇龙虎君臣会</a></li><li><a href="#volume-16">卷十六 · 范巨卿鸡黍死生交</a></li><li><a href="#volume-17">卷十七 · 单符郎全州佳偶</a></li><li><a href="#volume-18">卷十八 · 杨八老越国奇逢</a></li><li><a href="#volume-19">卷十九 · 杨谦之客舫遇侠僧</a></li><li><a href="#volume-20">卷二十 · 陈从善梅岭失浑家</a></li><li><a href="#volume-21">卷二十一 · 临安里钱婆留发迹</a></li><li><a href="#volume-22">卷二十二 · 木绵庵郑虎臣报冤</a></li><li><a href="#volume-23">卷二十三 · 张舜美灯宵得丽女</a></li><li><a href="#volume-24">卷二十四 · 杨思温燕山逢故人</a></li><li><a href="#volume-25">卷二十五 · 晏平仲二桃杀三士</a></li><li><a href="#volume-26">卷二十六 · 沈小官一鸟害七命</a></li><li><a href="#volume-27">卷二十七 · 金玉奴棒打薄情郎</a></li><li><a href="#volume-28">卷二十八 · 李秀卿义结黄贞女</a></li><li><a href="#volume-29">卷二十九 · 月明和尚度柳翠</a></li><li><a href="#volume-30">卷三十 · 明悟禅师赶五戒</a></li><li><a href="#volume-31">卷三十一 · 闹阴司司马貌断狱</a></li><li><a href="#volume-32">卷三十二 · 游酆都胡母迪吟诗</a></li><li><a href="#volume-33">卷三十三 · 张古老种瓜娶文女</a></li><li><a href="#volume-34">卷三十四 · 李公子救蛇获称心</a></li><li><a href="#volume-35">卷三十五 · 简帖僧巧骗皇甫妻</a></li><li><a href="#volume-36">卷三十六 · 宋四公大闹禁魂张</a></li><li><a href="#volume-37">卷三十七 · 梁武帝累修成佛</a></li><li><a href="#volume-38">卷三十八 · 任孝子烈性为神</a></li><li><a href="#volume-39">卷三十九 · 汪信之一死救全家</a></li><li><a href="#volume-40">卷四十 · 沈小霞相会出师表</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>一个远行的商人，在别人身上认出了自家的珍珠衫。衣裳怎么到了那人手里？他听对方讲完了艳遇，又该怎么开口？卷一可以跟着这件衣裳读。四十卷各讲一个故事，有市井人家的悲欢，也有朋友之间的生死之约。喜欢看断案，可从卷二的金钗、卷十的遗嘱读起。</p><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p><p class="meta">卷首序一篇、正文四十卷，共2423段原文。全部篇目已补简介和逐段白话。卷十三、卷十四、卷十五、卷二十二、卷三十七、卷三十九录文有疑缺，已标出。</p><div class="links"><a href="https://zh.wikisource.org/wiki/喻世明言" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80&amp;oldid=2334831" target="_blank" rel="noopener noreferrer">核对原书目录</a> <a href="../../index.html#book?book=b-736f049a98bc06">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代</h2><h3>作者介绍</h3><p>冯梦龙，苏州长洲人，也搜集民歌、编戏曲。他把说书传统里的短篇整理成供人案头阅读的书，这部集子又称《古今小说》。</p><h3>时代背景</h3><p>晚明江南书坊刊行“三言”，《喻世明言》居首。首篇从走广东的商人之家写起：丈夫出门行商、妻子在家、衣物经别人转手，生意路线竟成为秘密传开的路线。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80&amp;oldid=2334831" target="_blank" rel="noopener noreferrer">《喻世明言》作品页</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC01%E5%8D%B7&amp;oldid=2044775" target="_blank" rel="noopener noreferrer">原书·第一卷</a> <a href="https://zh.wikisource.org/w/index.php?title=Author%3A%E9%A6%AE%E5%A4%A2%E9%BE%8D&amp;oldid=2307898" target="_blank" rel="noopener noreferrer">维基文库·作者小传</a></div></section><section class="panel"><h2>篇章目录</h2><div class="summary-grid"><section id="volume-00"><article class="summary-entry" id="summary-ysmy-00"><h3><small>卷首</small><a href="%E5%8D%B700.html#ysmy-00">序</a></h3><details><summary aria-label="序简介">简介</summary><p>绿天馆主人从南宋太监搜罗话本讲到书场里的听众，反问通俗小说凭什么能让胆小的人想拔刀、刻薄的人变厚道。他也交代了这四十篇故事怎样从茂苑野史的家藏中选出，交书商合刻。</p></details></article></section><section id="volume-01"><article class="summary-entry" id="summary-ysmy-01"><h3><small>卷一</small><a href="%E5%8D%B701.html#ysmy-01">蒋兴哥重会珍珠衫</a></h3><details><summary aria-label="蒋兴哥重会珍珠衫简介">简介</summary><p>蒋兴哥出门经商，答应妻子王三巧儿，明年椿树发芽时就回来。一场病误了归期。三巧儿隔帘张望，把衣着相似的徽商陈大郎错认成丈夫，大郎却以为她看上了自己。薛婆收了大郎的金银，用一箱珠宝敲开蒋家的门，借七夕夜里的黑暗把他领上了三巧儿的床。临别时三巧儿送给他一件祖传的珍珠衫。</p><p>苏州酒席上，陈大郎结识了一位自称姓罗的襄阳客商，露出贴身的珍珠衫，竟托他给三巧儿捎信。这个“罗兄”正是随母姓行商的蒋兴哥。兴哥休了三巧儿，却在她改嫁吴知县时送还十六箱嫁妆。陈大郎遭劫病死，妻子平氏为安葬他而改嫁。兴哥从新妻的衣箱里认出珍珠衫，这才知道自己娶的是谁。</p><p>后来兴哥争珠时扯倒一位老人，老人当场身亡。三巧儿从丈夫案头的状纸上认出“罗德”，谎称是亲哥哥，跪求营救。吴知县判兴哥以子礼送葬，见二人相拥痛哭，问明原委，便让他们团聚。平氏仍做正妻，三巧儿回到蒋家做了妾。</p></details></article></section><section id="volume-02"><article class="summary-entry" id="summary-ysmy-02"><h3><small>卷二</small><a href="%E5%8D%B702.html#ysmy-02">陈御史巧勘金钗钿</a></h3><details><summary aria-label="陈御史巧勘金钗钿简介">简介</summary><p>卖油的金孝拾到三十两银子，主动寻人归还，失主却硬说丢了五十两。知县顺着他的话判了案，叫他自去找那五十两，把三十两判给金孝养老母。这段开场故事，引出一场有人失妻、有人得妻的官司。</p><p>顾佥事嫌女婿鲁学曾穷，想悔婚。孟夫人暗约学曾来取聘资，学曾为借一身像样的衣裳，反叫表兄梁尚宾冒名赴约，骗走银钱首饰，又骗奸了阿秀。三天后，阿秀隔帘把仅剩的金钗、金花钿交给真正的学曾，回房自尽。老园丁认错人，知县屈打成招，学曾被判绞刑。</p><p>陈御史从两次进门的路径问出借衣之事，装作急于脱货的布商，引梁尚宾用银杯、首饰抵账，拿到了赃物。梁尚宾被判处斩，又诬陷已被他休弃的田氏。田氏带着休书求助时，阿秀借她的口请求母亲续上两家姻亲。顾家收田氏做义女，学曾以金钗、金花钿为聘，与她成婚。</p></details></article></section><section id="volume-03"><article class="summary-entry" id="summary-ysmy-03"><h3><small>卷三</small><a href="%E5%8D%B703.html#ysmy-03">新桥市韩五卖春情</a></h3><details><summary aria-label="新桥市韩五卖春情简介">简介</summary><p>吴山替父亲照管灰桥市的丝绵铺。韩家借住铺后空屋，排行第五的金奴拔走吴山的金簪，引他上楼。两人的私情被邻居撞破，韩家又招来旧主顾，街坊不肯容留，吴山送了钱让他们搬回城里。</p><p>吴山在家养病，金奴托八老送来一封信和两个猪肚。吴山借口进城收账，去了金奴的新住处。午睡时，一个胖和尚入梦逼他出家。吴山回家病倒，几次梦见和尚来索命，才向父母说出实情。和尚借他的口说自己死在羊毛寨，想找替身。吴父履约去金奴家做法事。吴山养了半年才重回铺子，此后不再登韩家的门。</p></details></article></section><section id="volume-04"><article class="summary-entry" id="summary-ysmy-04"><h3><small>卷四</small><a href="%E5%8D%B704.html#ysmy-04">闲云庵阮三偿冤债</a></h3><details><summary aria-label="闲云庵阮三偿冤债简介">简介</summary><p>陈太尉要招一个将相之子，才貌得配得上女儿，还得中了进士。亲事一拖再拖，玉兰十九岁仍未许人。元宵听见对门阮三吹箫，她送出一枚金戒指，刚见一面便被父亲回府的喊声惊散。阮三相思成病，好友张远托王尼姑传话，尼姑亮出那枚戒指，哄得玉兰拿出另一枚，约定浴佛节在庵里相见。</p><p>阮三死在闲云庵里。玉兰怀了遗腹子，陈、阮两家议定，对外只说两人早已订婚。玉兰带儿子认亲，祭奠亡夫，梦见阮三说出前世负约、今生偿命的缘故。儿子陈宗阮中状元，街坊从讥笑变成称赞，后来他又为母亲请建贤节牌坊。</p></details></article></section><section id="volume-05"><article class="summary-entry" id="summary-ysmy-05"><h3><small>卷五</small><a href="%E5%8D%B705.html#ysmy-05">穷马周遭际卖䭔媪</a></h3><details><summary aria-label="穷马周遭际卖䭔媪简介">简介</summary><p>茌平人马周有学问，却因贪杯屡遭刺史训斥，索性辞去助教，到长安求出路。他在新丰客店喝了三斗多酒，拿余酒洗脚。店主王公看他不凡，谢绝他用狐裘抵账，又写信介绍他到外甥女王媪的铺子里借住。</p><p>卖䭔的王媪梦见白马化龙，见穿白衣的马周来投，留他住下。为避闲言，她把马周荐给想纳她为妾的中郎将常何。马周代拟的二十条建议得到太宗赏识，受召入仕，常何转而替他向王媪求亲。马周做到吏部尚书，赠王公千金，又举荐了当年斥责自己的刺史。</p></details></article></section><section id="volume-06"><article class="summary-entry" id="summary-ysmy-06"><h3><small>卷六</small><a href="%E5%8D%B706.html#ysmy-06">葛令公生遣弄珠儿</a></h3><details><summary aria-label="葛令公生遣弄珠儿简介">简介</summary><p>楚庄王让群臣都解了帽带，替酒后调戏美人的将领遮掩，后来那人冒死救他。说书人由此讲到五代。后梁葛周的部下申徒泰在岳云楼贪看宠妾弄珠儿，连主帅叫他都没听见，事后怕被治罪。葛周却照常用他。郯城一战，申徒泰独骑破阵，斩了敌军先锋。</p><p>葛周认定申徒泰钟情于弄珠儿，不顾她哭求反对，命她搬去西房，另备嫁妆。迁居那天，他才告诉申徒泰，要把弄珠儿嫁给他，连旧府也给他们居住。婚后葛周亲自登门，任命申徒泰为参谋。申徒泰从妻子口中听到赠婚的缘故，军中传开此事，将士都愿为葛周效力。</p></details></article></section><section id="volume-07"><article class="summary-entry" id="summary-ysmy-07"><h3><small>卷七</small><a href="%E5%8D%B707.html#ysmy-07">羊角哀舍命全交</a></h3><details><summary aria-label="羊角哀舍命全交简介">简介</summary><p>左伯桃到楚国求仕，雨夜借住在羊角哀家。两人一见如故，结为兄弟，结伴南行。大雪封山，衣粮只够一人活命。伯桃把衣服和干粮全让给角哀，自己死在枯桑里。角哀见到楚元王，献上十策，受封后请假回山安葬伯桃。</p><p>伯桃托梦说邻墓的荆轲逼他迁坟。角哀烧了几十个草人，挡不住荆轲和高渐离。乡民又拦着他不让烧庙，他便留下奏表，自刎去阴间助战。次日荆轲墓裂庙毁，楚王为羊、左二人建了忠义之祠。</p></details></article></section><section id="volume-08"><article class="summary-entry" id="summary-ysmy-08"><h3><small>卷八</small><a href="%E5%8D%B708.html#ysmy-08">吴保安弃家赎友</a></h3><details><summary aria-label="吴保安弃家赎友简介">简介</summary><p>郭仲翔随李蒙南征，接到素未谋面的同乡吴保安来信，当即荐他入幕。不料唐军中伏，仲翔被俘，赎价一千匹绢。保安替他奔走长安，却得知郭相已死。他离家经商十年，凑得七百匹绢。妻子张氏带儿寻夫，遇上新任都督杨安居，安居又借出官绢四百匹。保安先赎仲翔，两个朋友这才头一回见面。</p><p>多年后仲翔到彭山寻访恩人，保安夫妇已病故六年。仲翔忍着脚上钉伤复发的疼痛，亲背两人遗骨返乡安葬，与他们的儿子吴天祐守墓三年。他给天祐授经、娶亲、分家财，又上疏让官。朝廷另授天祐岚谷县尉，仲翔仍任岚州长史。后人建双义祠祭祀郭、吴二人。</p></details></article></section><section id="volume-09"><article class="summary-entry" id="summary-ysmy-09"><h3><small>卷九</small><a href="%E5%8D%B709.html#ysmy-09">裴晋公义还原配</a></h3><details><summary aria-label="裴晋公义还原配简介">简介</summary><p>裴度年轻时拾还三条宝带，救了一位妇人身陷牢狱的父亲。做了宰相后，他不拒各地献送的女乐。万泉县令趁黄家扫墓抢走已订婚的小娥，交给晋州刺史。刺史谎称她已入相府，实则留她在衙门排练，等裴度寿辰再献。</p><p>小娥的未婚夫唐璧赴湖州上任，途中又被劫去任命文书。他在客店对一个自称相府亲随的紫衫人诉苦，直言裴度纵容送礼，拆散了他们。紫衫人正是裴度。他回府查问小娥，验过聘礼碧玉玲珑，请唐璧进府，亲自主婚，赠千贯路费，并替他补办官文。夫妻回乡见过岳父，一同赴任。</p></details></article></section><section id="volume-10"><article class="summary-entry" id="summary-ysmy-10"><h3><small>卷十</small><a href="%E5%8D%B710.html#ysmy-10">滕大尹鬼断家私</a></h3><details><summary aria-label="滕大尹鬼断家私简介">简介</summary><p>倪太守晚年得子，怕长子倪善继为独占家产加害弟弟，明着把家业交给善继，暗中托妾梅氏收好一幅行乐图。善继把母子赶到东庄，分给他们的尽是破屋薄田。十四岁的善述在关王庙前听成大讲起滕知县为他洗雪杀人冤案，便劝母亲拿画去告状。</p><p>滕知县从画背发现藏银的遗书，假装与倪太守的鬼魂当面商议，哄善继答应把旧宅及宅内财物让给弟弟。善述得了十坛白银，知县却私拿了一坛黄金，远超遗书所许的三百两谢银。后来善述一家兴旺，善继的儿子们败光家产，连大宅也卖给了叔叔。</p></details></article></section><section id="volume-11"><article class="summary-entry" id="summary-ysmy-11"><h3><small>卷十一</small><a href="%E5%8D%B711.html#ysmy-11">赵伯升茶肆遇仁宗</a></h3><details><summary aria-label="赵伯升茶肆遇仁宗简介">简介</summary><p>成都书生赵旭进京应试，原被选为榜首，因卷中“唯”字偏旁写错，又不能回答仁宗的拆字诘问，落榜后困居东京。仁宗梦见九轮红日，听苗太监把梦解作“旭”字，便微服寻访，在状元坊茶馆认出赵旭的题词，连掉在樊楼下的扇子也从他袖中找回。</p><p>赵旭只怪自己学问未精，并不埋怨天子。仁宗自称赵大官人，许他带信去投奔西川王制置使。到了成都接官亭，同行的虞候才宣读圣旨，原来赵旭自己就是新任西川五十四州都制置使。他衣锦还乡，迎养父母，也重新收留了逃走的仆人。</p></details></article></section><section id="volume-12"><article class="summary-entry" id="summary-ysmy-12"><h3><small>卷十二</small><a href="%E5%8D%B712.html#ysmy-12">众名姬春风吊柳七</a></h3><details><summary aria-label="众名姬春风吊柳七简介">简介</summary><p>柳永排行第七，擅长填词，深受东京名妓敬慕。他赴余杭上任，途中遇见抄录柳词的江州歌妓谢玉英，相约任满同归。在余杭，他出钱为受人欺凌的周月仙赎身，成全她与黄秀才的婚事。回程未遇玉英，他留下题词，玉英读后赶到东京，两人重聚。</p><p>柳永给吕夷简写寿词，误把一首自负才华的《西江月》一并寄去，得罪宰相，遭弹劾罢官。他改名柳三变，自称奉旨填词。死后谢玉英主丧，陈师师等筹钱安葬，满城歌妓送殡。玉英不久也因哀伤去世，葬在他墓旁。此后众名妓每逢清明便到乐游原“吊柳七”。</p></details></article></section><section id="volume-13"><article class="summary-entry" id="summary-ysmy-13"><h3><small>卷十三</small><a href="%E5%8D%B713.html#ysmy-13">张道陵七试赵升</a></h3><details><summary aria-label="张道陵七试赵升简介">简介</summary><p class="meta">底本有阙文</p><p>张道陵携弟子王长寻访丹经，在蜀中行医炼丹，降白虎、废人祭，又受太上老君之命驱除鬼魔。因杀鬼过多，一时不能升天，须继续修道，等齐三人一同飞升。</p><p>吴郡赵升来拜师，先后经受辱骂、美色、黄金、猛虎、绢商诬赖和照料病丐的考验。最后他跳下悬崖摘桃，又随师父纵身入谷，与王长一同得到真传。三人到巴东驱毒龙、镇神女，给百姓留下盐井。张道陵受封正一天师，带二徒白日升天，长子张衡继承道法。</p></details></article></section><section id="volume-14"><article class="summary-entry" id="summary-ysmy-14"><h3><small>卷十四</small><a href="%E5%8D%B714.html#ysmy-14">陈希夷四辞朝命</a></h3><details><summary aria-label="陈希夷四辞朝命简介">简介</summary><p class="meta">底本有阙文</p><p>陈抟幼时得毛女授《周易》，成年后散尽家财，隐居修道。后唐明宗赐美酒美女，没能留下他。他在武当山从五位化作老人的龙学得蛰法，能长睡不食，又由五龙护送到华山。后周世宗、宋太祖和宋太宗先后征召或授爵，他都辞谢了。</p><p>宋太宗赐他“希夷先生”之号，准他在华山修道。后来他只看襄王府门前的仆役，就断定襄王有帝王之福，帮太宗定下储君。一百一十八岁时，陈抟在张超谷石室坐化。道士徐知常曾见石匣中的遗骨，奉旨再访时，通往石室的铁链却消失了。</p></details></article></section><section id="volume-15"><article class="summary-entry" id="summary-ysmy-15"><h3><small>卷十五</small><a href="%E5%8D%B715.html#ysmy-15">史弘肇龙虎君臣会</a></h3><details><summary aria-label="史弘肇龙虎君臣会简介">简介</summary><p class="meta">底本有阙文</p><p>洪内翰宴上作龙笛词，孔通判逐句指出诗词来历，引出后唐制笛匠阎招亮在东岳阴司给炳灵公制笛的奇遇。阎招亮见一名壮汉换了铜胆铁心，日后当为四镇令公，便求神让妹妹阎越英从良。越英目睹偷锅逃来的史弘肇显出白虎相，才信了哥哥的话，招他入赘。</p><p>史弘肇与结拜兄长郭威在孝义店卖狗肉，柴夫人相中郭威，托王婆为媒嫁给他。郭威赴西京自谋出路，凭武艺得符彦卿赏识，却因救人杀了尚衙内。王琇奉命趁火放他出狱，他带信投奔刘知远。</p><p>刘知远与桑维翰结怨，被派出镇太原，途中收用史弘肇。结义兄弟同为刘知远的牙将，后来做先锋助他建立后汉，史弘肇果然升为四镇令公。篇末另据《五代史》列出史弘肇的仕历与身后追封。</p></details></article></section><section id="volume-16"><article class="summary-entry" id="summary-ysmy-16"><h3><small>卷十六</small><a href="%E5%8D%B716.html#ysmy-16">范巨卿鸡黍死生交</a></h3><details><summary aria-label="范巨卿鸡黍死生交简介">简介</summary><p>张劭赴洛阳赶考，途中照料染病的范式，两人都误了考期，却结为兄弟，约定次年重阳到张家吃鸡肉黍饭。范式忙于经商，当天才记起约定，无法一日赶完千里路，竟自刎后以魂赴约。</p><p>张劭赶到山阳，见范式的灵柩停在墓前，众人怎么也移不动。他开棺哭祭后自刎，众人将二人合葬。汉明帝追封两人，命建信义之祠。</p></details></article></section><section id="volume-17"><article class="summary-entry" id="summary-ysmy-17"><h3><small>卷十七</small><a href="%E5%8D%B717.html#ysmy-17">单符郎全州佳偶</a></h3><details><summary aria-label="单符郎全州佳偶简介">简介</summary><p>西京单、邢两家指腹为婚。金兵攻破顺阳县，邢春娘父母遇害，她被掳卖到全州，改名杨玉，做了官妓。单符郎长大后以单飞英之名到全州任司户，爱慕杨玉，经郑司理相助得知她正是失散的未婚妻。他写信回家，请父亲和春娘的叔父出面，为她脱籍，重续婚约。</p><p>单飞英任满，春娘设宴告别旧日姐妹。李英求她相救，春娘劝丈夫帮李英脱籍，纳为妾。三人回到临安，单母说服丈夫留下李英。飞英后来官至太常卿，春娘抚养李英所生的儿子，儿子也读书登第。</p></details></article></section><section id="volume-18"><article class="summary-entry" id="summary-ysmy-18"><h3><small>卷十八</small><a href="%E5%8D%B718.html#ysmy-18">杨八老越国奇逢</a></h3><details><summary aria-label="杨八老越国奇逢简介">简介</summary><p>关中商人杨复小名八老，别了妻子李氏和儿子世道，到福建漳浦做生意，入赘檗家，又生一子世德。返乡途中他被倭寇掳往日本，困了十九年。再被迫随倭寇渡海时，他和十二名难友遭官军擒获，险些当作真倭寇斩首。</p><p>旧仆随童听出口音，出面作证。绍兴郡丞杨世道复审此案，母亲李氏在屏风后听出了丈夫的声音，父子相认，难友也获释。檗太守来贺，问起八老在漳浦的往事，回家请母亲辨认，才知自己正是八老的小儿子。兄弟俩同年中进士、同府为官，至此一家团圆，檗世德也恢复了杨姓。</p></details></article></section><section id="volume-19"><article class="summary-entry" id="summary-ysmy-19"><h3><small>卷十九</small><a href="%E5%8D%B719.html#ysmy-19">杨谦之客舫遇侠僧</a></h3><details><summary aria-label="杨谦之客舫遇侠僧简介">简介</summary><p>杨益赴贵州安庄任知县，途中在客船上遇到会法术的伏牛山和尚。和尚赠他路费，又带来堂侄女李氏，说她在家守寡，托她护送杨益上任。李氏预知风暴，施法平息失窃蒟酱引起的纠纷，又制服企图把持县衙的庞老人。</p><p>杨益听从李氏劝告，拜访马龙薛宣尉，凭两篇古镜铭与他结为兄弟。三年多后，杨益带着丰厚财物退官返乡。长老这才说明李氏的丈夫仍在，须送她回去。两人痛哭分别，长老将钱财分作十份，杨益得六份，李氏得三份，自己留一份，又护送杨益到临安。此后双方仍有书信往来。</p></details></article></section><section id="volume-20"><article class="summary-entry" id="summary-ysmy-20"><h3><small>卷二十</small><a href="%E5%8D%B720.html#ysmy-20">陈从善梅岭失浑家</a></h3><details><summary aria-label="陈从善梅岭失浑家简介">简介</summary><p>陈从善新授广东南雄沙角镇巡检，带着妻子张如春离京上任。紫阳真君知道如春有千日之灾，派罗童随行护送，夫妻俩却嫌他一路哭闹拖累人，把他遣了回去。梅岭北面的白猿精申阳公变出客店，夜里把如春摄进洞里。如春不肯屈从，申阳公便命人剪去她的头发，罚她光着脚挑水浇花。</p><p>陈从善平定南林村的盗匪，任满回乡，借宿红莲寺，得大惠禅师指点，在山中水潭边找到了如春。听说申阳公只怕紫阳真君，他又出寺寻访，终于迎来真君。真君命天将捉拿申阳公，派罗童救出洞中所有妇女。从善和如春一同回到东京，白头偕老。</p></details></article></section><section id="volume-21"><article class="summary-entry" id="summary-ysmy-21"><h3><small>卷二十一</small><a href="%E5%8D%B721.html#ysmy-21">临安里钱婆留发迹</a></h3><details><summary aria-label="临安里钱婆留发迹简介">简介</summary><p>临安的孩子钱婆留因降生时怪象频出，险些被父亲淹死，幸得邻居王婆婆拦下。长大后他好赌，跟顾全武一伙贩盐行劫，结义兄弟钟明、钟亮替他躲过缉捕。术士廖生从他身上认出王者之相，钟家出钱资助他投军，他也改名钱镠。</p><p>钱镠率三百人设伏，又巧用“八百里”这个村名吓退黄巢。越州刘汉宏谋夺杭州，钱镠让顾全武诈降，阵前斩杀汉宏，自己升任杭州刺史。上司董昌受预言石碑和会说话的翠鸟诱惑，擅自称王。钱镠趁他出兵湖州，夺取越州，设伏截杀董昌，连董家三百口人也下令处死。</p><p>钱镠封王后衣锦还乡，拜谢救命的王婆婆，赏赐故旧。后梁封他为吴越王，钱氏一家据有吴越九十八年，直到钱俶献出土地归顺宋朝。</p></details></article></section><section id="volume-22"><article class="summary-entry" id="summary-ysmy-22"><h3><small>卷二十二</small><a href="%E5%8D%B722.html#ysmy-22">木绵庵郑虎臣报冤</a></h3><details><summary aria-label="木绵庵郑虎臣报冤简介">简介</summary><p class="meta">底本有阙文</p><p>贾涉纳胡氏为妾，因正妻妒忌，求知县用一朵红绸花作暗号，接走胡氏保住胎儿。儿子贾似道自幼与母亲分离，败光家财后去临安投奔入宫的堂姐贾玉华，一夜富贵。他寻回生母，却暗中害死了母亲改嫁的石匠。</p><p>贾似道靠歌谣构陷吴潜，取代他做了宰相。蒙古围鄂州时，他私下许诺称臣纳币，回朝却把敌军北撤说成自己的战功。他借公田法和士籍打击异己，又因忌惮姓郑的人，把曾献诗规劝的太学生郑隆刺字发配，害他死在途中。</p><p>元军南下，贾似道被迫出征，兵败后遭罢免，贬往循州。郑隆之子郑虎臣主动请命押送。到了木绵庵，贾似道服毒求死，郑虎臣却亲手用槌打死他和两个儿子，谎报贾似道病故。旧门客赵分如为他重葬，祭文把他的死同吴潜之死并提。</p></details></article></section><section id="volume-23"><article class="summary-entry" id="summary-ysmy-23"><h3><small>卷二十三</small><a href="%E5%8D%B723.html#ysmy-23">张舜美灯宵得丽女</a></h3><details><summary aria-label="张舜美灯宵得丽女简介">简介</summary><p>引子写汴梁的张生拾到系着香囊的红帕，依约在次年灯夜认出鸳鸯灯，与霍员外的第八房妾相会。老尼姑出计，两人改名远走苏州，白头偕老。</p><p>越州秀才张舜美在杭州元宵灯市遇见刘素香。素香抛下折成方胜的词笺，邀他登门。两人相约私奔镇江，却在北关门被人潮冲散。素香留下绣鞋，装作投水，独赴镇江寻人未果，获尼姑收留。舜美误信她已死，病愈后发誓不再娶。</p><p>三年后，舜美中了解元，赴京途中被大风阻在镇江。素香梦见观音报信，次日在大慈庵与舜美重逢。舜美又中进士，夫妻回乡拜见双方父母，带着丫鬟小英同去上任。</p></details></article></section><section id="volume-24"><article class="summary-entry" id="summary-ysmy-24"><h3><small>卷二十四</small><a href="%E5%8D%B724.html#ysmy-24">杨思温燕山逢故人</a></h3><details><summary aria-label="杨思温燕山逢故人简介">简介</summary><p>靖康之乱后，杨思温流寓燕山。元宵夜，他在秦楼认出随韩国夫人出行的郑意娘（后文作义娘）。她自称与丈夫韩思厚失散后沦为婢女，托思温传信。三月间，思温却见出使燕山的韩思厚在墙上题词悼亡。两人寻到荒宅，才知义娘早在盱眙遇袭时自刎身亡。</p><p>义娘的魂魄现身，韩思厚当面立誓永不再娶，才得以带她的骨匣回金陵安葬。不料思厚去道观为她超度时爱上女观主刘金坛，等她还俗后就娶她过门。义娘附身索命，思厚听从道士的话，掘墓把骨匣投入江里。</p><p>夫妻乘船游金山，船夫唱起义娘的《好事近》。风浪骤起，水中先有男子把刘金坛拖下船，又有颈缠罗帕的妇人将韩思厚拽入江心。两人双双溺死。</p></details></article></section><section id="volume-25"><article class="summary-entry" id="summary-ysmy-25"><h3><small>卷二十五</small><a href="%E5%8D%B725.html#ysmy-25">晏平仲二桃杀三士</a></h3><details><summary aria-label="晏平仲二桃杀三士简介">简介</summary><p>齐景公身边的田开疆、顾冶子、公孙接都曾冒死救主，结义后仗着武力横行朝廷，还要斩杀来求和的楚使。晏婴救下使者，亲赴楚国，接连化解楚王以身材、随从偷盗等事设下的羞辱，说服楚王亲往齐国结盟。</p><p>两国会宴，晏婴安排论功赏桃。五个金桃，两位国君和晏婴各吃一个，田开疆、顾冶子抢先报功，分了最后两个。公孙接自恃功劳最大却当众受辱，拔剑自刎。田开疆羞愧自尽，顾冶子也为守生死之约自刎。齐楚从此息兵，齐国称霸。</p></details></article></section><section id="volume-26"><article class="summary-entry" id="summary-ysmy-26"><h3><small>卷二十六</small><a href="%E5%8D%B726.html#ysmy-26">沈小官一鸟害七命</a></h3><details><summary aria-label="沈小官一鸟害七命简介">简介</summary><p>织户沈昱的独子沈秀到柳林遛画眉，旧病发作倒地。箍桶的张公贪爱画眉，割下沈秀的头藏进树洞，转手把鸟卖给药材商李吉。沈家和官府重赏寻头，穷汉黄老狗竟劝儿子们杀了自己冒领奖赏。黄大保、小保依言下手，拿父亲的头骗得一千五百贯。</p><p>沈昱进京送缎，认出李吉进贡的画眉。大理寺官刑讯逼供，李吉蒙冤被斩。同行的贺、朱两位客商找到张公，告官翻案。柳树里起出沈秀真正的头，黄家兄弟杀父的事也败露了。原审官被贬，李家获恤，张公和黄家兄弟被判凌迟。张婆到刑场看丈夫，惊惶逃走时跌伤身亡，一只画眉前后牵连七条人命。</p></details></article></section><section id="volume-27"><article class="summary-entry" id="summary-ysmy-27"><h3><small>卷二十七</small><a href="%E5%8D%B727.html#ysmy-27">金玉奴棒打薄情郎</a></h3><details><summary aria-label="金玉奴棒打薄情郎简介">简介</summary><p>朱买臣的妻子嫌他挑柴读书惹人笑话，改嫁他人。买臣五十岁出任会稽太守，前妻求复合，他泼水明志，拨地给她和后夫耕种。前妻羞愧投河。</p><p>杭州乞丐头领金老大的女儿玉奴才貌出众，招穷书生莫稽入赘，出资供他读书成名。莫稽中了进士，嫌岳父的身份有损自己的名声，赴任途中把玉奴推下江去。玉奴获淮西转运使许德厚夫妇收留，认作义女。</p><p>许德厚以招婿为名向莫稽提亲。喜夜莫稽刚入洞房便挨了一顿竹棒，才认出新娘是原配。玉奴当面痛斥他忘恩负义，经许家夫妇调解，两人重归于好。莫稽接来金老大奉养送终，玉奴也为许氏夫妇服重孝报恩。</p></details></article></section><section id="volume-28"><article class="summary-entry" id="summary-ysmy-28"><h3><small>卷二十八</small><a href="%E5%8D%B728.html#ysmy-28">李秀卿义结黄贞女</a></h3><details><summary aria-label="李秀卿义结黄贞女简介">简介</summary><p>黄善聪十二岁丧母，随父到庐州贩香，改穿男装，假称是父亲的外孙张胜。父亲病死后，她与同乡李秀卿结拜为兄弟，合伙经营了七年。两人同吃同住，秀卿一直没看出她是女子。</p><p>善聪扶柩回南京，在姐姐家恢复女装。秀卿得知实情，一心求婚，善聪怕旁人误会他们从前就有私情，坚决不肯。守备太监李公查明原委，假称替侄儿求亲，直到拜堂后才让两人相见。李公认秀卿做了侄儿，夫妻相爱，生的两个儿子后来也都显达。</p></details></article></section><section id="volume-29"><article class="summary-entry" id="summary-ysmy-29"><h3><small>卷二十九</small><a href="%E5%8D%B729.html#ysmy-29">月明和尚度柳翠</a></h3><details><summary aria-label="月明和尚度柳翠简介">简介</summary><p>临安府尹柳宣教恼恨玉通禅师不来迎接，命官妓吴红莲借宿水月寺，诱他破戒。玉通留下偈语，誓要败坏柳家门风，随即坐化，转世成了柳宣教的女儿翠翠。柳宣教死后，妻女贫困负债，翠翠先后给人做妾，改名柳翠，后来在抱剑营成了名妓。</p><p>柳翠乐善好施，每逢初一、十五都闭门念佛。月明和尚看出她佛缘未断，请法空讲因果，引她到显孝寺，又以三声大喝指她去水月寺。柳翠听到玉通的辞世偈，悟出自己的前身，回家题偈坐化。母亲没有依遗嘱火化她，把她葬在月明和尚赠给的皋亭山下一块地里。</p></details></article></section><section id="volume-30"><article class="summary-entry" id="summary-ysmy-30"><h3><small>卷三十</small><a href="%E5%8D%B730.html#ysmy-30">明悟禅师赶五戒</a></h3><details><summary aria-label="明悟禅师赶五戒简介">简介</summary><p>引子讲圆泽与李源相约再会。李源先见到朝他一笑便在当夜夭折的婴儿，十多年后又在下天竺听牧童隔水唱起三生旧事，认出他正是圆泽。正篇讲五戒禅师让清一收养弃婴红莲。红莲长到十六岁，五戒竟起了邪念，诱骗她上床，破了色戒。师弟明悟借咏莲诗点醒他。五戒羞愧坐化，明悟怕他来世毁佛谤僧，也在同一天坐化，赶去度他。</p><p>五戒投生为苏轼，明悟投生为他的同窗谢瑞卿。苏轼想引好友做官，反倒促成他奉旨出家，得法名佛印。佛印渐渐劝得苏轼敬佛护僧，又在他因诗入狱时四处营救。苏轼梦回孝光寺，出狱后与佛印亲往查访，认出两人前身。历经贬谪后，苏轼依佛印的预言回京，两人长谈一夜，各自辞世。</p></details></article></section><section id="volume-31"><article class="summary-entry" id="summary-ysmy-31"><h3><small>卷三十一</small><a href="%E5%8D%B731.html#ysmy-31">闹阴司司马貌断狱</a></h3><details><summary aria-label="闹阴司司马貌断狱简介">简介</summary><p>东汉穷书生司马貌，字重湘，屡遭权贵排挤，五十岁仍不得志。他焚诗怨天，扬言自己做阎王就能纠正世间的不平。玉帝准他执掌阴司六个时辰，若断案不明，便永世不得为人。</p><p>重湘提审汉初积压三百五十多年的四宗冤案，听韩信、彭越、英布、丁公、戚氏、项羽等人陈诉，再按各人恩怨功过安排来生。韩信、彭越、英布转生为曹操、刘备、孙权，三分汉家天下。刘邦转生为汉献帝，受尽曹操欺凌。</p><p>玉帝准了判词，命重湘来世做司马懿，让司马家子孙统一三国，也让曹家尝到受人欺凌的滋味。重湘求得来世仍与妻子汪氏团圆，返阳告别后辞世，汪氏随他而去。</p></details></article></section><section id="volume-32"><article class="summary-entry" id="summary-ysmy-32"><h3><small>卷三十二</small><a href="%E5%8D%B732.html#ysmy-32">游酆都胡母迪吟诗</a></h3><details><summary aria-label="游酆都胡母迪吟诗简介">简介</summary><p>锦城书生胡母迪屡试不中，隐居威凤山。一天醉读秦桧与文天祥的故事，见奸臣享尽富贵、忠臣却惨死绝嗣，便题诗责怪老天不辨忠奸，还说要是自己当上阎罗王，必叫秦桧万劫受刑。</p><p>梦中，他被差役带到酆都。冥王从几家子嗣的来历说起，又让他亲眼看见秦桧一党在各狱受刑，历代忠良在天爵府受礼遇。胡母迪这才信服，又问自己为何始终考不中。冥王说他不该做元朝的官，倒适合接任阎罗。二十三年后，六十六岁的胡母迪见阴间仪仗前来迎接，当夜去世。</p></details></article></section><section id="volume-33"><article class="summary-entry" id="summary-ysmy-33"><h3><small>卷三十三</small><a href="%E5%8D%B733.html#ysmy-33">张古老种瓜娶文女</a></h3><details><summary aria-label="张古老种瓜娶文女简介">简介</summary><p>梁武帝的御马雪夜走失，管马的韦恕一家因此结识了能在雪中摘甜瓜的八十岁张公。韦恕想用十万贯小铜钱的聘礼难住前来求亲的张公，不料张公如数送到。女儿文女想起幼时吟过的诗，答应了婚事。</p><p>文女的哥哥韦义方认定张公是妖人，挥剑砍他，反折了宝剑。次日瓜园和人都不见了，义方追到茅山桃花庄，撞见张公审判城隍、山神。文女为哥哥求情，张公给他一顶旧席帽作取钱凭证，命人送他下山。山中一日，人间已过二十年，家人早已飞升。义方凭帽子领得十万贯，修桥济贫。后来重逢张公，才知他是上仙张古老，奉命来接天上玉女文女回去。义方因杀心太重，只得了扬州城隍都土地的神职。</p></details></article></section><section id="volume-34"><article class="summary-entry" id="summary-ysmy-34"><h3><small>卷三十四</small><a href="%E5%8D%B734.html#ysmy-34">李公子救蛇获称心</a></h3><details><summary aria-label="李公子救蛇获称心简介">简介</summary><p>书生李元赴杭州探父，途中在吴江花一百文钱救下一条被顽童殴打的红蛇。返乡路过长桥，他受邀进了玉华宫，才知道那是龙王的小儿子。龙王问他想要什么，李元说只求称心，本意是盼着科举高中，龙王却把乳名叫称心的女儿许给了他，约定三年后回宫。</p><p>称心连着三场飞入考院偷取试题，李元果然高中。后来他到吴江任县令，称心说报恩的期限已过，留诗乘云而去，临别嘱咐他官至尚书就该退下来。李元后来做了王丞相的女婿，官至吏部尚书，在吴江留下了一座龙王庙。</p></details></article></section><section id="volume-35"><article class="summary-entry" id="summary-ysmy-35"><h3><small>卷三十五</small><a href="%E5%8D%B735.html#ysmy-35">简帖僧巧骗皇甫妻</a></h3><details><summary aria-label="简帖僧巧骗皇甫妻简介">简介</summary><p>开封武官皇甫松押送冬衣回家，有人托卖馉饳的僧儿把首饰和一封暧昧的短帖送给他妻子杨氏。皇甫松截下帖子，疑心妻子趁自己外出与人私通。官府查无实据，他仍坚持休妻。杨氏走投无路，被一个自称姑姑的老妇救下，撮合她嫁给了所谓的洪通判。</p><p>一年后，皇甫松在大相国寺撞见杨氏夫妇。行者五戒认出那男人是偷走寺里银器、害自己蒙冤的和尚。两人一路跟去，恰逢和尚向杨氏承认设局送帖，又要掐死她灭口。两人救下杨氏，擒住和尚送官。和尚被判杖毙，假姑姑被发往邻州管束，五戒受赏，皇甫松和杨氏复为夫妻。</p></details></article></section><section id="volume-36"><article class="summary-entry" id="summary-ysmy-36"><h3><small>卷三十六</small><a href="%E5%8D%B736.html#ysmy-36">宋四公大闹禁魂张</a></h3><details><summary aria-label="宋四公大闹禁魂张简介">简介</summary><p>开封当铺主人张富吝啬成性，人称“禁魂张员外”。他夺走乞丐讨来的钱，还叫人把他打了一顿。宋四公当街接济乞丐，当晚潜入张家杀人盗宝，在墙上留了首藏头诗。差役循线追到郑州，他却换装脱身，去找门下的赵正。</p><p>赵正两次偷走师父的包袱，惹得宋四公写信叫卖人肉馒头的侯兴杀他。赵正偷看了信，反叫侯兴误杀亲儿子。宋四公出面劝开两人，又让赵正去试探“病猫儿”王秀。赵正偷了王秀的金丝罐，拿到他家骗走衣裳，一番戏弄过后，两人结伙盗走钱王府的白玉带。赵正还当面戏弄捕盗的马翰和开封府尹。</p><p>官府悬赏追捕，宋四公、赵正等人便用玉带陷害张富，把张家的财宝栽到王遵、马翰家中，还从中领赏。张富被逼赔钱，自缢身亡。王遵、马翰含冤死在狱中。这伙盗贼一直横行到包大人出任开封府尹，才各自散去。</p></details></article></section><section id="volume-37"><article class="summary-entry" id="summary-ysmy-37"><h3><small>卷三十七</small><a href="%E5%8D%B737.html#ysmy-37">梁武帝累修成佛</a></h3><details><summary aria-label="梁武帝累修成佛简介">简介</summary><p class="meta">底本有阙文</p><p>一条白颈蚯蚓在千佛寺听经三年，被小沙弥误锄而死，转生为火工道人范普能。普能临终贪恋锦帐，误投蛇胎，幸亏空谷长老唤醒他，指点他再投生为黄复仁。复仁与童紫玉结婚后结为姐弟，同修佛法。复仁险受色欲迷惑，夫妻再求空谷指点，双双坐化。</p><p>复仁投生为萧衍，起兵取代南齐，成为梁武帝。他设斋超度孤魂，为化蟒的郗后编写宝忏，又因一句杀棋的话，误杀了当年锄断蚯蚓的小沙弥转世的榎头和尚。后来武帝拜支道林为师，认出他是童紫玉转世，便建起同泰寺。支公救醒太子，武帝与太子舍身入寺，又应支公劝告回朝。</p><p>武帝想吞并两魏，收降侯景。侯景勾结萧正德攻陷台城，武帝被囚病死，支公随即坐化。探子途中遇见两人结伴去往极乐国，带回武帝写给湘东王的诗。后来侯景败亡，结局一一应验了诗里的预言。</p></details></article></section><section id="volume-38"><article class="summary-entry" id="summary-ysmy-38"><h3><small>卷三十八</small><a href="%E5%8D%B738.html#ysmy-38">任孝子烈性为神</a></h3><details><summary aria-label="任孝子烈性为神简介">简介</summary><p>临安药铺管事任珪孝敬双目失明的父亲。他的妻子梁圣金婚前就和邻居周得私通，婚后仍把周得冒充表兄带上楼相会。公公起了疑，圣金依周得的主意，让猫抓伤胸口，反诬公公调戏自己，骗得任珪送她回娘家。</p><p>任珪夜宿岳家，躲在厕所里的周得抢先喊贼，梁家人把任珪痛打一顿。翌晨，任珪从城门口的闲谈中才知道真相。他托姐姐照料父亲，持刀杀了岳父母、丫鬟春梅、妻子和周得，提着五颗人头到官府自首。</p><p>朝廷因他滥杀三人，判他凌迟。行刑前狂风突起，风停后众人发现任珪已经坐化，朝廷准予火化。后来当地传说他附在小孩身上，宣称奉命做牛皮街土地神，街坊便在他家旧址建庙供奉。</p></details></article></section><section id="volume-39"><article class="summary-entry" id="summary-ysmy-39"><h3><small>卷三十九</small><a href="%E5%8D%B739.html#ysmy-39">汪信之一死救全家</a></h3><details><summary aria-label="汪信之一死救全家简介">简介</summary><p class="meta">底本有阙文</p><p>汪革字信之，和兄长汪孚赌气出走，在麻地坡靠烧炭冶铁、承租湖荡发家，仗义好客，也横行乡里。程彪、程虎教汪世雄习武，嫌酬谢太薄，又在荐主洪恭家挨骂，便把汪革约洪恭秋凉看湖的回信曲解为起兵之约，诬告两家谋反。</p><p>县尉何能畏缩不前，谎报汪家拒捕。都监郭择本想劝汪革到官申辩，却被随行的王立揭破身藏捕文。汪家人杀了随从，兴兵捉县尉不成，汪革又杀郭择。部众溃散，儿媳张氏投火身亡，汪革托人救走幼孙，带家眷从天荒湖脱身，安排儿子投案，自己也到临安自首。</p><p>各方对质后，谋反罪名洗清，汪革仍因杀官兵被判凌迟，在狱中饮毒酒身亡。刘青偷葬主人后投案，受刑而死。董家兄弟等人救出汪世雄，护送家眷投奔汪孚。汪孚收回麻地旧业，等侄儿遇赦归来，又把遂安全部家产让给他，自己迁居麻地。世雄终身未再娶，儿子汪千一后来做了亲军指挥使。</p></details></article></section><section id="volume-40"><article class="summary-entry" id="summary-ysmy-40"><h3><small>卷四十</small><a href="%E5%8D%B740.html#ysmy-40">沈小霞相会出师表</a></h3><details><summary aria-label="沈小霞相会出师表简介">简介</summary><p>嘉靖年间，沈炼上疏列举严嵩父子的罪状，被贬到保安州。贾石让出住宅，与他结为兄弟。沈炼写诗斥责总督杨顺杀平民冒功，杨顺与御史路楷为讨好严家，借白莲教案诬杀沈炼，又杖毙他两个儿子，流放妻子和幼子。贾石秘密安葬沈炼，带着他手书的两篇《出师表》避祸远走。</p><p>长子沈襄号小霞，在绍兴被捕。怀孕的妾室闻淑女随行护送，察觉差役要在路上行凶，掩护沈襄投奔父亲的同年冯主事。她独自击鼓控告差人谋害丈夫，迫使幸存的差人吐露密令。冯主事把沈襄藏在家里多年，闻氏在尼姑庵里生子，亲自教他读书。</p><p>严家败落后，沈襄一家重逢，他入京申冤，杨顺、路楷获判死罪。沈襄去保安寻父遗骨，凭墙上悬挂的《出师表》认出义叔贾石，恰逢幼弟沈衺也来。两人迎父亲和另两位兄弟的三具灵柩归葬绍兴，手书供入忠祠。篇末说沈炼与冯主事死后分任北京、南京城隍。</p></details></article></section></div></section></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷二 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷二</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-02">陈御史巧勘金钗钿</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-02">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC02%E5%8D%B7&amp;oldid=1566569" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-02" tabindex="-1"><p class="kicker">喻世明言 · 卷二</p><h2>陈御史巧勘金钗钿</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%8B%BE%E9%87%91">拾金</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%86%92%E5%90%8D">冒名</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%A9%9A%E7%BA%A6">婚约</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%85%AC%E6%A1%88">公案</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%BE%AE%E6%9C%8D%E7%A7%81%E8%AE%BF">微服私访</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E9%99%84%E9%AD%82">附魂</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC02%E5%8D%B7&amp;oldid=1566569" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-02">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>卖油的金孝拾到三十两银子，主动寻人归还，失主却硬说丢了五十两。知县顺着他的话判了案，叫他自去找那五十两，把三十两判给金孝养老母。这段开场故事，引出一场有人失妻、有人得妻的官司。</p><p>顾佥事嫌女婿鲁学曾穷，想悔婚。孟夫人暗约学曾来取聘资，学曾为借一身像样的衣裳，反叫表兄梁尚宾冒名赴约，骗走银钱首饰，又骗奸了阿秀。三天后，阿秀隔帘把仅剩的金钗、金花钿交给真正的学曾，回房自尽。老园丁认错人，知县屈打成招，学曾被判绞刑。</p><p>陈御史从两次进门的路径问出借衣之事，装作急于脱货的布商，引梁尚宾用银杯、首饰抵账，拿到了赃物。梁尚宾被判处斩，又诬陷已被他休弃的田氏。田氏带着休书求助时，阿秀借她的口请求母亲续上两家姻亲。顾家收田氏做义女，学曾以金钗、金花钿为聘，与她成婚。</p></section><p class="note">第4段失主起初估作四五十两，第7段坚称五十两，实称三十两。第24段所赠八十两银子、两对银杯和十六件金首饰，与第38段另赠的钗、钿分开。第30段保留上鞋底的夹注。第46段“了一口气”按出气理解。第59段布四百余匹，第66段追回四百匹，各依本段。第68段“懼”按俱、第74段“負魂”按附魂译。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>世事翻騰似轉輪，眼前凶吉未為真。</p></div><div class="modern"><h4>白话 · 1</h4><p>世事翻来覆去，像轮子转个不停，眼前的凶吉还算不得准。</p></div></div><div class="pair" id="ysmy-02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>請看久久分明應，天道何曾負善人。</p></div><div class="modern"><h4>白话 · 2</h4><p>你且等着看，日子久了自有分明的报应，老天何曾亏待过好人？</p></div></div><div class="pair" id="ysmy-02-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>聞得老郎們相傳的說話，不記得何州甚縣，單說有一人，姓金名孝，年長未娶。家中只有個老母，自家賣油為生。一日挑了油擔出門，中途因裏急，走上茅廁大解，拾得一個布裹肚，內有一包銀子，約莫有三十兩。金孝不勝歡喜，便轉擔回家，對老娘說道：「我今日造化，拾得許多銀子。」老娘看見，倒吃了一驚，道：「你莫非做下歹事偷來的麼？」金孝道：「我幾曾偷慣了別人的東西？卻恁般說！早是鄰舍不曾聽得哩。</p><p>這裹肚，其實不知什麼人遺失在茅坑旁邊，喜得我先看見了，拾取回來。我們做窮經紀的人，容易得這主大財？明日燒個利市，把來做販油的本錢，不強似賒別人的油賣？」老娘道：「我兒，常言道：『貧富皆由命。』你若命該享用，不生在挑油擔的人家來了。依我看來，這銀子雖非是你設心謀來的，也不是你辛苦掙來的，只怕無功受祿，反受其殃。這銀子，不知是本地人的，遠方客人的？又不知是自家的，或是借貸來的？</p><p>一時間失脫了，抓尋不見，這一場煩惱非小。連性命都失圖了，也不可知。曾聞古人裴度還帶積德，你今日原到拾銀之處，看有甚人來尋，便引來還他原物，也是一番陰德，皇天必不負你。」</p></div><div class="modern"><h4>白话 · 3</h4><p>听老一辈说书人传下来一个故事，已记不得是哪一州哪一县了。单说有个人叫金孝，年纪不小了，还没娶妻。家里只有一位老母亲，自己靠卖油过日子。一天挑着油担出门，半路上肚子急，进茅厕解手，捡到一条布肚兜，里头包着一包银子，约有三十两。金孝欢喜得不得了，挑起担子掉头回家，跟老娘说：“我今天真走运，捡了这么多银子！”
+老娘见了，反倒吓了一跳，说：“你莫不是干了坏事，偷来的吧？”</p><p>金孝说：“我什么时候有过偷人东西的毛病？您怎么这样说！幸亏没叫邻居听见。这肚兜真不知是谁落在茅坑旁边的，幸好我先看见，捡了回来。咱们做小买卖的穷人，要得这么一笔大财容易吗？明天烧点香纸讨个吉利，就拿来做贩油的本钱，不比赊别人的油来卖强？”
+老娘说：“我儿，常言说，穷富都是命。你要是命里该享这份福，也就不会生在挑油担的人家了。依我看，这银子虽说不是你处心积虑谋来的，也不是你辛苦挣来的。</p><p>只怕白得好处，反倒招来祸殃。再说这银子，不知道是本地人的，还是远方客商的？是他自家的，还是借来的？突然间丢了，到处找也找不着，这份烦恼可不小。说不定连性命都保不住呢。听说古时候裴度把捡到的腰带还给失主，积了德。你今天就回捡银子的地方，看看有什么人来找，领他来把原物还给他，也算做了件积阴德的事，老天爷一定不会亏待你。”</p></div></div><div class="pair" id="ysmy-02-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>金孝是個本分的人，被老娘教訓了一場，連聲應道：「說得是，說得是！」放下銀包裹肚，跑到那茅廁邊去。只見鬧嚷嚷的一叢人圍著一個漢子，那漢子氣忿忿的叫天叫地。金孝上前問其緣故。原來那漢子是他方客人，因登東，解脫了裹肚，失了銀子，找尋不見。只道卸下茅坑，喚幾個潑皮來，正要下去淘摸。街上人都擁著閑看。金孝便問客人道：「你銀子有多少？」客人胡亂應道：「有四五十兩。」金孝老實，便道：「可有個白布裹肚麼？」客人一把扯住金孝，道：「正是，正是！是你拾著？還了我，情願出賞錢！」眾人中有快嘴的便道：「依著道理，平半分也是該的。」金孝道：「真個是我拾得，放在家裏，你只隨我去便有。」眾人都想道：「拾得錢財，巴不得瞞過了人。那曾見這個人到去尋主兒還他？也是異事。」金孝和客人動身時，這夥人一哄都跟了去。</p></div><div class="modern"><h4>白话 · 4</h4><p>金孝是个本分人，听老娘教训了一通，连声答应：“说得对，说得对！”放下银包和肚兜，跑回茅厕旁边。只见一大群人闹哄哄围着个汉子，那汉子急得又气又恼，呼天抢地。金孝上前一问，原来是个外乡客商，刚才上茅厕时解下肚兜，丢了银子，怎么也找不着。只当掉到茅坑里了，叫来几个街头混混，正要下去掏摸。街上的人全围上来看热闹。
+金孝问客商：“你丢了多少银子？”客商随口答道：“有四五十两。”金孝老实，便问：“可有个白布肚兜？”客商一把拉住他，说：“正是，正是！是你捡着的？还给我，我情愿出赏钱！”人群里有嘴快的便说：“照理说，一人分一半也应该。”金孝说：“真是我捡着的，放在家里，你跟我去就有了。”众人都想：“别人捡到钱财，巴不得瞒住不叫人知道。几时见过这种人，倒来找失主还钱？真是怪事。”金孝和客商一动身，这伙人就一窝蜂全跟去了。</p></div></div><div class="pair" id="ysmy-02-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>金孝到了家中，雙手兒捧出裹肚，交還客人。客人撿出銀包看時，曉得原物不動。只怕金孝要他出賞錢，又怕眾人喬主張他平分，反使欺心，賴著金孝，道：「我的銀子，原說有四五十兩，如今只剩得這些，你匿過一半了，可將來還我！」金孝道：「我纔拾得回來，就被老娘逼我出門，尋訪原主還他，何曾動你分毫？」那客人賴定短少了他的銀兩。金孝負屈忿恨，一個頭肘子撞去。那客人力大，把金孝一把頭髪提起，像隻小雞一般，放翻在地，捻著拳頭便要打。引得金孝七十歲的老娘，也奔出門前叫屈。眾人都有些不平，似殺陣般嚷將起來。</p></div><div class="modern"><h4>白话 · 5</h4><p>金孝到家，双手捧出肚兜，交还客商。客商取出银包查看，明知道原物一点没动，只怕金孝跟他要赏钱，又怕众人瞎做主，要他分出一半，竟昧起良心来，反咬金孝一口：“我的银子，说了有四五十两，如今只剩这些。你藏了一半，快拿出来还我！”金孝说：“我才捡回来，老娘就催我出门找失主还钱。我几时动过你一分一毫？”那客商咬死了说少了银子。金孝受了冤枉，气恨不过，一头撞了过去。那客商力气大，揪住金孝的头发，像拎只小鸡似的把他提起来，摔翻在地，攥起拳头就要打。惊得金孝七十岁的老母亲也奔出门来喊冤。众人都有些看不下去，七嘴八舌地嚷起来，活像打仗一般。</p></div></div><div class="pair" id="ysmy-02-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>恰好縣尹相公在這街上過去，聽得喧嚷，歇了轎，吩咐做公的拿來審問。眾人怕事的，四散走開去了；也有幾個大膽的，站在旁邊看縣尹相公怎生斷這公事。</p></div><div class="modern"><h4>白话 · 6</h4><p>恰好知县从这条街经过，听见喧闹，停了轿子，吩咐差役把人带过来审问。看热闹的人里，胆小怕事的都四散走了，也有几个胆大的站在旁边，要看知县怎么断这桩案子。</p></div></div><div class="pair" id="ysmy-02-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>卻說做公的將客人和金孝母子拿到縣尹面前，當街跪下，各訴其情。一邊道：「他拾了小人的銀子，藏過一半不還。」一邊道：「小人聽了母親言語，好意還他，他反來圖賴小人。」縣尹問眾人：「誰做證見？」眾人都上前稟道：「那客人脫了銀子，正在茅廁邊抓尋不著，卻是金孝自走來承認了，引他回去還他。這是小人們眾目共睹。只銀子數目多少，小人不知。」縣令道：「你兩下不須爭嚷，我自有道理。」</p><p>教做公的帶那一干人到縣來。縣尹升堂，眾人跪在下面。縣尹教取裹肚和銀子上來，吩咐庫吏，把銀子兌准回復。庫吏復道：「有三十兩。」縣主又問客人道：「你銀子是許多？」客人道：「五十兩。」縣主道：「你看見他拾取的，還是他自家承認的？」客人道：「實是他親口承認的。」縣主道：「他若要賴你的銀子，何不全包都拿了？卻止藏一半，又自家招認出來？他不招認，你如何曉得？可見他沒有賴銀之情了。</p><p>你失的銀子是五十兩，他拾的是三十兩，這銀子不是你的，必然另是一個人失落的。」客人道：「這銀子實是小人的，小人情願只領這三十兩去罷。」縣尹道：「數目不同，如何冒認得去？這銀兩合斷與金孝領去，奉養母親；你的五十兩，自去抓尋。」金孝得了銀子，千恩萬謝的，扶著老娘去了。那客人已經官斷，如何敢爭？只得含羞噙淚而去。眾人無不稱快。這叫做：</p></div><div class="modern"><h4>白话 · 7</h4><p>差役把客商和金孝母子带到知县面前，三个人当街跪下，各讲各的道理。一个说：“他捡了小人的银子，私藏了一半不还。”一个说：“小人听了母亲的话，好心还他银子，他倒来讹我。”知县问众人：“有谁能做个见证？”众人都上前禀告：“那客商丢了银子，正在茅厕边上到处找，找不着，金孝自己跑来说是他捡的，领人回去还给他。这些都是我们亲眼所见。至于银子有多少，我们就不知道了。”
+知县说：“你们两边都别争了，我自有办法。”</p><p>叫差役把这干人带回县衙。知县升堂，众人跪在下面。知县叫把肚兜和银子拿上来，吩咐管银库的书吏称准了回话。库吏报说：“三十两。”知县又问客商：“你丢了多少银子？”客商说：“五十两。”知县说：“你亲眼看见他捡的，还是他自己认的？”客商说：“确是他亲口认的。”
+知县说：“他要是想赖下你的银子，何不整包拿走？怎么只藏一半，倒自己跑来认账？他不说，你又怎么知道？可见他没有赖你银子的心思。</p><p>你丢的是五十两，他捡的是三十两，这银子不是你的，一定是另一个人丢的。”客商说：“这银子实在是小人的，小人情愿只领这三十两去算了。”知县说：“数目对不上，怎么能叫你冒领？这笔银子判给金孝拿去奉养老母。你那五十两，自己找去吧。”
+金孝得了银子，千恩万谢，搀着老娘走了。那客商见官府已经判了，哪里还敢争？只得含羞带泪地离去。众人无不拍手称快。这就叫作：</p></div></div><div class="pair" id="ysmy-02-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>欲圖他人，翻失自己。自己羞慚，他人歡喜。</p></div><div class="modern"><h4>白话 · 8</h4><p>想占别人的便宜，反倒赔了自己的。自己羞愧难当，别人欢欢喜喜。</p></div></div><div class="pair" id="ysmy-02-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>看官，今日聽我說「金釵鈿」這樁奇事。有老婆的翻沒了老婆，沒老婆的翻得了老婆。只如金孝和客人兩個，圖銀子的翻失了銀子，不要銀子的翻得了銀子。事跡雖異，天理則同。</p></div><div class="modern"><h4>白话 · 9</h4><p>各位看官，今天请听我讲一件有关金钗钿的奇事。有妻子的反倒丢了妻子，没妻子的反倒娶上了妻子。就像金孝和那客商两个人，想图银子的反倒丢了银子，不要银子的反倒得了银子。事情虽不同，天理却是一样的。</p></div></div><div class="pair" id="ysmy-02-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>卻說江西贛州府石城縣，有個魯廉憲，一生為官清介，並不要錢，人都稱為「魯白水」。那魯廉憲與同縣顧僉事累世通家。魯家一子，雙名學曾；顧家一女，小名阿秀，兩下面約為婚。來往間親家相呼，非止一日。因魯奶奶病故，廉憲攜著孩兒在于任所，一向遷延，不曾行得大禮。誰知廉憲在任，一病身亡。學曾扶柩回家，守制三年，家事愈加消乏，止存下幾間破房子，連口食都不周了。</p></div><div class="modern"><h4>白话 · 10</h4><p>话说江西赣州府石城县，有位姓鲁的按察使，人称鲁廉宪，一辈子做官清正耿直，从不收人钱财，人们都叫他“鲁白水”。鲁廉宪跟同县的顾佥事是几代通家之好。鲁家有个儿子，名叫学曾，顾家有个女儿，小名阿秀。两位父亲当面约定儿女婚事，平日来往互称亲家，已经好多年了。
+因鲁夫人病故，鲁廉宪带着孩子住在任所，婚事一拖再拖，一直没来得及行正式聘礼。谁知鲁廉宪在任上得病去世。学曾护送父亲的灵柩回家，守孝三年，家境越发衰败，只剩下几间破屋，连饭也吃不饱了。</p></div></div><div class="pair" id="ysmy-02-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>顧僉事見女婿窮得不像樣，遂有悔親之意，與夫人孟氏商議道：「魯家一貧如洗，眼見得六禮難備，婚娶無期；不若別求良姻，庶不誤女兒終身之托。」孟夫人道：「魯家雖然窮了，從幼許下的親事，將何辭以絕之？」顧僉事道：「如今只差人去說男長女大，催他行禮。兩邊都是宦家，各有體面，說不得『沒有』兩個字，也要出得他的門，入的我的戶。那窮鬼自知無力，必然情願退親。我就要了他休書，卻不一刀兩斷？」孟夫人道：「我家阿秀性子有些古怪，只怕他到不肯。」顧僉事道：「在家從父，這也由不得他。你只慢慢的勸他便了。」</p></div><div class="modern"><h4>白话 · 11</h4><p>顾佥事见女婿穷得不像样，起了悔婚的心思，跟夫人孟氏商量：“鲁家穷得一干二净，眼看连成婚的六道礼都备不齐，迎娶更是遥遥无期。不如另找一门好亲事，免得误了女儿一辈子。”孟夫人说：“鲁家虽说穷了，可这是从小许下的亲事，拿什么理由退掉呢？”
+顾佥事说：“现在只消派个人去说，男大女大了，催他来行礼。两边都是做官的人家，各有各的体面，‘没有’这两个字他说不出口。送来的东西总得拿得出他家的门，进得了我家的门。那穷鬼知道自己办不起，一定情愿退亲。我再问他要一纸休书，不就一刀两断了？”孟夫人说：“咱们阿秀脾气有点特别，只怕她倒不肯。”顾佥事说：“在家从父，这事也由不得她。你只管慢慢劝她就是。”</p></div></div><div class="pair" id="ysmy-02-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>當下孟夫人走到女兒房中，說知此情。阿秀道：「婦人之義，從一而終；婚姻論財，夷虜之道。爹爹如此欺貧重富，全沒人倫，決難從命。」孟夫人道：「如今爹去催魯家行禮，他若行不起禮，倒願退親，你只索罷休。」阿秀道：「說那裏話！若魯家貧不能聘，孩兒情願守志終身，決不改適。當初錢玉蓮投江全節，留名萬古。爹爹若是見逼，孩兒就拼卻一命，亦有何難！」孟夫人見女執性，又苦他，又憐他。心生一計：除非瞞過僉事，密地喚魯公子來，助他些東西，教他作速行聘，方成其美。</p></div><div class="modern"><h4>白话 · 12</h4><p>孟夫人便到女儿房里，把这事说了。阿秀说：“女子的本分是从一而终。拿钱财论婚姻，那是蛮夷的做法。爹爹这样嫌贫爱富，全不顾人伦道义，我决不能听从。”孟夫人说：“如今你爹去催鲁家行礼，他要是办不起，自己愿意退亲，你也只好算了。”阿秀说：“哪有这样的话！要是鲁家穷得下不了聘礼，我情愿一辈子守着这门亲事，决不另嫁。当初钱玉莲投江保全名节，留下万古的美名。爹爹要是逼我，我也豁出这条命来，有什么难的！”
+孟夫人见女儿执拗，又替她为难，又心疼她。心里想出一条计策，看来只有瞒着顾佥事，暗地里把鲁公子叫来，资助他些东西，叫他赶快来下聘，才成全得了这门亲事。</p></div></div><div class="pair" id="ysmy-02-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>忽一日，顧僉事往東莊收租，有好幾日擔閣。孟夫人與女兒商量停當了，喚園公老歐到來。夫人當面吩咐，教他去請魯公子，後門相會，如此如此，「不可洩漏，我自有重賞。」老園公領命，來到魯家。但見：</p></div><div class="modern"><h4>白话 · 13</h4><p>一天，顾佥事去东庄收租，要耽搁好几天。孟夫人跟女儿商量妥当，叫来看花园的老欧，当面吩咐他去请鲁公子，从后门来相会。把事情如此这般交代过，又叮嘱：“千万别走漏消息，我自有重赏。”老园丁领命，来到鲁家。只见：</p></div></div><div class="pair" id="ysmy-02-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>門如敗寺，屋似破窯。窗槅離披，一任風聲開閉；廚房冷落，絕無煙氣蒸騰。頹牆漏瓦權棲足，只怕雨來；舊椅破牀便當柴，也少火力。盡說宦家門戶倒，誰憐清吏子孫貧？</p></div><div class="modern"><h4>白话 · 14</h4><p>门面活像荒废的庙宇，屋子好比破败的窑洞。窗格松散脱落，由着风吹开吹合。厨房冷冷清清，不见一丝炊烟。墙倒瓦漏，勉强还能容身，就怕下雨。旧椅破床，烧来当柴，火力也嫌不够。人人都说做官的人家败落了，又有谁可怜清官的子孙受穷？</p></div></div><div class="pair" id="ysmy-02-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>說不盡魯家窮處。</p></div><div class="modern"><h4>白话 · 15</h4><p>鲁家穷到什么地步，说也说不尽。</p></div></div><div class="pair" id="ysmy-02-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>卻說魯學曾有個姑娘，嫁在梁家，離城將有十里之地。姑夫已死，止存一子梁尚賓，新娶得一房好娘子，三口兒一處過活，家道粗足。這一日，魯公子恰好到他家借米去了，只有個燒火的白髮婆婆在家。老管家只得傳了夫人之命，教他作速寄信去請公子回來：「此是夫人美情，趁這幾日老爺不在家中，專等專等，不可失信。」囑罷自去了。這裏老婆子想道：「此事不可遲緩，也不好轉托他人傳話。當初奶奶存日，曾跟到姑娘家去，有些影像在肚裏。」當下囑咐鄰人看門，一步一跌的問到梁家。梁媽媽正留著侄兒在房中吃飯。婆子向前相見，把老園公言語細細述了。姑娘道：「此是美事！」攛掇侄兒快去。</p></div><div class="modern"><h4>白话 · 16</h4><p>鲁学曾有位姑母，嫁在离城将近十里的梁家。姑父已经去世，只留下一个儿子梁尚宾，新近娶了位好妻子，母子媳妇三口人一起过日子，家道还算过得去。偏巧这一天，鲁公子去姑母家借米了，家里只留了个做饭的白发老婆婆。老管家只好把夫人的话传给她，叫她赶快捎个信去，请公子回来，又说：“这是夫人一片好意，趁这几天老爷不在家，专等他来，可千万不能失约。”嘱咐完就走了。
+老婆婆想：“这件事拖不得，又不便托别人带话。当初夫人在世时，我跟着去过姑太太家，心里还记得个大概。”当下托邻居照看门户，自己跌跌撞撞，一路打听到梁家。梁妈妈正留着侄儿在屋里吃饭。老婆婆上前见了礼，把老园丁的话仔细讲了一遍。姑母说：“这是好事呀！”催着侄儿快去。</p></div></div><div class="pair" id="ysmy-02-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>魯公子心中不勝歡喜，只是身上藍縷，不好見得岳母，要與表兄梁尚賓借件衣服遮醜。原來梁尚賓是個不守本分的歹人，早打下欺心草稿，便答應道：「衣服自有，只是今日進城，天色已晚了；宦家門牆，不知深淺，令岳母夫人雖然有話，眾人未必盡知，去時也須仔細。憑著愚見，還屈賢弟在此草榻，明日可早往，不可晚行。」魯公子道：「哥哥說得是。」梁尚賓道：「愚兄還要到東村一個人家，商量一件小事，回來再得奉陪。」又囑咐梁媽媽道：「婆子走路辛苦，一發留他過宿，明日去罷。」媽媽也只道孩兒是個好意，真個把兩人都留住了。誰知他是個奸計：只怕婆子回去時，那邊老園公又來相請，露出魯公子不曾回家的消息，自己不好去打脫冒了。正是：</p></div><div class="modern"><h4>白话 · 17</h4><p>鲁公子心里欢喜得不得了，只是身上衣衫破烂，没法见岳母，想跟表兄梁尚宾借件衣裳遮遮丑。谁知梁尚宾是个不安分的坏人，肚里早已打好了坏主意，便答应道：“衣裳自然有。只是今天进城，天色已经晚了。做官人家的门户，咱们不知深浅。你岳母大人虽说传了话，家里人未必都知道。去时也得小心。依我看，还请贤弟屈就在我这儿住一夜，明天一早去，可别趁晚赶路。”鲁公子说：“哥哥说得对。”
+梁尚宾说：“我还得去东村一户人家，商量一件小事，回来再陪你。”又嘱咐梁妈妈说：“这位婆婆走路辛苦，干脆也留她住一夜，明天再走吧。”梁妈妈只当儿子是好心，果真把两个人都留下了。谁知他耍的是奸计。他只怕老婆婆回去，那边老园丁又来请人，知道鲁公子没回家，自己就不好去冒名顶替了。正是这两句。</p></div></div><div class="pair" id="ysmy-02-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>欺天行當人難識，立地機關鬼不知。</p></div><div class="modern"><h4>白话 · 18</h4><p>干下欺天的勾当，旁人难识破。转眼想出的诡计，连鬼也不知道。</p></div></div><div class="pair" id="ysmy-02-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>梁尚賓背卻公子，換了一套新裝，悄地出門，逕投城中顧僉事家來。</p></div><div class="modern"><h4>白话 · 19</h4><p>梁尚宾避开鲁公子，换上一身新衣裳，悄悄出了门，直奔城里顾佥事家。</p></div></div><div class="pair" id="ysmy-02-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>卻說孟夫人是晚教老園公開了園門伺候。看看日落西山，黑影裏只見一個後生，身上穿得齊齊整整，腳兒走得謊慌張張，望著園門欲進不進的。老園公問道：「郎君可是魯公子麼？」梁尚賓連忙鞠個躬應道：「在下正是。因老夫人見召，特地到此，望乞通報。」老園公慌忙請到亭子中暫住，急急的進去，報與夫人。孟夫人就差個管家婆出來傳話：「請公子到內室相見。」纔下得亭子，又有兩個丫鬟，提著兩碗紗燈來接。</p><p>彎彎曲曲行過多少房子，忽見朱樓畫閣，方是內室。孟夫人揭起朱簾，秉燭而待。那梁尚賓一來是個小家出身，不曾見恁般富貴樣子；二來是個村郎，不通文墨；三來自知假貨，終是懷著個鬼胎，意氣不甚舒展。上前相見時，跪拜應答，眼見得禮貌粗疏，語言澀滯。孟夫人心下想道：「好怪！全不像宦家子弟。」一念又想道：「常言『人貧智短』，他恁地貧困，如何怪得他失張失智？」轉了第二個念頭，心下愈加可憐起來。</p></div><div class="modern"><h4>白话 · 20</h4><p>当天傍晚，孟夫人叫老园丁开着园门等候。眼看太阳落了山，昏暗中只见一个年轻人，衣裳穿得整整齐齐，脚步却慌慌张张，朝着园门想进又不敢进。老园丁问：“这位郎君可是鲁公子？”梁尚宾连忙鞠了一躬，答道：“正是。老夫人叫我，我特地赶来，烦请通报一声。”老园丁赶忙请他到亭子里等一等，自己急急进去报信。
+孟夫人派了个管家娘子出来传话：“请公子到内室相见。”才下了亭子，又有两个丫鬟，各提一盏纱灯来接。</p><p>曲曲折折，走过了不知多少间房子，忽见红楼画阁，这才到了内室。孟夫人掀起红帘，拿着蜡烛等在那里。
+这梁尚宾，一来出身小户人家，没见过这般富贵气象，二来是个没读过书的乡下汉，三来明知自己是个冒牌货，心里有鬼，神情总不大自在。上前见礼，跪拜答话，明显礼数粗疏，说话也结结巴巴。孟夫人暗想：“好生奇怪！一点也不像做官人家的子弟。”转念又想：“常言说，人穷志短。他穷到这个地步，怎么能怪他慌了手脚？”想到这一层，反倒越发可怜他了。</p></div></div><div class="pair" id="ysmy-02-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>茶罷，夫人吩咐忙排夜飯，就請小姐出來相見。阿秀初時不肯，被母親逼了兩三次，想著：「父親有賴婚之意，萬一如此，今宵便是永訣；若得見親夫一面，死亦甘心。」當下離了繡閣，含羞而出。孟夫人道：「我兒過來見了公子，只行小禮罷。」假公子朝上連作兩個揖，阿秀也福了兩福，便要回步。夫人道：「既是夫妻，何妨同坐？」便教他在自己肩下坐了。假公子兩眼只瞧那小姐，見他生得端麗，骨髓裏都發癢起來。這裏阿秀只道見了真丈夫，低頭無語，滿腹恓惶，只饒得哭下一場。正是：</p></div><div class="modern"><h4>白话 · 21</h4><p>喝过茶，夫人吩咐赶快摆晚饭，又请小姐出来相见。阿秀起初不肯，母亲催逼了两三次，她想：“爹爹有心赖婚，万一真赖掉了，今晚就是永别。能见亲夫一面，死也甘心。”这才离了闺房，羞答答地走了出来。孟夫人说：“孩子，过来见见公子，行个便礼就好。”假公子朝上连作两个揖，阿秀也回了两个万福，转身要走。夫人说：“既是夫妻，一起坐坐怕什么？”便叫她在自己身边略靠下首坐了。
+假公子两只眼睛只管瞧着小姐，见她生得端庄秀美，连骨头缝里都痒起来。阿秀只当见到的是自己真正的丈夫，低着头不说话，满心凄惶，只差没痛哭一场。正是：</p></div></div><div class="pair" id="ysmy-02-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>真假不同，心腸各別。</p></div><div class="modern"><h4>白话 · 22</h4><p>一个真，一个假，心里想的各不相同。</p></div></div><div class="pair" id="ysmy-02-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>少頃，飲饌已到，夫人教排做兩桌，上面一桌請公子坐，打橫一桌娘兒兩個同坐。夫人道：「今日倉卒奉邀，只欲周旋公子姻事，殊不成禮，休怪休怪！」假公子剛剛謝得個「打攪」二字，面皮都急得通紅了。席間，夫人把女兒守志一事，略敘一敘。假公子應了一句，縮了半句。夫人也只認他害羞，全不為怪。那假公子在席上自覺局促，本是能飲的，只推量窄。夫人也不強他。又坐了一回，夫人吩咐收拾鋪陳在東廂下，留公子過夜。假公子也假意作別要行。夫人道：「彼此至親，何拘形跡？我母子還有至言相告。」假公子心中暗喜。只見丫鬟來稟：「東廂內鋪設已完，請公子安置。」假公子作揖謝酒，丫鬟掌燈送到東廂去了。</p></div><div class="modern"><h4>白话 · 23</h4><p>不一会儿，酒菜到了。夫人叫人分摆两桌，正中上首一桌请公子坐，横头一桌母女俩同坐。夫人说：“今天仓促请公子过来，一心只想帮你把婚事办成，礼数上实在欠周到，请别见怪。”假公子勉强挤出“打扰”两个字来道谢，脸已经急得通红。席间，夫人把女儿立志不肯改嫁的事大致讲了讲。假公子答上一句，又把半句咽回去。夫人也只当他害羞，丝毫不觉得奇怪。
+假公子坐在席上浑身不自在，本来能喝，只推说酒量小。夫人也不勉强。又坐了会儿，夫人吩咐人在东厢房铺好被褥，留公子过夜。假公子也假意告辞要走。夫人说：“都是至亲，何必拘这些虚礼？我们母女还有要紧的话告诉你。”假公子心里暗喜。只见丫鬟来禀告：“东厢房收拾好了，请公子歇息。”假公子作揖谢了酒，丫鬟掌灯送他到东厢去了。</p></div></div><div class="pair" id="ysmy-02-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>夫人喚女兒進房，趕去侍婢，開了箱籠，取出私房銀子八十兩，又銀杯二對，金首飾一十六件，約值百金，一手交付女兒，說道：「做娘的手中只有這些，你可親去交與公子，助他行聘完婚之費。」阿秀道：「羞答答如何好去？」夫人道：「我兒，禮有經權，事有緩急。如今尷尬之際，不是你親去囑咐，把夫妻之情打動他，他如何肯上緊？窮孩子不知世事，倘或與外人商量，被人哄誘，把東西一時花了，不枉了做娘的一片用心？那時悔之何及！這東西也要你袖裏藏去，不可露人眼目。」阿秀聽了這一班道理，只得依允，便道：「娘，我怎好自去？」夫人道：「我教管家婆跟你去。」當下喚管家婆來到，吩咐他只等夜深，密地送小姐到東廂，與公子敘話。又附耳道：「送到時，你只在門外等候，省得兩下礙眼，不好交談。」管家婆已會其意了。</p></div><div class="modern"><h4>白话 · 24</h4><p>夫人叫女儿进房，打发侍女出去，打开箱笼，取出八十两私房银子，又有两对银杯、十六件金首饰，约值一百两银子，一股脑儿交给女儿，说：“娘手头只有这些，你亲自去交给公子，帮他支付下聘、完婚的费用。”
+阿秀说：“羞也羞死了，我怎么好去？”夫人说：“孩子，礼数有常规，也得懂得变通，事情有缓有急。如今正卡在这进退两难的当口，你不亲自去嘱咐，拿夫妻的情分打动他，他怎么肯抓紧办？</p><p>那穷孩子不懂世事，万一跟外人商量，受了人家哄骗，把东西一下子花光了，岂不白费了娘的一片心？到那时候，后悔还来得及吗？这些东西你也得藏在袖子里带去，别叫人看见。”阿秀听了这番话，只好答应，又说：“娘，我怎么好一个人去？”夫人说：“我叫管家娘子陪你去。”
+当下叫来管家娘子，吩咐她等夜深了，悄悄送小姐到东厢房跟公子说话。又凑在她耳边说：“送到了，你就在门外等着，省得碍他们的眼，叫他们有话也不好说。”管家娘子已经明白了她的意思。</p></div></div><div class="pair" id="ysmy-02-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>再說假公子獨坐在東廂，明知有個蹺蹊緣故，只是不睡。果然，一更之後，管家婆捱門而進，報道：「小姐自來相會。」假公子慌忙迎接，重新敘禮。有這等事：那假公子在夫人前一個字也講不出，及至見了小姐，偏會溫存絮話！這裏小姐，起初害羞，遮遮掩掩，今番背卻夫人，一般也老落起來。兩個你問我答，敘了半晌。阿秀話出衷腸，不覺兩淚交流。那假公子也裝出捶胸嘆氣，揩眼淚縮鼻涕，許多醜態。又假意解勸小姐，抱持綽趣，儘他受用。管家婆在房門外聽見兩下悲泣，連累他也恓惶，墮下幾點淚來。誰知一邊是真，一邊是假。阿秀在袖中摸出銀兩首飾，遞與假公子，再三囑咐，自不必說。假公子收過了，便一手抱住小姐，把燈兒吹滅，苦要求歡。阿秀怕聲張起來，被丫鬟們聽見了，壞了大事，只得勉從。有人作《如夢令》詞云：</p></div><div class="modern"><h4>白话 · 25</h4><p>再说假公子独自坐在东厢房里，知道还有文章，迟迟不睡。果然一更过后，管家娘子推门进来，说：“小姐亲自来看公子了。”假公子赶紧迎上去，两人重新见礼。偏有这样的事，那假公子在夫人面前一个字也说不出来，到见了小姐，却偏会轻言细语说些体贴话。小姐起初害羞，遮遮掩掩，这回避开了母亲，也大方起来。两人一问一答，说了好半天。
+阿秀说到心里话，不觉两行泪流了下来。那假公子也装模作样，捶胸叹气，抹眼泪吸鼻涕，丑态百出。</p><p>又假意劝解小姐，趁机搂抱逗弄，占尽了便宜。管家娘子在门外听见两个人悲悲切切地哭，惹得自己也伤心起来，掉了几滴眼泪。哪里知道一个是真哭，一个是假哭。
+阿秀从袖子里摸出银两首饰，递给假公子，自然又再三叮嘱。假公子收了东西，一把抱住小姐，吹灭了灯，纠缠着要跟她同房。阿秀怕嚷出来叫丫鬟们听见，坏了大事，只得勉强依从。有人填了首《如梦令》说：</p></div></div><div class="pair" id="ysmy-02-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>可惜名花一朵，繡幕深閨藏護。不遇探花郎，抖被狂蜂殘破。錯誤，錯誤！怨殺東風吩咐。</p></div><div class="modern"><h4>白话 · 26</h4><p>可惜这一朵名花，深闺绣帐里小心护着。没等来探花的郎君，倒突然叫野蜂糟蹋了。错了，错了！只恨东风当初那番安排。</p></div></div><div class="pair" id="ysmy-02-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>常言：「事不三思，終有後悔。」孟夫人要私贈公子，玉成親事，這是錦片的一團美意，也是天大的一樁事情，如何不教老園公親見公子一面？及至假公子到來，只合當面囑咐一番，把東西贈他，再教老園公送他回去，看個下落，萬無一失。千不合，萬不合，教女兒出來相見，又教女兒自往東廂敘話。這分明放一條方便路，如何不做出事來？莫說是假的，就是真的，也使不得，枉做了一世牽扳的話柄。這也算做姑息之愛，反害了女兒的終身。</p></div><div class="modern"><h4>白话 · 27</h4><p>常言说，做事不三思，迟早要后悔。孟夫人想私下资助鲁公子，成全这门亲事，原是一片再好不过的心意。可这是天大的事，怎么不叫老园丁亲自见鲁公子一面？等那假公子来了，也只该当面嘱咐一番，把东西交给他，再叫老园丁送他回去，看看他究竟住在哪儿，这就万无一失了。千不该万不该，叫女儿出来相见，又让她亲自到东厢去说话。这分明是给人开了方便之门，怎么能不出事？别说来的是假的，就算真是鲁公子，这么做也不行，白白留下个话柄，叫人一辈子拿来说嘴。这也算是溺爱迁就，反害了女儿的终身。</p></div></div><div class="pair" id="ysmy-02-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>閒話休題。且說假公子得了便宜，放鬆那小姐去了。五鼓時，夫人教丫鬟催促起身梳洗，用些茶湯點心之類。又囑咐道：「拙夫不久便回，賢婿早做准備，休得怠慢。」假公子別了夫人，出了後花園門，一頭走一頭想道：「我白白裏騙了一個宦家閨女，又得了許多財帛，不曾露出馬腳，萬分僥幸。只是今日魯家又來，不為全美。聽得說顧僉事不久便回，我如今再擔閣他一日，待明日纔放他去。若得顧僉事回來，他便不敢去了，這事就十分乾淨了。」計較已定，走到個酒店上自飲一杯，吃飽了肚裏，直延捱到午後，方纔回家。</p></div><div class="modern"><h4>白话 · 28</h4><p>闲话少说。且说假公子占了便宜，才肯松手放小姐回去。五更时，夫人叫丫鬟催他起身梳洗，吃了些茶汤点心，又嘱咐道：“我家老爷不久就回来了，贤婿早点准备，可别耽搁。”
+假公子辞别夫人，出了后花园门，边走边想：“我平白骗了一个做官人家的闺女，又得了这许多钱财，还没露出马脚，真是万分侥幸。只是今天要是姓鲁的又来了，这事就不够圆满。听说顾佥事很快就要回来，我如今再拖他一天，到明天才放他走。只要顾佥事回来了，他就不敢去，这事便干净利落了。”打定了主意，到一家酒店独自喝酒，填饱肚子，一直磨蹭到下午才回家。</p></div></div><div class="pair" id="ysmy-02-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>魯公子正等得不耐煩，只為沒有衣服，轉身不得。姑娘也焦燥起來，教莊家往東村尋取兒子，並無蹤跡。走向媳婦田氏房前問道：「兒子衣服有麼？」田氏道：「他自己撿在箱裏，不曾留得鑰匙。」原來田氏是東村田貢元的女兒，到有十分顏色，又且通書達禮。田貢元原是石城縣中有名的一個豪杰，只為一個有司官與他做對頭，要下手害他，卻是梁尚賓的父親與他舅子魯廉憲說了，廉憲也素聞其名，替他極口分辨，得免其禍。因感激梁家之恩，把這女兒許他為媳。那田氏象了父親，也帶三分俠氣，見丈夫是個蠢貨，又且不幹好事，心下每每不悅，開口只叫做『村郎』。以此夫婦兩不和順，連衣服之類，都是那『村郎』自家收拾，老婆不去管他。</p></div><div class="modern"><h4>白话 · 29</h4><p>鲁公子正等得不耐烦，只因没衣服换，动身不得。姑母也着急起来，叫庄上的人去东村找儿子，连个人影也没见着。走到媳妇田氏房门前，问：“我儿子的衣裳有吗？”田氏说：“他自己收在箱子里，没留下钥匙。”
+原来田氏是东村田贡元的女儿，容貌十分出众，又知书达礼。田贡元本是石城县有名的一条好汉，有个地方官跟他作对，打算下手害他。是梁尚宾的父亲跟自己的内兄弟鲁廉宪说了这件事，鲁廉宪平日也听说过田贡元的名声，极力替他辩白，他才躲过了这场祸。为感激梁家的恩情，田贡元便把女儿许给梁家做媳妇。田氏像父亲，也有几分侠气，见丈夫是个蠢人，又不干好事，心里常常不痛快，开口只管他叫“乡下佬”。所以夫妻不和，连衣服这些东西，都是那“乡下佬”自己收拾，妻子才不去管他。</p></div></div><div class="pair" id="ysmy-02-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>卻說姑侄兩個正在心焦，只見梁尚賓滿臉春色回家。老娘便罵道：「兄弟在此專等你的衣服，你卻在那裏噇酒，整夜不歸？又沒尋你去處！」梁尚賓不回娘話，一逕到自己房中，把袖裏東西都藏過了，纔出來對魯公子道：「偶為小事纏住身子，擔閣了表弟一日，休怪休怪！今日天色又晚了，明日回宅罷。」老娘罵道：「你只顧把件衣服借與做兄弟的，等他自己幹正務，管他今日明日！」魯公子道：「不但衣服，連鞋襪都要告借。」梁尚賓道：「有一雙青段子鞋在間壁皮匠家底（註：上鞋底。，音ㄓㄤˇ。），今晚催來，明日早奉穿去。」魯公子沒奈何，只得又住了一宿。</p></div><div class="modern"><h4>白话 · 30</h4><p>姑侄俩正着急，只见梁尚宾满脸喜气地回来了。老娘劈头就骂：“兄弟在这儿专等着借你的衣裳，你倒跑到哪儿灌酒去了？一夜不回，找又没处找！”梁尚宾不答母亲的话，径直进自己房里，把袖子里的东西全藏好，才出来对鲁公子说：“偶然让点小事缠住了，耽搁表弟一天，别怪，别怪！今天天色又晚了，明天再回府吧。”
+老娘骂道：“你只管把衣裳借给兄弟，叫他自己去干正事，管他今天明天！”鲁公子说：“不光衣裳，连鞋袜也得借。”梁尚宾说：“有双青缎鞋，拿到隔壁皮匠家掌底去了〔原注指上鞋底，‘掌’读 zhǎng〕。今晚催他做好，明天一早你就能穿着走了。”鲁公子无可奈何，只好又住了一晚。</p></div></div><div class="pair" id="ysmy-02-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>到明朝，梁尚賓只推頭疼，又睡個日高三丈，早飯都吃過了，方纔起身。把道袍、鞋、襪慢慢的逐件搬將出來，無非要延捱時刻，誤其美事。魯公子不敢就穿，又借個包袱兒包好，付與老婆子拿了。姑娘收拾一包白米和些瓜菜之類，喚個莊客送公子回去，又囑咐道：「若親事就緒，可來回復我一聲，省得我牽掛。」魯公子作揖轉身，梁尚賓相送一步，又說道：「兄弟，你此去須是仔細，不知他意兒好歹，真假何如。依我說，不如只往前門硬挺看身子進去，怕不是他親女婿，趕你出來？又且他家差老園公請你，有憑有據，須不是你自輕自賤。他有好意，自然相請；若是翻轉臉來，你拚得與他訴落一場，也教街坊上人曉得。倘到後園曠野之地，被他暗算，你卻沒有個退步。」魯公子又道：「哥哥說得是。」正是：</p></div><div class="modern"><h4>白话 · 31</h4><p>第二天早上，梁尚宾只推说头疼，又睡到太阳老高。大家早饭都吃过了，他才起身，把道袍、鞋子、袜子，一样一样慢吞吞地拿出来，无非是想拖延时间，误了表弟的好事。鲁公子不敢当下就穿，又借块包袱布包好，交给老婆婆拿着。姑母收拾了一包白米，还有些瓜菜，叫个庄客送公子回去，又叮嘱：“亲事有了着落，可来告诉我一声，省得我惦记。”
+鲁公子作了个揖转身走了。梁尚宾送出几步，又说：“兄弟，这一趟你可得小心。</p><p>也不知他们存的是好心还是歹心，传的话是真是假。依我说，不如挺直身板，从前门进去。难道你不是他亲女婿，他还能把你赶出来？何况他家差老园丁来请你，有凭有据，又不是你自己轻贱自己。他有好意，自然会请你进去。万一翻脸，你索性跟他争辩一场，也让街坊们都知道。要是去了后花园那种偏僻地方，中了他的暗算，你连条退路也没有。”鲁公子又说：“哥哥说得对。”正是这两句。</p></div></div><div class="pair" id="ysmy-02-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>背後害他當面好，有心人對沒心人。</p></div><div class="modern"><h4>白话 · 32</h4><p>背地里害他，当面却待他好。一个处心积虑，一个毫无心机。</p></div></div><div class="pair" id="ysmy-02-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>魯公子回到家裏，將衣服鞋襪裝扮起來。只有頭巾分寸不對，不曾借得。把舊的脫將下來，用清水擺淨，教婆子在鄰舍家借個熨斗，吹些火來熨得直直的；有些磨壞的去處，再把些飯兒粘得硬硬的，墨兒塗得黑黑的。只這頂巾，也弄了一個多時辰，左帶右帶，只怕不正。教婆子看得件件停當了，方纔移步逕投顧僉事家來。</p></div><div class="modern"><h4>白话 · 33</h4><p>鲁公子回到家，把借来的衣裳鞋袜穿戴起来。只有头巾大小不合适，没能借到。他把旧头巾摘下来，用清水漂洗干净，叫老婆婆去邻居家借只熨斗，吹旺炭火，把头巾熨得笔直。磨坏的地方，再拿点饭粒粘硬，用墨涂黑。单这顶头巾就摆弄了一个多时辰，左戴右戴，只怕歪了。叫老婆婆看过，样样都妥当，这才迈开步子，直奔顾佥事家。</p></div></div><div class="pair" id="ysmy-02-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>門公認是生客，回道：「老爺東莊去了。」魯公子終是宦家子弟，不慌不忙的說道：「可通報老夫人，說道：『魯某在此。』」門公方知是魯公子，卻不曉得來情，便道：「老爺不在家，小人不敢亂傳。」魯公子道：「老夫人有命，喚我到來，你去通報自知，須不連累你們。」門公傳話進去，稟說：「魯公子在外要見，還是留他進來，還是辭他？」</p></div><div class="modern"><h4>白话 · 34</h4><p>看门的见他面生，回道：“老爷往东庄去了。”鲁公子到底是官宦人家的子弟，不慌不忙地说：“请通报老夫人一声，就说鲁某到了。”看门的这才知道是鲁公子，却不明白他的来意，说：“老爷不在家，小人不敢随便传话。”鲁公子说：“是老夫人吩咐叫我来的。你去通报，自然就明白了，决不会连累你们。”看门的传话进去，禀告：“鲁公子在外求见，是请他进来，还是回绝了他？”</p></div></div><div class="pair" id="ysmy-02-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>孟夫人聽說，吃了一驚，想：「他前日去得，如何又來？」且請到正廳坐下。先教管家婆出去，問他有何話說。管家婆出來瞧了一瞧，慌忙轉身進去，對老夫人道：「這公子是假的，不是前夜的臉兒。前夜是胖胖兒的，黑黑兒的；如今是白白兒的，瘦瘦兒的。」夫人不信道：「有這等事！」親到後堂，從簾內張看，果然不是了。孟夫人心上委決不下，教管家婆出去，細細把家事盤問。他答來一字無差。孟夫人初見假公子之時，心中原有些疑惑；今番的人才清秀，語言文雅，倒像真公子樣子。</p><p>再問他今日為何而來。答道：「前蒙老園公傳語呼喚，因魯某羈滯鄉間，今早纔回，特來參謁，望恕遲誤之罪。」夫人想：「這是真情無疑了。只不知前夜打脫冒的冤家，又是那裏來的？」慌忙轉身進房，與女兒說其緣故，又道：「這都是做爹的不存天理，害你如此，悔之不及！幸而沒人知道，往事不須題了。如今女婿在外，是我特地請來的，無物相贈，如之奈何？」正是：</p></div><div class="modern"><h4>白话 · 35</h4><p>孟夫人听了吃了一惊，心想：“他前两天才走，怎么又来了？”先请到正厅坐下，叫管家娘子出去问问有什么话说。管家娘子出去一看，慌忙转身进来，对老夫人说：“这个公子是假的！不是前晚那张脸。前晚那个胖胖的，黑黑的，今天这个白白的，瘦瘦的。”夫人不信：“有这种事！”亲自来到后堂，掀帘往外看，果然换了个人。
+孟夫人一时拿不定主意，叫管家娘子出去，仔细盘问他家里的事。他答得一字不差。</p><p>孟夫人头一回见假公子时，心里原就有些疑惑。今天来的人相貌清秀，说话文雅，倒像是真公子的样子。再问他今天为何而来，答道：“前些天承蒙老园丁传话相召，只因鲁某耽搁在乡下，今天早晨才回来，特来拜见。来迟了，还望恕罪。”
+夫人想：“这就是真的，没错了。可前晚那个冒名顶替的冤家，又是哪里钻出来的？”急忙转身进房，告诉女儿原委，又说：“都怪你爹做事没天理，害你到这地步，后悔也来不及了！幸亏没人知道，从前的事别再提了。如今女婿就在外头，是我特地请来的，却没东西送他，怎么办才好？”正是这两句。</p></div></div><div class="pair" id="ysmy-02-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>只因一著錯，滿盤都是空。</p></div><div class="modern"><h4>白话 · 36</h4><p>只因为一步走错，满盘打算全落了空。</p></div></div><div class="pair" id="ysmy-02-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>阿秀聽罷，呆了半晌。那時一肚子情懷，好難描寫：說慌又不是慌，說羞又不是羞，說惱又不是惱，說苦又不是苦，分明似亂針刺體，痛癢難言。喜得他志氣過人，早有了三分主意，便道：「母親且與他相見，我自有道理。」孟夫人依了女兒言語，出廳來相見公子。公子掇一把校椅朝上放下，「請岳母大人上坐，待小婿魯某拜見。」孟夫人謙讓了一回，從旁站立，受了兩拜，便教管家婆扶起看坐。公子道：「魯某只為家貧，有缺禮數。蒙岳母大人不棄，此恩生死不忘。」夫人自覺惶愧，無言可答。忙教管家婆把廳門掩上，請小姐出來相見。</p></div><div class="modern"><h4>白话 · 37</h4><p>阿秀听完，呆了好半天。这时心里的滋味，实在难描难画。说是慌，又不光是慌，说是羞，又不光是羞，说是恼、是苦，又都说不尽。分明像无数根乱针扎在身上，是痛是痒，说也说不出来。幸亏她比寻常人有主心骨，心里已经有了几分打算，便说：“母亲先出去见他，我自有办法。”
+孟夫人依着女儿的话，来到厅上见鲁公子。公子搬了一把交椅放到上首，说：“请岳母大人上座，受小婿鲁某一拜。”孟夫人推让了一番，站在一旁受了两拜，便叫管家娘子扶他起来，让座。公子说：“鲁某只因家贫，失了礼数。承蒙岳母大人不嫌弃，这份恩情，活着死了都不敢忘。”夫人自己又慌又愧，无言可答。忙叫管家娘子把厅门掩上，请小姐出来相见。</p></div></div><div class="pair" id="ysmy-02-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>阿秀站住簾內，如何肯移步！只教管家婆傳語道：「公子不該擔閣鄉間，負了我母子一片美意。」公子推故道：「某因患病鄉間，有失奔趨。今方踐約，如何便說相負？」阿秀在簾內回道：「三日以前，此身是公子之身；今遲了三日，不堪伏侍巾櫛，有玷清門。便是金帛之類，亦不能相助了。所存金釵二股，金鈿一對，聊表寸意。公子宜別選良姻，休得以妾為念。」管家婆將兩般首飾遞與公子，公子還疑是悔親的說話，那裏肯收。阿秀又道：「公子但留下，不久自有分曉。公子請快轉身，留此無益！」說罷，只聽得哽哽咽咽的哭了進去。</p></div><div class="modern"><h4>白话 · 38</h4><p>阿秀站在帘子里，哪里肯挪步！只叫管家娘子传话：“公子不该在乡下耽搁，辜负了我们母女一片好心。”公子找个借口说：“我在乡下病了，没能立刻赶来。如今赶来赴约，怎么就说我辜负了你们？”
+阿秀隔着帘子答道：“三天以前，我这个人还是公子的人。如今迟了三天，我已不配在公子身边伺候，免得玷污了你家清白的门风。就是金银财物，我也拿不出来帮你了。只剩两股金钗、一对金花钿，姑且表表心意。公子请另择良缘，别再惦念我了。”管家娘子把两样首饰递给鲁公子，公子还疑心这是一番悔婚的话，哪里肯收。阿秀又说：“公子只管留下，用不了多久，自会明白。请公子赶紧回去，留在这里也没用！”说完，只听得她抽抽噎噎地哭着进去了。</p></div></div><div class="pair" id="ysmy-02-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>魯學曾愈加疑惑，向夫人發作道：「小婿雖貧，非為這兩件首飾而來。今日小姐似有決絕之意，老夫人如何不出一語？既如此相待，又呼喚魯某則甚？」夫人道：「我母子並無異心。只為公子來遲，不將姻事為重，所以小女心中憤怨，公子休得多疑。」魯學曾只是不信，敘起父親存日許多情分，「如今一死一生，一貧一富，就忍得改變了？魯某只靠得岳母一人做主，如何三日後，也生退悔之心了？」勞勞叨叨的說個不休。孟夫人有口難辨，倒被他纏住身子，不好動身。</p></div><div class="modern"><h4>白话 · 39</h4><p>鲁学曾越听越糊涂，冲夫人发起火来：“小婿虽穷，可不是为这两件首饰来的。今天小姐像是要跟我一刀两断，老夫人怎么一句话也不说？既然这样待我，又叫我来做什么？”夫人说：“我们母女绝没有二心。只因公子来迟了，不把婚姻大事放在心上，小女心里有气。公子千万别多疑。”鲁学曾哪里肯信，数说起父亲在世时两家种种情分，说：“如今一家死了人，一家人还在，一家穷了，一家仍富，就忍心变卦了？鲁某只指望岳母大人一个人替我做主，怎么才过三天，您也有了悔婚的心思？”絮絮叨叨说个不住。孟夫人有口难辩，倒被他缠得脱不开身。</p></div></div><div class="pair" id="ysmy-02-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>忽聽得裏面亂將起來。丫鬟氣喘喘的奔來報道：「奶奶，不好了！快來救小姐！」嚇得孟夫人一身冷汗，巴不得再添兩隻腳在肚下。管家婆扶著左腋，跑到繡閣，只見女兒將羅帕一幅，縊死在牀上。急急解救時，氣已絕了，叫喚不醒，滿房人都哭起來。魯公子聽小姐縊死，還道是做成的圈套，撚他出門，兀自在廳中嚷刮。孟夫人忍著疼痛，傳話請公子進來。公子來到繡閣，只見牙牀錦被上，直挺挺躺著個死小姐。夫人哭道：「賢婿，你今番認一認妻子。」公子當下如萬箭攢心，放聲大哭。夫人道：「賢婿，此處非你久停之所，怕惹出是非，貽累不小，快請回罷。」教管家婆將兩般首飾，納在公子袖中，送他出去。魯公子無可奈何，只得挹淚出門去了。</p></div><div class="modern"><h4>白话 · 40</h4><p>忽然听见里面乱了起来。丫鬟气喘吁吁地跑来报信：“奶奶，不好了！快去救小姐！”吓得孟夫人出了一身冷汗，只恨不得肚子底下再长两条腿出来。管家娘子搀着她左胳膊，一路跑到小姐房里，只见女儿拿一条罗帕在床上吊死了。赶紧解下来抢救，早已断气，怎么叫也不醒，满屋子的人都哭了起来。
+鲁公子听说小姐上吊死了，还以为她们摆下圈套，想把他赶出门去，仍在厅里吵嚷。孟夫人忍住悲痛，传话请公子进来。公子进了闺房，只见雕花床、锦缎被上，小姐已经死了，直挺挺地躺着。夫人哭道：“贤婿，这回你来认一认自己的妻子吧！”公子顿时万箭穿心，放声大哭。夫人说：“贤婿，这里你不能久留，怕惹出是非来，连累不小。快请回吧。”叫管家娘子把两样首饰塞进公子袖里，送他出去。鲁公子无可奈何，只得擦着眼泪出了门。</p></div></div><div class="pair" id="ysmy-02-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>這裏孟夫人一面安排入殮，一面東莊去報顧僉事回來。只說女兒不願停婚，自縊身死。顧僉事懊悔不迭，哭了一場，安排成喪出殯不題。後人有詩贊阿秀云：</p></div><div class="modern"><h4>白话 · 41</h4><p>这边孟夫人一面安排装殓，一面派人去东庄报信，请顾佥事回来。只说女儿不肯中止婚事，上吊死了。顾佥事悔恨不已，大哭一场，安排治丧出殡，不再细说。后人有诗称赞阿秀：</p></div></div><div class="pair" id="ysmy-02-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>死生一諾重千金，誰料奸謀禍阱深？</p></div><div class="modern"><h4>白话 · 42</h4><p>一诺重过千金，生死不改，谁料奸人设下的陷阱这样深？</p></div></div><div class="pair" id="ysmy-02-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>三尺紅羅報夫主，始知污體不污心。</p></div><div class="modern"><h4>白话 · 43</h4><p>她用三尺红罗报答丈夫，才让人知道，身体虽受了污辱，心却仍是清白的。</p></div></div><div class="pair" id="ysmy-02-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>卻說魯公子回家看了金釵鈿，哭一回，嘆一回，疑一回，又解一回，正不知什麼緣故，也只是自家命薄所致耳。過了一晚，次日把借來的衣服鞋襪，依舊包好，親到姑娘家去送還。梁尚賓曉得公子到來，到躲了出去。公子見了姑娘，說起小姐縊死一事，梁媽媽連聲感嘆。留公子酒飯去了。</p></div><div class="modern"><h4>白话 · 44</h4><p>再说鲁公子回家看着金钗金花钿，哭一阵，叹一阵，一会儿想不通，一会儿又自己开解。实在闹不清是什么缘故，只当自己命苦罢了。过了一夜，第二天把借来的衣裳鞋袜照旧包好，亲自送到姑母家去还。梁尚宾知道表弟来了，反倒躲了出去。公子见过姑母，说起顾小姐上吊的事，梁妈妈连连叹息，留他吃过酒饭才让他走了。</p></div></div><div class="pair" id="ysmy-02-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>梁尚賓回來，問道：「方纔表弟在此，說曾到顧家去不曾？」梁媽媽道：「昨日去的。不知什麼緣故，那小姐嗔怪他來遲三日，自縊而死。」梁尚賓不覺失口叫聲：「啊呀，可惜好個標致小姐！」梁媽媽道：「你那裏見來？」梁尚賓遮掩不來，只得把自己打脫冒事，述了一遍。梁媽媽大驚，罵道：「沒天理的禽獸，做出這樣勾當！你這房親事還虧母舅作成你的，你今日恩將仇報，反去破壞了做兄弟的姻緣，又害了顧小姐一命，汝心何安？」千禽獸，萬禽獸，罵得梁尚賓開口不得。走到自己房中，田氏閉了房門，在裏面罵道：「你這樣不義之人，不久自有天報，休想善終！從今你自你，我自我，休得來連累人！」梁尚賓一肚氣，正沒出處，又被老婆訴說。一腳跌開房門，揪了老婆頭髮便打。又是梁媽媽走來，喝了兒子出去。田氏搥胸大哭，要死要活。梁媽媽勸他不住，喚個小轎擡回娘家去了。</p></div><div class="modern"><h4>白话 · 45</h4><p>梁尚宾回来，问：“刚才表弟在这儿，可说起去过顾家没有？”梁妈妈说：“昨天去的。不知什么缘故，那小姐怪他迟来了三天，竟上吊死了。”梁尚宾不留神，脱口叫道：“哎呀，可惜了那么漂亮一位小姐！”梁妈妈说：“你在哪儿见过她？”梁尚宾遮掩不过，只好把自己冒名顶替的事说了一遍。
+梁妈妈大惊，骂道：“丧尽天良的畜生！干出这种勾当！你自己这门亲事还亏舅舅成全，如今你竟恩将仇报，去坏你兄弟的姻缘，还害了顾小姐一条命，你心里怎么过得去？”</p><p>一声声骂他畜生，骂得梁尚宾张不开口。
+他走到自己房门前，田氏紧闭房门，在里头骂道：“你这种不仁不义的人，要不了多久，老天自会报应你，休想有好下场！从今往后，你是你，我是我，别来连累人！”梁尚宾一肚子气正没地方出，又被妻子数落，抬腿一脚踢开房门，揪住她头发便打。又是梁妈妈赶来，把儿子喝了出去。田氏捶胸大哭，要死要活。梁妈妈劝不住，叫了顶小轿送她回娘家去了。</p></div></div><div class="pair" id="ysmy-02-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>梁媽媽又氣又苦，又受了驚，又愁事跡敗露，當晚一夜不睡，發寒發熱。病了七日，嗚呼哀哉。田氏聞得婆婆死了，特來奔喪帶孝。梁尚賓舊憤不息，便罵道：「賊潑婦！只道你住在娘家一世，如何又有回家的日子？」兩下又爭鬧起來。田氏道：「你幹了虧心的事，氣死了老娘，又來消遣我！我今日若不是婆死，永不見你『村郎』之面！」梁尚賓道：「怕斷了老婆種？要你這潑婦見我！只今日便休了你去，再莫上門！」田氏道：「我寧可終身守寡，也不願隨你這樣不義之徒。若是休了到得乾淨，回去燒個利市。」梁尚賓一向夫妻無緣，到此說了盡頭話，了一口氣，真個就寫了離書，蓋了手印，付與田氏。田氏拜別婆婆靈位，哭了一場，出門而去。正是：</p></div><div class="modern"><h4>白话 · 46</h4><p>梁妈妈又气又苦，受了惊吓，又愁事情败露，当晚一夜没睡，身上一阵冷一阵热。病了七天，就一命呜呼了。田氏听说婆婆去世，特意赶来奔丧戴孝。梁尚宾余怒未消，张口便骂：“好个贼泼妇！只当你要在娘家住一辈子，怎么又有回家的一天？”两人又吵起来。
+田氏说：“你干了亏心事，气死了老娘，又来拿我取乐！今天要不是婆婆去世，我一辈子也不愿再见你这乡下佬的面！”梁尚宾说：“难道天下女人都死光了，非得你这泼妇来见我？今天就休了你，以后再别上门！”田氏说：“我宁可守一辈子寡，也不愿跟着你这种不义之徒。休了倒好，落个干净，回去我还要烧香庆贺呢。”
+梁尚宾和妻子一向合不来，说到这个分上，为出一口气，果真写了休书，按上手印，交给田氏。田氏拜别婆婆的灵位，哭了一场，出门去了。正是这几句。</p></div></div><div class="pair" id="ysmy-02-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>有心去調他人婦，無福難招自己妻。</p></div><div class="modern"><h4>白话 · 47</h4><p>有心去勾引别人的妻子，没福气留住自己的妻子。</p></div></div><div class="pair" id="ysmy-02-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>可惜田家賢慧女，一場相罵便分離。</p></div><div class="modern"><h4>白话 · 48</h4><p>可惜田家那位贤惠女儿，夫妻俩吵了一场就此分离。</p></div></div><div class="pair" id="ysmy-02-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>話分兩頭。再說孟夫人追思女兒，無日不哭。想道：「信是老歐寄去的，那黑胖漢子，又是老歐引來的，若不是通同作弊，也必然漏洩他人了。」等丈夫出門拜客，喚老歐到中堂，再三訊問。卻說老歐傳命之時，其實不曾洩漏，是魯學曾自家不合借衣，惹出來的奸計。當夜來的是假公子，三日後來的是真公子，孟夫人肚裏明明曉得有兩個人，那老歐肚裏還自認做一個人，隨他分辨，如何得明白？夫人大怒，喝教手下把他拖翻在地，重責三十板子，打得皮開血噴。</p></div><div class="modern"><h4>白话 · 49</h4><p>话分两头。再说孟夫人追念女儿，没有一天不哭。心想：“信是老欧捎去的，那个黑胖汉子又是老欧领来的。就算他没跟别人串通作弊，也一定把消息泄露给人了。”等丈夫出门拜客，叫老欧到中堂，翻来覆去地盘问。
+其实老欧传话时并没泄露消息，是鲁学曾偏偏去借衣裳，才惹出这桩奸计。当晚来的是假公子，三天后来的是鲁公子本人，孟夫人心里明白这是两个人，老欧却一直当是同一个人。任他怎么辩解，哪里说得清？夫人大怒，喝令下人把他拖翻在地，重重打了三十板，打得皮开肉绽，鲜血直冒。</p></div></div><div class="pair" id="ysmy-02-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>顧僉事一日偶到園中，叫老園公掃地，聽說被夫人打壞，動彈不得。教人扶來，問其緣故。老歐將夫人差去約魯公子來家，及夜間房中相會之事，一一說了。顧僉事大怒道：「原來如此！」便叫打轎，親到縣中，與知縣訴知其事，要將魯學曾抵償女兒之命。知縣教補了狀詞，差人拿魯學曾到來，當堂審問。魯公子是老實人，就把實情細細說了：「見有金釵鈿兩般，是他所贈；其後園私會之事，其實沒有。」</p><p>知縣就喚園公老歐對證。這老人家兩眼模糊，前番黑夜裏認假公子的面龐不真，又且今日家主吩咐了說話，一口咬定魯公子，再不鬆放。知縣又徇了顧僉事人情，著實用刑拷打。魯公子吃苦不過，只得招道：「顧奶奶好意相喚，將金釵鈿助為聘資。偶見阿秀美貌，不合輒起淫心，強逼行奸。到第三日，不合又往，致阿秀羞憤自縊。」知縣錄了口詞，審得魯學曾與阿秀空言議婚，尚未行聘過門，難以夫妻而論。</p><p>既因奸致死，合依威逼律問絞。一面發在死囚牢裏，一面備文書申詳上司。孟夫人聞知此信大驚，又訪得他家，只有一個老婆子也嚇得病倒，無人送飯。想起：「這事與魯公子全沒相干，倒是我害了他。」私下處些銀兩，吩咐管家婆央人替他牢中使用。又屢次勸丈夫保全公子性命，顧僉事愈加忿怒。石城縣把這件事當做新聞，沿街傳說。正是：</p></div><div class="modern"><h4>白话 · 50</h4><p>有一天，顾佥事偶然到园子里，叫老园丁来扫地，听说他叫夫人打坏了，动弹不得。便叫人搀他过来，问他缘故。老欧把夫人差他约鲁公子来家，以及夜里在房中相会的事，一一说了。顾佥事大怒：“原来如此！”立刻叫人备轿，亲自去县衙，把事情告诉知县，要鲁学曾偿他女儿的命。
+知县叫他补写一张状子，派差役捉来鲁学曾，当堂审问。鲁公子是个老实人，把实情仔细说了一遍：“现在有金钗、金花钿两样东西，是她送的。</p><p>至于后花园私会，实在没有这回事。”知县便传老欧来对质。这老人两眼昏花，那晚天黑，原没认清假公子的脸，今天又有主人教过他该怎么说，便一口咬定是鲁公子，再也不肯松口。知县又要卖顾佥事一个人情，下狠手用刑拷打。
+鲁公子受刑不过，只好招认：“顾夫人好心叫我去，把金钗金花钿送给我，帮我筹聘礼。我偶然见到阿秀长得美，不该起了淫心，强奸了她。到了第三天，又不该再去，以致阿秀羞愤上吊。”</p><p>知县录下口供，判定鲁学曾和阿秀只有口头婚约，还没下聘过门，不能当作夫妻。既然因奸致人死亡，就该依照威逼人致死的律条判处绞刑。一面把他送进死囚牢，一面备齐文书，呈报上司复核。
+孟夫人听到消息，大吃一惊。又打听出他家里只有一个老婆婆，也吓病了，没人给他送饭。心想：“这事跟鲁公子全没关系，倒是我害了他。”暗地里凑了些银子，吩咐管家娘子托人送去，供他在牢里花用。又一再劝丈夫保全公子的性命，顾佥事却越发恼怒。石城县的人把这事当作一桩新闻，满街传说。正是这两句。</p></div></div><div class="pair" id="ysmy-02-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>好事不出門，惡事行千里。</p></div><div class="modern"><h4>白话 · 51</h4><p>好事传不出家门，坏事倒能传到千里之外。</p></div></div><div class="pair" id="ysmy-02-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>顧僉事為這聲名不好，必欲置魯學曾於死地。</p></div><div class="modern"><h4>白话 · 52</h4><p>顾佥事嫌这事传出去名声不好，非要置鲁学曾于死地才甘心。</p></div></div><div class="pair" id="ysmy-02-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>再說有個陳廉御史，湖廣籍貫，父親與顧僉事是同榜進士，以此顧僉事叫他是年侄。此人少年聰察，專好辨冤析枉，其時正奉差巡按江西。未入境時，顧僉事先去囑托此事。陳御史口雖領命，心下不以為然。蒞任三日，便發牌按臨贛州，嚇得那一府官吏尿流屁滾。審錄日期，各縣將犯人解進。陳御史審到魯學曾一起，閱了招詞，又把金釵鈿看了，叫魯學曾問道：「這金釵鈿是初次與你的麼？」魯學曾道：「小人只去得一次，並無二次。」</p><p>御史道：「招上說三日後又去，是怎麼說？」魯學曾口稱冤枉，訴道：「小人的父親存日，定下顧家親事。因父親是個清官，死後家道消乏，小人無力行聘。岳父顧僉事欲要悔親，是岳母不肯，私下差老園公來喚小人去，許贈金帛。小人羈身在鄉，三日後方去。那日只見得岳母，並不曾見小姐之面，這奸情是屈招的。」御史道：「既不曾見小姐，這金釵鈿何人贈你？」魯學曾道：「小姐立在簾內，只責備小人來遲誤事，莫說婚姻，連金帛也不能相贈了，這金釵鈿權留個憶念。</p><p>小人還只認做悔親的話，與岳母爭辨。不期小姐房中縊死，小人至今不知其故。」御史道：「恁般說，當夜你不曾到後園去了。」魯學曾道：「實不曾去。」御史想了一回：「若特地喚去，豈止贈他釵鈿二物？詳阿秀抱怨口氣，必然先有人冒去東西，連奸騙都是有的，以致羞憤而死。」便叫老歐問道：「你到魯家時，可曾見魯學曾麼？」老歐道：「小人不曾面見。」御史道：「既不曾面見，夜間來的你如何就認得是他？」</p><p>老歐道：「他自稱魯公子，特來赴約，小人奉主母之命，引他進見的，怎賴得沒有？」御史道：「相見後，幾時去的？」老歐道：「聞得裏面夫人留酒，又贈他許多東西，五更時去的。」魯學曾又叫屈起來。御史喝住了，又問老歐：「那魯學曾第二遍來，可是你引進的？」老歐道：「他第二遍是前門來的，小人並不知。」御史道：「他第一次如何不到前門，卻到後園來尋你？」老歐道：「我家奶奶著小人寄信，原教他在後園來的。」</p><p>御史喚魯學曾問道：「你岳母原教你到後園來，你卻如何往前門去？」魯學曾道：「他雖然相喚，小人不知意兒真假，只怕園中曠野之處，被他暗算；所以逕奔前門，不曾到後園去。」御史想來，魯學曾與園公分明是兩樣說話，其中必有情弊。御史又指著魯學曾問老歐道：「那後園來的，可是這個嘴臉，你可認得真麼？不要胡亂答應。」老歐道：「昏黑中小人認得不十分真，像是這個臉兒。」御史道：「魯學曾既不在家，你的信卻寄與何人的？」</p><p>老歐道：「他家有個老婆婆，小人對他說的，並無閑人在旁。」御史道：「畢竟還對何人說來？」老歐道：「並沒第二個人知覺。」御史沉吟半晌，想道：「不究出根由，如何定罪？怎好回復老年伯？」又問魯學曾道：「你說在鄉，離城多少？家中幾時寄到信？」魯學曾道：「離北門外只十里，是本日得信的。」御史拍案叫道：「魯學曾，你說三日後方到顧家，是虛情了。既知此信，有恁般好事，路又不遠，怎麼遲延三日？</p><p>理上也說不去！」魯學曾道：「爺爺息怒，小人細稟：小人因家貧，往鄉間姑娘家借米。聞得此信，便欲進城。怎奈衣衫藍縷，與表兄借件遮醜，已蒙許下。怎奈這日他有事出去，直到明晚方歸。小人專等衣服，所以遲了兩日。」御史道：「你表兄曉得你借衣服的緣故不？」魯學曾道：「曉得的。」御史道：「你表兄何等人？叫甚名字？」魯學曾道：「名喚梁尚賓，莊戶人家。」御史聽罷，喝散眾人：「明日再審。」正是：</p></div><div class="modern"><h4>白话 · 53</h4><p>再说有位御史名叫陈廉，湖广人，父亲跟顾佥事是同榜进士，所以顾佥事称他为年侄。这位陈御史年轻聪敏，眼光锐利，最喜欢辨明冤情，平反错案。当时他正奉命巡按江西。还没进江西地界，顾佥事就抢先去托他办这件事。陈御史嘴上答应，心里却不以为然。到任第三天便发下公文，宣布要到赣州巡察，吓得全府官吏屁滚尿流。
+到了复审案卷的日子，各县把犯人押来。陈御史审到鲁学曾这起案子，看过供词，又看了看金钗金花钿，叫过鲁学曾问：“这金钗金花钿，是头一回去就给你的吗？”</p><p>鲁学曾说：“小人只去过一回，没去过第二回。”御史说：“口供上说三天后又去了一趟，怎么讲？”
+鲁学曾连喊冤枉，诉说道：“小人父亲在世时，定下顾家这门亲。只因父亲是个清官，去世以后家道衰落，小人没钱下聘。岳父顾佥事想悔婚，岳母不肯，私下差老园丁来叫小人去，答应送我些钱财。小人被绊在乡下，三天后才去。那天只见了岳母，连小姐的面也没见着。那奸情是屈打成招的。”
+御史说：“既然没见小姐，这金钗金花钿是谁送你的？”</p><p>鲁学曾说：“小姐站在帘子里，只怪小人来迟了，误了事，说别提婚事，连钱财也没法送我了，这金钗金花钿权且留个纪念。小人还以为她要悔婚，便跟岳母争辩起来。没想到小姐在房里上吊死了，小人至今不知道是为什么。”御史说：“照这么说，那天夜里你没去过后花园？”鲁学曾说：“实在没去过。”
+御史想了一会儿：“如果特地叫他去，怎么会只送钗、钿这两样东西？仔细琢磨阿秀埋怨他的口气，一定有人抢先冒领了财物，恐怕还骗奸了她，才使她羞愤而死。”</p><p>便叫老欧来问：“你到鲁家时，见过鲁学曾吗？”老欧说：“小人没见到他本人。”御史说：“既没见过面，晚上来的人，你怎么就认得是他？”老欧说：“他自称鲁公子，特来赴约。小人奉主母的命，领他进去见的，怎么赖得掉？”
+御史说：“见过面以后，他什么时候走的？”老欧说：“听说夫人在里边留他吃酒，又送给他好些东西，五更时分才走。”鲁学曾又喊起冤来。御史喝住他，又问老欧：“鲁学曾第二回来，也是你领进来的吗？”</p><p>老欧说：“他第二回走的前门，小人根本不知道。”御史说：“他头一回怎么不走前门，倒到后花园来找你？”老欧说：“我家夫人叫小人捎口信，原就叫他从后花园来。”
+御史叫过鲁学曾问：“你岳母原叫你从后花园来，你怎么上前门去了？”鲁学曾说：“她虽然叫我去，小人可不知这番好意是真是假，怕园里空旷僻静，遭人暗算，所以直奔前门，没去后花园。”御史想，鲁学曾和老园丁分明是两套说法，里头必有蹊跷。</p><p>
+御史又指着鲁学曾问老欧：“从后花园来的，可是这张脸？你真能认得准吗？不许胡乱答应。”老欧说：“天黑，小人没认得十分真切，看着像是这张脸。”御史说：“鲁学曾既不在家，你把口信捎给谁了？”老欧说：“他家有个老婆婆，小人告诉了她，当时没旁人在场。”御史说：“你到底还跟谁讲过？”老欧说：“再没第二个人知道。”
+御史沉吟了半天，心想：“不查出根由，怎么定罪？又怎么答复老年伯？”</p><p>又问鲁学曾：“你说人在乡下，离城多远？家里几时捎去的信？”鲁学曾说：“就在北门外十里，当天就接到了口信。”御史一拍桌子，喝道：“鲁学曾！你说三天后才到顾家，这话就假了。既得了消息，有这样好的事，路又不远，怎么会拖上三天？道理上也说不过去！”
+鲁学曾说：“大老爷息怒，容小人细禀。小人因为家穷，到乡下姑母家借米。一听到这消息就想进城。无奈衣衫破烂，只好向表兄借件衣服遮丑。</p><p>他本来已经答应，偏偏那天有事出门，直到第二天傍晚才回家。小人专等着借衣裳，这才耽误了两天。”御史说：“你表兄知道你为什么借衣裳吗？”鲁学曾说：“知道。”御史说：“你表兄是干什么的？叫什么名字？”鲁学曾说：“名叫梁尚宾，是庄户人家。”御史听完，喝令众人散去：“明天再审。”正是这几句。</p></div></div><div class="pair" id="ysmy-02-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>如山巨筆難輕判，似佛慈心待細參。</p></div><div class="modern"><h4>白话 · 54</h4><p>判官的笔重如山，哪能轻易落下？有副菩萨心肠，还得把案情仔细参详。</p></div></div><div class="pair" id="ysmy-02-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>公案見成翻者少，覆盆何處不冤含？</p></div><div class="modern"><h4>白话 · 55</h4><p>判成了的案子，很少有人翻得过来。多少人像被盆扣住见不到天日，有冤无处伸！</p></div></div><div class="pair" id="ysmy-02-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>次日，察院小開門，掛一面憲牌出來。牌上寫到：</p></div><div class="modern"><h4>白话 · 56</h4><p>第二天，巡按衙门把门开了一条缝，挂出一面告示牌。上面写道：</p></div></div><div class="pair" id="ysmy-02-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>本院偶染微疾，各官一應公務，俱候另示施行。本月　日。</p></div><div class="modern"><h4>白话 · 57</h4><p>本院偶感小病，各位官员手头一切公务，都等另行通知再办。本月　日。</p></div></div><div class="pair" id="ysmy-02-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>府縣官朝暮問安，自不必說。</p></div><div class="modern"><h4>白话 · 58</h4><p>府里、县里的官员早晚来问安，这些就不必说了。</p></div></div><div class="pair" id="ysmy-02-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>話分兩頭。再說梁尚賓自聞魯公子問成死罪，心下到寬了八分。一日，聽得門前喧嚷，在壁縫張看時，只見一個賣布的客人，頭上帶一頂新孝頭巾，身穿舊白布道袍，口內打江西鄉談，說是南昌府人，在此販布買賣。聞得家中老子身故，星夜要趕回。存下幾百疋布，不曾發脫，急切要投個主兒，情願讓些價錢。眾人中有要買一疋的，有要兩疋三疋的，客人都不肯，道：「恁地零星賣時，再幾時還不得動身。</p><p>那個財主家一總脫去，便多讓他些也罷。」梁尚賓聽了多時，便走出門來問道：「你那客人存下多少布？值多少本錢？」客人道：「有四百餘疋，本錢二百兩。」梁尚賓道：「一時間那得個主兒？須是肯折些，方有人貪你。」客人道：「便折十來兩，也說不得。只要快當，輕鬆了身子，好走路。」梁尚賓看了布樣，又到布船上去翻復細看，口裏只誇：「好布，好布！」客人道：「你又不做個要買的，只管翻亂了我的布包，擔閣人的生意。」</p><p>梁尚賓道：「怎見得我不像個買的？」客人道：「你要買時，借銀子來看。」梁尚賓道：「你若加二肯折，我將八十兩銀子，替你出脫了一半。」客人道：「你也是呆話！做經紀的，那裏折得起加二？況且只用一半，這一半我又去投誰？一般樣擔閣了。我說不像要買的！」又冷笑道：「這北門外許多人家，就沒個財主，四百疋布便買不起！罷，罷，搖到東門尋主兒去。」梁尚賓聽說，心中不忿；又見價錢相因，有些出息，放他不下。</p><p>便道：「你這客人好欺負人！我偏要都買了你的，看如何？」客人道：「你真個都買我的，我便讓你二十兩。」梁尚賓定要折四十兩，客人不肯。眾人道：「客人，你要緊脫貨，這位梁大官，又是貪便宜的。依我們說，從中酌處，一百七十兩，成了交易罷。」客人初時也不肯，被眾人勸不過，道：「罷！這十兩銀子，奉承列位面上。快些把銀子兌過，我還要連夜趕路。」梁尚賓道：「銀子湊不來許多，有幾件首飾，可用得著麼？」</p><p>客人道：「首飾也就是銀子，只要公道作價。」梁尚賓邀入客坐，將銀子和兩對銀鍾，共兌准了一百兩；又金首飾盡數搬來，眾人公同估價，勾了七十兩之數。與客收訖，交割了布疋。梁尚賓看這場交易，儘有便宜，歡喜無限。正是：</p></div><div class="modern"><h4>白话 · 59</h4><p>话分两头。再说梁尚宾，自从听说鲁公子定了死罪，心里反倒放下了八分。一天，听见门前吵嚷，透过墙缝往外看，只见一个卖布的客商，头戴一顶新做的孝巾，身穿旧白布道袍，说一口江西土话，自称南昌府人，在这里贩布做生意。刚得到消息，家里的老父亲去世了，得连夜赶回去。手里还有几百匹布没卖掉，急着找个买主，情愿在价钱上让一点。
+人群里有要买一匹的，也有要两三匹的，客商都不肯，说：“这么零零星星地卖，卖到什么时候也动不了身。</p><p>哪位财主肯一口气全买下去，多让点价也行。”梁尚宾听了半天，便走出门来问：“你这客人还剩多少布？本钱是多少？”客商说：“四百多匹，本钱二百两。”梁尚宾说：“一时上哪儿找这么个买主？你总得肯折掉一点，才有人图这份便宜。”客商说：“就是亏个十来两也顾不得了。只求脱手快，身上轻省了，好赶路。”
+梁尚宾看了布样，又到装布的船上翻来覆去细看，嘴里只管夸：“好布，好布！”</p><p>客商说：“你又不像要买的，只管翻乱我的布包，耽误人家生意。”梁尚宾说：“怎么见得我不像买主？”客商说：“真要买，拿银子来瞧瞧。”梁尚宾说：“你要是肯打八折，我出八十两银子，替你销掉一半。”客商说：“你说的也是傻话！做生意的，哪里亏得起两成？况且你只要一半，剩下的一半，我又上哪儿找买主？还不是一样耽误！我就说你不像真要买的。”
+又冷笑道：“北门外这么多人家，竟连个财主都没有，四百匹布就买不起！</p><p>罢了，罢了，把船摇到东门找买主去。”梁尚宾一听，心里不服，又见价钱便宜，有利可图，实在舍不得放手，就说：“你这客人好小看人！我偏把你的布全买下来，你看怎样？”客商说：“果真全买，我就让你二十两。”梁尚宾非要减四十两，客商不肯。
+众人说：“客人，你着急脱手，这位梁大官人又贪便宜。依我们说，折个中，一百七十两成交算了。”客商起初也不肯，架不住众人劝，说：“罢了！</p><p>再让这十两银子，算是给各位面子。快把银子称过来，我还得连夜赶路。”梁尚宾说：“银子凑不出这么多，有几件首饰，能抵用吗？”客商说：“首饰也就是银子，只要作价公道。”
+梁尚宾请他进客厅，把银子和两对银杯合称，正好一百两。又把金首饰全拿出来，大家一道估价，凑足了七十两。客商收清货款，交割了布匹。梁尚宾见这笔买卖占了好大便宜，心里快活极了。正是这两句。</p></div></div><div class="pair" id="ysmy-02-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>貪癡無底蛇吞象，禍福難明螳捕蟬。</p></div><div class="modern"><h4>白话 · 60</h4><p>人的贪心没有底，像条蛇想一口吞下大象。眼前是福是祸看不清，好比只顾着捕蝉的螳螂。</p></div></div><div class="pair" id="ysmy-02-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>原來這販布的客人，正是陳御史裝的。他托病關門，密密吩咐中軍官聶千戶，安排下這些布疋，先雇下小船，在石城縣伺候。他悄地帶個門子私行到此，聶千戶就扮做小郎跟隨，門子只做看船的小廝，並無人識破，這是做官的妙用。</p></div><div class="modern"><h4>白话 · 61</h4><p>原来这贩布的客商，正是陈御史假扮的。他借口生病，关了衙门，暗中吩咐手下的中军官聂千户备好这些布匹，先雇下小船，在石城县等着。他悄悄带了个随身门童，换了便服来到这里。聂千户就扮成伙计跟着他，门童只装作看船的小厮，竟没一个人识破。这就是做官断案的巧妙手段。</p></div></div><div class="pair" id="ysmy-02-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>卻說陳御史下了小船，取出見成寫就的憲牌填上梁尚賓名字，就著聶千戶密拿。又寫書一封，請顧僉事到府中相會。比及御史回到察院，說病好開門，梁尚賓已解到了，顧僉事也來了。御史忙教擺酒後堂，留顧僉事小飯。</p></div><div class="modern"><h4>白话 · 62</h4><p>陈御史下到小船上，取出预先写好的公文牌，填上梁尚宾的名字，当即叫聂千户暗中拿人。又写了封信，请顾佥事到府城相会。等御史回到巡按衙门，说病好了，重新开门办事，梁尚宾已经押到，顾佥事也来了。御史忙叫人在后堂摆酒，留顾佥事吃顿便饭。</p></div></div><div class="pair" id="ysmy-02-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>坐間，顧僉事又提起魯學曾一事。御史笑道：「今日奉屈老年伯到此，正為這場公案，要剖個明白。」便教門子開了護書匣，取出銀鍾二對，及許多首飾，送與顧僉事看。顧僉事認得是家中之物，大驚問道：「那裏來的？」御史道：「令愛小姐致死之由，只在這幾件東西上。老年伯請寬坐，容小侄出堂，問這起數與老年伯看，釋此不決之疑。」</p></div><div class="modern"><h4>白话 · 63</h4><p>席间，顾佥事又提起鲁学曾的事。御史笑道：“今天请老年伯屈尊到这里来，正是为了这桩公案，要给您剖白清楚。”便叫门童打开装公文的匣子，拿出两对银杯和许多首饰，送到顾佥事面前。顾佥事认得是自家的东西，大惊道：“从哪儿来的？”御史说：“令爱究竟是怎么死的，关键就在这几件东西上。老年伯请安心坐着，容小侄出堂，把这案子审给您看，也好解开这桩悬而未决的疑案。”</p></div></div><div class="pair" id="ysmy-02-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>御史吩咐開門，仍喚魯學曾一起覆審。御史且教帶在一邊，喚梁尚賓當面，御史喝道：「梁尚賓，你在顧僉事家，幹得好事！」梁尚賓聽得這句，好似青天裏聞了個霹靂，正要硬著嘴分辨。只見御史教門子把銀鍾、首飾與他認贓，問道：「這些東西那裏來的？」梁尚賓擡頭一望，那御史正是賣布的客人，唬得頓口無言，只叫：「小人該死。」御史道：「我也不動夾棍，你只將實情寫供狀來。」梁尚賓料賴不過，只得招稱了。你說招詞怎麼寫來？有詞名《鎖南枝》一隻為證：</p></div><div class="modern"><h4>白话 · 64</h4><p>御史吩咐开门，仍旧传鲁学曾一案的人来复审。先叫人把他们带在一旁，单传梁尚宾上前，喝道：“梁尚宾！你在顾佥事家干的好事！”梁尚宾一听，像是晴天里响了个霹雳，正想硬着嘴辩解，只见御史叫门童拿出银杯和首饰，让他认赃，问道：“这些东西哪儿来的？”梁尚宾抬头一看，那御史就是卖布的客商，吓得顿时说不出话来，只会喊：“小人该死！”御史说：“我也不用夹棍，你只管照实写份供状来。”梁尚宾料想抵赖不过，只得招了。你说这供状是怎么写的？有一支《锁南枝》为证。</p></div></div><div class="pair" id="ysmy-02-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>寫供狀，梁尚賓。只因表弟魯學曾，岳母念他貧，約他助行聘。為借衣服知此情，不合使欺心，緩他行。乘昏黑，假學曾，園公引入內室門，見了孟夫人，把金銀厚相贈。因留宿，有了奸騙情。三日後學曾來，將小姐送一命。</p></div><div class="modern"><h4>白话 · 65</h4><p>写供状的是梁尚宾。只因表弟鲁学曾，他岳母体谅他家穷，约他去拿钱下聘。我因他借衣裳知道了内情，不该昧着良心，拖住他不让走。趁天黑，冒充鲁学曾，园丁领我进内宅，见了孟夫人，得她厚赠金银。因为留我过夜，就出了骗奸小姐的事。三天后学曾上门，送掉了小姐一条命。</p></div></div><div class="pair" id="ysmy-02-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>御史取了招詞，喚園公老歐上來：「你仔細認一認，那夜間園上假裝魯公子的，可是這個人？」老歐睜開兩眼看了，道：「爺爺，正是他。」御史喝教皁隸，把梁尚賓重責八十，將魯學曾枷杻打開，就套在梁尚賓身上。合依強奸論斬，發本縣監候處決。布四百疋，追出，仍給鋪戶取價還庫。其銀兩、首飾，給與老歐領回。金釵、金鈿，斷還魯學曾。俱釋放寧家。魯學曾拜謝活命之恩。正是：</p></div><div class="modern"><h4>白话 · 66</h4><p>御史接过供状，叫老园丁老欧上来：“你仔细认一认，那天晚上到园子里假扮鲁公子的，是不是这个人？”老欧睁大双眼一看，说：“大老爷，正是他。”御史喝令衙役，重打梁尚宾八十板，把鲁学曾身上的木枷手铐打开，就套到梁尚宾身上。判他依强奸罪处斩，押回本县牢里等候行刑。
+四百匹布追回，仍交还布铺，取回买布的钱归入官库。那些银两和首饰，交给老欧领回。金钗和金花钿，判还鲁学曾。其余人一概释放回家。鲁学曾拜谢御史救命之恩。正是这几句。</p></div></div><div class="pair" id="ysmy-02-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>奸如明鏡照，恩喜覆盆開。</p></div><div class="modern"><h4>白话 · 67</h4><p>奸情就像明镜照见，纤毫毕露。蒙冤的人喜逢恩典，终于揭开了头上倒扣的盆。</p></div></div><div class="pair" id="ysmy-02-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>生死懼無憾，神明御史臺。</p></div><div class="modern"><h4>白话 · 68</h4><p>活人死人都再没遗憾，御史大人断案真像神明。</p></div></div><div class="pair" id="ysmy-02-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>卻說顧僉事在後堂，聽了這番審錄，驚駭不已。候御史退堂，再三稱謝道：「若非老公祖神明燭照，小女之冤，幾無所伸矣。但不知銀兩、首飾，老公祖何由取到？」御史附耳道：「小侄……如此如此。」顧僉事道：「妙哉！只是一件，梁尚賓妻子，必知其情，寒家首飾，定然還有幾件在彼，再望老公祖一並逮問。」御史道：「容易。」便行文書，仰石城縣提梁尚賓妻嚴審，仍追餘贓回報。顧僉事別了御史自回。</p></div><div class="modern"><h4>白话 · 69</h4><p>顾佥事在后堂听了这番审讯，惊骇不已。等御史退了堂，再三致谢说：“若非大人明察如神，小女的冤屈几乎没地方伸了。只是不知道那些银两首饰，大人是怎么拿到手的？”御史凑到他耳边说：“小侄是这样……如此这般。”顾佥事说：“妙啊！只还有一件事。梁尚宾的妻子一定知道内情，我家的首饰，想必还有几件在她那里。还望大人把她也抓来审一审。”御史说：“容易。”随即发下公文，命石城县传梁尚宾的妻子严加审问，追出剩下的赃物回报。顾佥事辞别御史，自己回去了。</p></div></div><div class="pair" id="ysmy-02-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>卻說石城縣知縣見了察院文書，監中取出梁尚賓問道：「你妻子姓甚？這一事曾否知情？」梁尚賓正懷恨老婆，答應道：「妻田氏，因貪財物，其實同謀的。」知縣當時僉稟差人提田氏到官。</p></div><div class="modern"><h4>白话 · 70</h4><p>石城县知县接到巡按衙门的公文，从牢里提来梁尚宾，问：“你妻子姓什么？这件事她知不知情？”梁尚宾正恨着妻子，答道：“妻子姓田。她贪图财物，实在是跟小人一同谋划的。”知县当即签发差票，派人去拿田氏到案。</p></div></div><div class="pair" id="ysmy-02-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>話分兩頭。卻說田氏父母雙亡，只在哥嫂身邊，針黹度日。這一日，哥哥田重文正在縣前，聞知此信，慌忙奔回，報與田氏知道。田氏道：「哥哥休慌，妹子自有道理。」當時帶了休書上轎，逕擡到顧僉事家，來見孟夫人。夫人發一個眼花，分明看見女兒阿秀進來。及至近前，卻是個驀生標緻婦人，吃了一驚，問道：「是誰？」田氏拜倒在地，說道：「妾乃梁尚賓之妻田氏。因惡夫所為不義，只恐連累，預先離異了。貴宅老爺不知，求夫人救命。」說罷，就取出休書呈上。</p></div><div class="modern"><h4>白话 · 71</h4><p>话分两头。再说田氏，父母双亡，只得跟着哥哥嫂子住，靠做针线过日子。这天，哥哥田重文正在县衙前，听到消息，急忙奔回家告诉妹妹。田氏说：“哥哥别慌，妹妹自有办法。”当即带了休书上轿，直奔顾佥事家，来见孟夫人。
+夫人眼睛一花，分明看见女儿阿秀走了进来。等走到跟前，却是个从没见过的标致少妇，吃了一惊，问：“你是谁？”田氏拜倒在地，说：“我是梁尚宾的妻子田氏。因为厌恶丈夫做的那些不义之事，怕受牵连，早已跟他离了婚。贵府老爷不知道这件事，求夫人救命。”说着，便取出休书呈上。</p></div></div><div class="pair" id="ysmy-02-p72"><div class="original" lang="zh-Hant"><h4>原文 · 72</h4><p>夫人正在觀看，田氏忽然扯住夫人衫袖，大哭道：「母親，俺爹害得我好苦也！」夫人聽得是阿秀的聲音，也哭起來。便叫道：「我兒，有甚話說？」只見田氏雙眸緊閉，哀哀的哭道：「孩兒一時錯誤，失身匪人，羞見公子之面，自縊身亡，以完貞性。何期爹爹不行細訪，險些反害了公子性命。幸得暴白了，只是他無家無室，終是我母子耽誤了他。母親若念孩兒，替爹爹說聲，周全其事，休絕了一脈姻親。孩兒在九泉之下，亦無所恨矣。」說罷，跌倒在地。夫人也哭昏了。</p></div><div class="modern"><h4>白话 · 72</h4><p>夫人正看着休书，田氏忽然一把扯住夫人的衣袖，大哭道：“娘，爹爹害得我好苦啊！”夫人一听是阿秀的声音，也哭了起来，叫道：“我的孩子，你有什么话要说？”
+只见田氏紧闭双眼，哀哀哭道：“孩儿一时认错了人，失身给坏人，羞于见鲁公子的面，只好上吊身亡，保全这份贞洁的心意。谁想爹爹不细查，险些反倒害了公子的命。如今幸亏真相大白，只是他至今没有成家，终究是我们母女耽误了他。娘要是还惦记孩儿，请替我跟爹爹说一声，成全他的婚事，别断了两家这条姻亲。孩儿在九泉之下，也就没有遗憾了。”说完跌倒在地。夫人也哭昏过去了。</p></div></div><div class="pair" id="ysmy-02-p73"><div class="original" lang="zh-Hant"><h4>原文 · 73</h4><p>管家婆和丫鬟、養娘都團聚將來，一齊喚醒。那田氏還呆呆的坐地，問他時全然不省。夫人看了田氏，想起女兒，重復哭起，眾丫鬟勸住了。夫人悲傷不已，問田氏：「可有爹娘？」田氏回說：「沒有。」夫人道：「我舉眼無親，見了你，如見我女兒一般。你做我的義女，肯麼？」田氏拜道：「若得服侍夫人，賤妾有幸。」夫人歡喜，就留在身邊了。</p></div><div class="modern"><h4>白话 · 73</h4><p>管家娘子、丫鬟、奶娘都围了过来，合力把两人叫醒。田氏还呆呆地坐在地上，问她刚才的事，竟全不知道。夫人看着田氏，想起女儿，忍不住又哭了起来，众丫鬟好不容易劝住。夫人悲痛不已，问田氏：“你爹娘还在吗？”田氏答道：“都不在了。”夫人说：“我身边也没个亲人，见到你，就像见到我女儿一样。你肯做我的干女儿吗？”田氏拜倒说：“能在夫人身边伺候，是我的福气。”夫人欢喜，就把她留在身边。</p></div></div><div class="pair" id="ysmy-02-p74"><div class="original" lang="zh-Hant"><h4>原文 · 74</h4><p>顧僉事回家，聞說田氏先期離異，與他無干，寫了一封書帖，和休書送與縣官，求他免提，轉回察院。又見田氏賢而有智，好生敬重，依了夫人收為義女。夫人又說起女兒阿秀負魂一事：「他千叮萬囑，休絕了魯家一脈姻親。如今田氏少艾，何不就招魯公子為婿，以續前姻？」顧僉事見魯學曾無辜受害，甚是懊悔。今番夫人說話有理，如何不依？只怕魯公子生疑，親到其家，謝罪過了，又說續親一事。魯公子再三推辭不過，只得允從。就把金釵鈿為聘，擇日過門成親。</p></div><div class="modern"><h4>白话 · 74</h4><p>顾佥事回家，听说田氏早已跟梁尚宾离婚，这件事与她无关，便写了封信，连同休书一起送给知县，请他免传田氏，照实回复巡按衙门。又见田氏贤惠有见识，很是敬重，也就同意夫人收她做干女儿。
+夫人又说起女儿阿秀附在田氏身上说话的事：“她千叮咛万嘱咐，千万别断了跟鲁家这门姻亲。如今田氏年轻貌美，何不干脆招鲁公子做女婿，续上从前那一段姻缘？”顾佥事见鲁学曾无辜受害，心里十分懊悔。这回夫人说得有理，哪有不听的道理？只怕鲁公子起疑，亲自登门，先赔了罪，再提续亲的事。鲁公子再三推辞，推不过去，只得答应。就用那金钗金花钿作聘礼，选个日子过门成亲。</p></div></div><div class="pair" id="ysmy-02-p75"><div class="original" lang="zh-Hant"><h4>原文 · 75</h4><p>原來顧僉事在魯公子面前，只說過繼的遠房侄女；孟夫人在田氏面前，也只說贅個秀才，並不說真名真姓。到完婚以後，田氏方纔曉得就是魯公子，公子方纔曉得就是梁尚賓的前妻田氏。自此夫妻兩口和睦，且是十分孝順。顧僉事無子，魯公子承受了他的家私，發憤攻書。顧僉事見他三場通透，送入國子監，連科及第。所生二子，一姓魯，一姓顧，以奉兩家宗祀。梁尚賓子孫遂絕。詩曰：</p></div><div class="modern"><h4>白话 · 75</h4><p>原来顾佥事在鲁公子面前，只说姑娘是从远房过继来的侄女。孟夫人在田氏面前，也只说招个秀才做女婿，没说真名实姓。等到成亲以后，田氏才知道丈夫就是鲁公子，鲁公子这才知道妻子就是梁尚宾的前妻田氏。
+从此两口子和和睦睦，又十分孝顺。顾佥事没有儿子，鲁公子继承了他的家业，发愤读书。顾佥事见他把科举三场要考的功课都弄通了，送他进国子监读书，后来接连考中举人、进士。夫妻俩生了两个儿子，一个姓鲁，一个姓顾，承继两家的香火。梁尚宾却从此断了后。诗里说：</p></div></div><div class="pair" id="ysmy-02-p76"><div class="original" lang="zh-Hant"><h4>原文 · 76</h4><p>一夜歡娛害自身，百年姻眷屬他人。</p></div><div class="modern"><h4>白话 · 76</h4><p>贪图一夜欢娱，害了自己。原该相守一辈子的妻子，也成了别人的伴侣。</p></div></div><div class="pair" id="ysmy-02-p77"><div class="original" lang="zh-Hant"><h4>原文 · 77</h4><p>世間用計行奸者，請看當時梁尚賓。</p></div><div class="modern"><h4>白话 · 77</h4><p>世上那些设下圈套骗奸别人的人，且看看当年梁尚宾的下场。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B701.html#ysmy-01">上一篇 · 蒋兴哥重会珍珠衫</a> <a href="%E5%8D%B703.html#ysmy-03">下一篇 · 新桥市韩五卖春情</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

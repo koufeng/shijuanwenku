@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无声戏 · 第十二回 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>无声戏 · 第十二回</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本回目录"><h2>本回目录</h2><ol><li><a href="#wsx-12">妻妾抱琵琶梅香守节</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-12">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F12&amp;oldid=1339914" target="_blank" rel="noopener noreferrer">核对本回原文</a></div><p class="edition">清 · 李渔，号笠翁。序署伪斋主人 · 据中文维基文库《無聲戲》目录固定修订 818823，序和十二回各据分回固定修订。原文按网页正文段落收录，卷末【評】及评语另列，保留异字和疑缺符号。未逐叶校勘刻本。此处单列本书，《连城璧》本编与外编各有自己的书目。对应篇的同文沿用本库已译句，按本回重分段，异文和新增文字另译。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="wsx-12" tabindex="-1"><p class="kicker">无声戏 · 第十二回</p><h2>妻妾抱琵琶梅香守节</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E4%B8%B4%E7%BB%88%E6%89%98%E5%AD%A4">临终托孤</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%86%92%E5%90%8D%E8%A1%8C%E5%8C%BB">冒名行医</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E8%AF%AF%E6%8A%A5%E6%AD%BB%E8%AE%AF">误报死讯</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%AE%88%E8%8A%82%E6%8A%9A%E5%AD%A4">守节抚孤</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E8%A6%86%E6%B0%B4%E9%9A%BE%E6%94%B6">覆水难收</a></p><div class="links"><a href="../../index.html#read?book=b-6ff71ba3450d28&amp;chapter=wsx-12">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F12&amp;oldid=1339914" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-wsx-12">回本书目录</a> <a href="#contents">回本回目录</a></div><section class="summary"><h3>篇章简介</h3><p>江西秀才马麟如病危时托孤，正妻罗氏和生了儿子的妾莫氏争着表白自己肯守节，通房丫鬟碧莲却说，孩子有人养、家里有人守，自己去留都听两位主母的。麟如病愈后冷落碧莲，后来去扬州行医，又跟随知府去陕西，让好友万子渊留在扬州，冒用“马麟如”的名字行医。子渊染病去世，家里误以为死的是麟如。</p><p>碧莲拿出做针线攒下的碎银，促使罗氏、莫氏凑足盘缠，将灵柩运回安葬。两人都想改嫁，把孩子当成累赘，碧莲便接过来抚养，靠针线养活三口人。麟如中举还乡才得知原委，娶碧莲为妻。后来他考中进士，借朱买臣戏里的《覆水难收》一出表明不肯赎回罗氏、莫氏。罗氏受辱自尽，莫氏被亲生儿子拒认，含恨而死。碧莲后来生下两个儿子。麟如去世时，两个孩子还小，全靠她当年养大的长子教导扶持。</p></section><p class="note">本回故事另见《连城璧》本编卷八《妻妾败纲常　梅香完节操》。第六段“六官”承前读作“六宫”。第十一段依本回译为“指着儿子”，第二十五、三十段“葛布客人”按贩卖葛布的客商理解。第三十三段“痛哭一常”、第三十七段“收我一常”均按“一场”断句。第四十三段“亲晚”按亲疏理解。第四十四段“懊侮”读作“懊悔”，第四十六段“松桑”据文意译作轻松。第四十八段“春容”“术土”分别按“舂容”“术士”读。第五十一段“育天白日”据意作“青天白日”。第五十九段“不荆”读作“不尽”。第六十五段“存站不祝常面斥道”读作“存站不住。常面斥道”。</p><section class="texts"><h3>原文与逐段白话</h3><a href="#wsx-12-p70">跳到总评</a><div class="pair" id="wsx-12-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詞云：</p></div><div class="modern"><h4>白话 · 1</h4><p>有首词这样说。</p></div></div><div class="pair" id="wsx-12-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>妻妾眼前花，死後冤家。尋常說起抱琵琶。怒氣直沖霄漢上，切齒磋牙。</p></div><div class="modern"><h4>白话 · 2</h4><p>丈夫活着，妻妾是眼前的花，丈夫一死，妻妾就成了冤家。
+平常只要提起另抱琵琶、改嫁别人，
+她们就气得怒火直冲云霄，牙齿咬得咯咯响。</p></div></div><div class="pair" id="wsx-12-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>及至戴喪髽，別長情芽。個中心緒亂如麻。學抱琵琶猶恨晚，尚不如她。</p></div><div class="modern"><h4>白话 · 3</h4><p>等到盘起丧髻，换上孝装，心头却又有了新情意。
+满腹心思乱成一团麻，
+想学人另抱琵琶，还恨起步晚了，比别人慢了一着。</p></div></div><div class="pair" id="wsx-12-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>這一首《浪淘沙》詞，乃說世間的寡婦，改醮者多，終節者少。凡為丈夫者，教訓婦人的話雖要認真，屬望女子之心不須太切。在生之時，自然要著意防閒，不可使她動一毫邪念。</p></div><div class="modern"><h4>白话 · 4</h4><p>这首《浪淘沙》说的是世上寡妇再嫁的多，守节到底的少。做丈夫的，教导女人的话固然要说得认真，对她们倒用不着抱太大的指望。活着的时候，自然要用心防范约束，不能让她生一点邪念。</p></div></div><div class="pair" id="wsx-12-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>萬一自己不幸，死在妻妾之前，至臨終永訣之時，倒不妨勸她改嫁。她若是個貞節的，不但勸她不聽，這番激烈的話，反足以堅其守節之心；若是本心要嫁的，莫說禮法禁她不住，情意結她不來，就把死去嚇她，道「你若嫁人，我就扯你到陰間說話」，也知道閻羅王不是你做，「且等我嫁了人，看你扯得去、扯不去？」當初魏武帝臨終之際，吩咐那些嬪妃，教她分香賣履，消遣時日，省得閒居獨宿，要起欲心，也可謂會寫遺囑的了。誰想晏駕之後，依舊都做了別人的姬妾。想他當初吩咐之時，那些婦人到背後去，哪一個不罵他幾聲「阿呆」，說我們六宮之中，若個個替你守節，只怕京師地面狹窄，起不下這許多節婦牌坊。</p></div><div class="modern"><h4>白话 · 5</h4><p>万一自己不幸，死在妻妾前头，到临终永别时，倒不妨劝她改嫁。她要是个肯守节的，你劝她，她不但不听，反而给你这番话一激，越发打定主意要守。她要是本来就想嫁，别说礼法禁不住她，恩爱拴不住她，就算拿死来吓唬她，说“你敢嫁人，我就拉你到阴间来算账”，她也知道阎罗王又不是你当，心想：“且等我嫁了人，看你拉得去拉不去！”当初魏武帝曹操临终时，吩咐那些嫔妃分了余下的香料，做鞋去卖，消磨光阴，免得闲着没事，独自睡下就动了欲念。也算得个会写遗嘱的人了。谁知他一死，那些女人照旧都做了别人的姬妾。
+想他当初吩咐下去，那些女人一转身，哪个不骂他几声“阿呆”？只怕要说：“六宫里要是人人都替你守节，京城这么点地方，恐怕还盖不下那许多贞节牌坊呢！”</p></div></div><div class="pair" id="wsx-12-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>若使遺詔上肯附一筆道：「六官嬪御，放歸民間，任從嫁適。」那些女子豈不分香刻像去屍祝他？賣履為資去祭奠他？</p></div><div class="modern"><h4>白话 · 6</h4><p>他要是肯在遗诏上添一句“六宫嫔妃，一律放回民间，任凭各自婚嫁”，那些女人岂不会分了香料，刻了他的像来供奉他？岂不会拿卖鞋的钱来买祭品，祭奠他？</p></div></div><div class="pair" id="wsx-12-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>千載以後，還落個英雄曠達之名，省得把「分香賣履」四個字露出一生醜態，填人笑罵的舌根。所以做丈夫的人，凡到易簀之時，都要把魏武帝做個殷鑒。姬妾多的，須趁自家眼裡或是贈與貧士，或是嫁與良民，省得她到披麻帶孝時節，把哭聲做了怨聲；就是沒有姬妾，或者妻子少艾的，也該把幾句曠達之言去激她一激。</p></div><div class="modern"><h4>白话 · 7</h4><p>千年以后，他还落得个英雄豁达的好名声，省得叫“分香卖履”四个字把他一辈子的丑态抖了出来，落在人家嘴里，任人笑骂。
+所以，做丈夫的到了快咽气的时候，都得拿魏武帝当个教训。
+姬妾多的，趁自己还在世，把她们或是送给清贫的读书人，或嫁给清白人家，免得到披麻戴孝那天，她们声声哭出来的全是怨气。就算没有姬妾，妻子还年轻貌美的，也该说几句豁达话激她一激。</p></div></div><div class="pair" id="wsx-12-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>激得著的等她自守，當面決不怪我衝撞；激不著的等她自嫁，背後也不罵我「阿呆」。這是死丈夫待活妻妾的秘訣，列位都要緊記在心。我如今說兩個激不著的，一個激得著的，做個榜樣。只是激不著的本該應激得著，激得著的儘可以激不著，於理相反，於情相悖。所以叫做奇聞。</p></div><div class="modern"><h4>白话 · 8</h4><p>激得动，由她自己守，当面她决不会怪我说话冒犯。激不动，由她自己嫁，背后她也不骂我“阿呆”。这就是将死的丈夫对待活着的妻妾的秘诀，各位可得牢牢记住。
+我这就说两个激不动的，再说一个激得动的，给各位做个榜样。偏偏那两个激不动的，照理最该激得动。那一个激得动的，原本大可以不受这一激。情理两头都颠倒了，所以才叫奇闻。</p></div></div><div class="pair" id="wsx-12-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>明朝靖歷之間，江西建昌府有個秀士，姓馬字麟如，生來資穎超凡，才思出眾，又有一副絕美的姿容。那些善風鑒的，都道男子面顏不宜如此嬌媚，將來未必能享大年。他自己也曉得命理，常說我二十九歲運限難過，若跳得這個關去，就不妨了。</p></div><div class="modern"><h4>白话 · 9</h4><p>明朝嘉靖到万历年间，江西建昌府有位秀才，姓马，字麟如。天资聪颖，才思过人，又生了一副极美的容貌。那些会看相的都说，男子的脸不宜长得这么娇媚，将来怕活不到高寿。他自己也懂命理，常说：“我二十九岁那道关难过。要能跳过这道关，往后就不怕了。”</p></div></div><div class="pair" id="wsx-12-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>所以功名之念甚輕，子嗣之心極重。正妻羅氏，做親幾年不見生育，就娶個莫氏為妾。莫氏小羅氏幾歲，兩個的姿容都一般美麗。家中又有個丫鬟，叫做碧蓮，也有幾分顏色，麟如收做通房。尋常之夜，在妻妾房中宿歇得多，但到行經之後，三處一般下種。過了七八年，羅氏也不生，碧蓮也不育，只有莫氏生下一子。</p></div><div class="modern"><h4>白话 · 10</h4><p>所以他把考功名看得很轻，把留个后代看得极重。
+正妻罗氏过门几年不曾生育，他就娶了莫氏做妾。莫氏比罗氏小几岁，两个人长得一样漂亮。家里还有个丫鬟叫碧莲，也有几分姿色，麟如把她收做了通房丫鬟。
+平常夜里，他多在妻妾房里歇宿。可一到各人月经过后，他对这三个人就一视同仁，都要去播种。过了七八年，罗氏没生，碧莲也没生，只有莫氏生下一个儿子。</p></div></div><div class="pair" id="wsx-12-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>生子之年，麟如恰好二十九歲。果然運限不差，生起一場大病，似傷寒非傷寒，似陰症非陰症，麟如自己也是精於醫道的，竟辨不出是何症候。自己醫治也不好，請人醫治也不效，一日重似一日，看看要絕命了。就把妻妾通房，都叫來立在面前，指著兒子問道「我做一世人，只留得這些骨血，你們三個之中哪一個肯替我撫養？我看你們都不像做寡婦的材料，肯守不肯守，大家不妨直說。若不情願做未亡人，好待我尋個朋友，把孤兒托付與他，省得做拖油瓶帶到別人家去，被人磨滅死了，斷我一門宗祀。」</p><p>羅氏先開口道：「相公說的什麼話？烈女不更二夫，就是沒有兒子，尚且要立嗣守節，何況有了嫡親骨血，還起別樣的心腸？我與相公是結髮夫妻，比他們婢妾不同，她們若肯同伴相守，是相公的大幸；若還不願，也不要耽擱了她，要去只管去。有我在此撫養，不愁兒子不大，何須尋什麼朋友，托什麼孤兒，惹別人談笑。」</p></div><div class="modern"><h4>白话 · 11</h4><p>生儿子那年，麟如恰好二十九岁。他算的那道难关果然应验了，他大病了一场。像伤寒又不是伤寒，像阴症又不是阴症。麟如自己也精通医术，竟辨不出是什么病。自己治不见好，请人来治也不见效，一天重似一天。
+眼看快要没命了，他就把妻子、小妾和通房丫鬟都叫到跟前站着，指着儿子问：“我活这一辈子，只留下这么一点骨血。你们三个，谁肯替我把他养大？我看你们都不像能做寡妇的材料。肯守不肯守，尽管直说。</p><p>不情愿守寡，我好找个朋友托付孤儿，省得你们拿他当拖油瓶带到别人家去，叫人折磨死了，断了我马家的香火。”罗氏先开了口：“相公说的什么话？烈女不嫁二夫。就是没儿子，还要立个嗣子守节，何况有了亲骨肉，怎么还会起别的心思？我跟相公是结发夫妻，跟她们做丫鬟、做妾的不同。她们肯作伴留下来守，是相公天大的福气。要是不肯，也别耽误人家，想走尽管走。有我在这里抚养，还怕儿子长不大？何必去找什么朋友，托什么孤儿，惹人笑话！”</p></div></div><div class="pair" id="wsx-12-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>麟如點點頭道：「說得好，這才像個結髮夫妻。」莫氏聽了這些話，心上好生不平，丈夫不曾喝采得完，她就高聲截住道：「結髮便怎地，不結髮便怎地？大娘也忒把人看輕了，你不生不育的，尚且肯守，難道我生育過的，反丟了自家骨血，去跟別人不成？從古來只有守寡的妻妾，哪有守寡的梅香？我們三個之中只有碧蓮去得。相公若有差池，尋一份人家，打發她去，我們兩個生是馬家人，死是馬家鬼，沒有第二句說話。相公只管放心。」麟如又點點頭道：「一發說得好，不枉我數年寵愛。」羅氏莫氏說話之時，碧蓮立在旁邊，只管嘖嘖稱羨。及至說完，也該輪著她應付幾句，她竟低頭屏氣，寂然無聲。麟如道：「碧蓮為什麼不講，想是果然要嫁麼？」碧蓮閉著口再不則聲。羅氏道：「你是沒有關係的，要去就說去，難道好強你守節不成？」</p></div><div class="modern"><h4>白话 · 12</h4><p>麟如点点头：“说得好，这才像结发夫妻说的话。”莫氏听了，心里老大不平。没等丈夫夸完，就高声打断他：“结发又怎样，不结发又怎样？大娘也太小看人了。你没生没养的，还肯留下来守。难道我这个亲生的娘，反倒丢下自己的亲骨肉跟别人去？自古只有守寡的妻妾，哪有守寡的丫鬟？我们三个里头，只有碧莲可以走。相公万一有个好歹，给她找户人家，打发她出门就是。我们两个生是马家的人，死是马家的鬼，再没第二句话。相公只管放心。”
+麟如又点点头说：“这话说得更好，不枉我疼了你这几年。”罗氏、莫氏说话的时候，碧莲站在旁边，只管啧啧赞叹。等两个人说完，也该轮到她答几句了，她却低下头，屏住气，一声也不响。
+麟如问：“碧莲怎么不说话？难道果真想嫁人？”碧莲抿着嘴，还是不出声。罗氏说：“你又无关紧要，想走就说走，难道还好强迫你守节不成？”</p></div></div><div class="pair" id="wsx-12-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>碧蓮不得已，才回覆道：「我的話不消自己答應，方才大娘，二娘都替我說過了，做婢妾的人比結髮夫妻不同，只有守寡的妻妾，沒有守寡的梅香，若是孤兒沒人照管，要我撫養他成人，替相公延一條血脈，我自然不該去；如今大娘也要守他，二娘也要守他，他的母親多不過，哪稀罕我這個養娘？若是相公百年以後沒人替你守節，或者要我做個看家狗，逢時遇節燒一份紙錢與你，我也不該去；如今大娘也要守寡，二娘也要守寡，馬家有什麼大風水，一時就出得三個節婦？如今但憑二位主母，要留我在家服事，我也不想出門；若還愁吃飯的多，要打發我去，我也不敢賴在家中。總來做丫鬟的人，沒有什麼關係，失節也無損於己，守節也無益於人，只好聽其自然罷了。」</p></div><div class="modern"><h4>白话 · 13</h4><p>碧莲逼得没法，这才答道：“我的话用不着我自己说，刚才大娘、二娘都替我说过了。做丫鬟、做妾的，比不上结发夫妻。只有守寡的妻妾，哪有守寡的丫鬟？要是孤儿没人照管，得由我把他抚养成人，给相公留下一条血脉，我自然不该走。如今大娘也要守着他，二娘也要守着他，他的娘已经够多了，哪还稀罕我这个养娘？要是相公百年以后，没人替你守节，哪怕要我做条看门狗，逢年过节给你烧份纸钱，我也不该走。如今大娘也要守寡，二娘也要守寡，马家的风水能好到哪一步，能一下子出三个节妇？眼下全凭两位主母做主。要留我在家伺候，我也没想出门。要是嫌吃饭的嘴多，想打发我走，我也不敢赖在家里。总之，做丫鬟的无关紧要，失了节对自己也没什么损失，守着节对人家也没什么好处，只好顺其自然罢了。”</p></div></div><div class="pair" id="wsx-12-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>麟如聽見這些話，雖然說她老實，卻也怪她無情。心上酌量道：「這三個之中，第一個不把穩的是碧蓮，第一個把穩的是羅氏，莫氏還在穩不穩之間。碧蓮是個使婢，況且年紀幼小，我活在這邊，她就老了面皮，說出這等無恥的話；我死之後，還記得什麼恩情？羅氏的年紀長似她們兩個，況且又是正妻，豈有不守之理？莫氏既生了兒子，要嫁也未必就嫁，畢竟要等兒子離了乳哺，交與大娘方才去得。</p></div><div class="modern"><h4>白话 · 14</h4><p>麟如听了，虽觉得她说得老实，心里也怪她无情。暗自掂量：“这三个人里面，最靠不住的是碧莲，最靠得住的是罗氏，莫氏还在靠得住、靠不住之间。碧莲是个使唤丫头，年纪又小。我还活生生在这儿，她就厚着脸皮说出这种不知羞的话。我死了，她还会记得什么恩情？罗氏比她俩年长，又是正妻，哪有不守的道理？莫氏既然生了儿子，想嫁也未必马上就嫁。总要等孩子断了奶，交给大娘才走得成。”</p></div></div><div class="pair" id="wsx-12-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>做小的在家守寡，那做大的要嫁也不好嫁得，等得兒子長大，妾要嫁人時節，她的年紀也大了，顏色也衰了，就沒有必守之心，也成了必守之勢，將來代莫氏撫孤者，不消說是此人。就是勉莫氏守節者，也未必不是此人。」吩咐過了，只等斷氣。</p></div><div class="modern"><h4>白话 · 15</h4><p>他又想：“做小的还在家守寡，做大的想嫁也不好意思嫁。等儿子大些，小妾打算嫁人的时候，罗氏年纪也大了，姿色也衰了，就算心里未必想一直守下去，到那时也只好守下去了。将来接替莫氏抚养孤儿的，不用说就是她。说不定连劝莫氏守节的也是她呢。”交代完毕，只等咽气。</p></div></div><div class="pair" id="wsx-12-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>誰想淹淹纏纏，只不見死，空了幾時不吃藥，那病反痊可起來，再將養幾時，公然好了。從此以後與羅氏、莫氏恩愛更甚於初；碧蓮只因幾句本色話，說冷了家主的心，終日在面前走來走去，眼睛也沒得相她。莫說閒空時節不來耕治荒田。連那農忙之際，也不見來播種了。</p></div><div class="modern"><h4>白话 · 16</h4><p>谁知病得气息奄奄，拖来拖去，偏偏就是不死。停了些日子没吃药，病反倒好转起来，再调养一阵，居然全好了。从此跟罗氏、莫氏比先前更加恩爱。只有碧莲，因为几句大实话，说凉了主人的心。她成天在跟前走来走去，麟如连眼都不抬一下。别说平时得闲不来开垦这片荒田，连农忙时节，也不见他来播种了。</p></div></div><div class="pair" id="wsx-12-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>卻說麟如當初自垂髫之年，就入了學，人都以神童目之，道是兩榜中人物。怎奈他自恃聰明，不肯專心舉業，不但詩詞歌賦件件俱能，就是琴棋書畫的技藝，星相醫卜的術數，沒有一般不會。別的還博而不精，只有歧黃一道，極肯專心致志。</p></div><div class="modern"><h4>白话 · 17</h4><p>再说麟如，还没到束发的年纪，就考中了秀才。人人当他是神童，说将来举人榜、进士榜上都少不了他。无奈他仗着自己聪明，不肯一心准备科考。诗词歌赋，样样都行，连琴棋书画的技艺，看星、相面、行医、占卜的本事，也没有一样不会。别的学得虽多，还谈不上精，唯独医术这一门，他格外肯下功夫，专心钻研。</p></div></div><div class="pair" id="wsx-12-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>古語云：</p></div><div class="modern"><h4>白话 · 18</h4><p>古人常说，</p></div></div><div class="pair" id="wsx-12-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>秀才行醫，如菜作齏。</p></div><div class="modern"><h4>白话 · 19</h4><p>秀才学行医，就像切碎青菜做腌菜一样容易。</p></div></div><div class="pair" id="wsx-12-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>麟如是個絕頂聰明的人，又兼各樣方書無所不閱，自然觸類旁通，見一知十。凡是鄰里鄉黨之中有疑難的病症，醫生醫不好的，請他診一診脈，定一個方，不消一兩貼藥就醫好了。</p></div><div class="modern"><h4>白话 · 20</h4><p>麟如这么聪明绝顶的人，又读遍了各家的医书、方书，自然能举一反三，闻一知十。街坊乡亲有什么疑难病症，别的大夫治不好，请他来把把脉，开个方，往往用不上一两剂药就治好了。</p></div></div><div class="pair" id="wsx-12-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>只因他精於醫理，弄得自己應接不暇，那些求方問病的，不是朋友，就是親戚，醫好了病，又沒有謝儀，終日賠工夫看病，賠紙筆寫方，把自家的舉業反荒疏了。</p></div><div class="modern"><h4>白话 · 21</h4><p>正因为他精通医理，反倒忙得应接不暇。上门求方问病的，不是朋友就是亲戚，病治好了，又不送诊金谢礼。整天搭上工夫给人看病，倒贴纸笔开药方，自己应付科考的功课反而荒疏了。</p></div></div><div class="pair" id="wsx-12-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>一日宗師歲試，不考難經脈決，出的題目依舊是四書本經，麟如寫慣了藥方，筆下帶些黃連、苦參之氣，宗師看了，不覺瞑眩起來，竟把他放在末等。麟如前程考壞，不好見人，心上思量道：「我一向在家被人纏擾不過，不如乘此失意之時，離了家鄉，竟往別處行道，古人云：「得志則為良相，不得志則為良醫。『有我這雙國手，何愁不以青囊致富？」算計定了，吩咐羅氏、莫氏說：「我要往遠處行醫，你們在家苦守，我立定腳跟，就來接你們同去。」</p><p>羅氏、莫氏道：「這也是個算計。」就與他收拾行李。麟如只得一個老僕，留在家中給薪水，自己約一個朋友同行。那朋友姓萬，字子淵，與麟如自小結契，年事相仿，面貌也大同小異，一向從麟如學醫道的。二人離了建昌，搭江船順流而下，到了揚州，說此處是冠蓋往來之地，客商聚集之所，借一傳百，易於出名，就在瓊花觀前租間店面，掛了」儒醫馬麟如「的招牌。不多幾時，就有知府請他看病，知府患的內傷，滿城的人都認做外感，換一個醫生，發表一次，把知府的元氣消磨殆盡，竟有旦夕之危。</p><p>麟如走到，只用一貼清理的藥，以後就補元氣，不上數帖，知府病勢退完，依舊升堂理事，道他有活命之功，十分優待，逢人便說揚州城裡只得一個醫生，其餘都是劊子手。麟如之名，由此大著。</p></div><div class="modern"><h4>白话 · 22</h4><p>这一天，提学官主持岁考，考的可不是《难经》《脉诀》，依旧考《四书》和各人专习的那一经。麟如写惯了药方，落笔带着一股黄连、苦参的苦味。提学官一读，不由得头晕眼花，竟把他排在了最末一等。
+麟如这一考，考坏了自己的前程，没脸见人，心想：“我在家里成天叫人缠得脱不了身，不如趁这回不得意，离开家乡，上别处去行医。古人说，‘得志就做个好宰相，不得志就做个好大夫。’凭我这双妙手，难道还愁不能靠行医发家？”</p><p>主意拿定，就嘱咐罗氏、莫氏：“我要上远处行医，你们在家辛苦守一阵。等我站稳脚跟，就来接你们一起去。”
+罗氏、莫氏说：“这也是个办法。”便替他收拾行李。
+麟如只有一个老仆，留在家里做些打柴挑水的杂活，自己约了个朋友同行。
+这位朋友姓万，字子渊，跟麟如从小就合得来，年岁相近，模样也长得八九不离十，一直跟着麟如学医。两人离开建昌，搭上江船，顺流而下，来到扬州。见这里是达官贵人往来的要道，又是各处客商聚集的地方，只要一传十、十传百，很容易出名，便在琼花观前租了间铺面，挂起“儒医马麟如”的招牌。</p><p>
+没过多久，知府就请他去看病。知府本是内伤，满城大夫都认定是外感，换一位大夫，就叫他发一回汗。知府的元气几乎耗尽，眼看性命危在旦夕。
+麟如一到，只用了一剂清理的药，接下去便给他补元气。没用上几剂，知府的病势全退，又能照旧升堂办事了。他说麟如救了自己一命，待他格外优厚，逢人就说扬州城里只有一个大夫，其余全是刽子手。麟如从此名声大振。</p></div></div><div class="pair" id="wsx-12-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>未及三月，知府升了陝西副使，定要強麟如同去。麟如受他知遇之恩，不好推卻，只是揚州生意正好，捨不得丟，就與子淵商議道：「我便隨他去，你還在此守著窠巢，做個退步。</p></div><div class="modern"><h4>白话 · 23</h4><p>还不到三个月，知府升了陕西副使，非拉着麟如一块儿去不可。麟如感激他赏识自己的恩情，不好推辞。只是扬州的生意正好，实在舍不得丢下，就跟子渊商量：“我先跟他去，你还在这儿守住这间铺子，给我留条退路。”</p></div></div><div class="pair" id="wsx-12-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>我兩個面貌相同，到此不久，地方之人，還不十分相識，但有來付藥的，你竟冒我名字應付他，料想他們認不出。我此去離家漸遠，音信難通，你不時替我寄信回去，安慰家人。」吩咐完了，就寫一封家書，將揚州所得之物，盡皆留下，教子淵覓便寄回，自己竟隨主人去了。</p></div><div class="modern"><h4>白话 · 24</h4><p>他接着说：“咱俩长得像，到这里又不久，本地人还认不大清楚。凡是有人来取药，你尽管冒我的名字接待，想来他们也分辨不出。我这一去，离家越来越远，书信难通。你常替我捎封信回去，安慰安慰家里人。”嘱咐完，便写了封家书，把在扬州挣的一应财物全都留下，叫子渊找顺路的人捎回去，自己径直跟着知府走了。</p></div></div><div class="pair" id="wsx-12-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>子淵與麟如別後，遇著一個葛布客人，是自家鄉里，就將麟如所留銀、信交付與他，自己也寫一封家書，託他一同寄去。</p></div><div class="modern"><h4>白话 · 25</h4><p>子渊跟麟如分手后，遇上一位做葛布买卖的客商，是自己的同乡。便把麟如留下的银子和信交给了他，自己也写了封家书，托他一并带回去。</p></div></div><div class="pair" id="wsx-12-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>終日坐在店中，兜攬生意，那些求醫問病的，只聞其名，不察其人，來的都叫馬先生、馬相公。況且他用的藥與麟如原差不多，地方上人見醫得病好，一發不疑。只是鄰舍人家還曉得有些假借。子淵再住幾時，人頭漸熟，就換個地方，搬到小東門外，連鄰居都認不出了。只有幾個知事的在背後猜疑道：「聞得馬麟如是前任太爺帶去了，為什麼還在這邊？」那鄰居聽見，就述這句話來轉問子淵。子淵恐怕露出馬腳，想句巧話對他道：「這句話也不為無因，他原要強我同去，我因離不得這邊，轉薦一個舍親叫做萬子淵，隨他去了，所以人都誤傳是我。」鄰舍聽了這句話，也就信以為實。</p></div><div class="modern"><h4>白话 · 26</h4><p>子渊自己则整天坐在铺子里招揽生意。
+来求医的人只听过马麟如的大名，没仔细认过本人，一进门都叫他马先生、马相公。再说他用药跟麟如本来就差不多，本地人见病治好了，更不疑心。只有附近几家邻居还知道，他这名字是借来的。
+子渊又住了一阵子，等跟人渐渐混熟了，就换个地方，搬到小东门外。这一来，连邻居也认不出他了。
+只有几个知道点内情的人背地里犯嘀咕：“听说马麟如叫前任知府带走了，怎么还在这里？”邻居听见，便把这句话转告子渊，问个究竟。子渊怕露出马脚，想出一句巧话来：“这话倒也有个来由。他原本非要我跟去不可，我离不开这儿，就转荐了我一个叫万子渊的亲戚，随他去了。所以大家误传是我。”邻居一听，也就信以为真。</p></div></div><div class="pair" id="wsx-12-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>過上半年，子淵因看病染了時氣，自己大病起來。自古道：「盧醫不自醫。」千方百劑，再救不好，不上幾時，做了異鄉之鬼。身邊沒有親人，以前積聚的東西，盡為僱工人與地方所得，同到江都縣遞一張報呈，知縣批著地方收殮。地方就買一口棺木，將屍首盛了，抬去丟在新城腳下，上面刻一行字道：</p></div><div class="modern"><h4>白话 · 27</h4><p>过了半年，子渊给人看病，染上了时疫，自己也大病起来。老话说，便是扁鹊那样的名医，也治不了自己的病。想尽了方子，吃遍了药，终究救不过来，没多久便死在了他乡。身边没个亲人，以前攒下的东西都落到了雇工和当地管事人手里。他们一同向江都县递了份呈文，禀报有人病故，知县批下去，叫地方上收殓。地方上便买了口棺材，装了尸首，抬到新城墙脚下搁着，棺上刻了一行字。</p></div></div><div class="pair" id="wsx-12-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>江西醫士馬麟如之柩。</p></div><div class="modern"><h4>白话 · 28</h4><p>江西大夫马麟如的灵柩。</p></div></div><div class="pair" id="wsx-12-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>待他親人好來識認。</p></div><div class="modern"><h4>白话 · 29</h4><p>好让死者的亲人来了能认出这口棺材。</p></div></div><div class="pair" id="wsx-12-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>卻說子淵在日，只托葛布客人寄得那封家信，只說信中之物儘夠安家，再過一年半載寄信未遲。誰想葛布客人因貪小利，竟將所寄之銀買做貨物，往浙江發賣，指望翻個筋斗，趁些利錢，依舊將原本替他寄回。不想到浙江賣了貨物，回至鄔鎮地方，遇著大伙強盜，身邊銀兩盡為所劫。正愁這主信、銀不能著落，誰想回到揚州，見說馬醫生已死，就知道是萬子淵了。</p></div><div class="modern"><h4>白话 · 30</h4><p>原来子渊活着的时候，只托那个做葛布买卖的客商捎过一回家书。心想随信带去的东西足够安顿家小，再过一年半载写信也不迟。谁知那客人贪图一点小利，竟把托他捎的银子买了货，运往浙江去卖。指望转一手赚点利钱，再照数把本钱捎回马家。哪料在浙江卖了货，回程走到邬镇一带，碰上一大伙强盗，身上的银子给抢得一干二净。正发愁那笔银子和两封家书没法交代，回到扬州，却听说马大夫已经死了，便知道死的是万子渊。</p></div></div><div class="pair" id="wsx-12-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>原主已沒，無所稽查，這宗銀子落得送與強盜，連空信都棄之水中，竟往別處營生去了。</p></div><div class="modern"><h4>白话 · 31</h4><p>托他带信的人已经死了，再没人来查问。那笔银子就算白送给了强盗，他索性连剩下的两封空信也扔进水里，自己上别处谋生去了。</p></div></div><div class="pair" id="wsx-12-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>卻說羅氏、莫氏見丈夫去後，音信杳然，聞得人說在揚州行道，就著老僕往揚州訪問，老僕行至揚州，問到原舊寓處，方才得知死信。老僕道：「我家相公原與萬官人同來，相公既死，他就該趕回報信，為什麼不見回來，如今到哪裡去了？」</p></div><div class="modern"><h4>白话 · 32</h4><p>且说罗氏、莫氏见丈夫一走就音信全无，听说他在扬州行医，便叫老仆到扬州打听。老仆到了扬州，找到原先的住处，才听说马相公已经死了。
+老仆说：“我家相公原跟万官人一起来的。相公既然死了，万官人就该赶回去报信，怎么没见他回来？现在上哪儿去了？”</p></div></div><div class="pair" id="wsx-12-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>鄰舍道：「那姓萬的是他薦與前任太爺，帶往陝西去了。姓萬的去在前，他死在後，相隔數千里，哪裡曉得他死，趕回來替你報信？」老僕聽到此處，自然信以為真。尋到新城腳下，撫了棺木，痛哭一常身邊並無盤費，不能裝載還家，只得趕回報訃。</p></div><div class="modern"><h4>白话 · 33</h4><p>邻居说：“那个姓万的，经你家相公举荐，叫前任知府带到陕西去了。姓万的走在先，他死在后，两下隔着几千里，姓万的哪会知道他死了，赶回去给你报信？”
+老仆听到这里，自然当了真。找到新城墙脚下，抚着棺材痛哭一场。身边没带运棺的路费，只得赶回家报丧。</p></div></div><div class="pair" id="wsx-12-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>羅氏、莫氏與碧蓮三人聞失所天，哀慟幾死，換了孝服，設了靈位，一連哭了三日，聞者無不傷心。到四、五日上，羅氏、莫氏痛哭如前，只有碧蓮一人雖有悲淒之色，不作酸楚之聲，勸羅氏、莫氏道：「死者不可復生，徒哭無益，大娘、二娘還該保重身子，替相公料理後事，不要哭壞了人。」羅氏、莫氏道：「你是有路去的，可以不哭，我們一生一世的事止於此了，即欲不哭，其可得乎？」碧蓮一片好心，反討一場沒趣。</p></div><div class="modern"><h4>白话 · 34</h4><p>罗氏、莫氏和碧莲三个听说丈夫死了，哭得几乎背过气去。换了孝服，设下灵位，一连哭了三天，听见的人无不伤心。到第四五天，罗氏、莫氏还是照样痛哭。只有碧莲，脸上虽有悲色，却不再哀声号哭。她劝罗氏、莫氏：“人死不能复生，光哭也没用。大娘、二娘还该保重身子，替相公料理后事，别把自己哭坏了。”罗氏、莫氏说：“你还有别的去路，不哭也罢了。我们这一辈子到这儿就算完了，想不哭，能办到吗？”碧莲一片好心，倒碰了一鼻子灰。</p></div></div><div class="pair" id="wsx-12-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>只見羅氏、莫氏哭到數日之後，不消勸得，也就住了。</p></div><div class="modern"><h4>白话 · 35</h4><p>又哭了几天，罗氏、莫氏也不用人劝，自己便止了哭声。</p></div></div><div class="pair" id="wsx-12-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>起先碧蓮所說料理後事的話，第一要催她設處盤費，好替家主裝喪；第二要勸她想條生計，好替丈夫守節。只因一句「有去路」的話截住謀臣之口，以後再不敢開言。還只道她止哀定哭之後，自然商議及此，誰想過了一月有餘，絕不提起「裝喪」二字。碧蓮忍耐不過，只得問道：「相公的骸骨拋在異鄉，不知大娘、二娘幾時差人去裝載？」羅氏道：「這句好聽的話我家主婆怕不會說，要你做通房的開口？千里裝喪，須得數十金盤費，如今空拳白手，哪裡借辦得來？</p><p>只好等有順便人去，托他焚化了稍帶回來，埋在空處做個記念罷了。孤兒寡婦之家，哪裡做得爭氣之事？」莫氏道：「依我的主意，也不要去裝，也不要去化，且留他停在那邊，待孩子大了再做主意。」碧蓮平日看見她兩個都有私房銀子藏在身邊，指望各人拿出些來，湊作舟車之費，誰想都不肯破慳，說出這等忍心害理的話，碧蓮心上好生不平。欲待把大義至情責備她幾句，又怕激了二人之怒，要串通一路逼她出門，以後的過失就沒人規諫。</p></div><div class="modern"><h4>白话 · 36</h4><p>碧莲原先说起料理后事，头一件是想催她们筹路费，把主人的棺材运回来。第二件是想劝她们谋个生计，好替丈夫守节。只因那句“有去路”，堵住了她这位出谋划策的军师的嘴，她往后再不敢开口。还以为等她们收住了眼泪，自然会商量这些事。谁知过了一个多月，竟连运棺的事提也不提。碧莲实在忍不住了，只好问：“相公的尸骨扔在外乡，不知大娘、二娘什么时候派人去接回来？”罗氏说：“这种好听话，难道我们当主母的不会说，还要你做通房的来开口？</p><p>上千里路运棺，得有几十两银子做盘缠。如今两手空空，上哪儿去借，拿什么置办？只好等有顺路的人去，托他把尸首火化了，捎回来找块空地埋了，留个念想罢了。咱们孤儿寡母一家子，哪办得了这样争脸面的事？”莫氏说：“依我看，也不用运，也不用烧，且停在那儿，等孩子大了再做打算。”
+碧莲平时亲眼看见她俩各自藏着私房银子，指望一人拿出点来，凑齐车船费。谁知两人都舍不得掏腰包，竟说出这么狠心、没天理的话，碧莲心里很是不平。想拿做人的道义、夫妻的情分责备她们几句，又怕惹恼了她俩，串通起来逼她出门。往后再有错处，连个劝的人也没了。</p></div></div><div class="pair" id="wsx-12-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>只得用個以身先人之法去感動她，就對二人道：「碧蓮昨日與老蒼頭商議過了，扶櫬之事，若要獨僱船隻，所費便多；倘若搭了便船，順帶回來，也不過費得十金之數。碧蓮閒空時節替人做些針指，今日半分，明日三釐，如今湊集起來，只怕也有一半，不知大娘、二娘身邊可湊得那一半出？萬一湊不出來，我還有幾件青衣，總則守孝的人，三年穿著不得，不如拿去賣了，湊做這樁大事，也不枉相公收我一常說便是這等說，也還不敢自專，但憑大娘、二娘的主意，」羅氏、莫氏被她這幾句話說得滿面通紅，那些私房銀子，原要藏在身邊，帶到別人家去幫貼後夫的，如今見她說得詞嚴義正，不敢回個沒有，只得齊聲應道：「有是有幾兩，只因不夠，所以不敢行事。</p><p>如今既有你一半做主，其餘五兩自然是我們湊出來了，還有什麼說得？」碧蓮就在身邊摸出一包銀子，對二人當面解開，稱來還不上五兩，若論塊數，竟有上千。羅氏、莫氏見她欣然取出，知道不是虛言，只得也去關了房門，開開箱籠，就如做賊一般，解開荷包，拈出幾塊，依舊藏了。每人稱出二兩幾錢，與碧蓮的湊成十兩之數，一齊交與老僕。老僕竟往揚州，不上一月，喪已裝回，尋一塊無礙之地，將來葬了。</p></div><div class="modern"><h4>白话 · 37</h4><p>她只好自己带头，盼着能打动两人，便说：“碧莲昨天跟老仆人商量过了，护送棺木回来，要是单雇一条船，花销自然大。要是搭只便船，顺路带回来，也就十两银子上下。碧莲得闲替人做些针线，今天挣半分，明天挣三厘，如今凑起来，怕也有一半了。不知大娘、二娘身边能不能凑出另一半来？万一凑不齐，我还有几件青布衣裳，横竖守孝的人三年穿不着，不如拿去卖了，凑钱办这件大事。也不枉相公收了我一场。</p><p>话虽这么说，我还不敢自己做主，全凭大娘、二娘拿主意。”罗氏、莫氏给她几句话说得满脸通红。那点私房银子原想藏在身边，带到别人家去贴补下一任丈夫。如今见她说得句句在理，哪敢回一声没有？只好一齐说：“有倒有几两，只因不够，才没敢动手办。如今既然你担了一半，剩下五两自然是我们凑，还有什么可说的？”碧莲随手摸出一包银子，当着两人的面解开。上秤一称，还不到五两，论起碎银子的块数来，竟有上千块。</p><p>罗氏、莫氏见她这么爽快就掏出来，知道她说的都是真话，也只得各自回房，关好房门，打开箱笼，做贼似的解开荷包，拈出几块，又照旧藏好。每人称出二两几钱，跟碧莲的合成十两，一并交给老仆。老仆直奔扬州，不到一个月，棺木已经运回，找了块不碍事的地把棺材安葬了。</p></div></div><div class="pair" id="wsx-12-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>卻說羅氏起先的主意，原要先嫁碧蓮，次嫁莫氏，將她兩人的身價，都湊作自己的妝奩，或是坐產招夫，或是挾資往嫁的。誰想碧蓮首倡大義，今日所行之事，與當初永訣之言不但迥然不同，亦且判然相反，心上竟有些怕她起來。遣嫁的話，幾次來在口頭，只是不敢說出。看見莫氏的光景，還是欺負得的，要先打發她出門，好等碧蓮看樣。又多了身邊一個兒子，若教她帶去，怕人說有嫡母在家，為何教兒子去隨繼父？若把他留在家中，又怕自己被他纏住，後來出不得門，立在兩難之地，這是羅氏的隱情了。</p></div><div class="modern"><h4>白话 · 38</h4><p>再说罗氏，原打算先把碧莲嫁掉，再把莫氏嫁掉，两个人的身价凑在一起，给自己做嫁妆。到时候或是守着家产招个丈夫上门，或是带着钱嫁出去。
+谁知碧莲头一个站出来讲大义，如今的做法跟当初相公病危诀别时说的话岂止大不相同，简直恰恰相反。罗氏心里竟有点怕起她来。打发她嫁人的话，好几次到了嘴边，偏不敢说出口。
+瞧莫氏那副光景，倒还拿捏得住。想先把她打发出门，让碧莲有个样子可看，偏又多了她身边那个儿子。叫她带走吧，怕旁人说，正房嫡母还在家里，为什么让儿子去跟后爹过？把孩子留在家吧，又怕自己给他缠住，往后嫁不出去。进退两难，这就是罗氏不肯说出口的心事。</p></div></div><div class="pair" id="wsx-12-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>莫氏胸中又有一番苦處，一來見小似她的當嫁不肯嫁，大似她的要嫁不好嫁，把自己夾在中間，動彈不得；二來懊恨生出來的孽障，大又不大，小又不小若還有幾歲年紀，當得家僮使喚，娶的人家還肯承受；如今不但無用，反要磨人，哪個肯惹別人身上的蝨，到自己身上去搔？索性是三朝半月的，或者帶到財主人家，拚出得幾兩銀子，僱個乳娘撫養，待大了送他歸宗；如今日夜釘在身邊，啼啼哭哭，哪個娶親的人不圖安逸，肯容個芒刺在枕席之間？這都是莫氏心頭說不出的苦楚，與羅氏一樣病源，兩般症候，每到慾火難禁之處，就以哭夫為名，悲悲切切，自訴其苦。</p></div><div class="modern"><h4>白话 · 39</h4><p>莫氏心里另有一番苦处。一来看见比自己小的，该嫁偏不肯嫁，比自己大的，想嫁又不好意思嫁，自己夹在中间，动弹不得。二来恨自己生下的这个小冤家，说大不大，说小不小。再大几岁，能当个小厮使唤，娶她的人家还肯收留。如今用不上他，反倒要磨人，谁肯把别人身上的虱子招来，叫自己挠痒？要是索性才生下三天半个月，兴许带到有钱人家，舍出几两银子雇个奶娘养着，等大了送回本家。如今日日夜夜黏在身边，哭哭啼啼，娶亲的人哪个不图个安逸，谁肯往自己的枕头底下搁一根刺？这些都是莫氏心里说不出口的苦楚。跟罗氏病根一样，症状两样。每当欲念难熬，她就借着哭丈夫的名义，悲悲切切地诉说自己的苦处。</p></div></div><div class="pair" id="wsx-12-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>只有碧蓮一人，眼無淚跡，眉少愁痕，倒比家主未死之先，更覺得安閒少累。羅氏、莫氏見她安心守寡，不想出門，起先畏懼她，後來怨恨她，再過幾時，兩個不約而同都來磨滅她。</p></div><div class="modern"><h4>白话 · 40</h4><p>只有碧莲，眼里没有泪痕，眉头难见愁容，倒比传来主人死讯之前还清闲自在，少了许多牵累。罗氏、莫氏见她安心守寡，不想出门，起先怕她，后来恨她，再过些时，两人不约而同都来折磨她。</p></div></div><div class="pair" id="wsx-12-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>茶冷了些，就說燒不滾；飯硬了些，就說煮不熟，無中生有，是裡尋非，要和她吵鬧。碧蓮只是逆來順受，再不與她認真。</p></div><div class="modern"><h4>白话 · 41</h4><p>茶稍微凉了点，就说水没烧开。饭稍微硬了点，就说米没煮熟。平白无故挑毛病，做对了也要找出个错来，存心跟她吵闹。碧莲只管逆来顺受，从不同她们计较。</p></div></div><div class="pair" id="wsx-12-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>且說莫氏既有怨恨兒子之心，少不得要見於詞色，每到他啼哭之時，不是咒，就是打，寒不與衣，飢不與食，忽將掌上之珠，變作眼中之刺。羅氏心上也恨這個小冤家掣他的肘，起先還怕莫氏護短，怒之於中不能形之於外，如今見他生母如此，正合著古語二句：自家骨肉尚如此，何況區區陌路人。</p></div><div class="modern"><h4>白话 · 42</h4><p>莫氏既然怨恨起儿子，免不了在话里、脸上露出来。孩子一啼哭，不是张口咒骂，就是抬手打他。冷了不给衣裳，饿了不给饭吃。转眼之间，掌上明珠成了眼中钉。
+罗氏心里也恨这个小冤家绊住自己的手脚。起先还怕莫氏护短，肚里有气，脸上不敢露出来。如今见亲娘都这么对孩子，恰好应了两句老话：“自家骨肉尚且这样，
+何况我一个不相干的外人！”</p></div></div><div class="pair" id="wsx-12-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>那孩子見母親打罵，自然啼啼哭哭，去投奔大娘，誰想躲了雷霆，撞著霹靂，不見菩薩低眉，反惹金剛怒目，甫離襁褓的赤子，怎經得兩處折磨，不見長養，反加消縮。碧蓮口中不說，心上思量道：「二人將不利於孺子，為程嬰、杵臼者，非我而誰？」每見孩子啼哭，就把他摟在懷中，百般哄誘，又買些果子，放在牀頭，晚間騙他同睡。那孩子只要疼熱，哪管親晚，睡過一兩夜，就要送還莫氏，他也不肯去了。莫氏巴不得遣開冤孽，才好脫身，哪裡還來索其故物。</p></div><div class="modern"><h4>白话 · 43</h4><p>孩子挨了亲娘打骂，自然哭哭啼啼去找大娘。谁知刚躲开雷声，又撞上个霹雳，没见到菩萨低眉，反倒惹得金刚瞪眼。才出襁褓的娃娃，哪里经得起两头折磨？身子没见长，反倒一天天瘦小下去。
+碧莲嘴上不说，心里想：“这两个人眼看要害了孩子。当年赵氏孤儿有程婴、公孙杵臼护着，如今该我来做程婴、公孙杵臼了。除了我，还有谁肯护着这孩子？”每见孩子哭，就搂进怀里，千方百计地哄。又买些果子放在床头，晚上哄他来跟自己睡。
+小孩子只要有人疼，哪管亲疏远近？睡过一两夜，就算再送他回莫氏那里，他也不肯去了。莫氏巴不得甩开这个冤孽，好让自己脱身，哪还肯来讨回这个亲生儿子？</p></div></div><div class="pair" id="wsx-12-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>羅氏對莫氏道：「你的年紀尚小，料想守不到頭，起先孩子離娘不得，我不好勸你出門；如今既有碧蓮撫養，你不如早些出門，省得辜負青年。」莫氏道：「若論正理，本該在家守節，只是家中田地稀少，沒有出息，養不活許多閒人，既蒙大娘吩咐，我也只得去了。只是我的孽障，怎好遺累別人？他雖然跟住碧蓮，只怕碧蓮未必情願，萬一走到人家，過上幾日，又把孩子送來，未免惹人憎惡，求大娘與她說個明白。</p><p>她若肯認真撫養，我就把孩子交付與她，只當是她親生親養，長大之時就不來認我做娘，我也不怪；若還只顧眼前，不管後日，歡喜之時領在身邊，厭煩之時送來還我，這就成不得了。」碧蓮立在旁邊，聽了這些說話，就不等羅氏開口，欣然應道：「二娘不須多慮，碧蓮雖是個丫鬟，也略有些見識，為什麼馬家的骨血，肯拿去送與別人？莫說我不送來還你，就是你來取討，我也決不交付。你要去只管去，碧蓮在生一日，撫養一日，就是碧蓮死了，還有大娘在這邊，為什麼定要累你？」</p><p>羅氏聽她起先的話，甚是歡喜，道她如今既肯擔當，明日嫁她之時，若把兒子與她帶去，料也決不推辭，及至見她臨了一句，牽扯到自己身上，未免有些害怕起來。又思量道：「只有你這個呆人，肯替別人挑擔，我是個伶俐的人，怎肯做從井救人之事？不如趁她高興之時，把幾句硬話激她，再把幾句軟話求她，索性把我的事也與她說個明白。她若乘興許了，就是後面翻悔，我也有話問她，省得一番事業作兩番做。」</p><p>就對她道：「碧蓮，這樁事你也要斟酌，孩子不是容易領的，好漢不是容易做的，後面的日子長似前邊，倘若孩子磨起人來，日不肯睡，夜不肯眠，身上溺尿，被中撒屎，弄教你哭不得，笑不得，那時節不要懊悔。你是出慣心力的人，或者受得這個累起，我一向是愛清閒、貪自在的，寧可一世沒有兒子，再不敢討這苦吃。你如今情願不情願，後面懊侮不懊悔，都趁此時說個明白，省得你惹下事來，到後面貽害於我。」</p><p>碧蓮笑一笑道：「大娘，莫非因我拖了那個尾聲，故此生出這些遠慮麼？方才那句話，是見二娘疑慮不過，說來安慰她的，如何認做真話？況且我原說碧蓮死了，方才遺累大娘。碧蓮肯替家主撫孤，也是個女中義士，天地有知，死者有靈，料想碧蓮決不會死。碧蓮不死，大娘只管受清閒、享自在，決不教你吃苦。我也曉得孩子難領，好漢難做，後來日子細長，只因看不過孩子受苦，忍不得家主絕嗣，所以情願做個呆人，自己討這苦吃。</p><p>如今一言既出，駟馬難追，保得沒有後言，大娘不消多慮。」羅氏道：「這等說來，果然是個女中義士了。莫說別人，連我也學你不得。既然如此，我還有一句話，也要替你說過，二娘去後，少不得也要尋份人家打發你，到那時節，你須要把孩子帶去，不可說在家一日，撫養一日，跨出門檻，就不干你的事，又依舊累起我來。」碧蓮道：「大娘在家，也要個丫鬟服事，為什麼都要打發出去？難道一份人家，是大娘一個做得來的？」</p><p>羅氏見她問到此處，不好糊塗答應，就厚著臉皮道：「老實對你講，莫說她去之後你住不牢，就是你去之後，連我也立不定了。」碧蓮聽了這句話，不覺目睜口呆，定了半晌，方才問道：「這等說來，大娘也是要去的了？請問這句說話真不真，這個意思決不決？也求大娘說個明白，等碧蓮好做主意。」羅氏高聲應道：「有什麼不真？</p></div><div class="modern"><h4>白话 · 44</h4><p>罗氏对莫氏说：“你年纪还轻，想来也守不到头。从前孩子离不开娘，我不好劝你出门。如今既有碧莲养他，你不如早些嫁出去，省得辜负了大好年华。”
+莫氏说：“论正理，本该在家守节。只是家里田地少，没什么出产，养不活这么多闲人。既然大娘吩咐，我也只好走了。可我这个小冤家，怎么好留下来连累别人？他虽说黏着碧莲，只怕碧莲未必情愿。万一我嫁到别人家，才过几天，她又把孩子送了来，免不了惹人嫌。</p><p>求大娘跟她说清楚。她要是肯踏踏实实养他，我就把孩子交给她，只当是她亲生亲养。长大了就是不认我这个娘，我也不怪他。要是只顾眼前，不管往后，高兴时留在身边，厌烦了就送来还我，那可不行。”
+碧莲站在一旁听了，不等罗氏开口，就爽快地答应：“二娘别担心。碧莲虽是丫头，也还懂得一点道理。马家的骨血，怎么肯送到别人家去？别说我不会送来还你，就是你来要，我也决不给。你想走只管走。</p><p>碧莲活一天，就养他一天。就是碧莲死了，还有大娘在这里，怎么就非得连累你呢？”
+罗氏听了开头几句，很是高兴。心说她如今既肯担下这件事，改天把她嫁出去，叫她把儿子带走，料想也决不会推辞。等听到末一句，扯到了自己身上，不免有点怕了。
+她又想：“也只有你这呆子，肯替别人挑担。我是个聪明人，怎么肯跟着跳进井里去救人？不如趁她高兴，说几句硬话激她，再说几句软话求她，索性连我自己的事也跟她挑明。</p><p>她要是趁兴答应了，就算后来反悔，我也有话问她，省得一件事分两回办。”
+她便开口说：“碧莲，这件事你可得想好。孩子不是那么好带的，好汉也不是那么好当的。往后的日子可比过去的长。万一孩子闹腾起来，白天不肯睡，夜里不肯眠，尿在你身上，屙在你被窝里，弄得你哭也不是，笑也不是，到时可别后悔。你是出惯了力、操惯了心的人，兴许受得住这个累。我一向爱清闲，贪自在，宁肯一辈子没儿子，也不敢找这个苦吃。</p><p>你如今情愿不情愿，往后后悔不后悔，都趁现在说个明白，省得你惹下事来，回头倒害苦了我。”
+碧莲笑了一笑：“大娘莫非是听我末了添了那么一句话，才想到这么远去了？那句话是看二娘疑虑太多，说来宽她的心，怎么您倒当真了？再说我说的是碧莲死了，才会连累大娘。碧莲肯替主人抚养孤儿，也算得个女中义士。天地有知，死者有灵，想来碧莲决不会死。只要碧莲不死，大娘只管享清闲，图自在，决不叫你吃苦。</p><p>我也知道孩子难带，好汉难当，往后的日子还长。只因看不得孩子受苦，不忍心叫主人断了后，才情愿做个呆子，自讨这个苦吃。如今话一出口，四匹马拉的快车也追不回来。我保证再没有二话，大娘不必多虑。”
+罗氏说：“这么说，你果真是个女中义士了。别说旁人，连我也学不来。既然如此，还有一句话，也得先跟你说在头里。二娘走了以后，少不得也要找户人家打发你出门。到时候，你得把孩子带走，可别说在家一天养一天，脚一跨出门槛就没你的事了，回头又连累我。”</p><p>
+碧莲说：“大娘在家，也得有个丫头伺候，为什么都要打发出去？难道这么一个家，大娘一个人就能撑得起来？”罗氏见她问到这儿，不好含糊作答，索性厚着脸皮说：“老实告诉你，别说她走了你留不住，就是你走了，连我也待不下去了。”
+碧莲一听，惊得目瞪口呆，愣了好一阵才问：“这么说，大娘也想走了？请问这话是真是假，主意拿定了没有？也求大娘说个明白，碧莲才好打算。”罗氏高声答道：“怎么不真？”</p></div></div><div class="pair" id="wsx-12-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>有什麼不決？你道馬家有多少田產，有幾個親人，難道靠著這個尺把長的孩子，教我呷西風、吸露水替他守節不成？」碧蓮點點頭道：「說得是，果然沒有靠傍，沒有出息，從來的節婦都出在富貴人家，績麻拈草的人如何守得寡住？這等大娘也請去，二娘也請去，待碧蓮住在這邊，替馬氏一門做個看家狗罷。」</p></div><div class="modern"><h4>白话 · 45</h4><p>“怎么没拿定？你说马家有多少田产，几个亲人？难道就靠着这个一尺来长的娃娃，叫我喝西北风、吸露水，替他守节不成？”碧莲点点头：“说得是，果然没依靠，也没进项。自古以来，节妇都出在富贵人家，搓麻捻草的人怎么守得住寡？这么着，大娘也请走，二娘也请走，且让碧莲留在这里，给马家做条看门狗吧。”</p></div></div><div class="pair" id="wsx-12-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>羅氏與莫氏一齊問道：「我們若有了人家，這房戶裡的東西，少不得都要帶去，你一個住在家中，把什麼東西養生？教何人與你做伴？」碧蓮道：「不妨，我與大娘、二娘不同，平日不曾受用得慣，每日只消半升米、二斤柴就過得去了。那六七十歲的老蒼頭，沒有什麼用處，料理大娘、二娘不要，也叫他住在家中，儘可以看門守戶。若是年紀少壯的，還怕男女同居，有人議論，他是半截下土的人，料想不生物議。</p><p>等得他天年將盡，孩子又好做伴了，這都是一切小事，不消得二位主母費心，各請自便就是。」羅氏、莫氏道：「你這句話若果然出於真心，就是我們的恩人了，請上受我們一拜。」碧蓮道：「主母婢妾，份若君臣，豈有此理？」羅氏、莫氏道：「你若肯受拜，才見得是真心，好待我們去尋頭路；不然，還是譏諷我們的話，依舊作不得准。」碧蓮道：「這等恕婢子無狀了。」就把孩子抱在懷中，朝外而立，羅氏、莫氏深深拜了四拜。</p><p>碧蓮的身子，就像泥塑木雕的一般，挺然直受，連「萬福」也不叫一聲。羅氏、莫氏得了這個替死之人，就如罪囚釋了枷鎖，肩夫丟了重擔，哪裡鬆桑得過？連夜叫媒婆尋了人家，席捲房中之物，重做新人去了。</p></div><div class="modern"><h4>白话 · 46</h4><p>罗氏和莫氏一齐问：“我们要是另有了人家，这屋里的东西少不得全得带走。你一个人留下来，拿什么过日子？叫谁给你作伴？”碧莲说：“不碍事。我跟大娘、二娘不同，平日没享惯福，每天有半升米、两斤柴就能过活。那个六七十岁的老仆人，也没什么用处，料想大娘、二娘都不要，就叫他也留在家里，看个门、守个户，尽够使了。要是个年轻力壮的，还怕孤男寡女住在一起，有人说闲话。他是半截身子入了土的人，想来不招人议论。</p><p>等他寿数快尽，孩子也能给我作伴了。这都是些小事，用不着两位主母操心，两位只管自便吧。”罗氏、莫氏说：“你这话要是真心说的，就是我们俩的恩人了。请上座，受我们一拜。”碧莲说：“主母跟婢妾，名分就像君臣，哪有这样的道理！”两人说：“你肯受我们这一拜，才显出是真心，我们才好去找新的人家。不然，还是讥讽我们的话，照旧作不得准。”碧莲说：“那就恕婢子无礼了。”便把孩子抱在怀里，面朝外站定。</p><p>罗氏、莫氏深深拜了四拜。碧莲跟座泥塑木雕似的，站得直挺挺的，受了这四拜，连一声“万福”也没回。
+罗氏、莫氏找到了替她们受罪的人，就像囚犯卸下了枷锁，挑夫丢掉了重担，那股轻松劲儿别提了？连夜叫媒婆去找人家，把房里的东西席卷一空，各自又做新娘去了。</p></div></div><div class="pair" id="wsx-12-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>碧蓮攬些女工針指不住地做，除三口吃用之外，每日還有羨餘，時常買些紙錢，到墳前燒化，便宜了個冒名替死的萬子淵，鶻鶻突突在陰間受享，這些都是後話。</p></div><div class="modern"><h4>白话 · 47</h4><p>碧莲揽来些针线活，不停手地做。除了三口人的日用，每天还有些余钱，常买纸钱到坟前烧。白白便宜了那个冒了别人姓名、又替人送了命的万子渊，糊里糊涂在阴间受了这份供养。这都是后话。</p></div></div><div class="pair" id="wsx-12-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>卻說馬麟如自從隨了主人，往陝西赴任，途中朝夕盤桓，比初時更加親密。主人見他氣度春容，出言彬雅，全不像個術土，閒中問他道：「看兄光景，大有儒者氣象，當初一定習過舉業的，為什麼就逃之方外，隱於壺中？」麟如對著知己，不好隱瞞，就把自家的來歷說了一遍。主人道：「這等說來，兄的天分一定是高的了。如今尚在青年，怎麼就隳了功名之志？</p></div><div class="modern"><h4>白话 · 48</h4><p>再说马麟如自从跟着那位知府去陕西上任，路上朝夕相处，比起初更亲近了。那位大人见他举止从容，说话文雅，丝毫不像个靠方术吃饭的人，闲时便问：“看老兄的模样，很有读书人的风度，想来从前一定做过科举文章。怎么倒跳出这圈子，躲进药葫芦里，隐身做起大夫来了？”麟如面对知己，不好隐瞒，就把自己的来历从头说了一遍。
+那位大人说：“这么说来，老兄天分一定很高。如今还年轻，怎么就把求功名的志向丢了？”</p></div></div><div class="pair" id="wsx-12-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>待學生到任之後，備些燈火之資，尋塊養靜之地，兄還去讀起書來。遇著考期，出來應試，有學生在那邊，不怕地方攻冒籍。</p></div><div class="modern"><h4>白话 · 49</h4><p>“等我上了任，给你备下读书用的钱，寻块清静地方，你还是读起书来。到了考期出来应试，有我在那里，地方上纵有人告你冒用籍贯也不怕。”</p></div></div><div class="pair" id="wsx-12-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>倘若秋闈高捷，春榜聯登，也不枉與學生相處一番。以醫國之手，調元燮化，所活之人必多，強如以刀圭濟世，吾兄不可不勉。」麟如受了這番獎勵，不覺死灰復燃，就立起身來，長揖而謝，主人蒞任之後，果然依了前言，差人往蕭寺之中討一間靜室，把麟如送去攻書，適館授餐，不減緇衣之好，未及半載，就扶持入學。</p></div><div class="modern"><h4>白话 · 50</h4><p>“倘若秋天乡试高中，来年春天会试又上了榜，也不枉你我相识一场。拿出给国家治病的手段来，调和政事，治理天下，能救活的人一定更多，强过靠一小勺一小勺的药来济世。老兄可得勉力一试。”麟如受了这番鼓励，心里早已熄灭的念头又燃了起来，马上起身，深深作揖道谢。那位大人上任后，果然照先前说的，派人到寺庙里讨了间静室，送麟如去用功读书。给他安顿住处，供应饭食，待他的情意一点也不输给《诗经·缁衣》里那位爱惜贤才的人。
+不到半年，便扶持他考进了当地官学。</p></div></div><div class="pair" id="wsx-12-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>科闈將近，又薦他一名遺才。麟如恐負知己，到場中繹想抽思，恨不得把心肝一齊嘔出。三場得意，掛出榜來，巍然中了，少不得公車之費，依舊出在主人身上。麟如經過揚州，教人去訪萬子淵，請到舟中相會。地方回道：「是前任太爺請去了。」麟如才記起當初冒名的話，只得吩咐家人，倒把自家的名字去訪問別人。那地方鄰舍道：「人已死過多時，骨殖都裝回去了，還到這邊來問？」麟如雖然大驚，還只道是他自己的親人來收拾回去，哪裡曉得其中就裡？</p><p>及至回到故鄉，著家人先去通報，教家中喚吹手轎夫來迎接回去。那家人是中後新收的，老僕與碧蓮都不認得，聽了這些話，把他啐了幾聲道：「人家都不認得，往內室裡亂走，豈不聞『疾風暴雨，不入寡婦之門』？我家並沒有人讀書，別家中舉幹得我家屁事？還不快走！」家人趕至舟中，把前話直言告稟，麟如大詫。只說妻子無銀使用，將房屋賣與別家，新人不識舊主，故此這般回復，只得自己步行而去，問其就裡。</p><p>誰想跨進大門，把老僕嚇了一跳，掉轉身子往內飛跑，對著碧蓮大喊道：「不好了，相公的陰魂出現了！」碧蓮正要問他緣故，不想麟如已立在面前，碧蓮嚇得魂不附體，縮了幾步，立住問道：「相公，你有什麼事放心不下，今日回來見我？莫非記掛兒子麼？我好好替你撫養在此，不曾把與她們帶去。」麟如定著眼睛把碧蓮相一會，又把老僕相一會，方才問道：「你們莫非聽了訛言，說我死在外面了麼？我好好一個人，如今中了回來，你們不見歡喜，反是這等大驚小怪，說鬼道神，這是什麼緣故？」</p><p>只見老僕躲在屏風背後，伸出半截頭來答應道：「相公，你在揚州行醫害病身死，地方報官買棺材收殮了，丟在新城腳下，是我裝你回來殯葬的，怎麼還說不曾死？如今大娘、二娘雖嫁，還有蓮姐在家，替你撫孤守節，你也放得下了，為什麼育天白日走回來嚇人？</p></div><div class="modern"><h4>白话 · 51</h4><p>乡试将近，那位大人又把他当作先前遗漏的人才，推荐他应考。麟如生怕辜负了知己，到了考场里，绞尽脑汁，搜肠刮肚，恨不能把心肝都一齐呕出来。三场考得称心，榜一挂出来，果然高中了。上京赶考的路费，少不得还是这位大人出。麟如经过扬州，派人去找万子渊，请他到船上相会。当地人回话：“前任知府请他走了。”麟如这才想起当初冒名的事，只好吩咐随从反过来拿“马麟如”这个名字去打听万子渊。</p><p>
+当地邻居说：“人早死了，连尸骨都运回去了，怎么还来这儿问？”麟如虽大吃一惊，还只当是万子渊自家的亲属来收殓回去了，哪晓得这里面的曲折？回到故乡，便叫随从先去报喜，叫家里请吹鼓手，雇轿夫，来接他回去。
+那随从是麟如中举以后新收的，老仆和碧莲都不认识。听他说完，朝他啐了几口：“连人家都没认清，就往内宅里乱闯！没听说过‘就算外头刮大风下暴雨，也不进寡妇的家门’吗？</p><p>我家根本没人在外读书。别家中了举，关我家屁事？还不快走！”随从赶回船上，把原话照实禀告。
+麟如大为惊讶，只当妻子没钱过日子，把房子卖给了别人。新住户不认得老主人，才这么回话。他只得自己步行回去，问个究竟。
+谁知才跨进大门，老仆就吓了一大跳，掉转身往里飞跑，对着碧莲大喊：“不好了！相公的阴魂出现了！”碧莲正要问怎么回事，没想到麟如已经站在面前。吓得她魂都飞了，往后缩了几步，站定问道：“相公，你还有什么事放心不下，今天特地回来见我？</p><p>莫非惦记着儿子？我好好替你养在这儿呢，没让她们带走。”
+麟如定睛看了看碧莲，又看了看老仆，半晌才问：“你们莫非听信了谣言，说我死在外头了？我一个大活人，好端端地中了举回来，你们不见欢喜，反倒这么大惊小怪，又是鬼又是神的，什么缘故？”只见老仆躲在屏风后头，探出半个脑袋回答：“相公，你在扬州行医，得病死了。当地人报了官，买了棺材收殓了，把你搁在新城墙脚下，是我亲自运回来安葬的。怎么还说没死？如今大娘、二娘虽说嫁了，还有莲姐在家，替你守节养孩子。你也能放心了，干什么大白天跑回来吓人？”</p></div></div><div class="pair" id="wsx-12-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>我們嚇嚇也罷了，小官是你親生的，他如今睡在裡邊，千萬不要等他看見。嚇殺了他，不干我們的事。」說完連半截頭也縮進去了。</p></div><div class="modern"><h4>白话 · 52</h4><p>“吓吓我们也就罢了，小少爷可是你亲生的，如今睡在里头，千万别让他瞧见！吓死了他，可不关我们的事。”说完，连那半个脑袋也缩回去了。</p></div></div><div class="pair" id="wsx-12-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>麟如聽到此處，方才大悟道：「是了，是了，原來是萬子淵的緣故。」就對碧蓮道：「你們不要怕，走近身來聽我講。」</p></div><div class="modern"><h4>白话 · 53</h4><p>麟如听到这儿，才恍然大悟：“对了，对了！原来是万子渊的缘故。”便对碧莲说：“你们别怕，走近些，听我说。”</p></div></div><div class="pair" id="wsx-12-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>碧蓮也不向前，也不退後，立在原處應道：「相公有什麼末了之言，講來就是。陰陽之隔，不好近身。碧蓮還要留個吉祥身子，替你撫孤，不要怪我疑忌。」麟如立在中堂，就說自己隨某官赴任。</p></div><div class="modern"><h4>白话 · 54</h4><p>碧莲既不往前，也不往后，站在原地答道：“相公还有什么话没交代完，只管说吧。阴阳两隔，不好挨得太近。碧莲还得留个平安吉利的身子，替你养大孤儿，别怪我犯忌讳。”麟如站在正厅里，细细说了起来，先说自己是跟着一位大人去上任的。</p></div></div><div class="pair" id="wsx-12-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>教子淵冒名行醫，子淵不幸身死，想是地方不知真偽，把他誤認了我，訛以傳訛，致使你們裝載回來，這也是理之所有的事；後來主人勸我棄了醫業，依舊讀書赴考，如今中了鄉科，進京會試，順便回來，安家祭祖，備細說了一遍。又道：「如今說明白了，你們再不要疑心，快走過來相見。」碧蓮此時滿肚子驚疑都變為狂喜，慌忙走下階來，叩頭稱賀。老僕九分信了，還有一分疑慮，走到街簷底下，離麟如一丈多路，嗑了幾個頭，起來立在旁邊，察其動靜。</p></div><div class="modern"><h4>白话 · 55</h4><p>他接着说：“我让子渊冒我的名字行医。子渊不幸病死，想来当地人分不清真假，把他错当成了我。一传十，十传百，传到后来，竟叫你们把棺材给运了回来。这也讲得通。后来那位大人劝我放下医业，重新读书应考。如今乡试中了举，要进京参加会试，顺路回乡安顿家小，祭拜祖先。”把前因后果细说了一遍，又道：“如今都说清楚了，你们别再疑心，快过来相见。”碧莲这才把一肚子惊疑全化成了狂喜，赶忙走下台阶，磕头道喜。
+老仆信了九分，还有一分疑心。走到临街的屋檐底下，隔着麟如一丈多远，磕了几个头。爬起来站在旁边，观察他的动静。</p></div></div><div class="pair" id="wsx-12-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>麟如左顧右盼，不見羅氏、莫氏，就問碧蓮道：「他方才說大娘、二娘嫁了，這句話是真的麼？」碧蓮低著頭，不敢答應。</p></div><div class="modern"><h4>白话 · 56</h4><p>麟如左看右看，不见罗氏、莫氏，便问碧莲：“刚才老仆说大娘、二娘嫁了人，这话当真？”碧莲低下头，不敢答话。</p></div></div><div class="pair" id="wsx-12-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>麟如又問老僕，老僕道：「若還不真，老奴怎麼敢講？」</p></div><div class="modern"><h4>白话 · 57</h4><p>麟如又问老仆，老仆说：“要不是真的，老奴哪儿敢说？”</p></div></div><div class="pair" id="wsx-12-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>麟如道：「她為什麼不察虛實，就嫁起人來？」老僕道：「只因信以為實，所以要想嫁人；若曉得是虛，她自然不嫁了。」</p></div><div class="modern"><h4>白话 · 58</h4><p>麟如说：“她们为什么不先查清死讯是真是假，就嫁起人来了？”老仆说：“正因为信以为真，才想嫁人。要知道是假的，自然就不嫁了。”</p></div></div><div class="pair" id="wsx-12-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>麟如道：「她兩個之中，還是哪一個要嫁起？」老僕道：「論出門的日子，雖是二娘先去幾日；若論要嫁的心腸，只怕也難分先後。一聞凶信之時，各人都有此意了。」麟如道：「她肚裡的事，你怎麼曉得？」老僕道：「我回來報信的時節，見她不肯出銀子裝喪，就曉得各懷去意了。」麟如道：「她既捨不得銀子，這棺材是怎麼樣回來的？」老僕道：「說起來話長，請相公坐了，容老奴細稟。」碧蓮扯一把交椅，等麟如坐了，自己到裡面去看孩子。</p><p>老僕就把碧蓮倡儀扶柩，羅氏不肯，要托人燒化；莫氏又教丟在那邊，待孩子大了再處；虧得碧蓮捐出五兩銀子，才引得那一半出來；自己帶了這些盤纏，往揚州扶棺歸葬的話說了一段，留住下半段不講，待他問了才說。麟如道：「我不信碧蓮這個丫頭就有恁般好處。」老僕道：「她的好處還多，只是老奴力衰氣喘，一時說他不荊相公也不消問得，只看她此時還在家中，就曉得好不好了。」麟如道：「也說得是。</p><p>但不知她為什麼緣故，肯把別人的兒子留下來撫養？我又不曾有什麼好處到她，她為何肯替我守節？你把那兩個淫婦要出門的光景，與這個節婦不肯出門的光景，備細說來我聽。」老僕又把羅氏、莫氏一心要嫁，只因孩子纏住了身，不好去得，把孩子朝打一頓，暮咒一頓，磨得骨瘦如柴；碧蓮看不過，把他領在身邊，抱養熟了；後來羅氏要嫁莫氏，莫氏又怕送兒子還她，教羅氏與碧蓮斷過，碧蓮力任不辭；羅氏見她肯挑重擔，情願把守節之事讓她，各人嗑她四個頭，歡歡喜喜出門去了的話，有頭有腦說了一遍。</p></div><div class="modern"><h4>白话 · 59</h4><p>麟如问：“她俩里头，究竟是谁先想嫁的？”老仆说：“论出门的日子，二娘倒是先走了几天。论想嫁人的心思，只怕难分先后。刚一听到噩耗，各人就都有了这意思。”麟如说：“她们肚子里的事，你怎么知道？”老仆说：“我回来报信，看她们不肯拿钱去运棺材，就知道两人都打算走了。”麟如问：“既然舍不得出银子，这棺材又是怎么回来的？”老仆说：“说来话长，请相公坐下，容老奴慢慢禀告。”</p><p>碧莲拉过一把交椅，等麟如坐下，自己进里边看孩子去了。老仆便说起当初碧莲提议把棺木运回家，罗氏不肯，想托人把尸首烧了，莫氏干脆叫扔在那儿，等孩子大了再说。多亏碧莲拿出五两银子，才引得两人凑出了另一半。他自己带着这些盘缠，赶到扬州，把棺材护送回来安葬。这一段说完，后半截先留着，等麟如开口再说。
+麟如说：“我真不敢信，碧莲这丫头竟有这样的好处！”老仆说：“她的好处还多着呢。</p><p>只是老奴年迈气喘，一时半会儿说不完。相公也不用问，单看她到这会儿还在家里，就知道好不好了。”麟如说：“这话也对。可我不明白，她为什么肯留下别人的儿子养活？我又没给过她什么好处，她为什么肯替我守节？那两个淫妇怎么一心想出门，这个节妇又怎么不肯出门，你仔仔细细说给我听。”
+老仆便讲起罗氏、莫氏怎样一心想嫁，只因给孩子缠住走不成，早上打一顿，晚上咒一顿，折磨得孩子骨瘦如柴。</p><p>碧莲看不过眼，把孩子接到身边，抱着养着，孩子便跟她亲了。后来罗氏想嫁掉莫氏，莫氏又怕往后碧莲把儿子送还给她，叫罗氏先跟碧莲讲明白。碧莲一口承担，毫不推辞。罗氏见她肯挑重担，乐得把守节的事也让给她。两人各给碧莲磕了四个头，欢欢喜喜出了门。老仆把这一切从头到尾，讲得明明白白。</p></div></div><div class="pair" id="wsx-12-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>麟如聽到實處，不覺兩淚交流。正在感激之時，只見碧蓮抱了孩子，走到身邊道：「相公，看看你的兒子，如今這樣大了。」麟如張開兩手，把碧蓮與孩子一齊摟住，放聲大哭，碧蓮也陪他哭了一場，方才敘話。麟如道：「你如今不是通房，竟是我的妻子了；不是妻子，竟是我的恩人了。我的門風被那兩個淫婦壞盡，若不虧你替我爭氣，我今日回來竟是喪家狗了。」又接過孩子，抱在懷中道：「我兒，你若不是這個親娘，被淫婦磨作磋粉了，怎麼捱得到如今，見你親爺的面？快和爹爹齊拜謝恩人。」說完，跪倒就拜，碧蓮扯不住，只得跪在下面同拜。</p></div><div class="modern"><h4>白话 · 60</h4><p>麟如听到真情，两行眼泪不由得顺着脸颊淌了下来。正在感激，碧莲抱了孩子走到身边，说：“相公，看看你儿子，如今长这么大了。”麟如张开双臂，把碧莲和孩子一齐搂住，放声痛哭。碧莲也陪他哭了一场，两人才说得上话。
+麟如说：“从今往后，你就是我的妻子，再也不是通房丫头了。光说是妻子还不够，你是我的恩人！我的家风叫那两个淫妇败了个干净。亏你替我争了这口气，不然我今天回来，就是条丧家狗了。”又接过儿子，抱在怀里说：“我儿，你要是没有这位亲娘，早被那两个淫妇折磨得粉身碎骨了，怎么熬得到今天，见上亲爹一面？快跟爹爹一起拜谢恩人。”说罢跪下就拜。碧莲没能拉住他，只得跪在下首，一同拜了下去。</p></div></div><div class="pair" id="wsx-12-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>麟如當晚重修花燭，再整洞房，自己對天發誓，從今以後與碧蓮做結髮夫妻，永不重婚再娶。這一夜枕席之歡自然加意，不比從前草草。竣事之後，摟著碧蓮問道：「我當初大病之時，曾與你們永訣，你彼時原說要嫁的，怎麼如今倒守起節來？你既肯守節，也該早對我講，待我把些情意到你，此時也還過意得去。為什麼無事之際倒將假話騙人，有事之時卻把真情為我？還虧得我活在這邊，萬一當真死了，你這段苦情教誰人憐你？」</p><p>說罷，又淚下起來。碧蓮道：「虧你是個讀書人，話中的意思都詳不出。我當初的言語，是見她們輕薄我，我氣不過，說來譏誚她們的，怎麼當做真話？她們一個說結髮夫妻與婢妾不同，一個說只有守寡的妻妾，沒有守寡的梅香，分明見得她們是節婦我是隨波逐浪的人了；分明見得節婦只許她們做，不容我手下人僭位的了。我若也與她們一樣，把牙齒咬斷鐵釘，莫說她們不信，連你也說是虛言。我沒奈何只得把幾句綿裡藏針的話，一來譏諷她們，二來暗藏自己的心事，要你把我做個防凶備吉之人。</p><p>我原說若還孤兒沒人照管，要我撫養成人，我自然不去；如今生他的也嫁了，撫他的也嫁了，當初母親多不過，如今半個也沒有，我如何不替你撫養？我又說你百年以後，若還沒人守節，要我燒錢化紙，我自然不去；如今做大的也嫁了，做小的也嫁了，當初你家風水好，未死之先一連就出兩個節婦，後來風水壞了，才聽得一個死信，把兩個節婦，一齊遣出大門，弄得有墓無人掃，有屋無人住，我如何不替你看家？</p></div><div class="modern"><h4>白话 · 61</h4><p>当晚，麟如重新点起花烛，布置洞房，对天发誓，从此跟碧莲做结发夫妻，永远不再另娶。这一夜夫妻相爱，自然格外用心，跟从前草草了事大不相同。
+亲热过后，麟如搂着碧莲问：“当初我病得快死了，跟你们诀别，你那时明明说要嫁人，怎么如今倒守起节来了？你既然肯守，也该早点告诉我，容我对你好些，今天心里还过得去。怎么平安无事的时候拿假话骗我，真出了事倒把一片真情都给了我？还亏得我活着。</p><p>万一我真死了，你这一番苦心，叫谁来疼你？”说罢又流下泪来。
+碧莲说：“亏你还是个读书人，连话里的意思都听不出来。我当初见她们小瞧我，气不过，才说那番话讥刺她们，你怎么倒当真了？她们一个说结发夫妻跟婢妾不同，一个说只有守寡的妻妾，没有守寡的丫鬟。明摆着她们都是节妇，我就是个随波逐流的女人。明摆着节妇只许她们做，不许我这做下人的越了位。我若也跟她们一样，把话说得斩钉截铁，别说她们不信，连你也要说是假话。</p><p>我没法子，只好说几句绵里藏针的话，一来讥讽她们，二来也把自己的心事藏在里头，要你知道，万一有个好歹，还有我这么个人可以指望。”
+“我原说，要是孤儿没人照管，得我养他成人，我自然不走。如今生他的嫁了，说要养他的也嫁了。当初娘多得用不完，如今半个也没剩，我怎么能不替你养他？我又说，你百年以后，要是没人替你守节，得我给你烧钱化纸，我自然不走。如今做大的嫁了，做小的也嫁了。</p><p>当初你家风水好，人还没死，一连就出了两个节妇。后来风水坏了，才听见一个死信，就把两个节妇一道送出大门，弄得有坟没人扫，有屋没人住，我怎么能不替你看家？”</p></div></div><div class="pair" id="wsx-12-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>這都是你家門不幸，使妻妾之言不驗，把梅香的言語倒反驗了。</p></div><div class="modern"><h4>白话 · 62</h4><p>“都怪你们马家不幸，妻妾说的话一句没应验，一个丫鬟说的话反倒应验了。”</p></div></div><div class="pair" id="wsx-12-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>如今雖有守寡的梅香，不見守寡的妻妾，到底是樁反事，不可謂之吉祥。還勸你贖她們轉來，同享富貴。待你百年以後，使大家踐了前言，方才是個正理。」麟如慚愧之極，並不回言。</p></div><div class="modern"><h4>白话 · 63</h4><p>“如今虽说有了守寡的丫鬟，却不见守寡的妻妾，到底把事情弄颠倒了，算不得吉利。我还劝你把她们赎回来，同享富贵。等你百年以后，让大伙儿都把从前说过的话兑现，那才合乎道理。”麟如惭愧到了极点，半句话也答不上来。</p></div></div><div class="pair" id="wsx-12-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>在家綢繆數日，就上公車，春闈得意，中在三甲頭，選了行人司。未及半載齎詔還鄉，府縣官員都出郭迎接，錦衣繡裳，前呼後擁，一郡之中，老幼男婦，人人爭看。羅氏、莫氏見前夫如此榮耀。悔恨欲死，都央馬族之人勸麟如取贖。那後夫也怕麟如的勢燄，情願不取原聘，白白送還。馬族之人，恐觸麟如之怒，不好突然說起，要待舉賀之時，席間緩緩談及。誰想麟如預知其意，才坐了席，就點一本朱買臣的戲文，演到覆水難收一出，喝采道：「這才是個男子！」眾人都說事不諧矣，大家絕口不提，次日回復兩家。</p></div><div class="modern"><h4>白话 · 64</h4><p>在家里亲亲热热过了几天，麟如便动身上京应考。春天会试高中，殿试名列三甲第一，选入行人司任职。不到半年，他捧着诏书回乡，府县官员全都出城迎接。他穿着锦绣衣裳，前呼后拥，满郡男女老少，争着来看。
+罗氏、莫氏见前夫这么荣耀，悔得要死，都托马氏族人劝麟如把她们赎回去。两位后夫也怕麟如如今的权势，情愿连原来的聘钱都不要，白白把人送还。
+马家的族人怕惹麟如生气，不好冒冒失失地开口，想等到摆酒庆贺时，席间再慢慢谈起。
+谁知麟如早猜到了他们的心思，一入席，就点了一本朱买臣的戏。演到《覆水难收》那一出，朱买臣要前妻把泼出去的水收回来时，他高声喝彩：“这才是个男子汉！”众人都知道事情办不成了，谁也没再提，第二天便把结果回给了那两家。</p></div></div><div class="pair" id="wsx-12-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>羅氏的後夫放心不下，又要別遣羅氏，以絕禍根，終日把言語傷觸她，好待她存站不祝常面斥道：「你當初要嫁的心也太急了些，不管死信真不真，收拾包裹竟走，難道你的枕頭邊一日也少不得男子的？待結髮之情尚且如此，我和你半路相逢，哪裡有什麼情意？男子志在四方，誰人沒有個離家的日子，我明日出門，萬一傳個死信回來，只怕我家的東西又要卷到別人家去了。與其死後做了賠錢貨，不如生前活離，還不折本。」</p></div><div class="modern"><h4>白话 · 65</h4><p>罗氏的后夫总放不下心，又想把罗氏另嫁出去，断了祸根。成天拿话刺她，好叫她自己待不住，还常当面骂她：“你当初想嫁人的心也太急了点儿！也不管死信是真是假，卷起包袱就走。难道你枕头边一天也少不得个男人？对结发丈夫都这样，我跟你半路夫妻，又有什么情分？男人志在四方，谁没有个出远门的日子？明天我要是出门，万一也传个死信回来，只怕我家的东西又要给你卷到别人家去了。与其等到死后赔了钱，倒不如趁两个人都活着就分手，至少还不折本。”</p></div></div><div class="pair" id="wsx-12-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>羅氏終日被他凌辱不過，只得自縊而死。</p></div><div class="modern"><h4>白话 · 66</h4><p>罗氏整天受他凌辱，实在熬不下去，最后上吊自尽了。</p></div></div><div class="pair" id="wsx-12-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>莫氏嫁的是個破落戶，終日熬飢受凍，苦不可言，幾番要尋死，又癡心妄想道：「丈夫雖然恨我，此時不肯取贖，兒子到底是我生的，焉知他大來不勸父親贖我？」所以熬著辛苦，耐著飢寒，要等他大來。及至兒子長大，聽說生母從前之事，憤恨不了，終日裘馬翩翩，在莫氏門前走來走去，頭也不抬一抬。莫氏一日候他經過，走出門來，一把扯住道：「我兒，你嫡嫡親親的娘在這裡，為何不來認一認？」兒子道：「我只有一個母親，現在家中，哪裡還有第二個？」莫氏道：「我是生你的，那是領你的。你不信，只去問人就是。」兒子道：「這等，待我回去問父親，他若認你為妻，我就來認你為母；倘若父親不認，我也不好來冒認別人。」莫氏再要和他細說，怎奈他扯脫袖子，頭也不回，飄然去了。從此以後，寧可迂道而行，再不從她門首經過。</p></div><div class="modern"><h4>白话 · 67</h4><p>莫氏嫁到一户败落人家，天天挨饿受冻，苦不堪言。好几回想寻死，心里又痴痴地盼着：“丈夫恨我，如今不肯赎我，可儿子到底是我生的，谁知道他长大了，不会劝父亲赎我回去？”所以吃尽苦头，忍饥受寒，还是要等他长大。
+等儿子长大，听说亲娘从前做的那些事，恨极了她。天天穿着轻裘，骑着骏马，神气十足地打莫氏门前来来去去，连头也不抬一下。一天，莫氏等他经过，走出门来一把拉住：“我儿，你嫡嫡亲亲的娘就在这儿，怎么不来认一认？”儿子说：“我只有一个母亲，好好地在家里，哪儿还有第二个？”莫氏说：“我是生你的，那个是养你的。不信你只管去问人。”儿子说：“那等我回去问父亲。他要认你做妻子，我就来认你做母亲。要是父亲不认，我也不好胡乱认人。”莫氏还要细说，他早抽出袖子，头也不回，扬长而去。从此以后，宁可绕远道，也再不从她家门前经过。</p></div></div><div class="pair" id="wsx-12-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>莫氏以前雖不能夠與他近前說話，還時常在門縫之中張張他的面貌，自從這番搶白之後，連面也不得見了，終日捶胸頓足，搶地呼天，怨恨而死。</p></div><div class="modern"><h4>白话 · 68</h4><p>莫氏先前虽不能凑到跟前说话，隔着门缝还常能望望儿子的模样。自从叫儿子这么一顿抢白，连面也见不着了。她成天捶胸顿足，呼天抢地，终于怀着一肚子怨恨死了。</p></div></div><div class="pair" id="wsx-12-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>碧蓮向不生育，忽到三十之外，連舉二子，與莫氏所生，共成三鳳。後來麟如物故，碧蓮二子尚小，教誨扶持，俱賴長兄之力。長兄即莫氏所生，碧蓮當初撫養孤兒，後來亦得孤兒之報。可見做好事的原不折本，這叫做皇天不負苦心人也。</p></div><div class="modern"><h4>白话 · 69</h4><p>碧莲一直没有生过孩子，过了三十岁，忽然接连生下两个儿子。加上莫氏生的那个，马家一门三子，个个成才，好比三只凤凰。后来麟如去世，碧莲的两个儿子还小，教导扶持，全靠大哥出力。那位大哥，正是莫氏所生。碧莲当年养大了孤儿，后来也得了孤儿的报答。可见做好事原来不会折本，这就叫老天不辜负肯下苦心的人。</p></div></div><div class="pair" id="wsx-12-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>【評】</p></div><div class="modern"><h4>白话 · 70</h4><p>【评】</p></div></div><div class="pair" id="wsx-12-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>碧蓮守節，雖是梅香的奇事，尤可敬者，是在丈夫面前以淫污自處，而以貞潔讓人。羅、莫再醮，也是婦人的常事，最可恨者，是在丈夫面前以貞潔自處，而以淫污料人。跡此推之，但凡無事之時嘵嘵然自號於人曰我忠臣、孝子、義夫、節婦其人者，皆有事之時之亂臣、賊子、姦夫、淫婦之流也。</p></div><div class="modern"><h4>白话 · 71</h4><p>碧莲守节，算得上丫鬟中的一桩奇事。更可敬的是，她当着丈夫的面，宁肯让人把自己看作不守规矩的女人，把贞洁的好名声让给别人。罗氏、莫氏改嫁，也是妇人中常有的事。最可恨的是，她们当着丈夫的面，自命贞洁，偏把别人往淫荡下贱处想。照这个道理推下去，凡是太平无事的时候，成天在人前嚷嚷，自称“我就是忠臣、孝子、义夫、节妇”的，一到出了事的时候，全是乱臣、贼子、奸夫、淫妇一类的人。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B711.html#wsx-11">上一篇 · 儿孙弃骸骨僮仆奔丧</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷十四 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷十四</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-14">一窟鬼癞道人除怪</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-14">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC14%E5%8D%B7&amp;oldid=13348970" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-14" tabindex="-1"><p class="kicker">警世通言 · 卷十四</p><h2>一窟鬼癞道人除怪</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%90%BD%E7%AC%AC%E4%B9%A6%E7%94%9F">落第书生</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%86%A5%E5%A9%9A">冥婚</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%B8%85%E6%98%8E%E9%81%87%E9%AC%BC">清明遇鬼</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E7%94%98%E7%9C%9F%E4%BA%BA%E5%BA%A6%E5%BE%92">甘真人度徒</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-14">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC14%E5%8D%B7&amp;oldid=13348970" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-14">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>福州秀才吴洪落第，留在临安开馆教书，经王婆和陈干娘撮合，娶了擅长音律的李乐娘。清明出游，他与王七三官人夜困驼献岭，先看到狱卒从坟里叫出亡魂，随后妻子和陪嫁丫头竟追到荒庙门外。逃下山时，两人又撞见两个媒人，还在坟头误入鬼开的酒店。</p><p>吴洪回城一问，两位媒人早已去世。癞道人召来神将，捉住了难产而死的李乐娘、自刎的锦儿及其余作怪的鬼魂，原来道人正是吴洪前世的师父甘真人。吴洪从此出家，十二年后在终南山随师而去。</p></section><p class="note">第2、3段引词的作者、词牌与所引字句依原录，未据其他词集改订。第3段“陰睛”“簾暮”分别按“阴晴”“帘幕”译。第4段“監安府”据下段译为临安府。第5段“十身身到”字句疑误，依上下句译为一步进入朝廷做官。第8段“胈項”按脖颈译，“金毚”未详何物，暂译为金器。第9段“妓弟”依文意作妓女解。第11段“作崇”“邪慣”依句意按作祟、邪怪译。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-14-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>杏花過雨，漸殘紅零落，胭脂顏色。
+流水飄香人漸遠，難託春心脈脈。
+恨別王孫，牆陰目斷，誰把青梅摘？
+金鞍何處？綠楊依舊南陌。
+消散雲雨須臾，多情因甚，有輕離輕拆。
+燕語千般，爭解說，些子伊家消息。
+厚約深盟，除非重見，見了方端的。
+而今無奈，寸腸千恨堆積。</p></div><div class="modern"><h4>白话 · 1</h4><p>一阵雨打过杏花，
+枝头残红渐渐飘落，还是那一抹胭脂颜色。
+流水送来花香，心上人却渐行渐远，
+满怀缠绵的春情，托谁捎去？
+恨只恨和公子分了手，躲在墙阴下望眼欲穿，
+如今谁来摘那青梅？
+他骑着配金鞍的马去了哪里？
+南边小路上，绿杨树倒还是从前的模样。
+云雨欢情，转眼就消散了，
+既然多情，为什么又轻易分开，轻易离别？
+燕子千言万语说个不停，
+哪里懂得告诉我一点点他的消息？
+当初许下那么重的诺言，立过那么深的誓，
+除非再见到他，见了才知道是真是假。
+如今实在无可奈何，
+这一寸柔肠里，堆着千重怨恨。</p></div></div><div class="pair" id="jsty-14-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這隻詞名喚做《念奴嬌》，是一個赴省士人姓沈名文述所作，元來皆是集古人詞章之句。如何見得？從頭與各位說開：第一句道：「杏花過雨。」陳子高曾有《寒食》，詞寄《謁金門》：「柳絲碧，柳下人家寒食。鶯語匆匆花寂寂，玉階春草溼。閒憑熏籠無力，心事有誰知得？檀炷繞窗背壁，杏花殘雨滴。」第二句道：「漸殘紅零落，胭脂顏色。」李易安曾有《暮春詞》，詞寄《品令》：「零落殘紅，似胭脂顏色。</p><p>一年春事，柳飛輕絮，筍添新竹。寂寞，幽對小園嫩綠。登臨未足，悵遊子歸期促。他年清夢，千里猶到，城陰溪曲。應有凌波，時為故人凝目。」第三句道：「流水飄香。」延安李氏曾有《春雨詞》，詞寄《浣溪沙》：「無力薔薇帶雨低，多情蝴蝶趁花飛，流水飄香乳燕啼。南浦魂消春不管，東陽衣減鏡先知，小樓今夜月依依。」第四句道：「人漸遠，難託春心脈脈。」寶月禪師曾有《春》，詞寄《柳梢青》：「脈脈春心，情人漸遠，難託離愁。</p><p>雨後寒輕，風前香軟，春在梨花。行人倚棹天涯，酒醒處殘陽亂鴉。門外鞦韆，牆頭紅粉，深院誰家？」第五句第六句道：「恨別王孫，牆陰目斷。」歐陽永叔曾有《清明詞》，詞寄《一斛珠》：「傷春懷抱，清明過後鶯花好。勸君莫向愁人道，又被香輪，輾破青青草。夜來風月連清曉，牆陰目斷無人到。恨別王孫愁多少，猶頓春寒，未放花枝老。」第七句道：「誰把青梅摘。」晁無咎曾有《春詞》，詞寄《清商怨》：「風搖動，雨濛松，翠條柔弱花頭重。</p><p>春衫窄，嬌無力，記得當初，共伊把青梅來摘。都如夢，何時共？可憐欹損釵頭鳳！關山隔，暮雲碧，燕子來也，全然又無些子消息。」第八句第九句道：「金鞍何處？綠楊依舊南陌。」</p></div><div class="modern"><h4>白话 · 2</h4><p>这首词的词牌叫《念奴娇》，是个去应省试的读书人写的，他姓沈，名文述。原来这首词全是从前人词作里摘句凑成的。怎么知道呢？让我从头给各位说个明白。
+第一句“一阵雨打过杏花”。陈子高曾用《谒金门》词牌，写过一首《寒食》：
+“柳丝碧绿，柳树下的人家正过寒食。
+黄莺叫得匆忙，花却静悄悄，玉石阶前，春草一片湿。
+懒懒地靠着熏笼，浑身没力气，我的心事谁能懂？
+檀香的烟雾绕过窗子，飘到墙后，杏花上还滴着雨珠。”</p><p>
+第二句“枝头残红渐渐飘落，还是那一抹胭脂颜色”。李易安曾用《品令》词牌写过一首《暮春词》：
+“零零落落的残花，红得像胭脂。
+这一年春光到了这般时候，柳枝飞起轻絮，竹笋长成新竹。
+寂寞啊，独自默默看着小园里一片嫩绿。
+登高游赏还没尽兴，就惆怅远游的人归期催得紧。
+改年在清幽的梦中，隔着千里，也还会来到城墙背阴处、溪水拐弯的地方。
+那里该有位步履轻盈的美人，时时为了故人凝神远望。”</p><p>
+第三句“流水送来花香”。延安李氏曾用《浣溪沙》词牌写过一首《春雨词》：
+“蔷薇带雨，没力气似的垂下了头，多情的蝴蝶追着花儿飞。
+流水送来花香，小燕子声声啼叫。
+南浦送别人伤透了心，春天才不管呢。
+人像东阳的沈约那样瘦得衣裳都宽了，最先知道的是镜子。
+今夜小楼上，月光也依依不舍。”
+第四句“心上人渐行渐远，满怀缠绵的春情，托谁捎去？”宝月禅师曾用《柳梢青》词牌写过一首《春》：
+“一片春心含情不语，心上人渐渐远去，离愁无处托付。</p><p>
+雨后寒意轻微，风里花香柔和，春天就在梨花枝头。
+远行的人在天涯倚着船桨，酒醒来，只见一抹斜阳，几只乱飞的乌鸦。
+门外有架秋千，墙头露出张美人脸，这深深的院落是谁家？”
+第五、第六句“恨只恨和公子分了手，躲在墙阴下望眼欲穿”。欧阳永叔曾用《一斛珠》词牌写过一首《清明词》：
+“满怀伤春的情绪，清明过后，莺声花色正好。
+劝你别向愁人提起，那香车的轮子，又把青青的草儿碾坏了。</p><p>
+昨夜清风明月一直伴我到天亮，在墙阴下望穿双眼，还是没人来。
+和公子一别，心头多少愁恨！幸而春寒还逗留不去，没让枝上花儿早早谢了。”
+第七句“如今谁来摘那青梅？”晁无咎曾用《清商怨》词牌写过一首《春词》：
+“风吹得花枝摇动，细雨迷蒙，碧绿的枝条柔弱，花朵却沉甸甸。
+春衫窄窄，娇慵无力，还记得当初，和他一同来摘青梅。
+一切都像场梦，什么时候才能又在一起？可怜头上的凤钗都歪斜损坏了！</p><p>
+关山隔断，暮云一片青碧，燕子又飞回来了，却仍没有他半点消息。”
+第八、第九句“他骑着配金鞍的马去了哪里？南边小路上，绿杨树倒还是从前的模样。”</p></div></div><div class="pair" id="jsty-14-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>柳耆卿曾有《春》，詞寄《清平樂》：「陰睛未定，薄日烘雲影。金鞍何處尋芳徑？綠楊依舊南陌靜。厭厭幾許春情，可憐老去難成！看取鑷殘霜鬢，不隨芳草重生。」第十句道：「消散雲雨須臾。」晏叔原曾有《春詞》，詞寄《虞美人》：「飛花自有牽情處，不向枝邊住。曉風飄薄已堪愁，更伴東流流水過秦樓。消散須臾雲雨怨，閒倚闌干見。遠彈雙淚溼香紅，暗恨玉顏光景與花同。」第十一句道：「多情因甚，有輕離輕拆。」</p><p>魏夫人曾有《春詞》，寄《卷珠簾》：「記得來時春未暮，執手攀花，袖染花梢露。暗卜春心共花語，爭尋雙朵爭先去。多情因甚相辜負？有輕拆輕離，向誰分訴？淚溼海棠花枝處，東君空把奴分付。」第十二句：「燕語千般。」康伯可曾有《春詞》，寄《減字木蘭花》：「楊花飄盡，雲壓綠陰風乍定。簾暮閒垂，弄語千般燕子飛。小樓深靜，睡起殘妝猶未整。夢不成歸，淚滴斑斑金縷衣。」第十三句道：「爭解說，些子伊家消息。」</p><p>秦少游曾有《春詞》，寄《夜遊宮》：「何事東君又去！空滿院落花飛絮；巧燕呢喃向人語，何曾解說，伊家些子？況是傷心緒，念個人兒成睽阻。一覺相思夢迴處，連宵雨。更那堪，聞杜宇！」第十四句第十五句道：「厚約深盟，除非重見。」黃魯直曾有《春》，詞寄《搗練子》：「梅歊粉，柳搖金，微雨輕風斂陌塵。厚約深盟何處訴？除非重見那人人。」第十六句道：「見了方端的。」周美成曾有《春詞》，寄《滴滴金》：「梅花漏洩春消息，柳絲長，草芽碧。</p><p>不覺星霜鬢白，念時光堪惜！蘭堂把酒思佳客，黛眉顰，愁春色。音書千里相疏隔，見了方端的。」第十七句第十八句：「而今無奈，寸腸千恨堆積。」歐陽永叔曾有詞寄《蝶戀花》：「簾幕東風寒料峭，雪裏梅花，先報春來早。而今無奈寸腸思，堆積千愁空懊惱。旋暖金爐薰蘭澡，悶把金刀，剪綵呈纖巧。繡被五更香睡好，羅幃不覺紗窗曉。」</p></div><div class="modern"><h4>白话 · 3</h4><p>柳耆卿曾用《清平乐》词牌写过一首《春》：
+“一会儿阴，一会儿晴，淡淡日光烘着云影。
+骑着金鞍马的人，在哪里寻访开花的小路？南边路上绿杨依旧，一片寂静。
+恹恹无力，心里装着多少春情，可叹人已老了，心愿难成！
+看看两鬓上的白发，镊子拔得都稀疏了，哪能随着春草重新长出来？”
+第十句“云雨欢情，转眼就消散了”。晏叔原曾用《虞美人》词牌写过一首《春词》：
+“飞花自有牵动人心的地方，偏不肯在枝头停留。</p><p>
+清晨随风飘泊已经够叫人发愁，还要伴着东去的流水，流过秦楼。
+云雨欢情转瞬消散，留下的怨恨，独自倚着栏杆时便显了出来。
+望着远处弹下两行泪，打湿了芳香的红花，暗恨自己的青春容颜和这花儿一样留不住。”
+第十一句“既然多情，为什么又轻易分开，轻易离别？”魏夫人曾用《卷珠帘》词牌写过一首《春词》：
+“记得来时，春天还没到尽头，手拉着手攀花，袖子沾上了花梢的露水。
+偷偷问花儿占一占两人的心意，争着找并蒂的花朵，争着先赶上前去。</p><p>
+既然多情，为什么还要彼此辜负？这么轻易就拆散了，分离了，叫我向谁诉苦？
+眼泪打湿了海棠花枝，司春的神啊，你把我托付给他，也白托付了。”
+第十二句“燕子千言万语说个不停”。康伯可曾用《减字木兰花》词牌写过一首《春词》：
+“杨花已经飘尽，云低低压着绿荫，风才停下来。
+帘子静静垂着，燕子飞来飞去，嘴里逗弄出千百种话。
+小楼深处悄无人声，睡起来还没收拾残妆。
+连梦里也没能回去，一滴滴眼泪，在金线衣上洒下斑斑点点。”</p><p>
+第十三句“哪里懂得告诉我一点点他的消息？”秦少游曾用《夜游宫》词牌写过一首《春词》：
+“司春的神为什么又走了！空留下满院落花飞絮。
+伶俐的燕子冲人呢喃细语，几时懂得说一星半点他的事？
+更叫人伤心的是，想起那个人，竟已跟我隔绝分离。
+一场相思梦醒来，只听见雨下了一夜。
+哪里还禁得住，又听那杜鹃啼！”
+第十四、第十五句“许下那么重的诺言，立过那么深的誓，除非再见到他”。</p><p>黄鲁直曾用《捣练子》词牌写过一首《春》：
+“梅花吐出粉白的花瓣，柳梢摇动金黄的嫩芽，微雨轻风压住了路上尘土。
+那郑重的约定、深切的誓言，能到哪里去诉说？
+除非再见到那个人儿。”
+第十六句“见了才知道是真是假”。周美成曾用《滴滴金》词牌写过一首《春词》：
+“梅花泄露了春天的消息，柳丝长了，草芽绿了。
+不知不觉又过了多少年，两鬓都白了，想想这光阴，真叫人惋惜！
+芬芳的厅堂上，端着酒杯想念佳客，愁看春色，紧蹙青黑的双眉。</p><p>
+相隔千里，连书信音讯都断了，只有见了面才知道个真切。”
+第十七、第十八句“如今实在无可奈何，这一寸柔肠里，堆着千重怨恨”。欧阳永叔曾填过一首《蝶恋花》：
+“东风吹进帘幕，寒气逼人，雪里的梅花抢先来报，说春天来得早。
+如今这一寸柔肠盛不下相思，堆起千重愁绪，白白叫人懊恼。
+随即点热金炉，燃香熏身，沐浴兰汤。
+闷坐着拿起金剪刀，把彩绸剪出精巧花样，显一显手艺。
+五更天，绣被里正睡得香，罗帐中不觉纱窗外天已亮了。”</p></div></div><div class="pair" id="jsty-14-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>話說沈文述是一個士人，自家今日也說一個士人，因來行在監安府取選，變做十數回蹺蹊作怪的小說。我且問你：這個秀才姓甚名誰？</p></div><div class="modern"><h4>白话 · 4</h4><p>话说沈文述是个读书人，我今天也要说一个读书人。他为了应试，来到皇帝驻跸的临安府，却引出一段接连十几回遇上怪事的故事来。我且问你，这位秀才姓什么，叫什么？</p></div></div><div class="pair" id="jsty-14-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>卻說紹興十年間，有個秀才，是福州威武軍人，姓吳名洪。離了鄉里，來行在臨安府求取功名，指望一舉首登龍虎榜，十身身到鳳凰池。爭知道時運未至，一舉不中。吳秀才悶悶不已，又沒甚麼盤纏，也自羞歸故里，且只得胡亂在今時州橋下開一個小小學堂度日，等待後三年，春榜動，選場開，再去求取功名。逐月卻與幾個小男女打交。捻指開學堂後，也有一年之上。也罪過那街上人家，都把孩兒們來與他教訓，頗自有些趲足。</p><p>當日正在學堂裏教書，只聽得青布簾兒上鈴聲響，走將一個人入來。吳教授看那入來的人，不是別人，卻是半年前搬去的鄰舍王婆。元來那婆子是個撮合山，專靠做媒為生。吳教授相揖罷，道：「多時不見，而今婆婆在那裏住？」婆子道：「只道教授忘了老媳婦，如今老媳婦在錢塘門裏沿城住。」教授問：「婆婆高壽？」婆子道：「老媳婦犬馬之年七十有五，教授青春多少？」教授道：「小子二十有二。」</p><p>婆子道：「教授方才二十有二，卻像三十以上人。想教授每日價費多少心神！據老媳婦愚見，也少不得一個小娘子相伴。」教授道：「我這裏也幾次問人來，卻沒這般頭腦。」婆子道：「這個不是冤家不聚會。好教官人得知，卻有一頭好親在這裏。一千貫錢房臥，帶一個從嫁，又好人材，卻有一床樂器都會，又寫得，算得，又是唓嗻大官府第出身，只要嫁個讀書官人。教授卻是要也不？」教授聽得說罷，喜從天降，笑逐顏開，道：「若還真個有這人時，可知好哩！只是這個小娘子如今在那裏？」</p></div><div class="modern"><h4>白话 · 5</h4><p>话说绍兴十年间，有个秀才，是福州威武军人，姓吴名洪。他离开家乡，来到朝廷所在的临安府求取功名，满指望一考就高中，名列龙虎榜前头，一步就踏进凤凰池，在朝中做官。谁知时运没到，头一回就落了榜。吴秀才整天闷闷不乐，身上又没多少路费，自己也不好意思回乡，只得在如今的州桥边马马虎虎开了个小学堂糊口。且等三年以后春榜一动、考场一开，再去求取功名。月复一月地跟几个小孩子打交道，屈指一算，学堂也开了一年多了。</p><p>多亏街上那些人家，纷纷把孩子送来给他教，手头倒攒下了些钱。
+这天他正在学堂里教书，忽听青布帘子上的铃铛一响，走进一个人来。吴先生一看，来的不是别人，正是半年前搬走的邻居王婆。原来这婆子是个专给人牵线搭桥、靠做媒过活的人。吴先生跟她见了礼，说：“好久不见，婆婆如今住在哪儿？”王婆说：“我还以为先生忘了我老婆子呢。如今我住在钱塘门里，挨着城墙。”先生问：“婆婆高寿？”</p><p>王婆说：“我老婆子白活了七十五岁，先生青春几何？”先生说：“小生二十二岁。”
+王婆说：“先生才二十二岁，瞧着倒像三十开外的人。想来先生每天不知要费多少心思！依我老婆子的浅见，也少不了娶个年轻娘子做伴了。”先生道：“我这边也托人问过几回，只是没个头绪。”王婆说：“这可真是没缘分碰不到一块儿啊！实话告诉官人，眼下恰好有门好亲事。有值一千贯钱的嫁妆，带个陪嫁丫头，人又生得漂亮，一整套乐器样样会使，既能写又会算，还是从显赫的大官府里出来的，一心只想嫁个读书官人。</p><p>先生，你可愿意？”吴先生听完，只觉得喜从天降，顿时笑逐颜开，说：“倘若真有这么个人，那当然好极了！只是这位小娘子眼下在哪儿呢？”</p></div></div><div class="pair" id="jsty-14-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>婆子道：「好教教授得知，這個小娘子，從秦太師府三通判位下出來，有兩個月，不知放了多少帖子。也曾有省、部、院裏當職事的來說他，也曾有內諸司當差的來說他，也曾有門面鋪席人來說他，只是高來不成，低來不就。小娘子道：『我只要嫁個讀書官人。』更兼又沒有爹孃，只有一個從嫁，名喚錦兒。因他一床樂器都會，一府里人都叫做李樂娘。見今在白雁池一箇舊鄰舍家裏住。」兩個兀自說猶未了，只見風吹起門前布簾兒來，一個人從門首過去。</p><p>王婆道：「教授，你見過去的那人麼？便是你有分取他做渾家，……」王婆出門趕上，那人不是別人，便是李樂娘在他家住的，姓陳，喚做陳乾孃。王婆廝趕著入來，與吳教授相揖罷。王婆道：「乾孃，宅裏小娘子說親成也未？」乾孃道：「說不得，又不是沒好親來說他，只是吃他執拗的苦，口口聲聲，只要嫁個讀書官人，卻又沒這般巧。」王婆道：「我卻有個好親在這裏，未知乾孃與小娘子肯也不？」幹娘道：「卻教孩兒嫁兀誰？」</p><p>王婆指著吳教授道：「我教小娘子嫁這個官人，卻是好也不好？」乾孃道：「休取笑，若嫁得這個官人，可知好哩！」吳教授當日一日教不得學，把那小男女早放了，都唱了喏，先歸去。教授卻把一把鎖鎖了門，同著兩個婆子上街，免不得買些酒相待他們。三杯之後，王婆起身道：「教授既是要這頭親事，卻問乾孃覓一個帖子。」乾孃道：「老媳婦有在這裏。」側手從抹胸裏取出一個帖子來。王婆道：「乾孃，真人面前說不得假話，旱地上打不得拍浮。</p><p>你便約了一日，帶了小娘子和從嫁錦兒來梅家橋下酒店裏，等我便同教授來過眼則個。」乾孃應允，和王婆謝了吳教授，自去。教授還了酒錢歸家，把閒話提過。到那日，吳教授換了幾件新衣裳，放了學生，一程走將來梅家橋下酒店裏時，遠遠地王婆早接見了，兩個同入酒店裏來。</p></div><div class="modern"><h4>白话 · 6</h4><p>王婆说：“说给先生知道，这位小娘子从秦太师府里三通判房中出来，已经两个月了，不知散出去多少张婚帖。省、部、院里管事的人来求过亲，宫里各衙门当差的也来求过亲，街上有铺面做生意的人也来求过亲。只是高的攀不上，低的不肯就。小娘子说，‘我只要嫁个读书官人。’况且她爹娘都没了，身边只有个陪嫁丫头，名叫锦儿。因为她一套乐器样样都会，秦府里的人都管她叫李乐娘。如今她住在白雁池一位老邻居家里。”</p><p>
+两个人话还没说完，只见一阵风掀起门前的布帘子，有个人从门口过去。王婆道：“先生，你看见过去的那个人了吗？这可见你命里有福气，娶得到她做老婆……”王婆出门赶上前去，走过去的那人不是别人，正是收留李乐娘住在家里的那位，姓陈，人称陈干娘。王婆追上她一同进来，跟吴先生见了礼。
+王婆说：“干娘，你家里那位小娘子，亲事说成了没有？”陈干娘说：“别提了，也不是没有好人家来求亲，偏偏叫她那股子倔劲儿闹得人没法子。</p><p>她一开口就说只要嫁个读书官人，哪有这么凑巧的事？”王婆道：“我这里倒有门好亲事，不知干娘跟小娘子肯不肯？”干娘说：“你想叫孩子嫁给谁？”王婆指着吴先生道：“我叫小娘子嫁给这位官人，你说好不好？”干娘说：“别拿我取笑了。要能嫁给这位官人，那还用说，当然好极了！”
+吴先生这一天再没心思教书，早早就放了学。小孩子们一个个行礼告辞，先回家了。先生拿一把锁锁好门，和两个婆子一道上街，少不得买些酒款待她们。</p><p>三杯下肚，王婆站起来说：“先生既然中意这门亲事，就向干娘讨张婚帖吧。”干娘说：“我老婆子这里就有。”手往旁边一探，从抹胸里取出张帖子。王婆说：“干娘，真人面前说不得假话，干地上也游不成水。你就约个日子，带着小娘子和陪嫁的锦儿到梅家桥边的酒店里来，我好陪先生过去，叫他亲眼瞧一瞧。”干娘答应了，跟王婆一起谢过吴先生，各自走了。先生付了酒钱回家，闲话就略过不提。
+到了约好的日子，吴先生换上一身新衣裳，放了学生，一路赶到梅家桥边的酒店。远远的，王婆早已迎了上来，两个人一同进店。</p></div></div><div class="pair" id="jsty-14-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>到得樓上，陳乾孃接著，教授便問道：「小娘子在那裏？」乾孃道：「孩兒和錦兒在東閤兒裏坐地。」教授把三寸舌尖舐破窗眼兒，張一張，喝聲採不知高低，道：「兩個都不是人！」如何不是人？元來見他生得好了，只道那婦人是南海觀音，見錦兒是玉皇殿下侍香玉女。恁地道他不是人？看那李樂娘時：水剪雙眸，花生丹臉；雲鬢輕梳蟬翼，蛾眉淡拂春山；朱唇綴一顆夭桃，皓齒排兩行碎玉。意態自然，迥出倫輩，有如織女下瑤臺，渾似嫦娥離月殿。看那從嫁錦兒時：眸清可愛，鬢聳堪觀，新月籠眉，春桃拂臉；意態幽花未豔，肌膚嫩玉生香。金蓮著弓弓扣繡鞋兒，螺鬢插短短紫金釵子。如捻青梅窺小俊，似騎紅杏出牆頭。自從當日插了釵，離不得下財納禮，奠雁傳書。不則一日，吳教授取過那婦女來，夫妻兩個好說得著：雲淡淡天邊鸞鳳，水沉沉交頸鴛鴦，寫成今世不休書，結下來生雙綰帶。</p></div><div class="modern"><h4>白话 · 7</h4><p>刚上楼，陈干娘便迎住了他。先生开口就问：“小娘子在哪儿？”干娘说：“孩子跟锦儿在东边的小隔间里坐着呢。”先生伸出舌尖把窗纸舔破一个小孔，凑眼一瞧，竟忘了控制嗓门，脱口喝了声彩，说：“两个都不是人！”怎么不是人？原来只因见她们生得太好，把那妇人当成了南海观音，把锦儿当成了玉皇殿上侍奉香火的玉女。你说这是不是人呢？
+看那李乐娘，一双眸子像从秋水里裁出来的，红润的脸上仿佛开着鲜花。</p><p>云似的鬓发轻轻梳成薄薄的蝉翼，弯弯的眉毛淡淡扫出春山的颜色。朱唇像缀着一颗鲜嫩的桃子，白牙像排着两行细碎的美玉。神态举止自自然然，远远超出同辈，仿佛织女走下瑶台，又像嫦娥离了月宫。
+再看那陪嫁的锦儿，一双清亮的眼睛惹人喜爱，鬓发高高耸起，煞是好看。眉头笼着两弯新月，脸上拂过一抹春桃。神情像幽处一朵含苞欲放的花，肌肤像嫩玉，还透着清香。小脚上穿一双弯弯翘起、扣着搭襻的绣花鞋，螺髻上插一枝短短的紫金钗。</p><p>仿佛正捻着青梅偷看俊俏少年，又像骑上红杏枝头探身出了墙。
+那天插上钗子定了亲，接着少不得下聘送礼，献雁传书。没过多久，吴先生就把那妇人娶了过来。小夫妻俩不知道有多投契，仿佛淡云天边一双鸾凤，深深水里一对交颈鸳鸯。今生写下永不休妻的誓书，来世还要结成双双相挽的同心带。</p></div></div><div class="pair" id="jsty-14-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>卻說一日是月半，學生子都來得早，要拜孔夫子。吳教授道：「姐姐，我先起去。」來那灶前過，看那從嫁錦兒時，脊背後披著一帶頭髮，一雙眼插將上去，胈項上血汙著。教授看見，大叫一聲，匹然倒地。即時渾家來救得甦醒，錦兒也來扶起。渾家道：「丈夫，你見甚麼來？」吳教授是個養家人，不成說道我見錦兒恁地來？自己也認做眼花了，只得使個脫空，瞞過道：「姐姐，我起來時少著了件衣裳，被冷風一吹，忽然頭暈倒了。」</p><p>錦兒慌忙安排些個安魂定魄湯與他吃罷，自沒事了。只是吳教授肚裏有些疑惑。話休絮煩，時遇清明節假，學生子卻都不來。教授分付了渾家，換了衣服，出去閒走一遭。取路過萬松嶺，出今時淨慈寺裏，看了一會。卻待出來，只見一個人看著吳教授唱個喏，教授還禮不迭，卻不是別人，是淨慈寺對門酒店裏量酒，說道：「店中一個官人，教男女來請官人！」吳教授同量酒入酒店來時，不是別人，是王七府判兒，喚做王七三官人。</p><p>兩個敘禮罷，王七三官人道：「適來見教授，又不敢相叫，特地教量酒來相請。」教授道：「七三官人如今那裏去？」王七三官人口裏不說，肚裏思量：「吳教授新娶一個老婆在家不多時，你看我消遣他則個。」道：「我如今要同教授去家裏墳頭走一遭。早間看墳的人來說道：『桃花發，杜醞又熟。』我們去那裏吃三杯。」教授道：「也好。」兩個出那酒店，取路來蘇公堤上，看那遊春的人，真個是：人煙輻輳，車馬駢闐。</p><p>只見和風扇景，麗日增明，流鶯囀綠柳陰中，粉蝶戲奇花枝上。管絃動處，是誰家舞榭歌臺？語笑喧時，斜側傍春樓夏閣。香車競逐，玉勒爭馳。白麵郎敲金毚響，紅妝人揭繡簾看。南新路口討一隻船，直到毛家步上岸，迤邐過玉泉龍井。王七三官人家裏墳，直在西山駞獻嶺下。好高座嶺！下那嶺去，行過一里，到了墳頭，看墳的張安接見了。</p></div><div class="modern"><h4>白话 · 8</h4><p>再说有一天是十五，学生们都来得早，要拜孔夫子。吴先生说：“姐姐，我先起床了。”走过灶前，抬眼一看陪嫁的锦儿，只见她一头长发披在背后，两只眼睛直往上翻，脖子上全是血。先生见了，大叫一声，扑通倒在地上。妻子立时赶来把他救醒，锦儿也过来扶他起来。妻子问：“丈夫，你刚才看见什么了？”吴先生是个当家过日子的人，总不成直说看见锦儿那副模样吧？自己也只当是眼花了，只好扯个谎瞒过去：“姐姐，我起床的时候少穿了件衣裳，让冷风一吹，忽然头晕，就倒下了。”</p><p>锦儿慌忙煮了些安魂定魄汤给他喝，喝了也就没事了。只是吴先生心里多少有些犯疑。
+闲话少说。到了清明放假，学生们都不来。先生跟妻子交代一声，换了身衣服，出门闲逛一趟。他取道万松岭，走到如今的净慈寺里，逛了一会儿。正要出来，只见一个人冲着吴先生躬身行礼，先生赶忙还礼。原来是净慈寺对面酒店里卖酒的伙计，说道：“店里有位官人，打发小的来请官人过去！”吴先生跟着伙计进了酒店，一看不是别人，正是王七府判的儿子，人称王七三官人。</p><p>
+两人见礼已毕，王七三官人道：“刚才看见先生，又不敢贸然招呼，特意叫伙计去请。”先生道：“七三官人这会儿要上哪儿去？”王七三官人嘴上没说，肚里却在想：“吴先生家里新娶了个老婆，还没多少日子。瞧我给他找点消遣！”便说：“我正想请先生一同到我家坟地走一趟。早上看坟的人来说，‘桃花开了，自家酿的酒也熟了。’咱们上那儿喝三杯去。”先生道：“也好。”
+两个人出了酒店，一路来到苏公堤上。</p><p>看那游春的人，真是四面八方都聚拢来，车马挤得水泄不通。和风拂动春光，丽日照得景物越发明亮。黄莺在绿柳荫里婉转啼唱，粉蝶在奇花枝上嬉戏。乐声起处，是谁家的歌台舞榭？笑语喧腾，身旁斜斜错落着赏春的楼台、纳凉的水阁。香车相互追逐，玉勒骏马争相奔驰。白面少年敲得金器叮当响，红妆美人掀起绣帘往外看。
+他们在南新路口雇了一只船，直坐到毛家步上岸，一路走过玉泉、龙井。王七三官人家里的祖坟远在西山驼献岭脚下。好高的一座山岭！下了岭，再走一里地，才到了坟前。看坟人张安迎了出来。</p></div></div><div class="pair" id="jsty-14-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>王七三官人即時叫張安安排些點心酒來。側首一個小小花園內，兩個入去坐地。又是自做的杜醞，吃得大醉。看那天色時，早已紅輪西墜，玉兔東生，佳人秉燭歸房，江上漁人罷釣。漁父賣魚歸竹徑，牧童騎犢入花村。天色卻晚，吳教授要起身，王七三官人道：「再吃一杯，我和你同去。我們過駞獻嶺，九裏松路上，妓弟人家睡一夜。」吳教授口裏不說，肚裏思量：「我新娶一個老婆在家裏，乾顙我一夜不歸去，我老婆須在家等，如何是好？</p><p>便是這時候去趕錢塘門，走到那裏，也關了。」只得與王七三官人手廝挽著，上駞獻嶺來。你道事有湊巧，物有故然，就那嶺上，雲生東北，霧長西南，下一陣大雨。果然是銀河倒瀉，滄海盆傾，好陣大雨！且是沒躲處，冒著雨又行了數十步，見一個小小竹門樓，王七三官人道：「且在這裏躲一躲。」不是來門樓下躲雨，卻是：豬羊走入屠宰家，一腳腳來尋死路。兩個奔來躲雨時，看來卻是一個野墓園。只那門前一個門樓兒，裏面都沒甚麼屋宇。</p><p>石坡上兩個坐著，等雨住了行。正大雨下，內見一個人貌類獄子院家打扮，從隔竹籬笆裏跳入墓園，走將去墓堆子上叫道：「朱小四，你這廝有人請喚，今日須當你這廝出頭。」墓堆子裏謾應道：「阿公，小四來也。」不多時，墓上土開，跳出一個人來，獄子廝趕著了自去。吳教授和王七三官人見了，背膝展展，兩股不搖而自顫。看那雨卻住了，兩個又走。地下又滑，肚裏又怕，心頭一似小鹿兒跳，一雙腳一似鬥敗公雞，後面一似千軍萬馬趕來，再也不敢回頭。</p><p>行到山頂上，側著耳朵聽時，空谷傳聲，聽得林子裏面斷棒響。不多時，則見獄子驅將墓堆子裏跳出那個人來。兩個見了又走，嶺側首卻有一個敗落山神廟，入去廟裏，慌忙把兩廟扇門關了。兩個把身軀抵著廟門，真個氣也不敢喘，屁也不敢放。聽那外邊時，只聽得一個人聲喚過去，道：「打死我也！」</p></div><div class="modern"><h4>白话 · 9</h4><p>王七三官人立刻叫张安备些点心和酒。旁边有个小小的花园，两人走进去坐下。喝的又是自家酿的土酒，两个人都喝得大醉。再看天色，红太阳早已往西沉下去，一轮明月从东边升起来了。美人举着蜡烛回房，江上钓鱼的人也收了钓竿。渔翁卖完鱼，沿着竹间小路归家，牧童骑着牛犊，走进了开满鲜花的村庄。
+天已经晚了，吴先生要起身，王七三官人说：“再喝一杯，我跟你一同走。咱们翻过驼献岭，到九里松路上的妓女家里睡一夜。”</p><p>吴先生嘴上没说，心里暗想：“我家里才娶了个老婆，无缘无故一夜不回去，她准在家里等我，这可怎么好？可就算这时候赶去钱塘门，走到那儿城门也关了。”只好跟王七三官人互相挽着手，往驼献岭上走来。
+你说天下的事总有凑巧，万物也自有缘故。就在那山岭上，东北边生起云来，西南边漫起雾来，哗地下一阵大雨。真像银河倒泻，又像大海里的水翻盆似的倾下来，好一场大雨！偏又没处躲。冒雨再走几十步，见到一座小竹门楼，王七三官人说：“暂且到这儿躲一躲。”</p><p>他们这一来，哪里是到门楼下躲雨，分明是：
+猪羊走进屠户家，
+一步一步来寻死路。
+两人跑过去避雨，才看清这里是座荒野坟园。只有门口这么个小门楼，里面一间房屋也没有。两个人往石坡上一坐，等雨停了再走。
+雨正下得大，只见一个打扮像牢里狱卒、衙门差役的人，从隔壁的竹篱笆那儿一跃跳进坟园，跑到一座坟堆上喊道：“朱小四，有人找你这厮，今天非得叫你出来露面不可！”坟堆里懒洋洋地答应了一声：“大爷，小四这就来啦。”</p><p>不一会儿，坟上的土裂开了，跳出一个人，狱卒就赶着他走了。吴先生和王七三官人亲眼看见，脊背膝盖直打战，两条大腿想不抖都不行。
+见雨停了，两个又往前走。脚下滑溜溜的，肚里又怕得慌，心头像揣着只小鹿乱跳，一双脚像斗败的公鸡一样踉踉跄跄，背后又像有千军万马赶来，连头也不敢回。走到山顶，侧耳一听，空荡荡的山谷里回声阵阵，听得林子里有棒子抽打的声响。没多久，就见那狱卒赶着坟堆里跳出来的人，冲这边来了。</p><p>
+两人见了拔腿又跑，岭边恰好有座破败的山神庙。他们钻进庙里，慌忙关上两扇庙门，两个人拿身子死死顶住，真是气也不敢喘，屁也不敢放。留神听外边动静，只听一个人一路叫唤着走过去：“打死我啦！”</p></div></div><div class="pair" id="jsty-14-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>一個人道：「打脊魍魎，你這廝許了我人情，又不還我，怎的不打你？」王七三官人低低說與吳教授道：「你聽得外面過去的，便是那獄子和墓堆裏跳出來的人。」兩個在裏面顫做一團。吳教授卻埋怨王七三官人道：「你沒事教我在這裏受驚受怕，我家中渾家卻不知怎地盼望？……」兀自說言未了，只聽得外面有人敲門，道：「開門則個！」兩個問道：「你是誰？」仔細聽時，卻是婦女聲音，道：「王七三官人好也！</p><p>你卻將我丈夫在這裏一夜，直教我尋到這裏！錦兒，我和你推開門兒，叫你爹爹。」吳教授聽得外面聲音：「不是別人，是我渾家和錦兒，怎知道我和王七三官人在這裏？莫教也是鬼？」兩個都不敢則聲。只聽得外面說道：「你不開廟門，我卻從廟門縫裏鑽入來！」兩個聽得恁地說，日裏吃的酒，都變做冷汗出來。只聽得外面又道：「告媽媽，不是錦兒多口，不如媽媽且歸，明日爹爹自歸來。」渾家道：「錦兒，你也說得是，我且歸去了，卻理會。」</p><p>卻叫道：「王七三官人，我且歸去，你明朝卻送我丈夫歸來則個。」兩個那裏敢應他。婦女和錦兒說了自去。王七三官人說：「吳教授，你家裏老婆和從嫁錦兒，都是鬼。這裏也不是人去處，我們走休。」拔開廟門看時，約莫是五更天氣，兀自未有人行。兩個下得嶺來，尚有一里多路，見一所林子裏，走出兩個人來，上手的是陳乾孃，下手的是王婆，道：「吳教授，我們等你多時，你和王七三官人卻從那裏來？」</p><p>吳教授和王七三官人看見道：「這兩個婆子也是鬼了，我們走休！」真個便是獐奔鹿跳，猿躍鶻飛，下那嶺來。後面兩個婆子，兀自慢慢地趕來。「一夜熱亂，不曾吃一些物事，肚裏又飢，一夜見這許多不祥，怎地得個生人來衝一衝！」正恁地說，則見嶺下一家人家，門前掛著一枝松柯兒，王七三官人道：「這裏多則是賣茅柴酒，我們就這裏買些酒吃了助威，一道躲那兩個婆子。」</p></div><div class="modern"><h4>白话 · 10</h4><p>另一个人说：“该挨板子的恶鬼！你这厮答应给我好处，又不肯兑现，怎么不打你？”王七三官人压低嗓子对吴先生说：“你听见没有？外边过去的就是那狱卒和从坟堆里跳出来的人。”两个人在庙里抖成一团。吴先生埋怨王七三官人说：“好端端的，你拉我来这里受惊吓，我家里的老婆还不知道怎么眼巴巴地盼我回去呢……”
+话还没说完，只听外边有人敲门，说：“开开门呀！”两人问：“你是谁？”</p><p>细听时，却是个女人的声音，说：“好你个王七三官人！你把我丈夫留在这里一晚上，害得我一路找到这儿来！锦儿，咱俩把门推开，叫你爹爹。”吴先生听见外头的声音，心想：“这不是别人，是我老婆和锦儿。她们怎么知道我跟王七三官人在这里？莫非也是鬼？”两个人谁也不敢出声。
+只听外边说：“你要是不开庙门，我可就从门缝里钻进来啦！”两人听了这话，白天喝下去的酒全化成冷汗冒了出来。</p><p>只听外头又说：“妈妈，恕锦儿多嘴，不如妈妈先回去，明天爹爹自会回来的。”妻子说：“锦儿，你说得也对。我先回去，回头再跟他算账。”又喊：“王七三官人，我先回去了，明儿早晨你得把我丈夫送回来呀！”两个人哪敢答应她。那妇人和锦儿说完，自顾自走了。
+王七三官人说：“吴先生，你家里那老婆和陪嫁丫头锦儿，都是鬼呀。这也不是活人待的地方，咱们走吧！”拨开门闩，打开庙门一看，约莫五更天了，路上还没有行人。</p><p>两个人往岭下走，还有一里多路没走完，只见前面一片林子里走出两个人来，上手那个是陈干娘，下手那个是王婆，叫道：“吴先生，我们等你好久了。你跟王七三官人从哪儿来呀？”吴先生和王七三官人一看，说：“这两个婆子也是鬼了，咱们快走！”
+真像獐子奔、鹿儿跳，猿猴腾跃、鹞鹰疾飞，一口气跑下了山岭。后头两个婆子还慢悠悠地跟着赶来。“闹腾了一夜，什么也没吃，肚子又饿，一夜里见了这么多不吉利的东西，怎么才能碰上个活人，给咱们冲一冲晦气！”</p><p>正这么说着，只见岭下有户人家，门前挂着一枝松树枝。王七三官人说：“这地方多半卖的是粗酿的茅柴酒，咱们就在这里买些酒喝了壮壮胆，顺便也躲躲那两个婆子。”</p></div></div><div class="pair" id="jsty-14-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>恰待奔入這店裏來，見個男女：頭上裹一頂牛膽青頭巾，身上裹一條豬肝赤肚帶，舊瞞襠褲，腳下草鞋。王七三官人道：「你這酒怎地賣？」只見那漢道：「未有湯哩。」吳教授道：「且把一碗冷的來！」只見那人也不則聲，也不則氣。王七三官人道：「這個開酒店的漢子又尷尬，也是鬼了！我們走休。……」兀自說未了，就店裏起一陣風：非干虎嘯，不是龍吟，明不能謝柳開花，暗藏著山妖水怪。吹開地獄門前土，惹引酆都山下塵。</p><p>風過處，看時，也不見了酒保，也不見有酒店，兩個立在墓堆子上。唬得兩個魂不附體，急急取路到九里松麴院前討了一隻船，直到錢塘門。上了岸，王七三官人自取路歸家。吳教授一徑先來錢塘門城下王婆家裏看時，見一把鎖鎖著門。問那鄰舍時，道：「王婆自死五個月有零了。」唬得吳教授目睜口呆，罔知所措。一程離了錢塘門，取今時景靈宮貢院前，過梅家橋，到白雁池邊來，問到陳乾孃門首時，十字兒竹竿封著門，一碗官燈在門前。</p><p>上面寫著八個字道：「人心似鐵，官法如爐。」問那裏時，陳乾孃也死一年有餘了。離了白雁池，取路歸到州橋下，見自己屋裏，一把鎖鎖著門，問鄰舍家裏：「拙妻和粗婢那裏去了？」鄰舍道：「教授昨日一出門，小娘子分付我們，自和錦兒往乾孃家裏去了，直到如今不歸。」吳教授正在那裏面面廝覷，做聲不得，只見一個癩道人，看著吳教授道：「觀公妖氣太重，我與你早早斷除，免致後患。」吳教授即時請那道人入去，安排香燭符水。</p><p>那個道人作起法來，唸唸有詞，喝聲道：「疾！」只見一員神將出現：黃羅抹額，錦帶纏腰，皂羅袍袖繡團花，金甲束身微窄地。劍橫秋水，靴踏狻猊。上通碧落之間，下徹九幽之地。業龍作崇，向海波水底擒來；邪慣為妖，入山洞穴中捉出。六丁壇畔，權為符吏之名；上帝階前，次有天丁之號。神將聲喏道：「真君遣何方使令？」</p></div><div class="modern"><h4>白话 · 11</h4><p>两个人正要奔进店里，只见一个伙计，头裹一顶牛胆青的头巾，腰里扎一条猪肝红的肚带，穿着条旧的合裆裤，脚下踩一双草鞋。王七三官人问：“你这里的酒怎么卖？”只见那汉子说：“还没烧好热水呢。”吴先生说：“先拿一碗冷酒来！”那人却一声不吭，连口气也不出。王七三官人说：“这开酒店的汉子也不对劲，又是个鬼了！咱们快走……”
+话还没说完，店里平地起了一阵风。
+这风跟虎啸无关，也不是龙吟招来的，
+明里吹不落柳叶，也催不开花，暗里倒藏着山妖水怪。</p><p>
+吹开了地狱门前的泥土，扬起了酆都山下的灰尘。
+风一过去，再看时，酒保也没了，酒店也没了，两个人竟站在一座坟堆上！吓得他们魂不附体，急急忙忙取路赶到九里松曲院前，雇了只船，直奔钱塘门。
+上岸以后，王七三官人自找路回家。吴先生先径直赶到钱塘门城墙下的王婆家，只见大门上一把锁。问那邻居，邻居说：“王婆死了已经五个多月了。”吴先生吓得目瞪口呆，不知怎么办才好。一路离了钱塘门，取道如今的景灵宫贡院前，过了梅家桥，来到白雁池边。</p><p>打听到陈干娘家门口，只见两根竹竿交叉成十字封着门，门前有一盏官灯，上面写了八个字：“人心似铁，官法如炉。”再问那里的人，陈干娘也死了一年多了。
+他离开白雁池，赶回州桥边，见自己家门上也挂着把锁，便问街坊：“我家妻子和丫头上哪儿去了？”邻居道：“先生昨天一出门，小娘子就跟我们打了招呼，自己带着锦儿往干娘家里去了，到现在还没回来。”吴先生正跟街坊你看我、我看你，说不出话来，只见一个生着癞疮的道人，望着吴先生说：“我看你身上妖气太重，让我趁早替你除了，省得留下后患。”</p><p>
+吴先生立刻把道人请进屋去，备好香烛符水。那道人作起法来，口中念念有词，忽然大喝一声：“疾！”只见一员神将现出身来：
+额头束着黄色罗巾，腰间围着锦带，
+黑罗袍的衣袖绣着团花，身上金甲裹得紧紧的。
+横持的宝剑亮如一泓秋水，靴底踏着狻猊神兽。
+往上，直通碧蓝的天际，往下，深入九重幽冥。
+恶龙兴风作浪，他能潜入海浪下的水底把它擒来，
+邪物成精害人，他能闯进深山洞穴把它捉出。
+在六丁神坛旁，暂且称作掌符的神吏，
+到了天帝殿阶前，又有天丁的名号。
+神将躬身行礼道：“真君要派我往何处听差？”</p></div></div><div class="pair" id="jsty-14-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>真人道：「在吳洪家裏興妖，並駞獻嶺上為怪的，都與我捉來！」神將領旨，就吳教授家裏起一陣風：無形無影透人懷，二月桃花被綽開。就地撮將黃葉去，入山推出白雲來。風過處，捉將幾個為怪的來。吳教授的渾家李樂娘，是秦太師府三通判小娘子，因與通判懷身，產亡的鬼。從嫁錦兒，因通判夫人妒色，吃打了一頓，因恁地自割殺，他自是割殺的鬼。王婆是害水蠱病死的鬼。保親陳乾孃，因在白雁池邊洗衣裳，落在池裏死的鬼。</p><p>在駞獻嶺上被獄子叫開墓堆，跳出來的朱小四，在日看墳，害癆病死的鬼。那個嶺下開酒店的，是害傷寒死的鬼。道人一一審問明白，去腰邊取出一個葫蘆來，人見時，便道是葫蘆，鬼見時，便是酆都獄。作起法來，那些鬼個個抱頭鼠竄，捉入葫蘆中，分付吳教授：「把來埋在駞獻嶺下。」癩道人將柺杖望空一撇，變做一隻仙鶴，道人乘鶴而去。吳教授直下拜道：「吳洪肉眼不識神仙，情願相隨出家，望真仙救度弟子則個！」</p><p>只見道人道：「我乃上界甘真人，你原是我舊日採藥的弟子。因你凡心不淨，中道有退悔之意，因此墮落今生，罰為貧儒，教你備嘗鬼趣，消遣色情。你今既已看破，便可離塵辦道，直待一紀之年，吾當度汝。」說罷，化陣清風不見了。吳教授從此舍俗出家，雲遊天下。十二年後，遇甘真人於終南山中，從之而去。</p></div><div class="modern"><h4>白话 · 12</h4><p>真人道：“凡是在吴洪家里兴妖的，在驼献岭上作怪的，统统给我捉来！”神将领了法旨，吴先生家里刮起一阵风。
+无形无影，直钻进人的衣襟里，
+二月的桃花让它轻轻一拂就开了。
+贴着地面，一把卷走了黄叶，
+钻进山里，又把白云推了出来。
+那阵风过去，几个作怪的鬼都给捉了来。吴先生的妻子李乐娘，原是秦太师府里三通判的小妾，怀了通判的孩子，生孩子时死了，成了鬼。陪嫁丫头锦儿，只因通判夫人嫉妒她生得漂亮，挨了一顿毒打，就自己抹了脖子，是个自刎而死的鬼。</p><p>王婆是害水蛊病死的鬼。做保说亲的陈干娘是在白雁池边洗衣裳，掉进池子里淹死的鬼。驼献岭上被狱卒叫得坟堆裂开、从里头跳出来的朱小四，活着时是个看坟的，是害痨病死的鬼。那岭下开酒店的，是得伤寒死的鬼。
+道人把他们一个个审问明白，从腰间取出一个葫芦。人看了，只当是个葫芦，鬼看了，却是酆都的牢狱。道人施起法术，那些鬼个个抱头乱窜，全给捉进了葫芦里。道人吩咐吴先生：“拿去埋在驼献岭下。”</p><p>癞道人把拐杖朝空中一抛，拐杖变成一只仙鹤，道人骑着鹤就要离去。
+吴先生当即跪拜道：“吴洪肉眼凡胎，不认得神仙，情愿跟着您出家，求真仙搭救，度弟子脱离苦海！”只听道人说：“我是天上的甘真人，你本是我从前采药的弟子。因为你尘世的念头没有断绝，修道半途又生出退悔的意思，这才贬你下凡投了这一世的胎，罚你做个穷书生，叫你把鬼道里的滋味尝个遍，消磨掉贪恋女色的念头。如今你既然看破了，就可以离开尘世，一心修道。</p><p>等过了一纪十二年，我自会来度你。”说罢，化作一阵清风，不见了。吴先生从此抛开世俗生活，出了家，云游天下。十二年后，他在终南山中遇到甘真人，便跟着真人去了。</p></div></div><div class="pair" id="jsty-14-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>詩曰：</p></div><div class="modern"><h4>白话 · 13</h4><p>有诗道：</p></div></div><div class="pair" id="jsty-14-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>一心辦道絕凡塵，眾魅如何敢觸人？
+邪正盡從心剖判，西山鬼窟早翻身。</p></div><div class="modern"><h4>白话 · 14</h4><p>要是一心修道，断绝尘世的牵挂，
+那群鬼魅又怎么敢来招惹人？
+是邪是正，全在自己心里分辨，
+身陷西山的鬼窟，也该早早回头脱身。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B713.html#jsty-13">上一篇 · 三现身包龙图断冤</a> <a href="%E5%8D%B715.html#jsty-15">下一篇 · 金令史美婢酬秀童</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

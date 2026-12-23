@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷二十 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷二十</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-20">计押番金鳗产祸</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-20">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC20%E5%8D%B7&amp;oldid=13349669" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-20" tabindex="-1"><p class="kicker">警世通言 · 卷二十</p><h2>计押番金鳗产祸</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E9%87%91%E9%B3%97%E9%A2%84%E8%A8%80">金鳗预言</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%8B%9B%E8%B5%98%E4%B8%8E%E7%A6%BB%E5%BC%82">招赘与离异</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%9D%80%E4%BA%BA%E7%81%AD%E5%8F%A3">杀人灭口</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E9%94%99%E5%88%A4%E5%86%A4%E6%A1%88">错判冤案</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%BC%82%E4%B9%A1%E9%87%8D%E9%80%A2">异乡重逢</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-20">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC20%E5%8D%B7&amp;oldid=13349669" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-20">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>计安钓到一条自称掌管金明池的金鳗，没来得及告诉妻子，鱼就被做成了菜。女儿庆奴长大后，先后被父母拆散两桩婚姻，又被送去服侍李主簿。她与虞候张彬的私情被李家幼子撞见，便勒死孩子，和张彬逃到镇江。</p><p>前夫周三回到临安，潜入计家行窃，杀死计安夫妻。曾扬言杀人的第二任丈夫戚青因此蒙冤被斩。周三与卖唱的庆奴在镇江重逢，张彬在病中受冷落，气绝身亡。周三后来向庆奴说出杀害她父母的事。李家派人追到镇江，庆奴被捕时供出周三，两人均判处斩刑，戚青的冤案另办。</p></section><p class="note">第2段“金明池掌”依第44段“金明池執掌”译为掌管金明池。第8段“歸卻”依上下文作归来。第11、37段“乾顙”依情节分别译作耍无赖、胡来。第24、27段“須惱”按烦恼译。第37段“鸞風”按鸾凤译。第40段“張彬”之死依第37段病中受气而亡的经过叙写，判词仍照原文计为两条性命。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-20-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>終日昏昏醉夢間，忽聞春盡強登山。
+因過竹院逢僧話，又得浮生半日閒。</p></div><div class="modern"><h4>白话 · 1</h4><p>整天昏昏沉沉，像喝醉了又像做着梦，
+忽然听说春天快过完了，勉强打起精神去登山。
+路过竹林里的院落，碰上一位和尚，坐下聊了一阵，
+在这漂浮不定的一生里，又偷得了半天清闲。</p></div></div><div class="pair" id="jsty-20-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>話說大宋徽宗朝有個官人，姓計，名安，在北司官廳下做個押番，止只夫妻兩口兒。偶一日下番在家，天色卻熱，無可消遣，卻安排了釣竿，迤邐取路來到金明池上釣魚。釣了一日，不曾發市。計安肚裏焦躁，卻待收了釣竿歸去，覺道浮子沉下去，鉤起一件物事來，計安道聲好，不知高低：「只有錢那裏討！」安在籃內，收拾了竿子，起身取路歸來。一頭走，只聽得有人叫道：「計安！」回頭看時，卻又沒人。</p><p>又行又叫：「計安，吾乃金明池掌。汝若放我，教汝富貴不可言盡；汝若害我，教你閤家人口死於非命。」仔細聽時，不是別處，卻是魚籃內叫聲。計安道：「卻不作怪！」一路無話。到得家中，放了竿子籃兒。那渾家道：「丈夫，快去廳裏去，太尉使人來叫你兩遭。不知有甚事，分付便來。」計安道：「今日是下番日期，叫我做甚？……」說不了，又使人來叫：「押番，太尉等你。」計安連忙換了衣衫，和那叫的人去幹當官的事。</p><p>了畢，回來家中，脫了衣裳，教安排飯來吃。只見渾家安排一件物事放在面前，押番見了，吃了一驚，叫聲苦，不知高低：「我這性命休了！」渾家也吃一驚道：「沒甚事，叫苦連聲！」押番卻把早間去釣魚的事說了一遍，道：「是一條金鰻，他說：『吾乃金明池掌，若放我，大富不可言；若害我，教你閤家死於非命。』你卻如何把他來害了？我這性命合休！」渾家見說，啐了一口唾，道：「卻不是放屁！</p><p>金鰻又會說起話來！我見沒有下飯，安排他來吃，卻又沒事。你不吃，我一發吃了。」計安終是悶悶不已。到得晚間，夫妻兩個解帶脫衣去睡。渾家見他懷悶，離不得把些精神來陪侍他。自當夜之間，那渾家身懷六甲，只見眉低眼慢，腹大乳高。倏忽間又十月滿足。臨盆之時，叫了收生婆，生下個女孩兒來。</p></div><div class="modern"><h4>白话 · 2</h4><p>话说大宋徽宗年间，有个人姓计名安，在北司官厅底下做押番，家里只有夫妻两口。一天轮到他歇班在家，天气又热，没什么消遣，便备好钓竿，慢慢走到金明池边钓鱼。钓了一整天，一条鱼也没钓着。计安心里着急，正要收竿回家，忽然见浮子沉了下去，一提竿钓起一样东西来。计安大喝一声好，高兴得不知怎么才好：“这样的东西，就是有钱也上哪儿买去！”往篮子里一放，收拾好钓竿，起身往家走。</p><p>
+走着走着，只听有人叫：“计安！”回头一看，又没人。接着往前走，又有人叫：“计安，我是掌管金明池的。你若放了我，我叫你享不尽的荣华富贵。你若害了我，我叫你一家大小全都死于非命。”仔细一听，声音不是从别处来的，正是鱼篮子里在叫。计安说：“这还不奇怪！”一路再没声响。
+回到家里，刚放下钓竿篮子，妻子就说：“丈夫，赶快上厅里去，太尉派人来叫过你两回了。不知有什么事，吩咐你马上去。”</p><p>计安说：“今天轮到我歇班，叫我做什么？……”一句话没说完，又派人来叫：“押番，太尉等着你呢。”计安连忙换了衣裳，跟来人去办官差。
+公事办完，回到家里，脱了外衣，叫人摆饭来吃。只见妻子做了样东西，放在他面前。押番一看，吓了一大跳，忍不住大叫一声苦：“我这条命完了！”妻子也吓了一跳，说：“好端端的，怎么连声叫苦！”押番就把早上去钓鱼的经过说了一遍，道：“那是一条金鳗鱼，它跟我说，‘我是掌管金明池的，你若放了我，我叫你发大财，富得说也说不尽。</p><p>你若害了我，我叫你一家全都死于非命。’你怎么倒把它杀了？我这条命算完了！”
+妻子一听，啐了一口唾沫，说：“这不是放屁吗！金鳗鱼还会开口说话呢！我见没菜下饭，就做了来吃，能有什么事？你不吃，我连你那份也一块儿吃了。”计安心里到底闷闷不乐。到了晚上，两口子解带脱衣上床睡觉。妻子见他心里郁闷，少不得打起几分精神陪伴他。就在那一晚，妻子怀上了孩子。渐渐只见她眉眼低垂，动作迟缓，肚子大了，胸脯也隆起了。转眼十个月已满，到临盆时请来接生婆，生下一个女孩儿。</p></div></div><div class="pair" id="jsty-20-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>正是：</p></div><div class="modern"><h4>白话 · 3</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>野花不種年年有，煩惱無根日日生。</p></div><div class="modern"><h4>白话 · 4</h4><p>野花不用人种，年年都有，
+烦恼本来没根，天天却往外生。</p></div></div><div class="pair" id="jsty-20-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>那押番看了，夫妻二人好不喜歡，取名叫做慶奴。時光如箭，轉眼之間，那女孩兒年登二八，長成一個好身材，伶俐聰明，又教成一身本事。爹孃憐惜，有如性命。時遇靖康丙午年間，士馬離亂。因此計安家夫妻女兒三口，收拾隨身細軟包裹，流落州府。後來打聽得車駕杭州駐蹕，官員都隨駕來臨安。計安便迤邐取路奔行在來。不則一日，三口兒入城，權時討得個安歇，便去尋問舊日官員相見了，依舊收留在廳著役，不在話下。</p><p>計安便教人尋間房，安頓了妻小居住。不止一日，計安覷著渾家道：「我下番無事，若不做些營生，恐坐吃山空，須得些個道業來相助方好。」渾家道：「我也這般想，別沒甚事好做，算來只好開一個酒店。便是你上番時，我也和孩兒在這裏賣得。」計安道：「你說得是，和我肚裏一般。」便去理會這節事。次日，便去打合個量酒的人。卻是外方人，從小在臨安討衣飯吃，沒爹孃，獨自一個，姓周名得，排行第三。</p><p>安排都了，選吉日良時，開張店面。周三就在門前賣些果子，自捏合些湯水。到晚間，就在計安家睡，計安不在家，那孃兒兩個自在家中賣。那周三直是勤力，卻不躲懶。倏忽之間，相及數月。忽朝一日，計安對妻子道：「我有句話和你說，不要嗔我。」渾家道：「卻有甚事，只管說。」計安道：「這幾日我見那慶奴，全不像那女孩兒相態。」渾家道：「孩兒日夜不曾放出去，並沒甚事，想必長成了恁麼！」</p><p>計安道：「莫託大！我見他和周三兩個打眼色。」當日沒話說。一日計安不在家，做孃的叫那慶奴來：「我兒，娘有件事和你說，不要瞞我。」慶奴道：「沒甚事。」娘便說道：「我這幾日，見你身體粗醜，全不相模樣，實對我說。」慶奴見問，只不肯說。娘見那女孩兒前言不應後語，失張失志，道三不著兩，面上忽青忽紅，娘道：「必有緣故！」捉住慶奴，搜檢他身上時，娘只嘆得口氣，叫聲苦，連腮贈掌，打那女兒：「你卻被何人壞了？」</p><p>慶奴吃打不過，哭著道：「我和那周三兩個有事。」娘見說，不敢出聲，攧著腳，只叫得苦：「卻是怎的計結？爹歸來時須說我在家管甚事！裝這般幌子！」周三不知裏面許多事，兀自在門前賣酒。到晚，計安歸來歇息了，安排些飯食吃罷。渾家道：「我有件事和你說。果應你的言語，那丫頭被周三那廝壞了身體。」那計安不聽得說，萬事全休，聽得說時，怒從心上起，惡向膽邊生，便要去打那周三。渾家攔住道：「且商量，打了他，不爭我家卻是甚活計！」</p><p>計安道：「我指望教這賤人去個官員府第，卻做出這般事來。譬如不養得，把這丫頭打殺了罷。」做孃的再三再四勸了一個時辰。爹性稍過，便問這事卻怎地出豁。作孃的不慌不忙，說出一個法兒來。</p></div><div class="modern"><h4>白话 · 5</h4><p>押番一看这孩子，夫妻俩喜欢得不得了，给她取名庆奴。光阴似箭，眨眼间女孩儿已长到十六岁，出落得身段好看，又伶俐聪明，家里还把她调教出一身本事。爹娘疼她就像疼自己的命一样。
+时逢靖康丙午年，兵荒马乱，计安两口子带着女儿，一家三口收拾好随身细软包裹，在各州各府流落。后来打听到皇帝车驾驻在杭州，官员们都跟着皇帝到了临安，计安便一路赶往临安。没过多久，一家三口进了城，临时找个地方住下。</p><p>计安去打听从前的上司，见了面，仍旧把他收留在厅里当差，这就不提了。计安又托人找了间房子，安顿妻女住下。
+过了些日子，计安对妻子说：“我歇班的时候没什么事。要不再找些营生，只怕坐吃山空，总得有个行当帮衬家用才好。”妻子道：“我也这么想。别的没什么好做，算来只好开家酒店。就是你去当班，我跟孩子也能在这里卖酒。”计安说：“你说得对，跟我心里想的一样。”便去张罗这件事。</p><p>
+第二天，就去雇了个斟酒的伙计。是个外乡人，从小在临安讨生活，没了爹娘，孤身一个，姓周名得，排行第三。一切安排停当，选定吉日良辰，店铺就开张了。周三在店门前还卖些果子，自己调制些汤饮。到了夜里，就睡在计安家。计安不在家，娘儿俩自己照看生意。那周三着实勤快，从不偷懒。
+一晃过了几个月。一天，计安对妻子说：“我有句话同你说，你别怪我。”妻子道：“有什么事，尽管说。”</p><p>计安道：“这几天我看庆奴，怎么看都不像个没出嫁的姑娘。”妻子说：“孩子日夜在家，一步没放她出去，能有什么事？想来人长大了就是这个样子！”计安道：“别太大意！我看见她跟周三两个互相使眼色呢。”当天再没说什么。
+一天计安不在家，做娘的把庆奴叫来：“我儿，娘有件事问你，你别瞒着我。”庆奴道：“没什么事呀。”娘说：“我这几天看你身子粗了，样子也全不对劲，老老实实告诉我。”</p><p>庆奴听她问，只是不肯说。娘见女儿前言不搭后语，神色慌张，颠三倒四，脸上一阵青一阵红，说：“这里头必有缘故！”一把捉住庆奴，往她身上一查，做娘的只长叹一口气，叫声苦，照着女儿脸颊接连赏了几个耳光，骂道：“你叫谁坏了身子？”庆奴挨不过打，哭着说：“我跟那个周三有了私情。”
+娘一听，吓得不敢声张，只是跺着脚叫苦：“这叫我怎么收场？你爹回来准要问我在家里管的什么事！</p><p>闹出这种丢人现眼的事来！”周三哪里知道屋里这些事，还在门前卖酒。
+到了晚上，计安回家歇息，摆了饭菜吃过，妻子说：“我有件事跟你说。果然让你说中了，那丫头叫周三那厮坏了身子。”计安不听这话还好，一听见，怒火直往上蹿，恶念跟着起来，拔腿就要去打周三。妻子拦住道：“先商量商量。打他倒容易，闹起来咱们这家人还怎么过日子！”计安说：“我还指望送这贱人到官宦人家去呢，倒做出这种事来。</p><p>就当没养过这个女儿，把这丫头打死算了！”
+做娘的再三再四，足足劝了一个时辰。等做爹的火气稍微过去一点，便问这事该怎么处置。做娘的不慌不忙，说出一个办法来。</p></div></div><div class="pair" id="jsty-20-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>正是：</p></div><div class="modern"><h4>白话 · 6</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>金風吹樹蟬先覺，斷送無常死不知。</p></div><div class="modern"><h4>白话 · 7</h4><p>秋风才一吹树，蝉儿就先察觉到了，
+无常来把性命勾走，人却到死还不知道。</p></div></div><div class="pair" id="jsty-20-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>渾家道：「只有一法，免得妝幌子。」計安道：「你且說。」渾家說：「周三那廝，又在我家得使，何不把他來招贅了？」說話的，當時不把女兒嫁與周三，只好休，也只被人笑得一場，兩下趕開去，卻沒後面許多說話。不想計安聽信了妻子之言，便道：「這也使得。」當日且分付周三歸去。那周三在路上思量：「我早間見那做孃的打慶奴，晚間押番歸卻，打發我出門，莫是東窗事發？若是這事走漏，須教我吃官司，如何計結？」沒做理會處。</p></div><div class="modern"><h4>白话 · 8</h4><p>妻子说：“只有一个办法，能免得出丑。”计安道：“你且说说。”妻子说：“周三那厮，在咱们家又使唤得顺手，何不招他做个上门女婿？”
+我这说书的说一句，当初把女儿嫁给周三的事就此打住多好。无非叫人笑话一场，把两个赶开，后头就没有这么多事了。没想到计安听信了妻子的话，便说：“这样也行。”当天先吩咐周三回去。那周三走在路上盘算：“早上我见做娘的打庆奴，晚上押番一回来，就把我打发出门。莫非东窗事发了？这事要是泄露，准得叫我吃官司，怎么才好？”心里一点主意也没有。</p></div></div><div class="pair" id="jsty-20-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>正是：</p></div><div class="modern"><h4>白话 · 9</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>烏鴉與喜鵲同行，吉凶事全然未保。</p></div><div class="modern"><h4>白话 · 10</h4><p>乌鸦跟喜鹊走到了一路，
+究竟是吉是凶，谁也说不准。</p></div></div><div class="pair" id="jsty-20-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>閒話提過，離不得計押番使人去說合周三，下財納禮，擇日成親，不在話下。倏忽之間，周三入贅在家，一載有餘，夫妻甚是說得著。兩個暗地計較了，只要搬出去住。在家起晏睡早，躲懶不動。周三那廝，打出弔入，公然乾顙。計安忍不得，不住和那周三廝鬧。便和渾家商量，和這廝官司一場，奪了休，卻不妨得。日前時便怕人笑，沒出手，今番只說是招那廝不著，便安排圈套，捉那周三些個事，鬧將起來，和他打官司。</p><p>鄰舍勸不住，奪了休。周三只得離了計押番家，自去趕趁；慶奴不敢則聲，肚裏自煩惱，正自生離死別。討休在家相及半載，只見有個人來尋押番娘，卻是個說親的媒人。相見之後，坐定道：「聞知宅上小娘子要說親，老媳婦特來。」計安道：「有甚好頭腦，萬望主盟。」婆子道：「不是別人，這個人是虎翼營有請受的官身，佔役在官員去處，姓戚名青。」計安見說，因緣相撞，卻便肯，即時便出個帖子。</p><p>幾杯酒相待，押番娘便說道：「婆婆用心則個。事成時，卻得相謝。」婆婆謝了，自去。夫妻兩個卻說道：「也好，一則有請受官身；二則年紀大些，卻老成；三則周三那廝不敢來胡生事，已自嫁了個官身。我也認得這戚青，卻善熟。」話中見快，媒人一合說成。依舊少不得許多節次成親。</p></div><div class="modern"><h4>白话 · 11</h4><p>闲话略过。接下来少不得计押番托人去跟周三说合，下聘送礼，择日成亲，这就不提了。转眼间，周三入赘计家已经一年多，夫妻俩倒很说得来。两个人暗地里商量好了，一心想搬出去另过。在家里早早就睡，老晚才起，偷懒不肯动手。周三那家伙还成天出出进进地闹，公然耍起无赖来。
+计安忍无可忍，不停地和周三争吵，便跟妻子商量，不如跟这厮打一场官司，逼他写下休书，把女儿要回来。从前怕人笑话，没下得了手，如今只说当初没招对女婿就是了。</p><p>于是设下圈套，抓住周三几件错处，闹将起来，跟他打起官司。邻居怎么也劝不住，到底逼出了休书。周三只好离开计押番家，自己去找活计谋生。庆奴不敢作声，心里独自难过，活活拆散一对夫妻，简直跟生离死别一样。
+讨了休书在家住了将近半年，忽有人来找押番娘，原来是个说亲的媒婆。见礼坐定，媒婆说：“听说府上小娘子要说亲，老婆子特地赶来了。”计安道：“有什么好人选，千万劳您做主撮合。”</p><p>婆子道：“不是别人，是虎翼营里有官身、领俸饷的，派在官员身边当差，姓戚名青。”计安一听，觉得正是缘分碰上了，马上答应，当场开了张婚帖。摆下几杯酒招待她，押番娘说：“婆婆多费点心，事成了，我们自当酬谢。”婆婆谢过，自己走了。
+夫妻俩就说：“这样也好。头一条，有官身，领俸饷。第二条，他年纪大些，做人老成。第三条，既然嫁了个有官身的，周三那厮也不敢来胡闹生事。我也认得这戚青，交情还挺熟呢。”说书的一句话，日子就过去了。媒人两头一说合，亲事便成了。照旧少不得办过那许多礼节，结为夫妻。</p></div></div><div class="pair" id="jsty-20-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>卻說慶奴與戚青兩個說不著，道不得個少女少郎，情色相當。戚青卻年紀大，便不中那慶奴意，卻整日鬧吵，沒一日靜辦。爹孃見不成模樣，又與女奪休，告託官員，封過狀子，去所屬看人情面，給狀判離。戚青無力勢。被奪了休。遇吃得醉，便來計押番門前罵，忽朝一日，發出句說話來，教「張公吃酒李公醉」，「柳樹上著刀，桑樹上出血」。</p></div><div class="modern"><h4>白话 · 12</h4><p>再说庆奴跟戚青两个人谈不拢。常言说得好，年轻姑娘配年轻郎君，模样情意才相称。戚青年纪大，偏不中庆奴的意，整天吵吵闹闹，没一天安静。爹娘见闹得不像样子，又替女儿逼讨休书。这回托了官员，把状子封好递到管辖的衙门去，那边看人情面子，发下判状，准两人离异。戚青没权没势，叫人家硬讨去了休书。每逢喝醉了酒，便来计押番门口骂。有一天，嘴里迸出一句话来，竟应了“张公喝酒，李公醉倒”，“柳树上砍一刀，桑树上流出血来”。</p></div></div><div class="pair" id="jsty-20-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>正是：</p></div><div class="modern"><h4>白话 · 13</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>安樂窩中好使乖，中堂有客寄書來。
+多應只是名和利，撇在床頭不拆開。</p></div><div class="modern"><h4>白话 · 14</h4><p>在自己的安乐窝里，正好耍个小聪明，
+忽说前厅来了客人，捎来一封信。
+想来也不过是为名为利那些事，
+索性扔到床头，连拆也不拆开。</p></div></div><div class="pair" id="jsty-20-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>那戚青遇吃得酒醉，便來廝罵。卻又不敢與他爭。初時鄰里也來相勸。次後吃得醉便來，把做常事，不管他。一日，戚青指著計押番道：「看我不殺了你這狗男女不信！」道了自去，鄰里都知。</p></div><div class="modern"><h4>白话 · 15</h4><p>那戚青每逢喝醉了，就来骂人。计家又不敢跟他争吵。起初邻居们还来劝几句，后来见他一醉就来，当成了常事，谁也不去管他。有一天，戚青指着计押番说：“你要不信，瞧我哪天不杀了你们这对狗男女！”说完自去了，街坊们都知道这句话。</p></div></div><div class="pair" id="jsty-20-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>卻說慶奴在家，又經半載。只見有個婆婆來閒話，莫是來說親？相見了，茶罷，婆子道：「有件事要說，怕押番焦躁。」計安夫妻兩個道：「但說不妨。」婆子道：「老媳婦見小娘子兩遍說親不著，何不把小娘子去個好官員家？三五年一程，卻出來說親也不遲。」計安聽說，肚裏道：「也好，一則兩遍裝幌子，二則壞了些錢物，卻是又嫁甚麼人是得？」便道：「婆婆有甚麼好去處教孩兒去則個？」婆子道：「便是有個官人要小娘子，特地叫老媳婦來說，見在家中安歇。他曾來宅上吃酒，認得小娘子。他是高郵軍主簿，如今來這裏理會差遣，沒人相伴。只是要帶歸宅裏去，卻不知押番肯也不肯？」夫妻兩個計議了一會，便道：「若是婆婆說時，必不肯相誤，望婆婆主盟則個。」當日說定，商量揀日，做了文字。那慶奴拜辭了爹孃，便來伏事那官人。有分教做個失鄉之鬼，父子不得相見。</p></div><div class="modern"><h4>白话 · 16</h4><p>再说庆奴在家又过了半年。一天来了个婆婆闲聊，莫非又是来说亲的？见了面，喝过茶，婆子说：“有件事想说，又怕押番生气。”计安夫妻俩道：“只管说，不妨事。”婆子说：“老婆子见小娘子两回说亲都没说对，何不把小娘子送到一户好官宦人家去？约上三五年为期，出来再说亲也不迟。”
+计安听了，心想：“这样也好。一来已经丢了两回人，二来也折了不少钱物。眼下再嫁个什么人才好呢？”便问：“婆婆有什么好去处，指点孩子去吧。”</p><p>婆子说：“正是有位官人想要小娘子，特地叫老婆子来说。他眼下就在我家歇脚。他来你们家喝过酒，认得小娘子。他是高邮军的主簿，如今来这里办差遣的手续，身边没个人做伴。只是往后要把人带回他家里去，不知押番肯不肯？”
+夫妻两个商量了一会儿，说：“既是婆婆来做媒，想来不会误了我们，就请婆婆费心做主吧。”当天说定，商量好了日子，立下契书。庆奴拜别爹娘，就去服侍那位官人。这一去，注定她要在异乡做鬼，父母女儿再也见不着面了。</p></div></div><div class="pair" id="jsty-20-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>正是：</p></div><div class="modern"><h4>白话 · 17</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>天聽寂無聲，蒼蒼何處尋？
+非高亦非遠，都只在人心。</p></div><div class="modern"><h4>白话 · 18</h4><p>老天在听，却寂静无声，
+苍天茫茫，上哪儿去寻？
+其实既不在高处，也不在远方，
+就在每个人自己心里。</p></div></div><div class="pair" id="jsty-20-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>那官人是高郵軍主簿，家小都在家中，來行在理會本身差遣，姓李，名子由。討得慶奴，便一似夫妻一般。日間寒食節，夜裏正月半。那慶奴思衣得衣，思食得食。數月後，官人家中信到，催那官人去，恐在都下費用錢物。不只一日，幹當完備，安排行裝，買了人事，僱了船隻，即日起程，取水路歸來。在路貪花戀酒，遷延程途，直是怏怏。相次到家，當直人等接著。那恭人出來，與官人相見。官人只應得喏，便道：「恭人在宅幹管不易。」</p><p>便教慶奴入來參拜恭人。慶奴低著頭，走入來立地，卻待拜。恭人道：「且休拜。」便問：「這是甚麼人？」官人道：「實不瞞恭人，在都下早晚無人使喚，胡亂討來相伴，今日帶來伏事恭人。」恭人看了慶奴道：「你卻和官人好快活！來我這裏做甚麼？」慶奴道：「奴一時遭際，恭人看離鄉背井之面。」只見恭人教兩個養娘來：「與我除了那賤人冠子，脫了身上衣裳，換幾件粗布衣裳著了，解開腳，蓬鬆了頭，罰去廚下打水燒火做飯。」</p><p>慶奴只叫得萬萬聲苦，哭告恭人道：「看奴家中有老爹孃之面。若不要慶奴，情願轉納身錢，還歸宅中。」恭人道：「你要去，可知好哩！且罰你廚下吃些苦，你從前快活也勾了。」慶奴看著那官人道：「你帶我來，卻教我恁地模樣！你須與我告恭人則個。」官人道：「你看恭人何等情性！隨你了得的包待制，也斷不得這事。你且沒奈何，我自性命不保。等他性下，卻與你告。」即時押慶奴到廚下去。官人道：「恭人若不要他時，只消退在牙家，轉變身錢便了，何須發怒！」</p><p>恭人道：「你好做作！兀自說哩！」自此罰在廚下，相及一月。忽一日晚，官人去廚下，只聽得黑地裏有人叫官人。官人聽得，認得是慶奴聲音。走近前來，兩個扯住了哭，不敢高聲，便說道：「我不合帶你回來，教你吃這般苦！」慶奴道：「你只管教我在這裏受苦，卻是幾時得了？」官人沉吟半晌，道：「我有道理救你處。不若我告他，只做退你去牙家轉變身錢，安排廨舍，悄悄地教你在那裏住。我自教人把錢來，我也不時自來和你相聚。</p><p>是好也不好？」慶奴道：「若得如此，可知好哩！卻是災星退度。」當夜官人離不得把這事說道：「慶奴受罪也勾了。若不要他時，教發付牙家去，轉變身錢。」恭人應允，不知裏面許多事。</p></div><div class="modern"><h4>白话 · 19</h4><p>那位官人姓李，名子由，是高邮军的主簿，妻小都留在家里，自己到朝廷所在的临安办差遣的事。自从得了庆奴，两人就像夫妻一般。白天热闹得像过寒食节，夜里快活得像过元宵。庆奴想穿什么有什么，想吃什么有什么。几个月后，官人家里来信，催他快些回去，怕他在京城耗费钱财。没过几天，差事办妥，收拾好行装，买了送人的礼物，雇好船只，当天就动身，走水路回乡。一路上贪恋女色美酒，拖拖拉拉地耽误行程，心里好不怏怏。</p><p>
+快到家时，当差的仆人都来迎接。正房太太，人称恭人的，出来跟官人见面。官人只得躬身行礼，说：“恭人留在家里操持家务，可不容易。”便叫庆奴进来拜见恭人。庆奴低着头走进来，站住脚，正待下拜，恭人说：“且慢拜。”便问：“这是什么人？”官人道：“实不瞒恭人，我在京里早晚没个人使唤，姑且买来做伴，今天带回来服侍恭人。”
+恭人看着庆奴道：“你跟官人好不快活！跑到我这儿来干什么？”</p><p>庆奴说：“奴家一时落到这般境遇，求恭人看在我离乡背井的分上，体谅体谅。”只见恭人叫来两个养娘：“给我摘掉这贱人的冠子，脱了她身上的衣裳，换几件粗布衣裳穿上，解开裹脚布，弄乱她的头发，罚她到厨房打水、烧火、做饭。”
+庆奴叫苦不迭，哭着哀求恭人：“求您看在我家里还有年老爹娘的分上。要是不要庆奴，我情愿退还身价，回自己家里去。”恭人道：“你倒想走，那可美得很！先罚你在厨房吃些苦头，你从前快活得也够了。”</p><p>庆奴望着那官人说：“你带我来，倒叫我落到这副模样！你得替我跟恭人求求情呀。”官人道：“你瞧瞧恭人是什么脾气！就算是再了不起的包待制包青天，也断不了这桩案子。你且忍一忍吧，我自己连命都难保。等她消消气，我再替你求情。”
+当即把庆奴押到厨房去。官人道：“恭人若不要她，只消退给牙人，转卖了换回身价就行了，何必发怒呢！”恭人道：“你倒真会装模作样！还敢说呢！”
+庆奴从此罚在厨房，差不多过了一个月。</p><p>忽然一天晚上，官人往厨房去，只听黑地里有人喊“官人”。仔细一听，认得是庆奴的声音。走到跟前，两人互相拉住哭起来，又不敢高声。官人说：“我不该把你带回来，害你吃这种苦头！”庆奴道：“你只管叫我在这里受苦，哪一天才算个完？”
+官人沉吟了好一阵，说：“我有个办法救你。不如我跟她说，只当把你退给牙人转卖了换回身价，另找一处衙署的房子，悄悄地让你住在那儿。我自会叫人送钱来，也会不时来跟你相聚。</p><p>你说好不好？”庆奴说：“真能这样，那还用说，当然好极了！总算是灾星要离开我了。”
+当夜官人少不得又提起这事：“庆奴受的罪也够了。若不要她，叫人打发到牙人那里去，把身价换回来吧。”恭人答应了，哪里知道这当中还有这么些事。</p></div></div><div class="pair" id="jsty-20-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>且說官人差一個心腹虞候，叫做張彬，專一料理這事。把慶奴安頓廨舍裏，隔得那宅中一兩條街，只瞞著恭人一個不知。官人不時便走來，安排幾杯酒吃了後，免不得幹些沒正經的事。</p></div><div class="modern"><h4>白话 · 20</h4><p>再说官人派了个心腹随从，是个叫张彬的虞候，专管料理这件事。把庆奴安顿在官署的一处房子里，离家宅只隔一两条街，单瞒着恭人一个不知道。官人隔三岔五就来，摆下几杯酒喝过，免不了又干些没正经的事。</p></div></div><div class="pair" id="jsty-20-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>卻說宅裏有個小官人，叫做佛郎，年方七歲，直是得人惜，有時往來慶奴那裏耍。爹爹便道：「我兒不要說向媽媽道，這個是你姐姐。」孩兒應喏。忽一日，佛郎來，要走入去。那張彬與慶奴兩個相併肩而坐吃酒。佛郎見了，便道：「我只說向爹爹道。」兩個男女迴避不迭，張彬連忙走開躲了。慶奴一把抱住佛郎，坐在懷中，說：「小官人不要胡說。姐姐自在這裏吃酒，等小官人來，便把果子與小官人吃。」那佛郎只是說：「我向爹爹道，你和張虞候兩個做甚麼。」慶奴聽了，口中不道，心下思量：「你說了，我兩個卻如何！」眉頭一縱，計上心來：「寧苦你，莫苦我。沒奈何，來年今月今日今時，是你忌辰！」把條手巾，捉住佛郎，撲番在床上，便去一勒。哪裏消半碗飯時，那小官人命歸泉世。</p></div><div class="modern"><h4>白话 · 21</h4><p>再说府里有个小少爷，乳名佛郎，刚七岁，十分招人疼爱，有时来庆奴这里玩。爹爹就说：“我儿，别跟妈妈说呀，这位是你姐姐。”孩子答应了。
+一天，佛郎过来，正要走进去，见张彬跟庆奴两个肩挨着肩坐在一起喝酒。佛郎一看，便说：“我这就告诉爹爹去。”那一男一女躲闪不及，张彬连忙走开藏了起来。庆奴一把抱住佛郎，叫他坐在怀里，说：“小官人别胡说。姐姐自个儿在这儿喝酒，等小官人来，好拿果子给小官人吃。”佛郎只管说：“我要告诉爹爹，你跟张虞候两个在干什么。”
+庆奴听了，嘴上没说，心里想：“你要说了，我两个可怎么办！”眉头一动，有了主意：“宁可叫你吃苦，也别让我吃苦。没法子，明年这个月的今天、这个时辰，就是你的忌日！”拿起一条手巾，捉住佛郎，把他扑倒在床上，用力一勒。还不到吃半碗饭的工夫，那小少爷就一命归了黄泉。</p></div></div><div class="pair" id="jsty-20-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>正是：</p></div><div class="modern"><h4>白话 · 22</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>時間風火性，燒卻歲寒心。</p></div><div class="modern"><h4>白话 · 23</h4><p>一时间发作起来那风火般的急性子，
+烧掉了本该经得起严寒考验的一颗心。</p></div></div><div class="pair" id="jsty-20-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>一時把那小官人來勒殺了，卻是怎地出豁？正沒理會處，只見張彬走來。慶奴道：「叵耐這廝，只要說與爹爹知道，我一時慌促把來勒死了。」那張彬聽說，叫聲苦，不知高低，道：「姐姐，我家有老娘，卻如何出豁？」慶奴道：「你教我壞了他，怎恁地說！是你家有老娘，我也有爹孃。事到這裏，我和你收拾些包裹，走歸行在見我爹孃，這須不妨。」張彬沒奈何，只得隨順。兩個打疊包兒，漾開了逃走。</p><p>離不得宅中不見了佛郎，尋到慶奴家裏，見他和張彬走了，孩兒勒死在床。一面告了官司，出賞捉捕，不在話下。張彬和慶奴兩個取路到鎮江。那張彬肚裏思量著老娘，憶著這事，因此得病，就在客店中將息。不止一日，身邊細軟衣物解盡。張彬道：「要一文看也沒有，卻是如何計結？」簌簌地兩行淚下：「教我做個失鄉之鬼！」慶奴道：「不要須惱，我有錢。」張彬道：「在那裏？」慶奴道：「我會一身本事，唱得好曲，到這裏怕不得羞。</p><p>何不買個鑼兒，出去諸處酒店內賣唱，趁百十文，把來使用，是好也不好？」張彬道：「你是好人家兒女，如何做得這等勾當？」慶奴道：「事極無奈，但得你沒事，和你歸臨安見我爹孃。」從此慶奴只在鎮江店中趕趁。</p></div><div class="modern"><h4>白话 · 24</h4><p>一时冲动，把小官人勒死了，这可怎么收场？正在没主意的时候，只见张彬走了过来。庆奴说：“可恨这小子，只管说要告诉他爹爹，我一时慌张，把他勒死了。”张彬一听，吓得大声叫苦，说：“姐姐，我家里还有个老娘呢，这可怎么办？”庆奴道：“我为你才害了他，你怎么倒说这种话！是你家有老娘，我也有爹娘。事情到了这个地步，我跟你收拾些包裹，逃回临安去见我爹娘，想来就不妨事了。”张彬无可奈何，只得依她。</p><p>两个人打好包袱，撇下一切逃走了。
+府里不见佛郎，自然要一路找到庆奴住处，只见她和张彬已经逃了，孩子勒死在床上。当即报官，悬赏捉人，暂且不提。
+张彬和庆奴一路来到镇江。张彬心里惦着老娘，又老想起这件事，便病倒了，只好在客店里养病。没过多少天，身边的细软衣裳全典当光了。张彬说：“如今想拿一文钱出来看看都没有，怎么才好？”两行眼泪扑簌簌落下来：“这不是叫我做个死在异乡的鬼吗！”</p><p>
+庆奴说：“不用发愁，我有钱。”张彬问：“钱在哪儿？”庆奴说：“我学得一身本事，唱得一口好曲。到了这个地步也顾不得害羞了。何不买面小锣，出去到各家酒店里卖唱，挣个百来文钱回来花用，你说好不好？”张彬说：“你是好人家的女儿，怎么能干这种营生？”庆奴道：“实在逼得没法子了，只要等你平安好起来，我就跟你回临安见爹娘。”从此，庆奴就在镇江各家酒店里卖唱谋生。</p></div></div><div class="pair" id="jsty-20-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>話分兩頭，卻說那周三自從奪休了，做不得經紀，歸鄉去投奔親戚又不著。一夏衣裳著汗，到秋來都破了。再歸行在來，於計押番門首過。其時是秋深天氣，濛濛的雨下。計安在門前立地，周三見了便唱個喏。計安見是周三，也不好問他來做甚麼。周三道：「打這裏過，見丈人，唱個喏。」計安見他身上襤褸，動了個惻隱之心，便道：「入來，請你吃碗酒了去。」當時只好休引那廝，卻沒甚事；千不合，萬不合，教入來吃酒，卻教計押番：</p></div><div class="modern"><h4>白话 · 25</h4><p>话分两头，再说周三自打叫计家逼着写了休书，没法做生意，回乡想投奔亲戚，也没投奔上。浑身衣裳叫汗水浸了一个夏天，到了秋天全破了。他又回到朝廷所在的临安，从计押番家门前经过。那时正是深秋，下着蒙蒙细雨。计安在门口站着，周三见了，便躬身行个礼。计安一看是周三，也不好开口问他来干什么。周三说：“从这里路过，看见丈人，给您行个礼。”
+计安见他衣衫褴褛，动了恻隐之心，便说：“进来吧，请你喝碗酒再走。”当时不领这厮进门，事情也就罢了。千不该万不该，叫他进来喝酒，倒叫计押番落了个下场：</p></div></div><div class="pair" id="jsty-20-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>一種是死，死之太苦；
+一種是亡，亡之太屈！</p></div><div class="modern"><h4>白话 · 26</h4><p>同样是死，他死得也太苦，
+同样是亡，他亡得也太冤！</p></div></div><div class="pair" id="jsty-20-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>卻說計安引周三進門。老婆道：「沒事引他來做甚？」周三見了丈母，唱了喏，道：「多時不見。自從奪了休，病了一場，做不得經紀，投遠親不著。姐姐安樂？」計安道：「休說！自你去之後，又討頭腦不著。如今且去官員人家三二年，卻又理會。」便教渾家暖將酒來，與周三吃。吃罷，沒甚事，周三謝了自去。天色卻晚，有一兩點雨下。周三道：「也罪過他留我吃酒，卻不是他家不好，都是我自討得這場須惱。」</p><p>一頭走，一頭想：「如今卻是怎地好？深秋來到，這一冬如何過得？」自古人極計生，驀上心來：「不如等到夜深，掇開計押番門。那老夫妻兩個又睡得早，不防我。拿些個東西，把來過冬。」那條路卻靜，不甚熱鬧。走回來等了一歇，掇開門閃身入去，隨手關了。仔細聽時，只聽得押番娘道：「關得門戶好？前面響。」押番道：「撐打得好。」渾家道：「天色雨下，怕有做不是的。起去看一看，放心。」</p><p>押番真個起來看，周三聽得，道：「苦也，起來捉住我，卻不利害！」去那灶頭邊摸著把刀在手，黑地裏立著。押番不知頭腦，走出房門看時，周三讓他過一步，劈腦後便剁。覺道襯手，劈然倒地，命歸泉世。周三道：「只有那婆子，索性也把來殺了。」不則聲，走上床，揭開帳子，把押番娘殺了。點起燈來，把家中有底細軟包裹都收拾了。碌亂了半夜，周三背了包裹，倒拽上門，迤邐出關北門。</p></div><div class="modern"><h4>白话 · 27</h4><p>再说计安把周三领进门，妻子道：“没事把他领来做什么？”周三见到丈母娘，行了礼，说：“好久不见了。自从写了休书离开这儿，病了一场，没法做生意，去投远亲又没投奔上。姐姐可安好吗？”计安说：“别提了！自你走后，她又没找对人家。如今姑且到官宦人家去住个两三年，往后再说。”便叫妻子温酒来给周三喝。喝完酒，没什么别的事，周三道了谢，自己走了。
+天色已晚，零星落下几滴雨。</p><p>周三说：“也亏他留我喝酒。说来并非他家待我不好，都是我自己招来这场烦恼。”他边走边想：“眼下可怎么好？已经是深秋了，这一冬怎么过得去？”自古说，人逼到绝境就生出计谋来，忽然一个念头涌上心头：“不如等到夜深，撬开计押番家的门。老两口又睡得早，又不会防着我，拿些东西来过冬。”
+那条路挺僻静，没多少人来往。周三走回去，等了一会儿，撬开门，闪身进去，随手又关上。侧耳细听，只听押番娘说：“门户关好了吗？</p><p>前面有动静。”押番说：“门闩撑得好好的。”妻子说：“外头下着雨，怕有干坏事的人。起来去看一看，也好放心。”押番果真起身去看。
+周三听了，暗叫：“苦啊！他起来捉住我，那还了得！”在灶头旁摸到一把刀，攥在手里，站在暗处。押番毫不知情，走出房门来看。周三让他走过一步，照着他后脑就是一刀。只觉手上一实，押番扑通倒地，一命归了黄泉。周三道：“就剩那个婆子，索性连她也杀了。”</p><p>悄没声地走到床前，掀起帐子，把押番娘也杀了。点上灯来，把家里所有细软打成包袱。忙乱了半夜，周三背起包裹，回手拉上大门，一路往外走，出了关北门。</p></div></div><div class="pair" id="jsty-20-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>且說天色已曉，人家都開門。只見計押番家靜悄悄不聞聲息。鄰舍道：「莫是睡殺了也？」隔門叫喚不應。推那門時，隨手而開。只見那中門裏計押番死屍在地，便叫押番娘，又不應。走入房看時，只見床上血浸著那死屍，箱籠都開了。眾人都道：「不是別人，是戚青這廝，每日醉了來罵，便要殺他！今日真個做出來！」即時經由所屬，便去捉了戚青。戚青不知來歷，一條索縛將去，和鄰舍解上臨安府。府主見報殺人公事，即時升廳，押那戚青至面前，便問：「有請官身，輒敢禁城內殺命掠財！」戚青初時辯說，後吃鄰舍指證叫罵情由，分說不得。結正申奏朝廷，勘得戚青有請官身，禁城內圖財殺人，押赴市曹處斬。但見：</p></div><div class="modern"><h4>白话 · 28</h4><p>再说天色已亮，各家都开了门。只见计押番家静悄悄的，一点声息也没有。街坊们说：“莫非睡得太死了？”隔门叫了几声，没人答应。伸手一推，那门应手就开。只见中门里，计押番的尸体倒在地上，忙叫押番娘，又不答应。跑进房里一看，床上的尸体浸在血泊里，箱笼全都开着。
+众人都说：“不是别人，就是戚青那厮！天天喝醉了来骂，还说要杀他。今天真干出来了！”立刻报到当地管事的那里，管事的随即去捉了戚青。戚青还不知出了什么事，就叫人拿根绳子捆走了，连同街坊们一起带到临安府。
+知府听报有人命案子，立即升堂，叫人把戚青押到跟前，开口便问：“你有官身，领着朝廷的俸饷，竟敢在京城里杀人抢钱！”戚青起先还分辩，后来有街坊指证他上门叫骂的经过，就再也说不清了。案子定下来，呈报朝廷，说查得戚青身为领饷的官差，在京城里图财杀人，押到市上斩首。只见：</p></div></div><div class="pair" id="jsty-20-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>刀過時一點清風，屍倒處滿街流血。</p></div><div class="modern"><h4>白话 · 29</h4><p>刀锋过处，掠起一丝凉风，
+尸首倒下，鲜血流了满街。</p></div></div><div class="pair" id="jsty-20-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>戚青枉吃了一刀。</p></div><div class="modern"><h4>白话 · 30</h4><p>戚青冤枉挨了这一刀。</p></div></div><div class="pair" id="jsty-20-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>且說周三壞了兩個人命，只恁地休，卻沒有天理！天幾曾錯害了一個，只是時辰未到。</p></div><div class="modern"><h4>白话 · 31</h4><p>再说周三害了两条人命，要是就这么算了，岂不是没天理了！老天几时错害过一个人？只不过报应的时辰还没到。</p></div></div><div class="pair" id="jsty-20-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>且說周三迤邐取路，直到鎮江府，討個客店歇了。沒事，出來閒走一遭。覺道肚中有些飢，就這裏買些酒吃。只見一家門前招子上寫道：「醞成春夏秋冬酒，醉倒東西南北人。」周三入去時，酒保唱了喏，問了升數，安排蔬菜下口。方才吃得兩盞，只見一個人，頭頂著廝鑼，入來閤兒前，道個萬福。周三抬頭一看，當時兩個都吃一驚：不是別人，卻是慶奴。周三道：「姐姐，你如何卻在這裏？」便教來坐地，教量酒人添只盞來，便道：「你家中說賣給官員人家，如今卻如何恁地？」慶奴見說，淚下數行，但見：</p></div><div class="modern"><h4>白话 · 32</h4><p>再说周三一路赶到镇江府，找了家客店住下。闲着无事，便出来走走。觉得肚里有点饿，就想在这附近买些酒喝。只见一家店门前的幌子上写道：
+“酿成春夏秋冬四季的好酒，
+醉倒东西南北四方的客人。”
+周三走进去，酒保上前唱了个喏，问明要几升酒，备了些蔬菜下酒。才喝了两杯，只见一个人头顶着面小锣，来到隔间门前，道了个万福。周三抬头一看，两个人当场都吃了一惊。来的不是别人，正是庆奴。
+周三说：“姐姐，你怎么在这里？”便叫她坐下，叫斟酒的伙计添一只杯子，又说：“你家里说把你卖给了官宦人家，如今怎么落到这般地步？”庆奴一听，眼泪就流下好几行。只见：</p></div></div><div class="pair" id="jsty-20-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>幾聲嬌語如鶯囀，一串真珠落線頭，</p></div><div class="modern"><h4>白话 · 33</h4><p>几声娇柔的话语，宛如黄莺啼啭，
+眼泪像一串珍珠，断了线，颗颗往下落。</p></div></div><div class="pair" id="jsty-20-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>道：「你被休之後，嫁個人不著，如今賣我在高郵軍主簿家。到得他家，娘子妒色，罰我廚下打火，挑水做飯，一言難盡，吃了萬千辛苦。」周三道：「卻如何流落到此？」慶奴道：「實不相瞞。後來與本府虞候兩個有事，小官人撞見，要說與他爹爹，因此把來勒殺了。沒計奈何，逃走在此，那廝卻又害病在店中。解當使盡，因此我便出來撰幾錢盤纏。今日天與之幸，撞見你。吃了酒，我和你同歸店中。」周三道：「必定是你老公一般，我須不去。」慶奴道：「不妨，我自有道理。」那裏是教周三去？又教壞了一個人性命。</p></div><div class="modern"><h4>白话 · 34</h4><p>庆奴说道：“你被逼着离了我以后，我又嫁错了人。后来家里把我卖给高邮军的主簿。到了他家，正房娘子嫉妒我长得好看，罚我在厨房烧火、挑水、做饭。一言难尽，吃尽了千般苦头。”周三问：“又怎么流落到这里来了？”
+庆奴说：“实不相瞒。后来我和府里的一个虞候有了私情，叫小少爷碰见了，他要告诉他爹爹，我就把他勒死了。没别的法子，只得逃到这里来，那人偏又病倒在客店里。能典当的东西都当了，钱也花光了，所以我才出来挣几个钱做路费。今天老天爷开恩，叫我撞见了你。等喝完酒，我跟你一块儿回店里去。”周三道：“他一定就跟你丈夫一样，我可不能去。”庆奴说：“没关系，我自有办法。”这哪里是叫周三到店里去，分明又要害掉一个人的性命。</p></div></div><div class="pair" id="jsty-20-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>有詩為證：</p></div><div class="modern"><h4>白话 · 35</h4><p>有首诗为证：</p></div></div><div class="pair" id="jsty-20-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>日暮迎來香閣中，百年心事一宵同。
+寒雞鼓翼紗窗外，已覺恩情逐曉風。</p></div><div class="modern"><h4>白话 · 36</h4><p>天暮时分，把人迎进了飘香的闺房，
+要厮守百年的心愿，一夜之间两心相同。
+等到天寒鸡鸣，纱窗外响起拍翅声，
+已经觉得那份恩情随着晓风吹散了。</p></div></div><div class="pair" id="jsty-20-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>當時兩個同到店中，甚是說得著。當初兀自贖藥煮粥，去看那張彬；次後有了周三，便不管他，有一頓，沒一頓。張彬又見他兩個公然在家乾顙，先自十分病做十五分，得口氣，死了。兩個正是推門入桕，免不得買具棺木盛殮，把去燒了。周三搬來店中，兩個依舊做夫妻。周三道：「我有句話和你說，如今卻不要你出去賣唱，我自尋些道路，撰得錢來使。」慶奴道：「怎麼恁地說。當初是沒計奈何，做此道路。」自此兩個恩情，便是雲淡淡天邊鸞風，水沉沉交頸鴛鴦；歡娛嫌夜短，寂寞恨更長。忽一日，慶奴道：「我自離了家中，不知音信。不若和你同去行在，投奔爹娘，大蟲惡殺不吃兒。」周三道：「好卻好，只是我和你歸去不得。」慶奴道：「怎地？」周三卻待說，又忍了。當時只不說便休；千不合，萬不合，說出來，分明似飛蛾投火，自送其死。</p></div><div class="modern"><h4>白话 · 37</h4><p>当时两人一同来到客店，越谈越投契。起先庆奴还买药煮粥，去照看张彬。后来有了周三，就不管张彬了，给他吃一顿，落一顿。张彬又看见他们两个公然在住处胡来，原本十分的病加重到十五分，一口气上不来，死了。
+这下正合那两个人的意，少不得买口棺材把张彬收殓了，抬去火化。周三搬到这家店里，两个人又像从前一样做起夫妻来。周三说：“我有句话跟你说。从今往后，我不用你再出去卖唱了。</p><p>我自己想办法找个营生，挣些钱回来花。”庆奴说：“这还用说。起初我是实在没有办法，才干了这一行。”
+从此两人恩爱，仿佛淡云天边双飞的鸾凤，深深水中交颈的鸳鸯。相聚欢娱时嫌夜短，独自寂寞时恨更长。一天，庆奴忽然说：“我自从离家，就没听到家里的音信。不如你跟我一道回临安，投奔爹娘去。老虎再凶也不吃自己的崽。”周三说：“好倒是好，只是我跟你回不得。”庆奴问：“怎么呢？”周三张口要说，又忍住了。
+当时只要不说也就罢了。千不该万不该，把话说了出来，分明像飞蛾扑火，自寻死路。</p></div></div><div class="pair" id="jsty-20-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>正是：</p></div><div class="modern"><h4>白话 · 38</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>花枝葉下猶藏刺，人心怎保不懷毒。</p></div><div class="modern"><h4>白话 · 39</h4><p>花枝绿叶底下还藏着刺，
+人心里怎么保得住不藏着毒？</p></div></div><div class="pair" id="jsty-20-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>慶奴要問個備細。周三道：「實不相瞞，如此如此，把你爹孃都殺了，卻走在這裏，如何歸去得！」慶奴見說，大哭起來，扯住道：「你如何把我爹孃來殺了？」周三道：「住，住！我不合殺了你爹孃，你也不合殺小官人和張彬，大家是死的。」慶奴沉吟半晌，無言抵對。倏忽之間，相及數月。周三忽然害著病，起床不得。身邊有些錢物，又都使盡。慶奴看著周三道：「家中沒柴米，卻是如何？你卻不要嗔我，『前回意智今番在』，依舊去賣唱幾時，等你好了，卻又理會。」</p><p>周三無計可施，只得應允。自從出去趕趁，每日撰得幾貫錢來，便無話說。有時撰不得來，周三那廝便罵：「你都是又喜歡漢子，貼了他！」不由分說。若撰不來，慶奴只得去到處熟酒店裏櫃頭上，借幾貫歸家。撰得來便還他。一日，卻是深冬天氣，下雪起來，慶奴立在危樓上，倚著闌干立地。只見三四個客人，上樓來吃酒。慶奴道：「好大雪，晚間沒錢歸去，那廝又罵。且喜那三四個客人來飲酒，我且胡亂去賣一賣。」</p><p>便去揭開簾兒，打個照面，慶奴只叫得「苦也！」不是別人，卻是宅中當直的，叫一聲：「慶奴，你好做作，卻在這裏！」嚇得慶奴不敢則聲。元來宅中下狀，得知道走過鎮江，便差宅中一個當直廝趕著做公的來捉，便問：「張彬在那裏？」慶奴道：「生病死了，我如今卻和我先頭丈夫周三在店裏住。那廝在臨安把我爹孃來殺了，卻在此撞見，同做一處。」當日酒也吃不成，即時縛了慶奴，到店中床上拖起周三，縛瞭解來府中，盡情勘結。</p><p>兩個各自認了本身罪犯。申奏朝廷，內有戚青屈死，別作施行。周三不合圖財殺害外父外母，慶奴不合因姦殺害兩條性命，押赴市曹處斬。但見：犯由前引，棍棒後隨；前街後巷，這番過後幾時回？把眼睜開，今日始知天報近。</p></div><div class="modern"><h4>白话 · 40</h4><p>庆奴定要问个明白。周三说：“我也不瞒你，事情是这么回事……”把经过一说，“我杀了你爹娘两个，才逃到这里来，怎么还能回去！”庆奴听了，放声大哭，一把扯住他：“你怎么把我爹娘都杀了？”周三说：“别闹，别闹！我不该杀你爹娘，你也不该杀小少爷和张彬。咱们谁也逃不了个死。”庆奴低头想了半天，一句话也答不上来。
+转眼间又过了几个月。周三忽然得了病，下不了床，带在身边的一点钱物又全花光了。</p><p>庆奴望着周三说：“家里没柴没米了，怎么办？你可别怪我，‘上回想出的主意，这回还用得上’，我照旧去卖几天唱，等你病好了再作打算。”周三无计可施，只得答应。
+自从庆奴出去卖唱，每天能挣几贯钱回来，便什么事也没有。有时挣不到钱，周三那厮就骂：“准是你又看上了什么男人，拿钱贴给他了！”根本不听她辩解。要是挣不到钱，庆奴只好到各处熟识的酒店柜上，借几贯钱带回家，等挣了钱再还。</p><p>
+一天正值隆冬，天上下起雪来。庆奴站在一座高楼上，身子倚着栏杆。只见三四个客人上楼来喝酒。庆奴心想：“好大的雪！晚上要是没钱回去，那厮又要骂。还好来了这三四个客人喝酒，我且过去随便唱上几曲吧。”便走去掀开帘子，才打了个照面，庆奴只叫得一声：“苦啊！”
+原来不是别人，正是李家宅里当差的人，喊了一声：“庆奴，你可真能耐，竟躲在这里！”吓得庆奴连声也不敢出。原来李家告了状，打听到他们逃往镇江，便派家里一个当差的跟着官府差人前来捉拿。</p><p>他们就问：“张彬在哪儿？”庆奴说：“生病死了。我如今跟从前的丈夫周三住在客店里。那厮在临安杀了我爹娘，偏在这儿碰上了，就又在一起过了。”
+当天连酒也喝不成，当即绑了庆奴，又到客店里从床上拖起周三，将两人绑好，一并押到府里，彻底审讯结案。两人各自承认了自己犯下的罪行。案情呈报朝廷，其中戚青冤死一事，另行处置。周三犯的是图财杀害岳父岳母的罪，庆奴犯的是因私通害了两条人命的罪，一齐押赴闹市斩首。</p><p>只见：
+写明罪状的牌子在前面开路，手执棍棒的差役在后面跟随。
+穿过前街，走过后巷，这一回走过去，几时还能回来？
+睁开眼睛看看，直到今天才知道，天报已近在眼前。</p></div></div><div class="pair" id="jsty-20-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>正是：</p></div><div class="modern"><h4>白话 · 41</h4><p>正是：</p></div></div><div class="pair" id="jsty-20-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>但存夫子三分禮，不犯蕭何六尺條。</p></div><div class="modern"><h4>白话 · 42</h4><p>只要心里还存着孔夫子三分礼教，
+就不会触犯萧何订下、写在六尺简牍上的律条。</p></div></div><div class="pair" id="jsty-20-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>這兩個正是「明有刑法相繋，暗有鬼神相隨」。道不得個「善惡到頭終有報，只爭來早與來遲」。</p></div><div class="modern"><h4>白话 · 43</h4><p>这两个人，真是“明处有刑法律条拘束，暗处有鬼神一路跟随”。常言不是说吗：“不管行善作恶，到头来总有报应，只差来得早，还是来得迟。”</p></div></div><div class="pair" id="jsty-20-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>後人評論此事，道計押番釣了金鰻，那時金鰻在竹籃中開口原說道：「你若害我，教你閤家人口，死於非命。」只合計押番夫妻償命，如何又連累周三、張彬、戚青等許多人？想來這一班人也是一緣一會，該是一宗案上的鬼，只借金鰻作個引頭。連這金鰻說話，金明池執掌，未知虛實，總是個兇妖之先兆。計安即知其異，便不該帶回家中，以致害他性命。大凡物之異常者，便不可加害，有詩為證：</p></div><div class="modern"><h4>白话 · 44</h4><p>后人评论这件事说，计押番钓起金鳗鱼，当时金鳗鱼在竹篮里开口说的是：“你若害我，我叫你一家大小全都死于非命。”按说只该计押番夫妻俩偿命，怎么又连累了周三、张彬、戚青这一大群人？想来这一班人也是因缘凑在一处，命该做同一桩案子里的鬼，只借那条金鳗鱼来引个头。连金鳗鱼会不会说话，是不是掌管金明池的，也不知道是真是假，总之是件预告凶祸的怪事。计安既然知道它不寻常，就不该带回家去，害得它丢了性命。凡是不同寻常的生灵，都不可伤害。有诗为证：</p></div></div><div class="pair" id="jsty-20-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>李救朱蛇得美姝，孫醫龍子獲奇書。
+勸君莫害非常物，禍福冥中報不虛。</p></div><div class="modern"><h4>白话 · 45</h4><p>姓李的救了条红蛇，得到一位美人，
+姓孙的治好了龙子，得到一部奇书。
+劝你别伤害来历不寻常的生灵，
+冥冥之中，祸福的报应从不落空。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B719.html#jsty-19">上一篇 · 崔衙内白鹞招妖</a> <a href="%E5%8D%B721.html#jsty-21">下一篇 · 赵太祖千里送京娘</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

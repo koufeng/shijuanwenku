@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无声戏 · 第八回 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>无声戏 · 第八回</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本回目录"><h2>本回目录</h2><ol><li><a href="#wsx-08">鬼输钱活人还赌债</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-08">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F08&amp;oldid=1339981" target="_blank" rel="noopener noreferrer">核对本回原文</a></div><p class="edition">清 · 李渔，号笠翁。序署伪斋主人 · 据中文维基文库《無聲戲》目录固定修订 818823，序和十二回各据分回固定修订。原文按网页正文段落收录，卷末【評】及评语另列，保留异字和疑缺符号。未逐叶校勘刻本。此处单列本书，《连城璧》本编与外编各有自己的书目。对应篇的同文沿用本库已译句，按本回重分段，异文和新增文字另译。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="wsx-08" tabindex="-1"><p class="kicker">无声戏 · 第八回</p><h2>鬼输钱活人还赌债</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E8%AF%B1%E8%B5%8C%E8%AE%BE%E5%B1%80">诱赌设局</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%85%B8%E5%8D%96%E5%AE%B6%E4%BA%A7">典卖家产</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E7%88%B6%E5%AD%90%E6%95%99%E5%85%BB">父子教养</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%86%A5%E9%92%B1%E7%B4%A2%E5%80%BA">冥钱索债</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E4%BA%A1%E9%AD%82%E5%A4%8D%E4%BB%87">亡魂复仇</a></p><div class="links"><a href="../../index.html#read?book=b-6ff71ba3450d28&amp;chapter=wsx-08">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F08&amp;oldid=1339981" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-wsx-08">回本书目录</a> <a href="#contents">回本回目录</a></div><section class="summary"><h3>篇章简介</h3><p>苏州赌场主人王小山用酒饭、抽头钱引王竺生入局，串通乡绅先让他赢，再哄他把田宅写契抵债。父亲王继轩出门贩米归来，因儿子举止大变，忧愤病死。母亲查出家产早已输光，也气得吐血身亡。竺生只得入赘岳家，改过度日。</p><p>一位自称祖籍苏州、现住酆都的田姓客商带来四箱银子。小山冒认采办商，故技重施，引他输下四千五百两，又向乡绅出具欠票。客人离去后，满箱白银变成了竺生祭父的纸元宝。小山认出是继轩的鬼魂来报仇，乡绅却逼他照票偿付。他赔光家产，烧还纸钱欠票，三年后死去。乡绅们也因夜夜梦见亡魂来翻本，相继死去。</p></section><p class="note">第5段骰子点数“三十六”依原文保留。第24段“再不見祝”按“再不见住”理解。第61段“王少山”与“王小山”差一笔，关乎冒名情节，照留。第71、72段“盔痕板櫻”“滿空飛荊”疑有讹字，依纸锭压印、焚化的上下文译。第77段末“死）荊＊”“不趁也）好”按句意译作“死光了”“别挣的好”。</p><section class="texts"><h3>原文与逐段白话</h3><a href="#wsx-08-p78">跳到总评</a><div class="pair" id="wsx-08-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詩云：世間何物最堪仇，賭勝場中幾粒骰。</p></div><div class="modern"><h4>白话 · 1</h4><p>有首诗说：
+世上什么东西最可恨？
+就是赌桌上那几颗骰子。</p></div></div><div class="pair" id="wsx-08-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>能變素封為乞丐，慣教平地起戈矛。</p></div><div class="modern"><h4>白话 · 2</h4><p>它能把富比王侯的财主变成叫花子，
+惯会叫人平白无故动刀动枪。</p></div></div><div class="pair" id="wsx-08-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>輸家既入迷魂陣，贏處還吞釣命鉤。</p></div><div class="modern"><h4>白话 · 3</h4><p>输的人固然已经进了迷魂阵，
+赢的人也吞下了钓命的钩子。</p></div></div><div class="pair" id="wsx-08-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>安得人人陶士行，盡收博具付中流。</p></div><div class="modern"><h4>白话 · 4</h4><p>怎样才能叫人人都像陶士行，
+把赌具收个干净，统统扔进江心？</p></div></div><div class="pair" id="wsx-08-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>這首詩是見世人因賭博傾家者多，做來罪骰子的。骰子是無知之物，為什麼罪它？不知這件東西雖是無知之物，卻像個妖孽一般，你若不去惹它，它不過是幾塊枯骨，六面鑽眼，極多不過三十六枚點數而已；你若被它一纏上了，這幾塊枯骨就是幾條冤魂，六面鑽眼就是六條鐵索，三十六枚點數就是三十六個天罡，把人捆縛住了，要你死就死，要你活就活，任有拔山舉鼎之力，不到烏江，它決不肯放你。如今世上的人迷而不悟，只要將好好的人家央它去送。起先要贏別人的錢，不想到輸了自家的本；後來要翻自家的本，不想又輸與別人的錢。輸家失利，贏家也未嘗得利，不知弄它何干？說話的，你差了。</p></div><div class="modern"><h4>白话 · 5</h4><p>这首诗是眼见世人因赌博败家的太多，特意写来声讨骰子的。骰子是没知没觉的死东西，为什么要怪它？你却不知，这东西虽没知觉，倒像个妖孽。你不去招惹它，它不过是几块枯骨，六面钻着些眼儿，往多里数也不过三十六个点。你一旦叫它缠上，这几块枯骨就成了几条冤魂，六面钻的眼儿就成了六条铁索，三十六个点就成了三十六位天罡星，把你捆得结结实实。要你死你就得死，要你活你才能活。任你有项羽拔山举鼎的力气，不把你逼到乌江边上，它决不肯放你。
+如今世人执迷不悟，偏要请它来断送好好一份家业。起先想赢别人的钱，哪知先输掉了自己的本钱。后来想把本钱赢回来，哪知又往别人手里送钱。输家吃了亏，赢家也不曾捞到好处，真不知道还摆弄它干什么！
+“说书的，你这话可说错了。</p></div></div><div class="pair" id="wsx-08-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>世上的錢財定有著落，不在這邊，就在那邊，你說兩邊都不得，難道被鬼攝去了不成？看官，自古道：「鷸蚌相持，漁翁得利。」</p></div><div class="modern"><h4>白话 · 6</h4><p>世上的钱财总有个去处，不在这一头，就在那一头。你说两头都没得着，难道叫鬼勾了去不成？”看官，老话说得好：“鹬跟蚌相持不下，倒叫渔翁捡了便宜。”</p></div></div><div class="pair" id="wsx-08-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>那兩家賭到後來，你不肯歇，我不肯休，弄來弄去，少不得都歸到頭家手裡。所以賭博場上，輸的討愁煩，贏的空歡喜，看的陪工夫，剛剛只有頭家得利。當初一人，有千金家事，只因好賭，弄得精窮。手頭只剩得十兩銀子，還要拿去做孤注。</p></div><div class="modern"><h4>白话 · 7</h4><p>两家赌到后来，你不肯歇，我不肯停，钱转来转去，少不得全转到开赌场的头家手里。所以赌场上，输的自讨烦恼，赢的空欢喜一场，看的白赔了工夫，算来只有头家得利。从前有个人，原有上千两银子的家当，只因好赌，弄得一贫如洗。手里只剩十两银子，还打算拿去孤注一掷。</p></div></div><div class="pair" id="wsx-08-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>偶從街上經過，見個道人賣仙方，是一口價，說十兩就要十兩，說五兩就要五兩，還少了就不肯賣。那方又是封著的，當面不許開，要拿回家去自己拆看。此人把他面前的方一一看過，看到一封，上面寫著：賭錢不輸方價銀拾兩。</p></div><div class="modern"><h4>白话 · 8</h4><p>他偶然从街上经过，见一个道士在卖仙方，一口价，说十两就得十两，说五两就得五两，少给一点儿就不卖。那方子又是封好的，不许当面打开，得买回家自己拆看。这人把道士跟前的方子一封封看过去，看到有一封，上头写着：
+赌钱不输方，价银拾两。</p></div></div><div class="pair" id="wsx-08-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>此人大喜，思量道：「有了不輸方去賭，要千兩，就千兩，要萬兩，就萬兩，何惜這十兩價錢？」就盡腰間所有，買了此方。拿回去拆開一看，止得四個大字道：只是拈頭。</p></div><div class="modern"><h4>白话 · 9</h4><p>这人高兴极了，心想：“有了不输的方子去赌，想要一千两就有一千两，想要一万两就有一万两，还舍不得这十两银子？”便掏光腰包，买下这张方子。拿回家拆开一看，只有四个大字：
+只管抽头。</p></div></div><div class="pair" id="wsx-08-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>此人大駭，說被他騙了，要走轉去退。仔細想一想道：「話雖平常，卻是個至理。我就依著他行，且看如何應驗？」</p></div><div class="modern"><h4>白话 · 10</h4><p>这人大吃一惊，嚷着上了当，就要转回去退货。细一想，又说：“话虽平常，却是个再也错不了的道理。我就依着他去做，且看灵不灵。”</p></div></div><div class="pair" id="wsx-08-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>從此以後，遇見人賭，就去拈頭。拈到後來，手頭有了些鈔，要自己下場，想到仙方的話，又熬住了。拈了三年頭，熬了三年賭，家資不覺掙起一半，才曉得那道人不是賣的仙方，是賣的道理。這些道理人人曉得，人人不肯行。此人若不去十兩銀子買，怎肯奉為蓍蔡？就如世上教人讀書，教人學好，總是教的道理。但是先生教學生就聽，朋友勸朋友就不聽，是什麼緣故？先生去束脩、朋友不去束脩故也。</p></div><div class="modern"><h4>白话 · 11</h4><p>从此，他碰见人赌钱，就去抽头，分一点赢家的钱。抽着抽着，手里有了几个钱，想亲自下场，一想起仙方上那句话，又忍住了。抽了三年头，忍了三年赌瘾，不知不觉把家产挣回一半，这才明白那道士哪是在卖仙方，分明是在卖道理。这样的道理，人人都懂，人人都不肯照做。他要是没花十两银子去买，怎么肯把它当作神谕一样信奉？好比世上教人读书，教人学好，讲的都是道理。可是先生教学生，学生就听，朋友劝朋友，朋友就不听，这是为什么？只因请先生花了学费，交朋友没花学费呀。</p></div></div><div class="pair" id="wsx-08-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>話休絮煩，照方才這等說來，拈頭是極好的生意了。如今又有一人為拈頭反拈去了一份人家，這又是什麼緣故？聽在下說來便知分曉。嘉靖初年，蘇州有個百姓，叫做王小山。為人百伶百俐，真個是眉毛會說話，頭髮都空心的。祖上遺下幾畝田地，數間住房，約有二、三百金家業。他的生性再不喜將本覓利，只要白手求財。自小在色盆行裡走動，替頭家分分籌，記記帳，拈些小頭，一來學乖，二來餬口。到後來人頭熟了，本事強了，漸漸地大弄起來。遇著好主兒，自己拿銀子放頭；遇著不尷尬的，先教付稍，後交籌碼，只有得趁，沒有得陪。</p></div><div class="modern"><h4>白话 · 12</h4><p>闲话少说，照刚才这么讲，抽头算是顶好的生意了。如今偏有个人，抽头倒抽掉了自己一份家业，这又是什么缘故？听我讲下去就明白了。
+嘉靖初年，苏州有个平民，名叫王小山。那人机灵透顶，真是眉毛都会说话，连头发丝儿里都是心眼。祖上留给他几亩田地、几间住房，约莫值两三百两银子。他天生就不爱下本钱做买卖，只想空手发财。打小在掷骰子的行当里混，替头家分分筹码，记记账，抽点小头，一来学些门道，二来也混口饭吃。后来认识的人多了，本事大了，渐渐把场面铺开。碰上靠得住的主儿，他就自己拿银子借给人家做赌本。碰上不三不四的，先叫对方交赌资，再发筹码。横竖只有赚的，没有赔的。</p></div></div><div class="pair" id="wsx-08-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>久而久之，名聲大了，數百里內外好此道的，都來相投，竟做了個賭行經紀。他又典了一所花園居住，有廳有堂，有台有榭，桌上擺些假古董，壁上掛些歪書畫，一來裝體面，二來有要賭沒稍的，就作了銀子借他，一倍常得幾倍。他又肯撒漫，家中僱個廚子當灶，安排的肴饌極是可口，拈十兩頭，定費六、七兩供給，所以人都情願作成他。往來的都是鄉紳大老、公子王孫，論千論百家輸贏，小可的不敢進他門檻。常常有人勸他自己下場；或者扯他搭一份，他的主意拿得定定的，百風吹他不動，只是醒眼看醉人。卻有一件不好，見了富家子弟，不論好賭不好賭，情願不情願，千方百計，定要扛他下場；下了場，又要串通慣家弄他一個，不輸個乾淨不放出門。他從三十歲開場起，到五十歲這二十年間，送去的人家，若記起帳來，也做得一本百家姓。只是他趁的銀子大來大去，家計到此也還不上千金。</p></div><div class="modern"><h4>白话 · 13</h4><p>日子久了，他名声渐大，方圆几百里爱赌的都来找他，竟做了这行的经纪人。他又出钱典下一座花园来住，有厅堂，有亭台水榭，桌上摆些假古董，墙上挂些蹩脚的字画。一来装点门面，二来遇上想赌却没带本钱的，就把这些东西折成银子借给他，一本常能收回好几倍。他又肯花钱，家里雇了个厨子掌灶，做出来的菜肴十分可口。每抽十两银子的头，准拿六七两出来招待大家，所以人们都愿意照顾他生意。</p><p>
+来往的尽是有地位的乡绅、世家公子，输赢都是成百上千两地算，小打小闹的可不敢跨他家的门槛。常有人劝他亲自下场，也有人硬拉他合赌一份，他认准了主意，任你什么风也吹他不动，只管自己醒着，在旁边看人喝醉。只是他有一件不好，见了富家子弟，不管人家好不好赌、愿不愿意，总得千方百计哄他下场。等人一下场，又串通老手，合伙算计他一个，不输个精光不放出门。他从三十岁开赌场，到五十岁这二十年间，断送过多少人家，若把姓氏记下来，也够编一本《百家姓》了。只是他挣来的钱大进大出，家底到这时也还没攒到一千两。</p></div></div><div class="pair" id="wsx-08-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>那時齊門外有個老者，也姓王，號繼軒，為人智巧不足，忠厚有餘。祖、父並無遺業，是他克勤克苦掙起一份人家。雖然只有二、三千金事業，那些上萬的財主，反不如他從容。外無石崇、王愷之名，內有陶朱、猗頓之實。他的田地都買在平鄉，高不愁旱，低不愁水；他的店面都置在市口，租收得重，稅納得輕；宅子在半村半郭之間，前有秫田，後有菜圃，開門七件事，件件不須錢買，取之宮中而有餘。性子雖不十分慳吝，錢財上也沒得錯與人。田地是他逐畝置的，房屋是他逐間起的，樹木是他逐根種的，若有豪家勢宦要占他片瓦尺土，一草一木，他就要與你拚命。人知道他的便宜難討，也不去惹他。上不欠官糧，下不放私債。不想昧心錢，不做欺公事，夫妻兩口逍遙自在，真是一對煙火神仙。只是子嗣難得，將近五旬才生一子，因往天竺山祈嗣而得，取名喚做竺生。生得眉清目秀，聰穎可佳。</p></div><div class="modern"><h4>白话 · 14</h4><p>那时苏州齐门外有位老人，也姓王，号继轩。这人论机巧嫌不够，论忠厚却有余。祖父、父亲都没留下产业，全靠他自己勤俭吃苦，挣起一份家业。虽说家当只值两三千两银子，那些家财上万的富翁，日子反不如他过得从容。论排场，没石崇、王恺那样的阔名声，论家底，倒有陶朱公、猗顿那样的实惠。他买田专挑地势平坦的地方，不怕地高受旱，也不怕地低遭涝。买铺面专挑闹市口，收的租重，交的税轻。</p><p>住宅在城郊，半城半乡，前面是种黏谷的田，后面是菜园。开门七件事，件件不必花钱买，光自家出的还用不完。
+他虽算不上十分吝啬，钱财上却不肯白白多给人一分。田是他一亩亩置的，房是他一间间盖的，树是他一棵棵种的。若有豪门权贵想占他一片瓦、一尺土、一草一木，他就要跟人拼命。别人知道占不到他的便宜，也就不来惹他。对上不欠官粮，对下不放私债。不贪昧心钱，不干欺瞒官府的事。</p><p>夫妻俩逍遥自在，真是一对吃着人间烟火的活神仙。只有一件，儿子得来不易。继轩将近五十岁才生了个儿子，因是上天竺山求子求来的，取名叫竺生。这孩子长得眉清目秀，聪明可爱。</p></div></div><div class="pair" id="wsx-08-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>將及垂髫，繼軒要送他上學，只怕搭了村塾中不肖子弟，習於下流，特地請一蒙師在家訓讀，半步不放出門。教到十六七歲，文理粗通，就把先生辭了。他不想兒子上進，只求承守家業而已。</p></div><div class="modern"><h4>白话 · 15</h4><p>眼看竺生到了该上学的年纪，继轩想送他去念书，又怕他跟村塾里不成器的孩子混在一处，学些下流习气，特地请了位启蒙先生在家里教他，连半步也不让他出门。教到十六七岁，见他写文章大致通顺，就把先生辞了。他没指望儿子考取功名，只求他能接手守住这份家业。</p></div></div><div class="pair" id="wsx-08-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>偶有一年，蘇州米糧甚賤，繼軒的租米不肯輕賣，聞得山東、河南一路年歲荒歉，客商販六陳去糶者，人人得利。繼軒就僱下船隻，把租米盡發下船，裝往北路糶賣。臨行吩咐竺生道：「我去之後，你須要閉門謹守，不可閒行遊蕩，結交匪人，花費我的錢鈔。我回來查帳，若少了一文半分，你須要仔細！」</p></div><div class="modern"><h4>白话 · 16</h4><p>有一年，苏州的米价很低。继轩不甘心把收来的租米贱卖，听说山东、河南一带闹饥荒，贩运五谷杂粮过去卖的客商，个个都赚了钱。他便雇了船，把租米全装上去，往北方贩卖。临行叮嘱竺生：“我走以后，你得关起门来好好守着家，别到外头闲逛游荡，结交坏人，乱花我的钱。我回来要查账的，少了一文钱、半分银子，你可得当心！”</p></div></div><div class="pair" id="wsx-08-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>竺生唯唯聽命，送父出門，終日在家靜坐。</p></div><div class="modern"><h4>白话 · 17</h4><p>竺生连声答应，送父亲出了门，便整天安安静静地坐在家里。</p></div></div><div class="pair" id="wsx-08-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>忽一日生起病來，求醫無效，問卜少靈。母親道：「你這病想是拘束出來的，何不到外面走走，把精神血脈活動一活動，或者強如吃藥也不可知。」竺生道：「我也想如此，只是我不曾出門得慣，東西南北都不知，萬一走出門去，尋不轉來，如何是好？」母親道：「不妨，我叫表兄領你就是。」次日叫人到娘家，喚了姪兒朱慶生來。慶生與竺生同年只大得幾月，凡事懵懂，只有路頭還熟。當日領了竺生，到虎丘三塘遊玩了一日，回來不覺精神健旺，竟不是出門時節的病容了。母親大喜，以後日逐教他出去踱踱。</p></div><div class="modern"><h4>白话 · 18</h4><p>忽然有一天，他病了起来，请医生没效，求神问卜也不大灵。母亲说：“你这病，想来是拘在家里闷出来的。怎么不到外头走走，振作振作精神，活动活动气血？说不定比吃药还强呢。”竺生说：“我也想这样，只是我平常不出门，连东南西北都分不清。万一出了门找不到回来的路，怎么办呢？”母亲说：“不要紧，我叫表哥领你去就是。”
+第二天，母亲打发人回娘家，把侄儿朱庆生叫来。庆生跟竺生同岁，只大几个月，别的事都糊里糊涂，就认路还行。当天他领着竺生，到虎丘、三塘一带玩了一天。回来时竺生不知不觉精神抖擞，跟出门那会儿病恹恹的模样全不一样了。母亲大喜，往后天天叫他出去逛逛。</p></div></div><div class="pair" id="wsx-08-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>一日走到一個去處，經過一所園亭，只見：曲水繞門，遠山當戶。外有三折小橋，曲如之字；內有千重密檻，碎若冰紋。假山高聳出牆頭，積雨生苔，畫出個秋色滿園關不住；芳樹參差圍屋角，因風散綺，弄得個春城無處不飛花。粉牆千堞白無痕，疑人凝寒雪洞；野水一泓青有翳，知為消夏荷亭。可稱天上蓬萊，真是人間福地。若非石崇之金谷，定為謝傅之東山。所喜者及肩之牆可窺，所苦者如海之門難入。</p></div><div class="modern"><h4>白话 · 19</h4><p>这一天，两人走到一处地方，路过一座园子，抬眼一看：
+一弯流水绕着门前，远山正对着门口。外面一座小桥拐了三道弯，曲曲折折像个“之”字。里面一层层栏槛密密相接，细碎得像冰裂的花纹。假山高耸，直探出墙头，连日的雨催生了青苔，画出一幅“满园秋色关不住”。花树高低错落，围住屋角，风一吹，撒下片片彩绸似的花瓣，真个是“春城处处都飞花”。一道道粉墙白得不见半点痕迹，叫人疑心走进了寒气凝结的雪洞。一池野水碧绿，上面罩着浓荫，认得出那是消夏的荷亭。称得上天上的蓬莱仙岛，真乃人间的有福之地。若非石崇的金谷园，定是谢安隐居的东山。可喜的是墙只齐肩，还看得进几眼。可苦的是侯门深似海，想进去却难。</p></div></div><div class="pair" id="wsx-08-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>竺生看了，不覺動心駭目，對慶生道：「我們游了幾日名山，到不如這所花園有趣。外觀如此富麗，裡面不知怎麼樣精雅，可惜不能夠遍遊一遊。」慶生道：「這園畢竟是鄉宦人家的，定有個園丁看守，若把幾個銅錢送他，或者肯放進去也不可知，但不知他住在哪一間屋裡？」竺生道：「這大門是不閂的，我們竟走進去，撞著人問他就是了。」兩人推開大門，沿著石子路走，走過幾轉迴廊，並不見個人影。</p><p>行到一個池邊，只見許多金魚浮在水面，見人全不驚避。兩人正看得好，忽有一人，頭戴一字紗巾，身穿醬色道袍，腳踏半舊紅鞋，手拿一把高麗紙扇，走到二人背後，咳嗽一聲，二人回頭，嚇出一身冷汗。看見如此打扮，定不是園丁了，只說是鄉宦自己出來，怕他拿為賊論，又不敢向前施禮，又不敢轉身逃避，只得假相埋怨。一個道：「都是你要進來看花。」一個道：「都是你要來看景致。」口裡說話，臉上紅一塊，白一條，看他好不難過。</p></div><div class="modern"><h4>白话 · 20</h4><p>竺生看得眼花心动，对庆生说：“我们游了几天名山，倒没这座花园有意思。外头看都这么富丽，里头还不知怎样精巧雅致呢。可惜没法进去游个遍。”庆生说：“这园子准是哪家乡绅的，少不得有个园丁看守。要是塞给他几个铜钱，说不定肯放咱们进去，只不知道他住在哪间屋子里。”竺生说：“大门没闩，咱们索性走进去，遇见人就问好了。”
+两人推开大门，顺着石子路往里走，绕过几道回廊，连个人影儿也没见着。</p><p>走到一处池边，只见许多金鱼浮在水面，见了人全不惊慌躲避。两人正看得有趣，忽然来了个人，头戴一字式的纱巾，身穿酱色道袍，脚踏半旧的红鞋，手里拿着一把高丽纸扇，走到两人背后咳嗽了一声。两人一回头，吓出一身冷汗。看这副打扮，准不是园丁了，只当是做过官的主人亲自出来，生怕他把自己当贼拿了。上前见礼又不敢，转身逃走又不敢，只好装模作样地彼此埋怨。一个说：“都怪你要进来看花！”一个说：“都怪你要来看景！”嘴里说着，脸上一块红、一块白，你看他俩好不尴尬！</p></div></div><div class="pair" id="wsx-08-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>這戴巾的從從容容道：「二位不須作意，我這小園是不禁人遊玩的，要看只管看，只是荒園沒有什麼景致。」二人才放心道：「這等多謝老爺，小人們輕造寶園，得罪了。」戴巾的道：「我不是什麼官長，不須如此稱呼。賤姓姓王，號小山，與兄們一樣，都是平民，請過來作揖。」二人走下來，深深唱了兩個喏，小山又請他坐下，問其姓名。慶生道：「晚生姓朱，賤名慶生；這是家表弟，姓王名竺生，是家姑夫王繼軒的兒子。」看官，你說小山問他自己姓名，他為何說出姑夫名字？他說姑夫是個財主，提起他來，小山自然敬重。卻也不差，果然只因拖了這個尾聲，引出許多妙處。</p></div><div class="modern"><h4>白话 · 21</h4><p>那戴纱巾的从从容容地说：“两位不必放在心上。我这座小园子不禁人游玩，想看只管看，只是荒园里也没什么好景致。”两人这才放心，说：“那就多谢老爷。小人们冒冒失失闯进您的花园，得罪了。”戴纱巾的说：“我又不是什么官儿，不必这么称呼。我姓王，号小山，跟二位老弟一样，都是平头百姓。请过来，咱们见个礼。”
+两人走下来，深深作了两个揖。小山又请他们坐下，问叫什么名字。庆生说：“晚辈姓朱，名叫庆生。这是我表弟，姓王名竺生，是我姑父王继轩的儿子。”看官，小山问的是他们自己的姓名，庆生怎么把姑父的名字也报了出来？他想姑父是个财主，提起他来，小山自然敬重。倒也没想错，果然只因拖上这么个尾巴，就带出后面许多好戏来。</p></div></div><div class="pair" id="wsx-08-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>原來小山有一本皮裡帳簿，凡蘇州城裡城外有碗飯吃的主兒，都記在上面，這王繼軒名字上，還圈著三個大圈的。當時聽見了這句話，就如他鄉遇了故知，病中見了情戚，顏色又和藹了幾分，眼睛更鮮明了一半。就回他道：「小子姓王，兄也姓王，這等五百年前共一家了。況且令尊又是久慕的，幸會幸會。」連忙喚茶來，三人吃了一杯。只見小廝稟道：「裡面客人飢了，請阿爹去陪吃午飯。」小山對著二人道：「有幾個敝友在裡邊，可好屈二兄進去，用些便飯。」二人道：「素昧平生，怎好相擾？」立起身來就告別。小山一把扯住竺生道：「這樣好客人，請也請不至，小子決不輕放的，不要客氣。」</p></div><div class="modern"><h4>白话 · 22</h4><p>原来小山肚子里自有一本账，凡是苏州城里城外家境过得去的主儿，都记在上头。王继轩的名字上，还画了三个大圈呢。听到这句话，他简直像在外乡遇着老朋友，病中见了至亲，脸色又和蔼几分，两眼更亮了一半。他忙说：“我姓王，老弟也姓王，照这么说，五百年前咱们还是一家人呢。何况令尊是我仰慕已久的，幸会，幸会！”
+忙叫人上茶，三人各喝了一杯。只见小厮来报：“里头客人饿了，请老爷去陪着用午饭。”小山对两人说：“里头有我几个朋友，正好委屈两位老弟也进去吃顿便饭。”两人说：“素不相识，怎么好来打扰？”站起身便告辞。小山一把拉住竺生：“这样好的客人，请都请不来，我决不能轻易放走。别客气！”</p></div></div><div class="pair" id="wsx-08-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>慶生此時腹中正有些飢了，午飯盡用得著，只是小山只扯竺生，再不來扯他，不好意思，只得先走。小山要放了竺生去扯他，只怕留了陪賓，反走了正客，自己拉了竺生往內竟走，叫小廝：「去扯那位小官人進來。」二人都被留入中堂。</p></div><div class="modern"><h4>白话 · 23</h4><p>庆生这会儿肚子正有些饿，这顿午饭可太合心意了。只是小山光拉住竺生，怎么也不来拉他，他不好意思，只好先走。小山要是撒开竺生去拉他，又怕留了陪客，反倒走了正客，索性自己拉着竺生直往里走，吩咐小厮：“去把那位小相公拉进来！”两人就这样都给留到了正厅。</p></div></div><div class="pair" id="wsx-08-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>只見裡面捧出許多嘎飯，銀杯金箸，光怪陸離，擺列完了，小山道：「請眾位出來。」只見十來個客人一齊擁出，也有戴巾的，也有戴帽的，也有穿道袍而科頭的，也有戴巾帽、穿道袍而跣足的，不知什麼緣故。二人走下來要和他們施禮，眾人口裡說個「請了」，手也不拱，竟坐到桌上狂飲大嚼去了，二人好生沒趣。小山道：「二兄快請過來，要用酒就用酒，要用飯就用飯，這個所在是斯文不得的。」二人也只得坐下，用了一兩杯酒，就討飯吃。</p><p>把各樣菜蔬都嚐一嚐，竟不知是怎樣烹調，這般有味。竺生平常吃的，不過是白水煮的肉，豆油煎的魚，飯鍋上蒸的鴨蛋，莫說口中不曾嘗過這樣的味，就是鼻子也不曾聞過這樣的香。正吃到好處，不想被那些客人狼餐虎食，卻似風捲殘雲，一霎時剩下一桌空碗。吃完了，也不等茶漱口，把筷子亂丟，一齊都跑去了。竺生思量道：「這些人好古怪，看他容貌又不像俗人，為何都這等粗鹵？我聞得讀書人都尚脫略，想來這些光景就叫做脫略了。」</p><p>二人擾了小山的飯，又要告辭。小山道：「請裡面去看他們呼盧，消消飯了奉送。」二人不知怎麼樣叫做呼盧，欲待問他，又怕裝村出丑。思量道：「口問不如眼問，進去看一看就曉得了。」跟著小山走進一座亭子，只見左右擺著兩張方桌，桌上放了骰盆，三、四人一隊，在那邊擲色。每人面前又放一堆竹籤，長短不齊，大小不一，又有一個天平法碼搬來運去，再不見祝竺生道：「難道在此行令不成？我家請客，是一面吃酒一面行令的，他家又另是一樣規矩，吃完了酒方才行令。」</p><p>正在猜疑之際，忽地左邊桌上二人相嚷起來，這個要竹籤，那個不肯與，爭爭鬧鬧，喊個不休。這邊不曾嚷得了，那邊一桌又有二人相罵起來，你射我爺，我錯你娘，氣勢洶洶，只要交手。竺生對慶生道：「看這樣光景，畢竟要打得頭破血流才住，我和你什麼要緊，在此耽驚受怕。」正想要走，誰知那兩個人鬧也鬧得凶，和也和得快，不上一刻，兩家依舊同盆擲色，相好如初；回看左桌二人，也是如此。竺生道：「不信他們的度量這等寬宏，相打相罵，竟不要人和事。想當初伯夷、叔齊不念舊惡，就是這等的涵養。」</p></div><div class="modern"><h4>白话 · 24</h4><p>只见里头捧出许多下饭的菜，银杯金筷，满桌子五光十色。摆好了，小山说：“请各位出来。”十来个客人一拥而出，有戴方巾的，有戴帽子的，有穿着道袍却光着头的，还有巾帽道袍都穿戴齐整，却光着两只脚的，不知是什么缘故。两人走下去要给他们见礼，众人嘴里只说一声“请了”，手也不拱，径直到桌边坐下，大吃大喝起来。两人好没意思。小山说：“二位老弟快请过来，想喝酒就喝酒，想吃饭就吃饭。</p><p>到了这儿，可讲不得斯文。”
+两人只好也坐下，喝了一两杯酒，就要饭来吃。把各色菜都尝了一遍，真不知道人家是怎么烧的，竟这么有滋味。竺生平日吃的，无非是白水煮的肉、豆油煎的鱼、饭锅上蒸的鸭蛋。别说嘴里没尝过这样的味道，就是鼻子也没闻过这样的香气。正吃得过瘾，哪想那些客人狼吞虎咽，恰似风卷残云，转眼只剩了一桌空碗。吃完也不等拿茶漱口，筷子一扔，一齐跑了。竺生心想：“这班人好古怪。</p><p>看相貌又不像俗人，怎么个个这么粗鲁？我听说读书人都讲究洒脱不拘，想来这副样子就叫洒脱不拘了。”
+两人吃过小山的饭，又要告辞。小山说：“请到里头看看他们呼卢，消消食，我再送二位。”两人不懂什么叫呼卢，想问，又怕显得土气，闹出笑话来。心想：“开口问不如亲眼看，进去看一看就明白了。”
+跟着小山走进一座亭子，只见左右摆着两张方桌，桌上放着骰盆，三四个人一伙，在那里掷骰子。</p><p>每人面前又堆着一堆竹签，长短不齐，大小不一。还有一架天平和砝码，搬来搬去，没个停的时候。竺生说：“难道这是在行酒令？我们家请客，一边喝酒一边行令。他们家又是另一种规矩，喝完酒才行令。”
+他正猜着，忽然左边桌上两个人吵了起来。这个要竹签，那个不肯给，争来吵去，叫个不停。这边还没吵完，那边桌上又有两个人对骂起来，你骂我爹，我骂你娘，气势汹汹，眼看就要动手。竺生对庆生说：“看这光景，非打得头破血流才罢休。</p><p>咱俩又没什么要紧事，何苦在这儿担惊受怕？”刚想走，谁知那两个人闹也闹得凶，和也和得快。还不到一刻钟，两人又在一个盆里掷起骰子来，还是像起初那么要好。回头看左桌那两人，也是一样。竺生说：“真想不到他们气量这么大，打过骂过，竟不用人来劝和。想当初伯夷、叔齐不记旧怨，也就是这等涵养吧。”</p></div></div><div class="pair" id="wsx-08-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>看了一會，小山忽在眾人手中奪了幾根小簽，交與竺生。少頃，又奪幾根，交與慶生。一連幾次，二人共接了一、二十根。</p></div><div class="modern"><h4>白话 · 25</h4><p>看了一会儿，小山忽然从众人手里夺过几根小竹签，交给竺生。过一会儿，又夺了几根，交给庆生。接连几次，两人一共接了一二十根。</p></div></div><div class="pair" id="wsx-08-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>捏便捏在手中，竟不知要它何用，又怕停一會還要吃酒，照竹籤算杯數，自家量淺，吃不得許多，要推辭不受，又恐不是，惹眾人笑，只得勉強收著。看到將晚，眾人道：「不擲了，主人家算帳。」小山叫小廝取出算盤，將眾人面前的大小竹籤一數一算，算完了，寫一個帳道：某人輸若干，某人贏若干，頭家若干，小頭若干。</p></div><div class="modern"><h4>白话 · 26</h4><p>竹签是捏在手里了，可两人压根儿不知拿来干什么。又怕一会儿还要喝酒，照竹签数算杯数，自己酒量浅，喝不了那么多。想推辞不收，又怕猜错了，惹得众人笑话，只好勉强收着。看到天色将晚，众人说：“不掷了，主人家算账吧。”小山叫小厮拿来算盘，把众人面前大大小小的竹签数一数、算一算。算完开了张账单，写着某人输了多少，某人赢了多少，头家该抽多少，旁人分的小头又有多少。</p></div></div><div class="pair" id="wsx-08-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>寫完，念了一遍，回去取出一個拜匣，開出來都是銀子，分與眾人。到臨了各取一錠，付與竺生、慶生，將小簽仍收了去。竺生大駭，扯慶生到旁邊道：「這是什麼緣故，莫非算計我們？」慶生道：「他若要我們的銀子，叫做算計；如今倒把銀子送與你我，料想不是什麼歹意。只是也要問個明白，才好拿去。」就扯小山到背後道：「請問老伯，這銀子是把與我們做什麼的？」小山笑道：「原來二兄還不知道，這叫做拈頭。」</p></div><div class="modern"><h4>白话 · 27</h4><p>写完，念了一遍，转身取出一个长匣子，打开来全是银子，分给众人。到末了又取出两锭，竺生、庆生一人给一锭，把那些小竹签收了回去。竺生大吃一惊，拉庆生到一旁说：“这是怎么回事？莫非在算计咱们？”庆生说：“他要是图咱们的银子，才叫算计。如今倒拿银子送给你我，料想没什么坏心。只是也得问个明白，才好拿走。”
+便拉小山到背人处说：“请问老伯，给我们这银子是做什么的？”小山笑道：“原来两位老弟还不知道，这就叫抽头。</p></div></div><div class="pair" id="wsx-08-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>他們在我家賭錢，我是頭家。方才的竹籤叫做籌碼，是記銀子的數目。但凡贏了的，每次要送幾根與頭家，就如打抽豐一般；在旁邊看的，都要拈些小頭，這是白白送與二位的。以後不棄，常來走走，再沒有白過的。就是方才的酒飯，也都出在眾人身上，不必取諸囊中，落得常來吃些。二兄不來，又有別人來吃去。」二人聽了，大喜道：「原來如此，多謝多謝。」</p></div><div class="modern"><h4>白话 · 28</h4><p>他们在我家赌钱，我是开场子的头家。刚才那些竹签叫筹码，拿来记银子的数目。凡是赢了的，每回都得送几根给头家，就跟让人沾点便宜一样。站在旁边看的，也要分点小头。这是白送给二位的。往后要是不嫌弃，常来走走，保管没一回叫你们白来。就是刚才那顿酒饭，钱也都出在众人身上，用不着自己掏腰包，乐得常来吃些。二位不来，还不是让别人吃了去。”两人听了，大喜道：“原来如此，多谢，多谢！”</p></div></div><div class="pair" id="wsx-08-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>只見眾人一齊散去，竺生、慶生也別了小山回來，對母親一五一十說個不了。又取出兩錠銀子與母親看，不知母親如何歡喜，說他二人本事高強，騙了酒飯吃，又袖了銀子回來。慶生還爭功道：「都虧我說出姑夫，他方才如此敬重。」誰想母親聽罷，登時變下臉來，把銀子往地下一丟道：「好不爭氣的東西！那人與你一面不相識，為什麼把酒飯請你，把銀子送你？你是吃鹽米大的，難道不曉得這個緣故？我家銀子也取得幾千兩出來，哪稀罕這兩錠？從明日起，再不許出門！」對慶生道：「你將這銀子明日送去還他，說我們清白人家，不受這等腌臢之物，丟還了就來，連你也不可再去。」罵得兩人翻喜為愁，變笑成哭，把一天高興掃得精光。竺生沒趣，竟進房去睡了。慶生拾了兩錠銀子，弩著嘴皮而去。</p></div><div class="modern"><h4>白话 · 29</h4><p>众人一齐散去，竺生、庆生也辞过小山，回到家里，跟竺生的母亲一五一十地说个没完。又取出两锭银子给她看，满以为她不知会有多欢喜，准要夸他俩本事大，白吃了一顿酒饭，袖子里还揣回银子来。庆生还争着表功：“全亏我报出姑父的名号，他才这么敬重咱们。”
+谁知母亲听罢，立刻变了脸，把银子往地下一扔，说：“好不争气的东西！那人跟你连面都不曾见过，凭什么请你吃酒吃饭，又拿银子送你？你也是吃着盐米长大的，难道连这点道理都不懂？咱们家几千两银子也拿得出来，谁稀罕这两锭？打明天起，再不许出门！”又对庆生说：“明天你把银子送回去还他，就说咱们清白人家，不收这种脏东西。扔还给他就回来，往后连你也不许再去了。”一顿骂，骂得两人欢喜变成了愁，笑脸变成了哭脸，一天的兴致扫得精光。竺生没趣，径自进房睡了。庆生拾起两锭银子，噘着嘴走了。</p></div></div><div class="pair" id="wsx-08-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>看官，你說竺生的母親為何這等有見識，就曉得小山要誘賭，把銀子送去還他？要曉得他母親所疑的，全不是誘賭之事；他只說要騙這兩個孩子做龍陽，把酒食甜他的口，銀子買他的心。如今世上的人，一百個之中，九十九個有這件毛病，哪曉得這王小山是南風裡面的魯男子，偏是誘賭之事，當疑不疑。</p></div><div class="modern"><h4>白话 · 30</h4><p>看官，你说竺生的母亲怎么这样有见识，一眼就看出小山要诱她儿子赌博，叫人把银子给他送回去？你却不知，他母亲疑心的压根儿不是诱赌。她只当那人要哄骗这两个孩子，拿他们当男宠，先用酒菜甜他们的嘴，再拿银子买他们的心。如今世上的人，一百个里倒有九十九个有这毛病，她哪晓得王小山在男色上偏像那位坐怀不乱的鲁国男子，丝毫不动心。倒是引诱人赌博这件事，该起疑的她反没起疑。</p></div></div><div class="pair" id="wsx-08-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>為什麼不疑？她只道竺生是個孩子，東西南北都不知，哪曉得賭錢擲色？不知這樁技藝不是生而知之，都是學而知之的；她又道賭場上要銀子才動得手，二人身邊騷銅沒有一釐，就是要賭，人也不肯搭他。不知世上別的生意都要現買，獨有這樁生意肯賒，空拳白手也都做得來的。她婦人家哪裡曉得？次日竺生被母親拘住，出不得門。慶生獨自一個，依舊走到花園裡來。</p></div><div class="modern"><h4>白话 · 31</h4><p>她怎么没起疑？她只当竺生还是个孩子，东南西北都分不清，哪里会掷骰子赌钱？她不知道这门本事谁也不是生下来就有的，全是学会的。她又想，赌场上总得有银子才动得了手。两人身上连半个臭铜钱也没有，就是想赌，人家也不肯带上他们。她哪里知道，世上别的买卖都要付现钱，偏这桩买卖肯赊账，两手空空照样做得来。她一个妇道人家，哪知道这些？第二天，竺生给母亲拘住，出不得门。庆生却一个人照旧走到花园里来。</p></div></div><div class="pair" id="wsx-08-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>小山不見竺生，大覺沒興，問慶生道：「令表弟為何不來？」</p></div><div class="modern"><h4>白话 · 32</h4><p>小山没见竺生，大为扫兴，问庆生：“你表弟怎么没来？”</p></div></div><div class="pair" id="wsx-08-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>慶生把他母親不喜，不放出門之事直言告稟，只是還銀子的話，不說出來。小山道：「原來如此。以後同令表弟到別處去，帶便再來走走。」慶生道：「自然。」說完了，小山依舊留他吃飯，依舊把些小頭與他，臨行叮矚而去。</p></div><div class="modern"><h4>白话 · 33</h4><p>庆生把表弟的母亲不高兴、不肯放他出门的事照实说了，唯独还银子这句话没说。小山说：“原来如此。往后跟你表弟到别处去，顺路再来走走。”庆生说：“那当然。”说完，小山照旧留他吃饭，照旧分给他些小头，临走还叮嘱了一番，才放他回去。</p></div></div><div class="pair" id="wsx-08-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>卻說竺生一連坐了幾日，舊病又發起來，哼哼嗄嗄，啼啼哭哭，起先的病，倒不是拘束出來的，如今真正害的是拘束病了。慶生走來看他，姑娘問道：「前日的銀子拿還他不曾？」</p></div><div class="modern"><h4>白话 · 34</h4><p>再说竺生连着在家坐了几天，老病又犯了，哼哼唧唧，啼啼哭哭。起先的病倒未必是拘出来的，如今可真得了个憋闷病。庆生来探望他，姑妈便问：“前天那银子拿去还他了没有？”</p></div></div><div class="pair" id="wsx-08-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>慶生道：「還他了。」姑娘道：「他說些什麼？」慶生道：「他說不要就罷，也沒什麼講。」姑娘又問道：「那人有多少年紀了？」慶生道：「五六十歲。」姑娘聽見這句話，半晌不言語，心上有些懊悔起來道：「五六十歲的老人家，哪裡還做這等沒正經的事，倒是我疑錯了。」對慶生道：「你再領表弟出去走走，只不要到那花園裡去。就去也只是看看景致，不可吃他的東西，受他的錢鈔。」慶生道：「自然。」</p><p>竺生得了這道赦書，病先好了一半，連忙同著慶生，竟到小山家去。小山接著，比前更喜十分。自此以後，教竺生坐在身邊，一面拈頭，一面學賭。竺生原是聰明的人，不上三五日，都學會了。學得本事會時，腰間拈的小頭也有了一二十兩。小山道：「你何不將這些做了本錢，也下場去試一試？」竺生道：「有理。」果然下場一試，卻也古怪，新出山的老虎偏會吃人，喝自己四五六，就是四五六，咒別人么二三，就是么二三，一連三日，贏了二百餘金。竺生恐怕拿銀子回去，母親要盤問，只得借個拜匣封鎖了，寄在小山家中，日日來賭。</p></div><div class="modern"><h4>白话 · 35</h4><p>庆生说：“还他了。”姑妈说：“他说什么？”庆生说：“他说不要就算了，别的也没说什么。”姑妈又问：“那人多大年纪了？”庆生说：“五六十岁。”姑妈一听，半晌没说话，心里有点懊悔起来：“五六十岁的老人家，哪还会做那种不正经的事？倒是我疑错了。”便对庆生说：“你再领表弟出去走走，只别到那花园里去。就是去了，也只许看看景致，不许吃他的东西，收他的钱财。”庆生说：“那当然。”</p><p>
+竺生得了这道赦令，病先好了一半，急忙跟庆生一道，径直去了小山家。小山迎着他俩，比前番又高兴了十倍。从此便叫竺生坐在身边，一面抽头，一面学赌。竺生本来聪明，不出三五天，样样都学会了。等学会了这门本事，腰包里抽来的小头也有一二十两了。小山说：“你何不就拿这些当本钱，也下场试一试？”竺生说：“有道理。”
+果然下场一试。说来也怪，新出山的老虎偏会吃人。他给自己喊“四五六”，掷出来就是四五六，咒别人掷“幺二三”，掷出来就是幺二三。连赌三天，竟赢了二百多两银子。竺生怕带银子回去母亲要盘问，只好借个长匣子封好锁上，寄存在小山家，每天都来赌。</p></div></div><div class="pair" id="wsx-08-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>賭到第四日，慶生見表弟贏錢，眼中出火，腰間有三十多兩小頭，也要下場試試。怎奈自己的聰明不如表弟，再學不上。</p></div><div class="modern"><h4>白话 · 36</h4><p>赌到第四天，庆生见表弟赢钱，眼里都快冒出火来。自己腰包里也攒了三十多两抽头钱，想下场试试。无奈自己没表弟聪明，怎么也学不会。</p></div></div><div class="pair" id="wsx-08-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>小山道：「你若要賭，何不與令表弟合了，他贏你也贏，坐收其利，何等不妙？」慶生道：「說得有理。」就把銀子與竺生合了。</p></div><div class="modern"><h4>白话 · 37</h4><p>小山说：“你若想赌，怎么不同你表弟合一份？他赢了你也赢了，坐着收钱，岂不妙得很？”庆生说：“说得有道理。”便把银子交给竺生合在一起赌。</p></div></div><div class="pair" id="wsx-08-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>偏是這日風色不順，要紅沒有紅，要六沒有六，不上半日，二百三十餘兩輸得乾乾淨淨。竺生埋怨表兄沒利市，慶生埋怨表弟不用心，兩個袖手旁觀，好不心癢。眾人道：「小王沒有稍，小山何不借些與他擲擲？」小山道：「銀子盡有，只要些當頭抵抵，只管貸出來。」眾人勸竺生把些東西權押一押，竺生道：「我父親雖不在家，母親管得嚴緊，哪裡取得東西出來？</p></div><div class="modern"><h4>白话 · 38</h4><p>偏偏这天手气不顺，要红点没红点，要六点没六点。不到半天，二百三十多两银子输得干干净净。竺生埋怨表哥带来坏运气，庆生埋怨表弟没用心。两人袖着手站在旁边看，心里痒得难受。众人说：“小王没赌本了，小山怎么不借点给他再掷几把？”小山说：“银子有的是，只要拿点东西做抵押，尽管借去。”众人劝竺生拿些东西来暂时押一押。竺生说：“我父亲虽不在家，母亲可管得紧，哪拿得出东西来？”</p></div></div><div class="pair" id="wsx-08-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>「眾人道：「呆子，哪個要你回去取東西？只消把田地房產寫在紙上，暫抵一抵，若是贏了，兑還他銀子，原取出來；就是輸了，也不過放在他家，做個意思，待你日後自己當家，將銀取贖，難道把你田地房產抬了回來不成？」竺生聽了，豁然大悟，就討紙筆來寫。慶生道：「本大利大，有心寫契，多借幾百兩，好贏他們幾千兩回去。」竺生道：「自然。」小山叫小廝取出紙墨筆硯，竺生提起筆來正要寫，想一想，又放下來道：「我常見人將產業當與我家，都要前寫座落何處，後開四至分明，方才成得一張典契。</p><p>我那些田地，從來不曾管業過，不曉得座落在何方，教我如何寫起？」眾人都道他說得有理，呆了半晌，哪曉得王小山又有一部皮裡冊籍，凡是他家的田地山塘、房產屋業，都在上面。不但畝數多寡，地方座落，記得不差；連那原主的尊名、田鄰的大號，都登記得明明白白。到此時隨口念來，如流似水。他說一句，竺生寫一句，只空了銀子數目，中人名字，待臨了填。</p></div><div class="modern"><h4>白话 · 39</h4><p>众人说：“傻瓜，谁叫你回去拿东西？只消把田地房产往纸上一写，暂时抵押一下。赢了，把银子兑还他，照旧把契拿回来。就算输了，也不过把契搁在他家，做个样子，等将来你自己当家，再拿银子去赎。难道他还能把你家田地房产抬回来不成？”
+竺生听了，恍然大悟，开口就要纸笔来写。庆生说：“本钱大利也大，既然打算写契，就多借上几百两，好赢他们几千两回去。”竺生说：“那当然。”小山叫小厮取出纸墨笔砚。</p><p>竺生提起笔正要写，想了一想，又放下来说：“我常看人家把产业典给我们家，得先写坐落在什么地方，后头还要开明东南西北四面的界线，才算一张典契。我家那些田地，我从来没管过，连在哪儿都不知道，叫我从哪儿写起？”
+众人都说他讲得有理，呆了半晌。哪里晓得王小山肚子里还有一本册子，王家的田地、山场、池塘、房产、屋业，样样都记在上头。别说有多少亩、坐落在哪儿记得一点不差，连原主姓甚名谁，邻田的主人叫什么大名，都登得清清楚楚。这时候张口就念，背得滚瓜烂熟。他说一句，竺生写一句，单把银子的数目和中人的姓名空着，留到末了再填。</p></div></div><div class="pair" id="wsx-08-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>小山道：「你要當多少？」竺生道：「二百兩罷。」小山道：「多則一千，少則五百，二、三百兩不好算帳。」慶生道：「這等就是五百兩罷，」竺生依他填了。慶生對眾人道：「中人寫你們哪一位？」小山道：「他們是同賭的人，不便作中，又且非親非戚，這個中人須要借重你。」慶生道：「只怕家姑娘曉得，埋怨不便。」眾人道：「不過暫抵一時，哪裡到令姑娘曉得的田地？」慶生就著了花押。小山收了，對竺生道：「銀子不消兑出來，省得收拾費力，你只管取籌碼賭，三、五日結一次帳，贏了我替人兑還你，輸了我替你兑還人。」</p><p>竺生道：「也說得是。」收了籌碼，依舊下常也有輸的時節，也有贏的時節，只是贏的都是小主，輸的都是大主，贏了十次，抵不得輸去一次的東西。起先把銀子放在面前，輸去的時節也還有些肉疼；如今銀子成日不見面，弄來弄去都是些竹片，得來也不覺十分可喜，失去也不覺十分可惜。慶生被前次輸怕了，再不敢去搭本，只管拈頭，到還把穩。</p></div><div class="modern"><h4>白话 · 40</h4><p>小山问：“你想当多少？”竺生说：“二百两吧。”小山说：“多就一千，少也得五百。两三百两不好算账。”庆生说：“那就五百两吧。”竺生依他说的填了。庆生又问众人：“中人写你们哪一位？”小山说：“他们都是一块儿赌的，不方便做中人，又都非亲非故。这个中人还得劳驾你。”庆生说：“只怕姑妈知道了，要埋怨我，那就不好办了。”众人说：“不过暂时押一押，哪里就会闹到你姑妈知道的地步？”</p><p>庆生便在契上签了花押。
+小山收下契，对竺生说：“银子就不用兑出来了，省得收拾起来麻烦。你只管拿筹码赌，三五天结一次账。赢了我替别人把银子兑给你，输了我替你把银子兑给别人。”竺生说：“这话也对。”接过筹码，照旧下场。有输的时候，也有赢的时候。只是赢的都是小数目，输的都是大数目，赢上十回也抵不过输上一回。起先把银子摆在面前，输了还有点肉疼。如今整天见不着银子，手里弄来弄去，全是些竹片，得了也不觉得有多可喜，丢了也不觉得有多可惜。庆生上回输怕了，再不敢合本钱，只管抽头，倒还稳当。</p></div></div><div class="pair" id="wsx-08-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>只是眾人也不似前番，沒有肥頭把他拈去。小山曉得他家事不濟，原不圖他，只因要他作中，故此把些小頭勾搭住他，不然早早遣開去了。</p></div><div class="modern"><h4>白话 · 41</h4><p>只是众人再不像从前那样，让他抽那么一大份抽头钱了。小山知道他家底薄，原本就没打他的主意，只因要他做中人，才拿一点小头拴着他，不然早把他打发走了。</p></div></div><div class="pair" id="wsx-08-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>竺生開頭一次寫契，心上還有些不安，面上帶些忸怩之色。</p></div><div class="modern"><h4>白话 · 42</h4><p>竺生头一回写契，心里还有些不安，脸上也显得扭扭捏捏。</p></div></div><div class="pair" id="wsx-08-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>寫到後來，漸漸不覺察了，要田就是田，要地就是地，要房產就是房產。起先還是當與小山，小山應出來賭，多了中間一個轉折，還覺得不耐煩，到後面一發輸得直捷痛快了，竟寫賣契付與贏家，只是契後弔一筆道：待父天年，任憑管業。</p></div><div class="modern"><h4>白话 · 43</h4><p>写到后来，渐渐就不放在心上了。要田就给田，要地就给地，要房产就给房产。起先还是把产业典给小山，由小山出钱让他赌。中间多转了这道手，他还嫌麻烦。到后来索性输得干脆痛快，直接写了卖契交给赢家，只在契尾添上一笔：“等家父寿终，任凭买主接管产业。”</p></div></div><div class="pair" id="wsx-08-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>寫到後來，約有一二十張，小山肚裡算一算道：「他的家事差不多了，不要放來生債。」便假正經起來，把眾人狠說一頓道：「他是有父兄的人，你們為何只管攣住他賭？他父親回來知道，萬一難為他起來，你們也過意不去。況且他父親苦掙一世，也多少留些與他受用受用，難道都送與你們不成？」眾人拱手謝罪，情願收拾排常竺生還捨不得丟手，被他說得詞嚴義正，也只得罷了，心上還感激他是個好人，肯留些與我受用。只說父親的產業還不止於此，哪曉得連根都去了。</p></div><div class="modern"><h4>白话 · 44</h4><p>前后写了约有一二十张，小山心里一盘算：“他家的家底差不多到底了，可别把钱借出去，要等到下辈子才收得回来。”便装起正经，狠狠数落众人一顿：“他是有父兄管着的人，你们怎么老缠住他赌？他父亲回来知道了，万一为难起他来，你们心里也过意不去。况且他父亲辛辛苦苦挣了一辈子，多少也该留些给他享用，难道全送给你们不成？”
+众人拱手赔罪，情愿收摊散场。竺生还舍不得撒手，见小山说得义正词严，也只得罢了。心里还感激他是个好人，肯留些家产给自己享用。只当父亲的产业远不止这些，哪晓得早已连根拔光了。</p></div></div><div class="pair" id="wsx-08-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>看官，假如他母親是好說話的，此時還好求救於母，乘父未歸，做個苦肉計，或者還退些田地轉來也不可知；哪曉得倒被前日那些峻厲之言封住兒子的口。可見人家父母，嚴的也得一半，寬的也得一半，只要寬得有尺寸。</p></div><div class="modern"><h4>白话 · 45</h4><p>看官，假如他母亲是个好说话的人，竺生这时还可以向母亲求救，趁父亲没回来，演一出苦肉计，说不定还能讨回些田地。谁想先前那一番厉害话，反倒封住了儿子的嘴。可见做父母的，严也得占一半，宽也得占一半，只是宽也要宽得有分寸。</p></div></div><div class="pair" id="wsx-08-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>且說王繼軒裝米去賣，指望俏頭上一脫便回，不想天不由人，折了許多本，還坐了許多時。只因山東、河南米價太貴，引得湖廣、江西的客人個個裝糧食來賣。繼軒到時，只見米麥堆積如山，真是出處不如聚處，只得把貨都發與鋪家，坐在行裡討帳。等等十朝，遲遲半月，再不得到手。又有幾宗被主人家支去用了，要討起後客的米錢應還前客，所以准准耽擱半年。</p></div><div class="modern"><h4>白话 · 46</h4><p>再说王继轩装米出门贩卖，本想趁着行情好，一脱手便回来。谁知天不遂人愿，不但折了不少本钱，还在外头干等了好些日子。只因山东、河南米价太高，招得湖广、江西的客商个个都装粮食来卖。继轩赶到时，只见米麦堆得像山一样，真是产粮的地方还比不上粮食聚到一处的地方。他只好把货全发给铺户，自己坐在牙行里讨账。一等十天，再拖半个月，总拿不到钱。还有几笔给店主人挪去花了，得等收到后到客商的米钱，才能还给先来的客商。为这事足足耽搁了半年。</p></div></div><div class="pair" id="wsx-08-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>身雖在外，心卻在家，思量兒子年幼，自小不曾離爺，「我如今出門許久，難保得沒有些風吹草動。」憂慮到此，銀子也等不得討完，丟此餘帳便走。</p></div><div class="modern"><h4>白话 · 47</h4><p>他身子虽在外头，心却在家，想起儿子年纪还小，打小不曾离开过爹，“我这一趟出了这么久的门，难保家里没点儿风吹草动。”越想越不放心，等不得把银子讨清，撂下那几笔余账就往家赶。</p></div></div><div class="pair" id="wsx-08-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>到了家中，把銀兩錢鈔，文契帳目，細細一查，且喜得原封不動，才放了心。只是伺察兒子的舉止，大不似前。體態甚是輕佻，言語十分粗莽。吃酒吃飯不等人齊，便先舉箸；見人見客，不論尊卑，一概拱手；無論嘻笑怒罵，動輒傷人父母；人以惡言相答，恬然不以為仇。總不知是哪裡學來的樣子，幾時變成的氣質。繼軒在外憂鬱太過，原帶些病根回來，此時見兒子一舉一動，看不上眼，教他如何不氣？火上添油，不覺成了膈氣之病。自古道：「瘋癆臌膈，閻羅王請的上客。」哪有醫得好的？一日重似一日，眼見得不濟事了。</p></div><div class="modern"><h4>白话 · 48</h4><p>到了家，把银两钱钞、契据账目细细一查，幸喜样样原封未动，这才放下心来。只是暗中留意儿子的举止，却跟从前大不一样了。举动很轻浮，说话十分粗野。吃酒吃饭不等人到齐，自己先动筷子。见人会客，不论尊卑，一律拱拱手了事。不管说笑还是发火骂人，动不动就捎上人家的爹娘。人家拿恶话回敬他，他又若无其事，丝毫不记仇。真不知道上哪儿学来这套样子，什么时候变成了这副脾气。
+继轩在外头忧闷过了头，本来就带了点病根回来。如今儿子一举一动，没一件看得顺眼，叫他怎能不生气？这么一来，火上浇油，不知不觉就得了胸口噎堵、吃不下东西的膈气病。老话说：“疯病、痨病、臌胀、噎膈，都是阎王爷请的上宾。”哪还能医得好？一天比一天沉重，眼看着不行了。</p></div></div><div class="pair" id="wsx-08-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>臨危之際，叫竺生母子立在牀前，把一應文券帳目交付與他道：「這些田產銀兩，不是你公公遺下來的，也不是你父親做官做吏、論千論百抓來的，要曉得逐分逐釐、逐畝逐間從骨頭上磨出來、血汗裡掙出來的。我死之後，每年的花利，料你母子二人吃用不完，可將餘剩的逐年置些生產，漸漸擴充大來，也不枉我掙下這些基業。縱不能夠擴充，也須要承守，餓死不可賣田，窮死不可典屋，一典賣動頭，就要成破竹之勢了。我如今雖死，精魂一時不散，還在這前後左右，看你幾年，你須要謹記我臨終之話。」說完，一口氣不來，可憐死了。</p></div><div class="modern"><h4>白话 · 49</h4><p>临终时，他把竺生母子叫到床前，将一应契券账目交给竺生，说：“这些田产银两，既不是你爷爷留下来的，也不是你爹做官当吏，成百上千两搜刮来的。你要知道，这是一分一厘、一亩一间，从骨头上磨出来，从血汗里挣出来的。我死以后，每年的收益，料想你母子二人吃用不完。剩下的，年年拿去添置些产业，慢慢把家业做大，也不枉我挣下这份根基。就算不能添，也务必要守住。饿死不可卖田，穷死不可典屋。典卖的事一开了头，就好比破竹子，劈下去再也收不住了。我如今虽要死了，魂魄一时还不会散，就在你前后左右，再看你几年。你可要牢牢记住我临终这番话。”说完，一口气没接上，可怜就这么死了。</p></div></div><div class="pair" id="wsx-08-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>竺生母子號天痛哭，成服開喪。頭一個弔客就是王小山，其餘那些賭友，弔的弔，唁的唁，往往來來，絡繹不絕。小山又鬥眾人出分，前來祭奠，意思甚是慇懃。竺生之母起先只道丈夫在日，不肯結交，死後無人理睬；如今看此光景，心下甚是喜歡。及至七七已完，追薦事畢，只見有人來催竺生出喪。</p></div><div class="modern"><h4>白话 · 50</h4><p>竺生母子呼天痛哭，穿起孝服，办起丧事。头一个来吊丧的就是王小山。其余那些赌友，来祭拜的，来慰问的，来来往往，络绎不绝。小山又招呼众人凑了份子，前来祭奠，表现得十分殷勤。竺生的母亲原以为丈夫活着时不肯结交人，死后准没人理睬。如今见这光景，心里很是欣慰。等到七七四十九天一过，超度的佛事做完，就有人上门来催竺生出殡。</p></div></div><div class="pair" id="wsx-08-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>竺生回他年月不利，那人道：「趁此熱喪不舉，過後冷了，一發要選年擇日，耽擱工夫。」竺生與他附耳唧噥，說了許多私話。那人又叫竺生領他到內室裡面走了一遍。東看西看，就如相風水的一般，不知什麼緣故。待他去後，母親盤問竺生，竺生把別話支吾過了。</p></div><div class="modern"><h4>白话 · 51</h4><p>竺生推说年头月份都不吉利。那人说：“不趁着热丧赶紧办，过后丧事一冷，越发得挑年头、选日子，岂不耽误工夫？”竺生凑到他耳边，嘀嘀咕咕说了许多悄悄话。那人又叫竺生领他到内宅走了一遍，东看看，西看看，活像个相风水的，也不知为了什么。等他走了，母亲盘问起竺生，竺生拿别的话搪塞了过去。</p></div></div><div class="pair" id="wsx-08-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>又隔幾時，遇著秋收之際，全不見有租米上門。母親問竺生，竺生道：「今年年歲荒歉，顆粒無收。」母親道：「又不水，又不旱，怎麼會荒起來？」要竺生領去踏荒，竺生不肯。</p></div><div class="modern"><h4>白话 · 52</h4><p>又过了些日子，到了秋收的时候，竟不见有人上门交租米。母亲问竺生，竺生说：“今年闹饥荒，颗粒无收。”母亲说：“又没闹水灾，又没遭旱灾，怎么会闹饥荒？”叫竺生领她去田里察看灾情，竺生不肯。</p></div></div><div class="pair" id="wsx-08-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>一日自己叫家人僱了一隻小船，搖到一個莊上，種戶出來問是哪家宅眷？家人道：「我們的家主，叫做王繼軒，如今亡過了，這就是我們的主母。」種戶道：「原來是舊田主，請裡面坐。」</p></div><div class="modern"><h4>白话 · 53</h4><p>有一天，她自己吩咐家人雇了只小船，摇到一处田庄。佃户出来问是哪家的女眷，家人说：“我们家老爷叫王继轩，如今已经过世了，这位就是我们家太太。”佃户说：“原来是旧田主，里边请坐。”</p></div></div><div class="pair" id="wsx-08-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>竺生之母思量道：「田主便是田主，為何加個『舊』字，難道父親傳與兒子，也分個新舊不成？」走進他家，就說：「今歲雨水調勻，並非荒旱，你們的租米為何一粒不交？」種戶道：「租米交去多時了，難道還不曉得？」竺生之母道：「我何曾見你一粒？」種戶道：「你家田賣與別人，我的租米自然送到別人家去，為什麼還送到你家來？」竺生之母大驚道：「我家又不少吃，又不少穿，為什麼賣田？且問你是何人寫契？何人作中？這等胡說！」種戶道：「是你家大官寫契，朱家大官作中，親自領人來召佃的。」竺生之母不解其故，盤問家人，家人把主人未死之先，大官出去賭博，將田地寫還賭債之事，一一說明。竺生之母方才大悟，渾身氣得冰冷，話也說不出來。</p></div><div class="modern"><h4>白话 · 54</h4><p>竺生的母亲心想：“田主就田主，怎么还添了个‘旧’字？难道父亲传给儿子，也要分个新旧不成？”走进佃户家，便说：“今年雨水调匀，又没闹饥荒遭旱灾，你们怎么一粒租米也不交？”佃户说：“租米早就交去了，难道您还不知道？”竺生母亲说：“我什么时候见过你一粒米？”佃户说：“你家的田卖给了别人，我的租米自然送到别人家去，怎么还会送到你家来？”
+竺生母亲大惊：“我家又不缺吃，又不缺穿，干吗要卖田？我倒要问你，是谁写的契？谁做的中人？这么胡说八道！”佃户说：“是你家大少爷写的契，朱家大少爷做的中人，亲自领了人来招佃的。”竺生母亲不明白是怎么回事，追问家人。家人便把老爷没死之前，大少爷出去赌博，写下田契抵偿赌债的事，一件件讲了出来。竺生母亲这才恍然大悟，气得浑身冰凉，一句话也说不出来。</p></div></div><div class="pair" id="wsx-08-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>停了一會，又叫家人領到別莊上去。家人道：「娘娘不消去得，各處的莊頭都去盡了。莫說田地，就是身底下的房子也是別人的，前日來催大官出喪，他要自己搬進來祝如今只剩得娘娘和我們不曾有售主，其餘家堂香火都不姓王了。」說得竺生之母眼睛直豎，就像泥塑木雕的一般，就叫收拾回去。到得家中，把竺生扯至中堂，拿了一根竹片道：「瞞了我做得好事！」打不得兩、三下，自己悶倒在地，口中鮮血直噴。竺生和家人扶了上牀，醒來又暈去，暈去又醒來，如此三日，竟與丈夫做伴去了。竺生哭了一場，依舊照前殯殮不提。</p></div><div class="modern"><h4>白话 · 55</h4><p>过了一会儿，她又叫家人领她到别的田庄上去。家人说：“太太不用去了，各处庄子早就全没了。别说田地，连咱们眼下住的房子也是别人的了。前天那人来催大少爷出殡，就是他自己要搬进来住。如今只剩太太和我们还没卖给人，别的，连家里供祖宗香火的地方都不姓王了。”
+一番话说得竺生母亲两眼发直，就像泥塑木雕一般，便叫收拾回去。到家后，她把竺生扯到正厅，拿起一块竹板，说：“你瞒着我做的好事！”还没打上两三下，自己先昏倒在地，嘴里一股股往外喷鲜血。竺生跟家人把她扶上床，醒来又昏去，昏去又醒来。这样熬了三天，竟也去陪她丈夫了。竺生哭了一场，照先前的样子把母亲装殓停灵，暂且不表。</p></div></div><div class="pair" id="wsx-08-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>卻說這所住房原是寫與小山的，小山自知管業不便，賣與一個鄉紳。那鄉紳也不等出喪，竟著幾房家人搬進來祝竺生存身不下，只得把二喪出了，交卸與他，可憐產業窠巢，一時蕩荊還虧得父親在日，定下一頭親事，女家也是個財主，丈人見女婿身無著落，又不好悔親，只得招在家中，做了布袋。</p></div><div class="modern"><h4>白话 · 56</h4><p>再说这所住宅，原是写契给了小山的。小山自知不方便出面接管，转手卖给了一个乡绅。那乡绅连出殡也等不得，径直派了几家仆人搬进来住。竺生无处容身，只好把父母两人的丧事一起办了，送葬后把屋子交给人家。可怜一应产业，连安身的老窝在内，一下子全没了。幸亏父亲生前替他定下了一门亲事，女家也是个财主。岳父见女婿没个着落，又不好悔婚，只好把他招到自己家里，做了个倒插门的女婿。</p></div></div><div class="pair" id="wsx-08-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>後來虧丈人扶持，他自己也肯改過，雖不能恢復舊業，也還苟免飢寒。王竺生的結果，不過如此，沒有什麼稀奇。</p></div><div class="modern"><h4>白话 · 57</h4><p>后来亏得岳父扶持，他自己也肯改过，虽没能恢复旧日的家业，总算勉强免了挨饿受冻。王竺生的结局也就这样，没什么稀奇。</p></div></div><div class="pair" id="wsx-08-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>卻說王小山以前趁的銀子來來去去，不曾做得人家，虧得王竺生這主橫財，方才置些實產。起先誘賭之時，原與眾人說過，他得一半，眾人分一半的。所以王竺生的家事共有三千，他除供給雜用之外，淨得一千五百兩。平空添了這些，手頭自然活動。只是一件，銀子便得了一大主，生意也走了一大半。</p></div><div class="modern"><h4>白话 · 58</h4><p>再说王小山，从前挣的银子来得快，去得也快，没攒下什么家业。亏有王竺生这笔横财，才置下些实在的产业。当初诱竺生入局时，他已跟众人讲定，自己独得一半，众人分另一半。所以王竺生的家当一共值三千两，除去酒饭招待等杂项开销，小山净得了一千五百两。平空添了这笔钱，手头自然宽裕。只有一样，银子倒是得了一大笔，生意却跑了一大半。</p></div></div><div class="pair" id="wsx-08-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>為什麼緣故？遠近的人都說他數月之中，弄完了王竺生一份人家，又坑死他兩條性命，手也忒辣，心也忒狠，故此人都怕他起來。</p></div><div class="modern"><h4>白话 · 59</h4><p>这是什么缘故？远近的人都说，他在几个月里就弄光了王竺生一份家业，还坑死了他家两条人命。下手也太辣了，心也太狠了，人人都怕了他。</p></div></div><div class="pair" id="wsx-08-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>財主人家都把兒子關在家中，不放出來送命。王小山門前車馬漸漸稀疏，到得一年之外，鬼也沒得上門了。他是熱鬧場中長大的，哪裡冷靜得過？終日背著手踱進踱出，再不見有個人來。</p></div><div class="modern"><h4>白话 · 60</h4><p>有钱人家都把儿子关在家里，不肯放出来送命。王小山门前的车马一天天稀少，过了一年，连鬼也不上门了。他是在热闹场里长大的人，哪受得了这份冷清？成天背着手踱进踱出，总也不见一个人来。</p></div></div><div class="pair" id="wsx-08-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>一日立在門前，有個客人走過，衣裳甚是楚楚，後面跟著兩擔行李，一擔是隨身鋪蓋，一擔是四隻皮箱，皮箱比行李更重，卻像有銀子的一般。那客人走到小山面前，拱一拱手道：「借問一聲，這邊有買貨的主人家，叫做王少山，住在哪裡？」</p></div><div class="modern"><h4>白话 · 61</h4><p>一天，他站在门前，正有个客商走过，衣裳穿得十分齐整。身后跟着两担行李，一担是随身的铺盖，一担是四只皮箱。皮箱比铺盖那一担沉得多，像是装着银子。客商走到小山面前，拱拱手说：“借问一声，这边有位替客人采买货物的主人家，叫王少山，住在哪儿？”</p></div></div><div class="pair" id="wsx-08-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>小山道：「問他何干？」客人道：「在下要買些綢緞布匹，聞得他為人信實，特來相投。」小山想一想道：「他問的姓名與我的姓名只差得一筆，就冒認了也不為無因。況我一向買貨，原是在行的，目下正冷淡不過，不如留他下來，趁些用錢，買買小菜也是好的。上門生意，不要錯過。」便隨口答應道：「就是小弟。」客人道：「這等，失敬了。」小山把他留進園中，揖畢坐下，少不得要問尊姓大號，貴處哪裡。</p><p>客人道：「在下姓田，一向無號，雖住在四川重慶府酆都縣，祖籍也原是蘇州。」小山道：「這等是鄉親了。」說過一會閒話，就擺下酒來接風。吃到半中間，叫小廝拿色盆來行令，等了半日，再不見拿來。小山問什麼緣故？小廝道：「一向用不著，不知丟在哪個壁角頭，再尋不出。」小山罵道：「沒用奴才，還喜得是吃酒行令，若還正經事要用，也罷了不成？」客人道：「主人家不須著惱，我拜匣裡有一個，取出來用用就是。」</p><p>說完，就將拜匣開了，取出一副骰子，一個色盆。小山接來一看，那骰子是用得熟熟滑滑、稜角都沒有的。色盆外面有黃蠟裹著，花梨架子嵌著，擲來是不響的。小山大驚道：「老客帶這件傢伙隨身，莫非平日也好呼盧麼？」客人道：「生平以此為命，豈特好而已哉！」小山道：「這等，待我約幾個朋友，與老客擲擲何如？」客人道：「在下有三不賭。」小山問哪三不賭，客人道：「論錢論兩不賭，略贏便歇不賭，遇貧賤下流不賭。」</p></div><div class="modern"><h4>白话 · 62</h4><p>小山问：“找他做什么？”客商说：“在下想买些绸缎布匹，听说他为人诚实守信，特来投奔。”小山心里一转：“他问的姓名跟我的姓名只差一笔，我就冒认了，也不算全没来由。何况买货的事我一向在行，眼下正冷清得要命，不如留他下来，赚几个零用钱，买买小菜也好。送上门的生意可别错过。”便随口答应道：“就是小弟。”
+客商说：“原来是您，失敬，失敬！”小山把他让进园里，见了礼，坐了下来，少不得问他尊姓大号，哪里人氏。</p><p>客商说：“在下姓田，一向没取别号。如今虽住在四川重庆府酆都县，祖籍却也是苏州。”小山说：“这么说，还是同乡呢。”闲话一阵，便摆下酒来给他接风。
+喝到一半，小山叫小厮拿骰盆来行酒令。等了半天，也没见拿来。小山问怎么回事，小厮说：“好久用不着，不知丢在哪个墙角里，怎么也找不着了。”小山骂道：“没用的奴才！亏得只是吃酒行令，要是正经事上要用，难道也就这么算了？”客商说：“主人家别生气，我随身的长匣子里有一个，拿出来用用便是。”</p><p>
+说完打开匣子，取出一副骰子、一个骰盆。小山接过来一看，那骰子早就使熟了，磨得溜光滑亮，连棱角也没了。骰盆外头裹着黄蜡，嵌在花梨木架子里，掷起来一点也不响。小山惊问：“客官随身带着这套家伙，莫非平日也爱玩两手？”客商说：“我平生拿它当命根子，岂止是爱玩！”小山说：“既然这样，待我约几位朋友，陪客官掷上几把，怎么样？”客商说：“在下有三不赌。”小山问哪三不赌，客商说：“一钱一两地下注，不赌。赢上一点儿就收手，不赌。碰上穷酸下等人，不赌。”</p></div></div><div class="pair" id="wsx-08-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>小山道：「這等不難，待我約幾位鄉紳大老，把主碼放大些，賭到二、三千金結一次帳就是了。」客人道：「這便使得。」</p></div><div class="modern"><h4>白话 · 63</h4><p>小山说：“这有何难？我请几位有头有脸的乡绅来，把赌注放大些，赌到两三千两银子结一回账，便是了。”客商说：“这就行了。”</p></div></div><div class="pair" id="wsx-08-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>小山道：「既然如此，借稍看一看，是什麼銀水，待我好教他們照樣帶來。」客人道：「也說得是。」就叫家人把四隻皮箱一齊掇出，揭去綿紙封。開了青銅鎖，把箱蓋掀開。小山一看，只見：銀光閃爍，寶色陸離。大錠如船，只只無人橫野渡；彎形似月，溶溶如水映長天。面上無絲不到頭，細如蛛網；腳根有眼皆通腹，密若蜂窠。將來佈滿祗園，盡可購成福地；若使疊為阿堵，也堪圍住行人。</p></div><div class="modern"><h4>白话 · 64</h4><p>小山说：“既然这么定了，请把赌本借我看一眼，看银子是什么成色，我好叫他们照样带来。”客商说：“说得也对。”就叫仆人把四只皮箱一齐搬出来，揭去绵纸封条，打开青铜锁，掀起箱盖。小山一看，只见：
+满箱银光闪闪，宝气流转耀眼。大锭像船，一只只仿佛横在无人看管的野渡口。弯弯如月，月光融融，仿佛一泓清水倒映长空。锭面上细细的银丝纹，从这头通到那头，密如蛛网。锭底的孔眼，个个都通到锭子肚里，密如蜂窝。拿去铺满祇园，尽够买下一块修福的宝地。要是拿来堆一堵墙，也尽能把行人围在里头。</p></div></div><div class="pair" id="wsx-08-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>小山道：「這樣銀水有什麼說得，請收了罷。」客人道：「這外面冷靜，我不放心，你不如點一點數目，替我收在裡面去。輸了便替我兑還人，贏了便替我買貨。」小山道：「使得。」客人道：「我的銀子都是五兩一錠，沒有兩樣的，拿天平來兑就是。」小山道：「這樣大錠，自然有五兩，不消兑得，只數錠數就是了。」一五一十，數完了一箱，齊頭是二百錠，共銀一千兩，其餘三箱，總是一樣，合成四千兩之數。小山看完，依舊替他鎖好，自己寫了封皮，封得牢牢固固，教小廝掇了進去。當晚一家歡喜，小山夢裡也笑醒來，真是天上掉下來的生意。</p></div><div class="modern"><h4>白话 · 65</h4><p>小山说：“这银子的成色还有什么可挑的？请收起来吧。”客商说：“外头这样冷清，我不放心。不如你点清数目，替我收到内宅去。输了，你替我兑给人家，赢了，你替我买货。”小山说：“行。”客商说：“我这些银子都是五两一锭，大小一律，拿天平来称吧。”小山说：“这么大的锭子，自然有五两，不用称，数数锭数就是了。”
+他五个十个地数，数完一箱，恰好二百锭，合银一千两。其余三箱全都一样，合起来共四千两。小山看完，照旧替客商锁好，亲笔写了封条，封得严严实实，叫小厮搬进内宅。当晚一家子欢天喜地，小山做梦都笑醒了。这真是天上掉下来的生意！</p></div></div><div class="pair" id="wsx-08-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>到次日，等不得梳頭，就往各鄉紳家去道：「我家又有一個好主兒上門，請列位去贏他幾千兩用用。」各鄉紳道：「只怕沒有第二個王竺生了。」小山道：「我也不知他的家事比王竺生何如，只是賒、現二字也就有天淵之隔了。」各鄉紳聽見，喜之不勝，一齊吩咐打轎，竟到小山家來。小山請客人出來見畢，吃了些點心，就下場賭。眾人與小山又是串通的，起先故意輸與客人，當日客人贏了六、七百兩，次日又贏了二、三百兩。到第三日，大家換過手法，接連贏了轉來，每日四、五百兩，賭到十日之外，小山道：「如今該結帳了。」就將籌碼一數，帳簿一結，算盤一打，客人共輸四千五百兩。小山道：「除了箱內之物，還欠五百兩零頭，請兑出來再賭。」客人道：「帶來的本錢只有這些，求你借我千把，我若贏得轉來，加利奉還；若再輸了，總寫一票，回去取來就是。」</p></div><div class="modern"><h4>白话 · 66</h4><p>第二天，小山连头也等不及梳，就往各家乡绅那里跑，说：“我家又有个好主儿上门，请各位去赢他几千两银子花花。”乡绅们说：“只怕再没有第二个王竺生了。”小山说：“论家底，我也不知道他跟王竺生比怎么样。单就一个赊账，一个现银，这‘赊’‘现’两个字，已经差着天上地下了。”乡绅们一听，欢喜不尽，一齐吩咐备轿，径直到小山家来。
+小山请客商出来相见，吃了些点心，就下场开赌。</p><p>众人跟小山又是串通好了的，开头故意输给客商。当天客商赢了六七百两，第二天又赢了两三百两。到了第三天，大家换了手法，接连往回赢，每天赢四五百两。赌了十多天，小山说：“如今该结账了。”便把筹码一数，账簿一结，算盘一打，客商一共输了四千五百两。小山说：“扣掉箱子里那些，还差五百两零头，请兑出来再赌。”客商说：“带来的本钱只有这些，求你借我一千两左右。我若赢得回来，连本带利奉还。要是再输了，就一总写张欠条，回去取来还你便是。”</p></div></div><div class="pair" id="wsx-08-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>小山道：「我與你並不相識，知道你是何等之人？你若不還，我哪裡來尋你？這個使不得。大家收拾排場，不消再賭。五百兩的零頭，是要找出來的，不要大模大樣。他們做鄉宦的眼睛，認不得你什麼財主，若不稱出來，送官送府，不像體面。」客人道：「你曉得我只有這些稍，都交與你了。如今回去的盤費尚且沒有，教我把什麼還他？」小山變下臉來，走進房裡，將行李一檢，又把兩個家人身上一搜，果然半個錢也沒有。只得逼他寫一張欠票，約至三月後，一並送還，明曉得沒處討的，不過是個拖繩放的方法。眾人教小山拿銀子出來分散，小山肚裡是有毛病的，原與眾人說開，照王竺生故事，自己得一半，眾人分一半的，如今客人在面前，不好分得。只得對眾人道：「今日且請回，待明早送客人去了，大家來取就是。」眾人道：「這等，要你出名，寫幾張欠票，明日好照票來支。」小山道：「使得。」</p></div><div class="modern"><h4>白话 · 67</h4><p>小山说：“我跟你素不相识，哪知道你是个什么样的人？你要是不还，我上哪儿找你去？这事不成。大家收摊吧，不用再赌了。五百两零头还得补出来，你可别摆架子。他们这些做过官的乡绅，眼里哪认得你是什么财主？要是不把银子称出来，闹到官府去，可就不体面了。”客商说：“你知道我只有这点赌本，全交给你了。如今回去的路费都没有，叫我拿什么还他们？”
+小山立刻变了脸，走进房里，翻过行李，又把两个仆人身上搜了一遍，果然连半个钱也没有。</p><p>只好逼他写了张欠票，约定三个月后如数送还。明知道上哪儿也讨不来，好歹留张欠票，就算放他走，手里也还牵着一根绳。
+众人叫小山把银子拿出来分。小山心里有鬼，原先跟众人讲明，照王竺生那一回的老规矩，自己得一半，众人分一半。眼下当着客商的面，怎么好分？只得对众人说：“今天各位请先回，等明早送走了客人，大家再来取就是了。”众人说：“既然这样，得由你具名，写几张欠票，明天我们好照票来领。”小山说：“使得。”</p></div></div><div class="pair" id="wsx-08-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>提起筆來竟寫，也有論千的，也有論百的，眾人捏了票子，都回去了。小山當晚免不得辦個豆腐東道，與客人餞行。客人道：「在下生平再不失信，你到三個月後，還約眾人等我，我不但送銀子來還，還要帶些來翻本。」小山道：「但願如此。」吃完了酒，又問客人討了那四把鑰匙過來，才打發他睡。</p></div><div class="modern"><h4>白话 · 68</h4><p>小山提起笔就写，有上千两的，也有几百两的。众人拿着票子，都回去了。当天晚上，小山少不得备了顿寒酸的豆腐饭，替客商饯行。客商说：“在下平生从不失信。等到三个月后，你还约齐众人等我。我不光要送钱来还，还得多带些来翻本。”小山说：“但愿如此。”喝完酒，又向客商讨了那四把钥匙过来，才打发他去睡觉。</p></div></div><div class="pair" id="wsx-08-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>到次日送得出門，眾鄉紳一齊到了。小山忙喚小廝掇皮箱出來，一面取天平伺候。只見一個小廝把四隻皮箱疊做一撞，兩隻手捧了出來，全不吃力。小山驚問道：「這四隻箱子有二百六七十斤重，怎麼一次就掇了出來？」小廝道：「便是這等古怪，前日掇進去是極重的，如今都屁輕了。不知什麼緣故？」</p></div><div class="modern"><h4>白话 · 69</h4><p>第二天，刚把客商送出门，众乡绅便一齐到了。小山忙叫小厮把皮箱搬出来，同时预备好天平。只见一个小厮把四只皮箱叠成一摞，两手一捧就出来了，一点儿也不吃力。小山惊问：“这四只箱子有二百六七十斤重，怎么一趟就全搬出来了？”小厮说：“可不就是这么怪！那天搬进去的时候重得很，如今轻得跟个屁似的。不知是怎么回事。”</p></div></div><div class="pair" id="wsx-08-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>小山吃了一驚，逐只把封皮驗過，都不曾動，忙取鑰匙開看，每箱原是二百錠，一錠也不少，才放了心。就把天平上一邊放了法碼，一邊取銀子來兑。拈一錠上手，果然是屁輕的，仔細一看，你道是什麼東西？有《西江月》詞為證：硬紙一層作骨，外糊錫箔如銀。</p></div><div class="modern"><h4>白话 · 70</h4><p>小山吃了一惊，一只只查验封条，都没动过。赶忙取钥匙打开看，每箱还是二百锭，一锭不少，这才放心。便在天平一边放上砝码，另一边要拿银子来称。拈起一锭，果然轻得跟个屁似的。仔细一看，你说是什么东西？有一首《西江月》为证：
+拿一层硬纸做里头的骨架，
+外头糊上锡箔，亮得像银子。</p></div></div><div class="pair" id="wsx-08-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>原來面上細絲紋，都是盔痕板櫻看去自應五兩，稱來不上三分。</p></div><div class="modern"><h4>白话 · 71</h4><p>原来表面细细的银丝纹，
+都是模子压下、印板印出的花纹。
+瞧着准有五两重，
+上秤却还不到三分。</p></div></div><div class="pair" id="wsx-08-p72"><div class="original" lang="zh-Hant"><h4>原文 · 72</h4><p>下爐一試假和真，變做蝴蝶滿空飛荊原來都是些紙錠。小山把眼睛定了一會，對眾人道：「不好了，青天白日被鬼騙了，這四皮箱都是紙錠，要他何用？」</p></div><div class="modern"><h4>白话 · 72</h4><p>放进炉里一试是真是假，
+全变成了蝴蝶，满天飞散。
+原来尽是些纸元宝！小山定了半天神，才对众人说：“不好了，大白天叫鬼骗了！这四箱子全是纸元宝，拿它有什么用？”</p></div></div><div class="pair" id="wsx-08-p73"><div class="original" lang="zh-Hant"><h4>原文 · 73</h4><p>眾人都去取看，果然不差，你看我，我看你，一個也不做聲。</p></div><div class="modern"><h4>白话 · 73</h4><p>众人都上前拿起来看，果然一点儿不假。你看看我，我看看你，没一个吭声。</p></div></div><div class="pair" id="wsx-08-p74"><div class="original" lang="zh-Hant"><h4>原文 · 74</h4><p>小山想了一會道：「怪道他說姓田，田字乃鬼字的頭；又說在酆都縣住，酆都乃出鬼的所在，詳來一些不差。只有原籍蘇州的話沒有著落。是便是了，我和他前世無冤，今世無仇，為什麼裝這個圈套來弄我？」把紙錠捏了又看，中間隱隱約約卻像有行小字一般，拿到日頭底下仔細一認，果然有印板印的七個字道：不孝男王竺生奉。</p></div><div class="modern"><h4>白话 · 74</h4><p>小山想了一会儿，说：“难怪他说姓田，‘田’字可不就是‘鬼’字的脑袋？又说住在酆都县，酆都正是出鬼的地方。细想起来，样样都对得上。只有祖籍苏州那句话还没个着落。是倒是这么回事，可我跟他前世无冤，今生无仇，他干吗设这个圈套来整我？”捏着纸元宝再看，中间隐隐约约像有一行小字。拿到太阳底下细细一认，果然是刻板印出来的七个字：
+不孝男王竺生奉。</p></div></div><div class="pair" id="wsx-08-p75"><div class="original" lang="zh-Hant"><h4>原文 · 75</h4><p>小山看了，嚇得寒毛直豎，手腳亂抖，對眾人道：「原，原，原來是王竺生的父親怪我弄去他的家事，變做人來報仇的。這等看來，又合著原籍蘇州的話了。」小山只說眾人都是共事的，一齊遇了鬼，大家都要害怕。哪裡曉得鄉紳裡面有個不信鬼的，大喝一聲道：「老王，你把客人的銀子獨自一個藏了，故意鬼頭鬼腦弄這樣把戲來騙人。世上哪有鬼會賭錢的？他要報仇，怕扯你不到閻王面前去，要這等斯斯文文來和你玩耍？好好拿銀子出來，不要胡說！」</p></div><div class="modern"><h4>白话 · 75</h4><p>小山看了，吓得寒毛直竖，手脚乱抖，结结巴巴对众人说：“原、原、原来是王竺生的父亲，怪我弄走了他家产业，变成人来报仇的。这么看，祖籍苏州那句话也对上了。”
+小山只当大家都是合伙干的，同样撞见了鬼，必定都要害怕。哪里晓得乡绅里有个不信鬼的，大喝一声：“老王！你把客人的银子一个人藏了起来，故意鬼头鬼脑弄这种把戏骗人。世上哪有会赌钱的鬼？他要是想报仇，还怕没法把你拽到阎王面前，倒肯这样斯斯文文来陪你玩儿？老老实实把银子拿出来，少胡说！”</p></div></div><div class="pair" id="wsx-08-p76"><div class="original" lang="zh-Hant"><h4>原文 · 76</h4><p>眾人起先都在驚疑之際，聽了這番正論，就一唱百和起來道：「正是，你把好好的人打發去了，如今說這樣鬼話。就真正是鬼，也留他在這邊，我們自會問鬼討帳，那個教你會了下來？這票上的字，若是鬼寫的就罷了；若是人寫的，不怕他少我們一釐！」小山被眾人說得有口難分，又且寡不敵眾，再向前分剖幾句，被眾人一頓」光棍奴才「，教家人一起動手打了一頓，將索子鎖住，只要送官。小山跪下討饒道：「列位老爺請回，待小人一一賠還就是。」</p><p>眾人道：「要還就還，這個帳是冷不得的，任你田產屋業我們都要，只不許抬價。」小山思量道：「我這雞蛋怎麼對得石子過？若還到官，官府自然有他體面；況且票上又不曾寫出『賭錢』二字，怎麼賴得？刑罰要受，監牢要坐，銀子依舊要賠，也是我數該如此，不如寫還了罷。」就喚小廝取出紙筆，照王竺生當日的寫法，一掃千張，不完不住，只消半日工夫，把賭場上騙來的產業與祖父遺下的田地，盡銅鑄鐘，送得乾乾淨淨，連花園也住不成，依舊退還原主去了。</p></div><div class="modern"><h4>白话 · 76</h4><p>众人起初还半惊半疑，听了这一番堂堂正正的议论，立刻一唱百和：“正是！好好一个人，你先把他打发走，如今倒说起这种鬼话来。就算当真是鬼，也该把他留在这里，我们自会找鬼讨账，谁叫你把账揽下来的？票上的字要是鬼写的，那就算了。要是人写的，谅他也不敢少我们一厘！”
+小山给他们说得有口难辩，自己又寡不敌众。再上前分辩了几句，众人劈头盖脸骂他“无赖奴才”，叫仆人们一齐动手，痛打一顿，拿绳索捆住，非要送官不可。</p><p>小山跪下求饶：“请各位老爷先回，小人一定挨个儿赔还。”众人说：“要还现在就还，这笔账可不能放凉了！田地房屋，什么产业我们都收，只不许抬价。”
+小山心里想：“我这只鸡蛋，怎么碰得过石头？真上了公堂，官府自然得给他们面子。况且票上又没写出‘赌钱’两个字，怎么赖得掉？刑罚要受，监牢要坐，银子还得照赔。也是我命该如此，不如写契还了吧。”便叫小厮拿出纸笔，照着当年王竺生的写法，提笔飞快地写，一口气能写上千张，不把家底写光不住手。</p><p>只消半天工夫，赌场上骗来的产业，连祖上留下的田地，好比把所有的铜都拿去铸一口钟，全给送得干干净净。连那花园也住不成，照旧退还原主了。</p></div></div><div class="pair" id="wsx-08-p77"><div class="original" lang="zh-Hant"><h4>原文 · 77</h4><p>文書匣內剛剛留得一張欠票，做個海底遺珠，展開一看，原來是田客人欠下的五百兩賭債，約至三月後送還的。小山看了，又怕起來道：「他臨去之時，曾說生平再不失信，倘若三月後果然又來，如何了得？」只得叫幾個道士打了三日醮，將四皮箱紙錠連欠票一齊燒還，只求免來下顧。虧這一番懺悔，又活了三年才死。那些贏錢去的鄉紳，夜夜做夢，說田客人要來翻本，疑心成病，不上三年，也都陸續死）荊＊可見賭博一事，是極不好的。不但贏來的錢鈔，做不得人家；就是送去了人家，也損於陰德。如今世上不知多少王小山在陽間趁錢，多少王繼軒在陰間歎氣。他雖未必個個到陽間來尋你，只怕你終有一日到陰間去就他。若閻羅王也是開賭場的便好，萬一不好此道，這場官司就要輸與原告了。奉勸世人，三十六行的生意樁樁做得，只除了這項錢財，不趁也）好。</p></div><div class="modern"><h4>白话 · 77</h4><p>文书匣里恰好还剩一张欠票，倒像海底漏掉的一颗珍珠。展开一看，原来是田客商欠下的五百两赌债，约定三个月后送还的。小山看了，又害怕起来，心想：“他临走时说过，平生从不失信。万一三个月后果真又来，那还了得？”只好请几个道士做了三天法事，把四皮箱纸元宝连同欠票一起烧还给他，只求他千万别再光临。亏得这一番忏悔，小山又活了三年才死。那些赢了钱去的乡绅，夜夜做梦，梦见田客商说要来翻本，疑心成病，不到三年，也都一个接一个死光了。</p><p>
+可见赌博这件事，实在坏透了。赢来的钱攒不起一份家业，断送了别人家的产业，又损了自己的阴德。如今世上，不知有多少王小山在阳间赚钱，多少王继轩在阴间叹气。他们未必个个都会到阳间来找你，只怕你终有一天得去阴间找他们。要是阎王爷也开赌场，那还好办。万一他不爱这一道，这场官司可就要输给原告了。奉劝世人，三十六行的生意，样样做得。唯独这一门的钱，还是别挣的好。</p></div></div><div class="pair" id="wsx-08-p78"><div class="original" lang="zh-Hant"><h4>原文 · 78</h4><p>【評】</p></div><div class="modern"><h4>白话 · 78</h4><p>【评】</p></div></div><div class="pair" id="wsx-08-p79"><div class="original" lang="zh-Hant"><h4>原文 · 79</h4><p>這樣小說，竟該做仙方賣。為人子弟的，不可不買了看；為人父兄的，更不可不買了看。</p></div><div class="modern"><h4>白话 · 79</h4><p>这样的小说，真该拿来当仙方卖。做儿子、做弟弟的，不能不买来读读。做父亲、做兄长的，更不能不买来读读。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B707.html#wsx-07">上一篇 · 人宿妓穷鬼诉嫖冤</a> <a href="%E5%8D%B709.html#wsx-09">下一篇 · 变女为儿菩萨巧</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

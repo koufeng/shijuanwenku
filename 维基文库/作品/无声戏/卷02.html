@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无声戏 · 第二回 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>无声戏 · 第二回</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本回目录"><h2>本回目录</h2><ol><li><a href="#wsx-02">美男子避惑反生疑</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-02">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F02&amp;oldid=1339907" target="_blank" rel="noopener noreferrer">核对本回原文</a></div><p class="edition">清 · 李渔，号笠翁。序署伪斋主人 · 据中文维基文库《無聲戲》目录固定修订 818823，序和十二回各据分回固定修订。原文按网页正文段落收录，卷末【評】及评语另列，保留异字和疑缺符号。未逐叶校勘刻本。此处单列本书，《连城璧》本编与外编各有自己的书目。对应篇的同文沿用本库已译句，按本回重分段，异文和新增文字另译。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="wsx-02" tabindex="-1"><p class="kicker">无声戏 · 第二回</p><h2>美男子避惑反生疑</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%AE%98%E5%9C%BA%E5%85%AC%E6%A1%88">官场公案</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%A9%9A%E6%81%8B%E5%AE%B6%E5%BA%AD">婚恋家庭</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%8A%A8%E7%89%A9%E8%8D%89%E6%9C%A8">动物草木</a></p><div class="links"><a href="../../index.html#read?book=b-6ff71ba3450d28&amp;chapter=wsx-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F02&amp;oldid=1339907" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-wsx-02">回本书目录</a> <a href="#contents">回本回目录</a></div><section class="summary"><h3>篇章简介</h3><p>糖店和米店为一只量米的斗拦轿告状。知县叫人打得斗缝里的芝麻掉出来，又用水刷掉新写的店号，断清了斗的归属。这场惹人发笑的审问，引出成都一桩拿人性命作代价的错案。</p><p>童生蒋瑜为了避嫌把书房从后院搬到前面，邻家儿媳何氏却也被公婆催着换了房。两家越是防着，读书声越是紧跟着她。何氏收在匣子里的汉玉扇坠又莫名出现在蒋瑜的书架上。蒋瑜想卖钱，拿给邻居看，正中他们下怀。邻居们怂恿平日爱传人家丑的赵玉吾，把儿媳妇和蒋瑜告上了公堂。</p><p>知府看见扇坠，听了众人如出一辙的证词，又看何氏貌美、丈夫粗陋，便认定二人通奸，夹打蒋瑜逼他认罪。蒋瑜为筹医药费退了婚，何氏被遣回娘家，赵玉吾却把蒋瑜原先聘定的陆姑娘娶进门给儿子做妻子。</p><p>知府夫人从丈夫床头的墙洞取出儿媳的一只绣鞋，逼得守寡的儿媳含冤自尽。一个月后，知府拆开墙洞，发现老鼠窝里连府衙丢失的第一张状纸都有。他重新开堂，派人从蒋家鼠穴搜出和玉坠系在一起的香坠，才洗清两人的冤情。他把何氏许配给蒋瑜，上文自请罚俸，从此不敢轻用夹棍。篇末还特意驳斥了由这桩旧事传开的四川乡俗谣言。</p></section><p class="note">本回故事另见《连城璧》本编卷四《清官不受扒灰谤　义士难伸窃妇冤》。第4段“怒棋”疑为惊堂木。第11段“愉”、第26段“愧作”、第35段“乾金”分别按偷、愧怍、千金解。第35段所控拐逃、伤人是状纸上的指控。第42段本回说蒋瑜膝未着地，第52段另有知府对两处鞋踪的追问。末评借曲突徙薪的典故说老鼠本可早些解冤。</p><section class="texts"><h3>原文与逐段白话</h3><a href="#wsx-02-p60">跳到总评</a><div class="pair" id="wsx-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詩云：</p></div><div class="modern"><h4>白话 · 1</h4><p>有诗为证。</p></div></div><div class="pair" id="wsx-02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>從來廉吏最難為，不似貪官病可醫。</p></div><div class="modern"><h4>白话 · 2</h4><p>自古以来，最难当好的是清官，贪官身上的毛病倒还有药可医。</p></div></div><div class="pair" id="wsx-02-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>執法法中生弊竇，矢公公里受奸欺。</p></div><div class="modern"><h4>白话 · 3</h4><p>一心执法，偏有人钻了法令的空子。发誓秉公，偏在秉公的时候上了奸人的当。</p></div></div><div class="pair" id="wsx-02-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>怒棋響處民情抑，鐵筆搖時生命危。</p></div><div class="modern"><h4>白话 · 4</h4><p>惊堂木带着怒气一响，百姓的心里话就给压了回去。判案的铁笔一挥，人命就悬了起来。</p></div></div><div class="pair" id="wsx-02-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>莫道獄成無可改，好將山案自推移。</p></div><div class="modern"><h4>白话 · 5</h4><p>别说案子断了就改不得，哪怕是铁板钉钉的案子，也该自己动手推一推，看它动不动得了。</p></div></div><div class="pair" id="wsx-02-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>這首詩是勸世上做清官的，也要虛衷捨己，體貼民情，切不可說「我無愧於天，無怍於人，就審錯幾樁詞訟，百姓也怨不得我」這句話。那些有守無才的官府，個個拿來塞責，不知誤了多少人的性命。所以怪不得近來的風俗，偏是貪官起身有人脫靴，清官去後沒人屍祝，只因貪官的毛病有藥可醫、清官的過失無人敢諫的緣故。說便是這等說，教那做官的也難，百姓在私下做事，他又沒有千里眼、順風耳，哪裡曉得其中的曲直？</p><p>自古道：「無謊不成狀。」要告張狀詞，少不得無中生有、以虛為實才騙得准。官府若照狀詞審起來，被告沒有一個不輸的了。只得要審口供，那口供比狀詞更不足信。原、被告未審之先，兩邊都接了訟師，請了干證，就像梨園子弟串戲地一般，做官的做官，做吏的做吏，盤了又盤，駁了又駁，直說得一些破綻也沒有，方才來聽審。及至官府問的時節，又像秀才在明倫堂上講書地一般，哪一個不有條有理，就要把官府騙死也不難。</p></div><div class="modern"><h4>白话 · 6</h4><p>这首诗是劝世上的清官，也得虚心听人说话，放下自己的成见，体谅百姓的处境。千万别说：“我抬头对得起天，低头对得起人，就算断错几桩官司，百姓也不能怨我。”那些操守虽好、办事没本领的官儿，个个拿这句话来推卸责任，不知误了多少条人命。也难怪近来有这么一种风气，偏偏贪官离任，还有人脱下他的靴子留作纪念，清官走后，却没人给他立牌位烧香。只因贪官的毛病还有药可治，清官出了差错，谁也不敢劝他。</p><p>
+话虽这么说，当官的也难。百姓私下做的事，他又没长千里眼、顺风耳，哪里知道谁是谁非？老话说“无谎不成状”，要递一张状纸，总得凭空捏造几件事，把假的说成真的，才哄得官府肯受理。
+官府要是照着状纸断案，被告就没有一个能赢的。只好再审口供。
+偏偏口供比状纸更靠不住。还没开审，原告、被告两头都接来了替人包揽官司的讼师，请齐了证人，活像戏班子排戏，扮官的扮官，扮吏的扮吏，盘问了一遍又一遍，反驳了一回又一回，直练到说话一点破绽也没有，才来听审。等官老爷一开口问，又像秀才站在明伦堂上讲解经书，哪一个说起话来不头头是道？要把老爷骗个死死的，也不费事。</p></div></div><div class="pair" id="wsx-02-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>那官府未審之先，也在後堂與幕賓串過一次戲了出來的。</p></div><div class="modern"><h4>白话 · 7</h4><p>当官的呢，开审以前，也早在后堂跟自己的师爷排过一场戏才出来的。</p></div></div><div class="pair" id="wsx-02-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>此時只看兩家造化，造化高的合著後堂的生旦，自然贏了；造化低的合著後堂的淨丑，自然輸了，這是一定的道理。難道造化高的裡面就沒有幾個僥倖的、造化低的裡面就沒有幾個冤屈的不成？所以做官的人，切不可使百姓撞造化。我如今先說一個至公至明、造化撞不去的做個引子。</p></div><div class="modern"><h4>白话 · 8</h4><p>到这时候，就看两家的运气了。运气好，刚好对上了后堂那出戏里的正面人物，生也好，旦也好，自然赢。运气差，对上了后堂戏里的花脸、小丑，自然输。这个道理是一定的。
+难道走运的里头就没有几个侥幸占了便宜的，倒霉的里头就没有几个受了冤枉的？所以做官的人，千万不能叫百姓靠碰运气打官司。我先讲一位最公正、最明察的官儿，在他跟前想碰运气也碰不成，拿来做个引子。</p></div></div><div class="pair" id="wsx-02-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>崇禎年間，浙江有個知縣－－忘其姓名－－性極聰察，慣會審無頭公事。一日在街上經過，有對門兩下百姓爭嚷。一家是開糖店的，一家是開米店的，只因開米店的取出一個巴斗量米，開糖店的認出是他的巴鬥，開米店的又說他冤民做賊，兩下爭鬧起來。見知縣抬過，截住轎子齊稟。知縣先問賣糖的道：「你怎麼講？」賣糖的道：「這個巴鬥是小的家裡的，不見了一年，他今日取來量米，小的走去認出來，他不肯還小的，所以稟告老爺。」知縣道：「巴鬥人家都有，焉知不是他自置的？」賣糖的道：「巴鬥雖多，各有記認。這是小的用熟的，難道不認得？」說完，知縣又叫賣米的審問。賣米的道：「這巴鬥是小的自己辦的，放在家中用了幾年，今日取出來量米，他無故走來冒認。巴鬥事小，小的怎肯認個賊來？求老爺詳察。」</p></div><div class="modern"><h4>白话 · 9</h4><p>崇祯年间，浙江有位知县，姓名我忘了，天生精明，最会审那些理不出头绪的案子。一天，他从街上过，遇见两家门对门的百姓在吵嘴。一家开糖店，一家开米店。卖米的拿出一只斗来量米，卖糖的认出是自家的斗，卖米的却说他诬赖好人做贼，两下争吵起来。看见知县的轿子过来，两个人一齐拦轿喊冤。
+知县先问卖糖的：“你怎么说？”卖糖的说：“这只斗是我家的，丢了一年了。他今天拿出来量米，我走过去认了出来，他不肯还我，这才来禀告老爷。”知县说：“斗家家都有，怎么知道就不是他自己买的？”卖糖的说：“斗虽多，各有各的记号。我用惯的东西，难道还认不出？”问完了，知县又叫卖米的过来问。
+卖米的说：“这只斗是我自己买的，在家里用了好几年。今天拿出来量米，他没来由就过来冒认。斗是小事，我哪肯认下个贼名？求老爷查个明白。”</p></div></div><div class="pair" id="wsx-02-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>知縣道：「既是你自己置的，可有什麼憑據？」賣米的道：「上面現有字號。」知縣取上來看，果然有「某店置用」四字。</p></div><div class="modern"><h4>白话 · 10</h4><p>知县问：“既然是自己买的，有什么凭据？”卖米的说：“上头明明写着店号。”知县拿来一看，果然有“某店置用”四个字。</p></div></div><div class="pair" id="wsx-02-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>又問他道：「這字是買來就寫的，還是用過幾時了寫的？」賣米的應道：「買來就寫的。」知縣道：「這樁事叫我也不明白，只得問巴鬥了，巴鬥，你畢竟是哪家的？」一連問了幾聲，看的人笑道：「這個老爺是癡的，巴鬥哪裡會說話？」知縣道：「你若再不講，我就要打了！」果然丟下兩根籤，叫皂隸重打，皂隸當真行起杖來。一街兩巷的人幾乎笑倒。打完了，知縣對手下人道：「取起來看下面可有什麼東西？」</p><p>皂隸取過巴鬥，朝下一看，回覆道：「地下有許多芝麻。」知縣笑道：「有了干證了。」叫那賣米的過來：「你賣米的人家，怎麼有芝麻藏在裡面？這分明是糖坊裡的傢伙，你為何徒賴他的？」賣米的還支吾不認，知縣道：「還有個姓水的干證，我一發叫來審一審。這字若是買來就寫的，過了這幾年自然洗刷不去；若是後來添上去的，只怕就見不得水面了。」即取一盆水，一把筅帚，叫皂隸一頓洗刷，果然字都不見了。</p><p>知縣對賣米的道：「論理該打幾板，只是怕結你兩下的冤仇。以後要財上分明，切不可如此。」又對賣糖的道：「料他不是愉你的，或者對門對戶借去用用，因你忘記取討，他便久假不歸。又怕你認得，所以寫上幾個字。這不過是貪愛小利，與逾牆挖壁的不同，你不可疑他作賊。」說完，兩家齊叫青天，嗑頭禮拜，送知縣起轎去了。</p></div><div class="modern"><h4>白话 · 11</h4><p>又问：“这几个字是买来就写的，还是用了一阵子才写的？”卖米的答：“买来就写的。”知县说：“这件事连我也弄糊涂了，只好问问这只斗。斗啊斗，你到底是谁家的？”一连问了好几声。旁边看热闹的都笑了：“这位老爷是个傻子，斗哪会说话？”知县又说：“你再不开口，我可要打了！”果真丢下两支签，叫差役狠狠地打。
+差役当真抡起板子打起斗来，满街满巷的人几乎笑倒。打完了，知县吩咐手下人：“把斗拿起来，看看底下有什么？”</p><p>差役拿开斗，低头一看，回道：“地上好些芝麻。”知县笑道：“这就有证人了。”叫过卖米的来：“你是卖米的，怎么斗里倒藏着芝麻？这明明是糖坊里的家伙，你为什么硬赖着不给人家？”
+卖米的还吞吞吐吐不肯认。知县说：“还有一位姓水的证人，我索性也叫来问问。要是买来就写了字，过了这几年，自然刷不掉。若是后来才添上去的，这几个字只怕见不得水的面了。”马上叫人端盆水，拿把竹刷子来，让差役使劲一刷，果然字全没了。</p><p>知县对卖米的说：“照理该打你几板，只怕从此你两家结了仇。往后钱财上得分清楚，千万别再干这种事。”又对卖糖的说：“我想这只斗也未必是他偷的。也许两家门对门，他借过去用用，你忘了要，他就一直借着不还。又怕你认出来，才写上几个字。这不过是贪点小便宜，跟翻墙掏洞进屋偷东西的可两样，你别疑心他是贼。”说完，两家齐声高喊“青天大老爷”，磕头行礼，送知县起轿走了。</p></div></div><div class="pair" id="wsx-02-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>那些看的人沒有一個不張牙吐舌道：「這樣的人才不枉教他做官。」至今傳頌以為奇事。</p></div><div class="modern"><h4>白话 · 12</h4><p>看热闹的个个惊得张嘴伸舌头，说：“叫这样的人当官，才算没选错人！”直到如今，大伙儿还把这件奇事挂在嘴上夸呢。</p></div></div><div class="pair" id="wsx-02-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>看官，要曉得這事雖奇，也還是小聰小察，只當與百姓講個笑話一般，無關大體。做官的人既要聰明，又要持重，凡遇鬥毆相爭的小事，還可以隨意判斷。只有人命、姦情二事，一關生死，一關名節，須要靜氣虛心，詳審覆讞。就是審得九分九釐九毫是實，只有一毫可疑，也還要留些餘地，切不可草草下筆，做個鐵案如山，使人無可出入。如今的官府只曉得人命事大，說到審姦情，就像看戲文的一般，巴不得借他來燥脾胃。</p></div><div class="modern"><h4>白话 · 13</h4><p>各位，这事虽奇，也还只算得上小聪明、小机灵，权当跟百姓说个笑话罢了，不关大局。做官既要聪明，又要稳重。遇上打架拌嘴的小事，还可以看着情形随手处理。只有人命、奸情两类案子，一件牵涉生死，一件牵涉名节，务必沉住气，虚心听，细细审，反复核。就算十分里有九分九厘九毫已经坐实，只剩一毫可疑，也得留些余地。千万别草草下笔，断成一桩山也似的铁案，叫人连翻身的余地也没有。
+如今的官老爷只知道人命案非同小可，说到审男女私情，却跟看戏一样，巴不得借这事过过瘾。</p></div></div><div class="pair" id="wsx-02-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>不知姦情審屈，常常弄出人命來，一事而成兩害，起初哪裡知道？如今聽在下說一個來，便知其中利害。</p></div><div class="modern"><h4>白话 · 14</h4><p>哪里知道奸情一旦判错，往往又闹出人命来，一件事害人两遭。起先谁会想到这一步？且听我讲一件事，各位就知道厉害了。</p></div></div><div class="pair" id="wsx-02-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>正德初年，四川成都府華陽縣有個童生，姓蔣名瑜，原是舊家子弟。父母在日，曾聘過陸氏之女，只因喪親之後，屢遇荒年，家無生計，弄得衣食不週，陸家頗有悔親之意，因受聘在先，不好啟齒，蔣瑜長陸氏三年，一來因手頭乏鈔，二來因妻子還小，故此十八歲上，還不曾娶妻過門。</p></div><div class="modern"><h4>白话 · 15</h4><p>明朝正德初年，四川成都府华阳县有个还没考上秀才的读书人，姓蒋名瑜，原是大户人家的子弟。爹娘在世时，替他聘定了陆家的女儿。父母死后，接连遇上荒年，家里没个谋生的办法，连吃穿都顾不过来。
+陆家颇有些想退婚，又因早已收了聘礼，不好开口。蒋瑜比陆姑娘大三岁，一来手头没钱，二来未婚妻年纪还小，所以到了十八岁，还没把她娶过门。</p></div></div><div class="pair" id="wsx-02-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>他隔壁有個開緞鋪的，叫做趙玉吾，為人天性刻薄，慣要在窮人面前賣弄家私，及至問他借貸，又分毫不肯。更有一樁不好，極喜談人閨閫之事。坐下地來，不是說張家扒灰，就是說李家偷漢。所以鄉黨之內，沒有一個不恨他的。年紀四十多歲，止生一子，名喚旭郎。相貌甚不濟，又不肯長，十五六歲，只像十二三歲的一般。性子癡癡呆呆，不知天曉日夜。</p></div><div class="modern"><h4>白话 · 16</h4><p>他家隔壁开绸缎铺的，名叫赵玉吾，生来刻薄，见了穷人就爱夸耀家里有钱，真有谁开口向他借，半文也不肯。还有一样更坏，专爱打听议论别人内宅里的私事。一坐下来，张口便说张家的公公跟儿媳妇私通，闭口又说李家的媳妇偷汉子。街坊邻居没一个不恨他。
+赵玉吾四十多岁，只生了一个儿子，名叫旭郎。模样长得很不怎么样，个子又老长不高，十五六岁了，看起来才十二三岁。人也痴痴呆呆，连白天黑夜都弄不明白。</p></div></div><div class="pair" id="wsx-02-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>有個姓何的木客，家資甚富。妻生一子，妾生一女，女比趙旭郎大兩歲，玉吾因貪他殷實，兩下就做了親家。不多幾時，何氏夫妻雙雙病故。彼時女兒十八歲了，玉吾要娶過門，怎奈兒子尚小，不知人事；欲待不娶，又怕他兄妹年相彷彿，況不是一母生的，同居不便。玉吾是要談論別人的，只愁弄些話靶出來，把與別人談論，就央媒人去說，先接過門，待兒子略大一大，即便完親，何家也就許了。及至接過門來，見媳婦容貌又標緻，性子又聰明，玉吾甚是歡喜。只怕嫌他兒子癡呆，把媳婦頂在頭上過日，任其所欲，求無不與。哪曉得何氏是個貞淑女子，嫁雞逐雞，全沒有憎嫌之意。</p></div><div class="modern"><h4>白话 · 17</h4><p>当地有个姓何的木材商，家里很有钱。妻子生了个儿子，小妾生了个女儿，女儿比赵旭郎大两岁。赵玉吾看上何家有钱，两家就结了亲。没过多久，何家夫妻双双病故。
+那时何姑娘已经十八岁，赵玉吾想把她娶进门，无奈儿子年纪还小，不懂夫妻间的事。要是不娶，又怕何家兄妹年纪相仿，再说又不是一个娘生的，住在一起不方便。赵玉吾平日专爱议论别人，最怕自家闹出个把柄来给别人议论。便托媒人去说，先把姑娘接过门，等儿子再大一点，马上给他们完婚。何家也就答应了。
+等人接来了，见儿媳妇模样又漂亮，脑子又聪明，赵玉吾喜欢极了。只怕她嫌儿子呆，把她捧在头顶上过日子，随她的心意，要什么给什么。他哪里知道何氏为人贞静贤淑，认准了嫁鸡随鸡，一点也没嫌弃丈夫。</p></div></div><div class="pair" id="wsx-02-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>玉吾家中有兩個扇墜，一個是漢玉的，一個是迦楠香的，玉吾用了十餘年，不住地弔在扇上，今日用這一個，明日用那一個，其實兩件合來值不上十兩之數，他在人前騁富，說值五十兩銀子。一日要買媳婦的歡心，教妻子拿去任她揀個中意的用。</p></div><div class="modern"><h4>白话 · 18</h4><p>赵玉吾家里有两枚扇坠，一枚是汉代的玉，一枚是伽楠香木。十多年来，他扇子上总挂着一枚，今天挂这个，明天换那个。其实两件合起来还不值十两银子，他在人前摆阔，说值五十两。
+一天，他想讨儿媳妇欢心，叫妻子把扇坠拿去，让她挑个喜欢的用。</p></div></div><div class="pair" id="wsx-02-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>何氏拿了，看不釋手，要取這個，又丟不得那個；要取那個，又丟不得這個。玉吾之妻道：「既然兩個都愛，你一總拿去罷了。公公要用，他自會買。」何氏果然兩個都收了去，一般輪流弔在扇上。若有不用的時節，就將兩個結在一處，藏在紙匣之中。玉吾的扇墜被媳婦取去，終日捏著一把光光的扇子，鄰捨家問道：「你那五十兩頭如今哪裡去了？」玉吾道：「一向是房下收在那邊，被媳婦看見，討去用了。」眾人都笑了一笑，內中也有疑他扒灰，送與媳婦做表記的。也有知道他兒子不中媳婦之意，借死寶去代活寶的，口中不好說出，只得付之一笑。</p></div><div class="modern"><h4>白话 · 19</h4><p>何氏拿在手里，越看越舍不得放下。想要这个，舍不得那个，想要那个，又丢不下这个。
+婆婆说：“既然两个都喜欢，索性全拿去吧。你公公要用，他自己会买。”何氏果然两枚都收下了，也学着轮流往扇子上挂。
+两枚都不用的时候，她就把它们系在一起，收在一只纸匣子里。
+扇坠给了儿媳妇，赵玉吾成天只捏着一把光秃秃的扇子。邻居问：“你那五十两银子的宝贝，如今上哪儿去了？”赵玉吾说：“一直搁在我老婆那儿收着，叫儿媳妇看见，讨去用了。”大伙儿听了都笑了笑。
+有人疑心他这个做公公的跟儿媳妇有私情，拿了扇坠送她做信物。也有人自以为知道底细，认定他儿子不合儿媳妇的意，拿死宝贝去顶那个活宝贝。嘴上不好明说，只得一笑了之。</p></div></div><div class="pair" id="wsx-02-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>玉吾自悔失言，也只得罷了。</p></div><div class="modern"><h4>白话 · 20</h4><p>赵玉吾也懊悔自己说漏了嘴，可也只好算了。</p></div></div><div class="pair" id="wsx-02-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>卻說蔣瑜因家貧，不能從師，終日在家苦讀。書房隔壁就是何氏的臥房，每夜書聲不到四更不祝一日何氏問婆道：「隔壁讀書的是個秀才，是個童生？」婆答應道：「是個老童生，你問他怎的？」何氏道：「看他讀書這等用心，將來必定有些好處。」她這句話是無心說的，誰想婆竟認為有意。當晚與玉吾商量道：「媳婦的臥房與蔣家書房隔壁，日間的話無論有心無心，到底不是一件好事，不如我和你搬到後面去，教媳婦搬到前面來，使她朝夕不聞書聲，就不動憐才之念了。」玉吾道：「也說得是。」揀了一日，就把兩個房換轉來。</p></div><div class="modern"><h4>白话 · 21</h4><p>再说蒋瑜家贫，没钱跟先生读书，整天在家苦读。他的书房隔壁就是何氏的卧房，每晚读书声要到四更才停。一天，何氏问婆婆：“隔壁念书的是位秀才，还是个童生？”
+婆婆答：“是个考了多年的老童生。你问他干什么？”何氏说：“看他念书这么用功，往后一定有些出息。”她随口这么一说，哪料婆婆倒听出了别的意思。当天晚上便跟赵玉吾商量：“媳妇的卧房紧挨着蒋家的书房。白天那句话，不管她有心无心，总归不是好事。不如咱俩搬到后头去，叫媳妇搬到前头来。早晚听不见读书声，她就不会起爱惜人家才华的心思了。”赵玉吾说：“有道理。”选了个日子，把两间房对换过来。</p></div></div><div class="pair" id="wsx-02-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>不想又有湊巧的事，換不上三日，那蔣瑜又移到何氏隔壁，咿咿唔唔讀起書來。這是什麼緣故？只因蔣瑜是個至誠君子，一向書房做在後面的，此時聞得何氏在他隔壁做房，瓜李之嫌，不得不避，所以移到前面來。趙家搬房之事，又不曾知會他，他哪裡曉得？本意要避嫌，誰想反惹出嫌來？何氏是個聰明的人，明曉得公婆疑她有邪念，此時聽見書聲愈加沒趣，只說蔣瑜有意隨著她，又愧又恨。玉吾夫妻正在驚疑之際，又見媳婦面帶慚色，一發疑上加疑。</p><p>玉吾道：「看這樣光景，難道做出來了不成？」其妻道：「雖有形跡，沒有憑據，不好說破她，且再留心察訪。」看官，你道蔣瑜、何氏兩個搬來搬去弄在一處，無心做出有心的事來，可謂極奇極怪了，誰想還有怪事在後，比這樁事更奇十倍，真令人解說不來。一日蔣瑜在架上取書來讀，忽然書面上有一件東西，像個石子一般。取來細看，只見：形如雞蛋而略扁，潤似蜜蠟而不黃。手摸似無痕，眼看始知紋路密；遠觀疑有玷，近覘才識土斑生。做手堪誇，雕斲渾如生就巧；玉情可愛，溫柔卻似美人膚。歷時何止數千年，閱人不知幾百輩。</p></div><div class="modern"><h4>白话 · 22</h4><p>偏又有这么巧的事。搬了不到三天，那蒋瑜竟又搬到何氏隔壁，咿咿唔唔地念起书来了。
+这是怎么回事？原来蒋瑜是个再诚实正派不过的君子，书房本来一直设在后面。如今听说何氏住在隔壁，觉得瓜田李下总得避避嫌，才搬到了前面。赵家换房，又没人通知他，他怎么会知道？
+一心想避嫌，谁知倒招来了嫌疑。
+何氏是个聪明人，早知道公婆疑心她动了歪念头。这时候又听到读书声，越发没意思，只当蒋瑜故意跟着她搬，心里又羞又恨。</p><p>
+赵家夫妇本就惊疑不定，又见儿媳妇脸上带着羞色，更加起疑。赵玉吾说：“看这样子，难道两个人已经干出事来了？”妻子说：“虽有些可疑的迹象，到底没凭据，不好当面揭穿她。再留心查访查访吧。”各位，蒋瑜跟何氏搬来搬去，偏又挨到一块儿，无意间做出来的事倒像存心安排的一样，你说奇怪不奇怪？哪想后头还有件怪事，比这件更奇十倍，真叫人怎么说也说不明白。
+一天，蒋瑜从架上取书来读，忽见书面上搁着个小石子似的东西。</p><p>拿来仔细一瞧，只见它形似鸡蛋，稍稍扁些，润如蜜蜡，却不带黄。用手摸，光滑得没有一道痕，拿眼看，才知道纹路细密。远看像有瑕疵，凑近一瞧，才认出是在土里埋出的斑痕。好手艺，刻得就像天生的一般精巧！好玉质，温润柔和，恰似美人的肌肤！论年头，怕有几千年还不止，经手的人，也不知过了几百辈。</p></div></div><div class="pair" id="wsx-02-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>原來是個舊玉的扇墜。蔣瑜大駭道：「我家向無此物，是從哪裡來的？我聞得本境五聖極靈，難道是他攝來富我的不成？既然神道會攝東西，為什麼不攝些銀子與我？這些玩器寒不可衣，飢不可食，要他怎的？」又想一想道：「玩器也賣得銀子出來，不要管他，將來弔在扇上，有人看見要買，就賣與他。但不知價值幾何，遇著識貨的人，先央他估一估。」就將線穿好了，弔在扇上，走進走出，再不見有人問起。</p></div><div class="modern"><h4>白话 · 23</h4><p>原来是一枚古玉扇坠。蒋瑜大为惊讶：“我家从来没有这东西，哪儿来的？听说本地供的五圣十分灵验，难道是神仙把这东西搬来让我发财的？
+“既然神仙有本领搬东西，怎么不搬点银子给我？这种玩意儿冷了不能穿，饿了不能吃，要它干什么？”转念一想：“玩意儿也能卖出银子来。管它呢，先挂在扇子上，谁见了想买，就卖给他。
+“只不知道值多少钱，遇上识货的，先请他估个价。”于是穿好绳子，挂在扇子上。哪知拿着走进走出，始终没人问起。</p></div></div><div class="pair" id="wsx-02-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>這一日合該有事，許多鄰舍坐在樹下乘涼，蔣瑜偶然經過。</p></div><div class="modern"><h4>白话 · 24</h4><p>这一天活该出事，许多邻居坐在树下乘凉，蒋瑜碰巧从那里经过。</p></div></div><div class="pair" id="wsx-02-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>鄰舍道：「蔣大官讀書忒煞用心，這樣熱天，便在這邊涼涼了去。」蔣瑜只得坐下，口裡與人閒談，手中倒拿著扇子將玉墜掉來掉去，好啟眾人的問端。就有個鄰舍道：「蔣大官，好個玉墜，是哪裡來的？」蔣瑜道：「是個朋友送的，我如今要賣，不知價值幾何？列位替我估一估。」眾人接過去一看，大家你看我，我看你，都不則聲。蔣瑜道：「何如？可有個定價？」眾人道：「玩器我們不識，不好亂估，改日尋個識貨的來替你看。」蔣瑜坐了一會，先回去了。眾人中有幾個道：「這個扇墜明明是趙玉吾的，他說把與媳婦了，為什麼到他手裡來？莫非小蔣與他媳婦有些勾而搭之，送與他做表記的麼？」</p></div><div class="modern"><h4>白话 · 25</h4><p>邻居招呼他：“蒋大官人，你念书也太用功了！这么热的天，就在这儿凉快凉快再走吧。”蒋瑜只好坐下，嘴里跟大伙儿闲谈，手上倒拿着扇子，让玉坠晃来晃去，好引人开口问。
+果然有个邻居问：“蒋大官人，好一枚玉坠，哪儿来的？”蒋瑜说：“一个朋友送的。我想把它卖了，不知值几个钱，请各位替我估一估。”众人接过去一看，你看我，我看你，谁也不吭声。蒋瑜问：“怎么样？可有个准价？”大家说：“这种玩意儿我们不识货，不敢乱估。改天找个内行替你看看。”蒋瑜坐了一会儿，先回家了。有几个人便说：“这分明是赵玉吾的扇坠。他说给儿媳妇了，怎么又到小蒋手里来了？莫非小蒋跟他儿媳妇勾搭上了，拿这东西送他做信物？”</p></div></div><div class="pair" id="wsx-02-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>有幾個道：「他方才說是人送的，這個窮鬼，哪有人把這樣好東西送他？不消說是趙家媳婦嫌丈夫醜陋，愛他標緻，兩個弄上手，送他的了，還有什麼疑得？」有一個尖酸的道：「可恨那老王八平日輕嘴薄舌，慣要說人家隱情，我們偏要把這樁事塞他的口。」又有幾個老成的道：「天下的物件相同的多，知道是不是？明日只說蔣家有個玉墜，央我們估價，我們不識貨，教他來估，看他認不認就知道了。若果然是他的，我們就刻薄他幾句燥燥脾胃，也不為過。」</p><p>算計定了，到第二日等玉吾走出來，眾人招攬他到店中。坐了一會，就把昨日看扇墜估不出價來的話說了一遍，玉吾道：「這等，何不待我去看看？」有幾個後生的竟要同他去，又有幾個老成的朝後生搖搖頭道：「教他拿來就是了，何須去得？」看官，你道他為什麼不教玉吾去？他只怕蔣瑜見了對頭，不肯拿出扇墜來，沒有憑據，不好取笑他。故此只教一兩個去，好騙他的出來。這也是慮得到的去處。誰知蔣瑜心無愧作，見說有人要看，就交與他，自己也跟出來。見玉吾高聲問道：「老伯，這樣東西是你用慣的，自然瞞你不得，你道價值多少？」</p></div><div class="modern"><h4>白话 · 26</h4><p>另几个人说：“他刚才说是人送的。就他这个穷鬼，谁肯送这么好的东西给他？不用说，准是赵家媳妇嫌自己丈夫丑，看上小蒋长得俊，两人好上了，送给他的。这还有什么可疑的？”有个嘴尖的说：“可恨那老王八平日那么嘴贱，专爱说人家的私事。这一回咱们偏要拿这件事堵他的嘴。”也有几个老成的说：“天下一样的东西多着呢，谁知道是不是他的？明天只说蒋家有个玉坠托咱们估价，咱们不识货，请他来估。</p><p>看他认不认得，不就知道了？要果然是他的，咱们刻薄他几句，出出气，也不为过。”大家就这么说定了。
+第二天等赵玉吾出来，大伙儿招呼他进店。坐了一会儿，就说起昨天看了扇坠、估不出价的事。赵玉吾说：“那何不让我去看看？”几个年轻人马上要陪他去，几个年长的却朝年轻人摇摇头：“叫他拿来就是，何必亲自跑一趟？”各位猜猜，他们为什么不让赵玉吾去？就怕蒋瑜看见对头上门，不肯拿出扇坠来，手上没了凭据，就没法取笑赵玉吾了。</p><p>所以只打发一两个人去，好把东西哄出来。这一层也真亏他们想得周到。
+谁知蒋瑜问心无愧，听说有人要看，马上把扇坠交给来人，自己也跟了出来。一见赵玉吾，便高声问：“老伯，这种东西您用惯了的，自然瞒不过您。依您看值多少？”</p></div></div><div class="pair" id="wsx-02-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>玉吾把墜子捏了，仔細一看，登時換了形，臉上脹得通紅，眼裡急得火出。眾人的眼睛相在他臉上，他的眼睛相在蔣瑜臉上，蔣瑜的眼睛沒處相得，只得笑起來道：「老伯。莫非疑我寒儒家裡，不該有這件玩器麼？老實對你說，是人送與我的。」玉吾聽見這兩句話，一發火上添油，只說蔣瑜睡了他的媳婦，還當面譏消他，竟要咆哮起來。</p></div><div class="modern"><h4>白话 · 27</h4><p>赵玉吾捏住坠子，定睛一看，顿时变了脸色，满脸涨得通红，急得两眼冒火。众人的眼睛都盯着他的脸，他的眼睛却死盯着蒋瑜的脸。
+蒋瑜的眼睛没处搁，只好笑起来：“老伯莫非是觉得，我一个穷书生，家里不该有这样的玩意儿？实话告诉您，是别人送我的。”
+这两句话落在赵玉吾耳朵里，越发火上浇油。只当蒋瑜睡了他儿媳妇，还要当面讥笑他，眼看就要吼出来了。</p></div></div><div class="pair" id="wsx-02-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>仔細想一想道：「眾人在面前，我若動了聲色，就不好開交，這樣醜事，揚開來不成體面。」只得收了怒色，換做笑容，朝蔣瑜道：「府上是舊家，玩器盡有，何必定要人送？只因舍下也有一個，式樣與此相同，心上躊躇，要買去湊成一對。恐足下要索高價。故此察言觀色，才敢啟口。」蔣瑜道：「若是老伯要，但憑見賜就是，怎敢論價？」眾人看見玉吾的光景，都曉得是了，到背後商量道：「他若拚幾兩銀子，依舊買回去滅了跡，我們把什麼塞他的嘴？」</p><p>就生個計較，走過來道：「你兩個不好論價，待我們替你們作中。趙老爹家那一個，與迦楠墜子共是五十兩銀子買的，除去一半，該二十五兩。如今這個待我們拿了，趙老爹去取出那一個來比一比好歹，若是那個好似這個，就要減幾兩；若是這個好似那個，就要增幾兩；若是兩個一樣，就照當初的價錢，再沒得說。」玉吾道：「那一個是婦人家拿去了，哪裡還討得出來？」眾人道：「豈有此理，公公問媳婦要，怕她不肯？</p><p>你只進去討。只除非不在家裡就罷了，若是在家裡，自然一討就拿出來的。」一面說，一面把玉墜取來藏在袖中了。玉吾被眾人逼不過，只得假應道：「這等且別，待我去討。肯不肯明日回話。」眾人做眼做勢的作別，蔣瑜把扇墜放在眾人身邊，也回去了。</p></div><div class="modern"><h4>白话 · 28</h4><p>转念细想：“这么多人在跟前，我一露声色，可就下不了台了。家丑传出去，多没脸！”
+只好把怒气压下，换上一副笑脸，对蒋瑜说：“府上是世家，这种玩意儿多的是，何必非得人送？只因我家也有一枚，样式跟这枚一样，我心里正盘算着买回去配成一对，又怕你开价太高，才要先看看你的脸色，掂量着怎么开口。”蒋瑜说：“老伯要的话，随您赏多少就是了，我哪敢跟您讲价？”
+众人看他这副模样，就知道是他家的了。</p><p>走到背后商量：“他要是舍得花几两银子，买回去一灭迹，咱们拿什么堵他的嘴？”便想出个主意，走过来说：“你二位不好意思谈价，让我们来做个中人。
+“赵老爹家那一枚，连同那枚伽楠香坠，一共花了五十两银子买的。去掉一半，该值二十五两。现在这枚先让我们拿着，请赵老爹把家里那枚取出来，比比好坏。若是家里的比这枚好，这枚就该减几两。要是这枚更好，就该加几两。要是两个一样，就照原价，没二话。”</p><p>
+赵玉吾说：“家里那枚叫女人家拿去了，哪还要得回来？”众人说：“哪有这话！公公向儿媳妇要东西，还怕她不给？你只管进去讨。除非东西已经不在家里，那就没法子。只要在家，自然一要就拿出来了。”
+一边说，一边早把玉坠拿过来藏进了袖子。赵玉吾给大家逼得没法，只得敷衍道：“那就先告辞，等我去讨讨看。肯不肯给，明天再来回话。”众人挤眉弄眼地跟他道了别。蒋瑜也把扇坠留在大伙儿手里，自己回家去了。</p></div></div><div class="pair" id="wsx-02-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>卻說玉吾怒氣沖沖回到家中，對妻子一五一十說了一遍。</p></div><div class="modern"><h4>白话 · 29</h4><p>且说赵玉吾怒冲冲回到家，把事情原原本本跟妻子说了一遍。</p></div></div><div class="pair" id="wsx-02-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>說完，摩胸拍桌，氣個不了。妻子道：「物件相同的盡多，或者另是一個，也不可知。待我去討討看。」就往媳婦房中，說：「公公要討玉墜做樣，好去另買，快拿出來。」何氏把紙匣揭開一看，莫說玉墜，連迦楠香的都不見了。只得把各箱各籠倒翻了尋，還不曾尋得完，玉吾之妻就罵起來道：「好淫婦，我一向如何待你？你做出這樣醜事來！扇墜送與野老公去了，還故意東尋西尋，何不尋到隔壁人家去！」</p><p>何氏道：「婆婆說差了，媳婦又不曾到隔壁人家去，隔壁的人又不曾到我家來，有什麼醜事做得？」玉吾之妻道：「從來偷情的男子，養漢的婦人，個個是會飛的，不須從門裡出入。這牆頭上，房樑上，哪一處爬不過人來，丟不過東西去？」何氏道：「照這樣說來，分明是我與人有什麼私情，把扇墜送他去了。這等還我一個憑據！」說完，放聲大哭，顛作不了，玉吾之妻道：「好潑婦，你的贓證現被眾人拿在那邊，還要強嘴！」就把蔣瑜拿與眾人看、眾人拿與玉吾看的說話備細說了一遍。說完，把何氏勒了一頓面光。何氏受氣不過，只要尋死。</p></div><div class="modern"><h4>白话 · 30</h4><p>说完还捶着胸口拍桌子，气个没完。
+妻子说：“一样的东西多着呢，说不定另外还有一枚。我去要要看。”便到儿媳妇房里说：“你公公要拿玉坠做个样子，照着另买一个。快拿出来。”何氏揭开纸匣一看，别说玉坠，连伽楠香那枚也不见了。只得把一只只箱笼翻个底朝天，到处找。
+还没找完，婆婆就骂了起来：“你这淫妇！我平日怎么待你的，你竟干出这种丑事来！扇坠都送给野男人了，还装模作样东找西找，怎么不到隔壁人家去找！”</p><p>何氏说：“婆婆这话说错了。媳妇又没到隔壁去过，隔壁的人也没上咱家来过，能做出什么丑事来？”婆婆说：“自古以来，偷情的男人，养汉的女人，哪一个不会飞？哪里用得着走门！这墙头上，房梁上，哪里爬不过个人来，哪里扔不过件东西去？”何氏说：“照这么说，明摆着是说我跟人有私情，把扇坠送给他了。既然这么说，倒拿个凭据给我看呀！”
+说完放声大哭，闹个没完。
+婆婆说：“好个泼妇！</p><p>你的赃物证据明明就在大伙儿手上，还要嘴硬！”便把蒋瑜怎样拿给众人看，众人又怎样拿给赵玉吾看，细细说了一遍。说罢，照何氏脸上狠狠扇了一顿耳光。
+何氏受不了这口气，一心要寻死。</p></div></div><div class="pair" id="wsx-02-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>玉吾恐怕鄰舍知覺，難於收拾，只得倒叫妻子忍耐，吩咐丫鬟勸住何氏。</p></div><div class="modern"><h4>白话 · 31</h4><p>赵玉吾怕邻居听见了不好收场，反倒叫妻子忍着点，又吩咐丫鬟劝住何氏。</p></div></div><div class="pair" id="wsx-02-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>次日走出門去，眾人道：「扇墜一定討出來了？」玉吾道：「不要說起，房下問媳婦要，她說娘家拿去了，一時討不來，待慢慢去齲」眾人道：「她又沒有父母，把與哪一個？難道送她令兄不成？」有一個道：「他令兄與我相熟的，待我去討來。」說完，起身要走。玉吾慌忙止住道：「這是我家的東西，為何要列位這等著急？」眾人道：「不是，我們前日看見，明明認得是你家的，為什麼在他手裡？起先還只說你的度量寬弘，或者明曉得什麼緣故把與他的，所以拿來試你。不想你原不曉得，畢竟是個正氣的人。如今府上又討不出那一個，他家又現有這一個，隨你什麼人，也要疑惑起來了。我們是極有涵養的，尚且替你耐不住，要查個明白；你平素是最喜批評別人的，為何輪到自己身上，就這等厚道起來？」玉吾起先的肚腸一昧要忍耐，恐怕查到實處，要壞體面。壞了體面，媳婦就不好相容。</p></div><div class="modern"><h4>白话 · 32</h4><p>第二天一出门，大家就问：“扇坠一定要出来了吧！”赵玉吾说：“别提了。我老婆跟儿媳妇要，她说娘家拿去了，一时要不回来，得慢慢去取。”众人说：“她爹娘都不在了，给了谁？难道给了她哥哥？”有一个便说：“她哥哥跟我熟，我去讨来。”
+说着，站起身来就要走。
+赵玉吾赶紧拦住：“我自家的东西，何必劳各位这么着急？”大家说：“话不能这么讲。前天我们一看就认出是你家的东西，怎么到了他手里？</p><p>起先只当你肚量大，说不定明知道为了什么给了他，才拿来试试你。没想到你竟蒙在鼓里，到底还是个正派人。如今你家里又拿不出那一枚，他手里偏现成有这一枚，换了谁也得起疑。我们这么有涵养的人，都替你咽不下这口气，想查个明白。你平常最爱说长道短，怎么轮到自己头上，倒这么厚道了？”赵玉吾原本打定主意忍下这口气，怕一查果真有事，自己脸面上过不去，脸面一丢，也就再容不下儿媳妇了。</p></div></div><div class="pair" id="wsx-02-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>所以只求掩過一時，就可以禁止下次，做個啞婦被奸，朦朧一世也罷了。誰想人住馬不住，被眾人說到這個地步，難道還好存厚道不成？只得拚著媳婦做事了。就對眾人歎一口氣道：「若論正理，家醜不可外揚。如今既蒙諸公見愛，我也忍不住了。一向疑心我家淫婦與那個畜生有些勾當，只因沒有憑據，不好下手。如今有了真贓，怎麼還禁得住？只是告起狀來，須要幾個干證，列位可肯替我出力麼？」眾人聽見，齊聲喝采道：「這才是個男子，我們有一個不到官的，必非人類。你快去寫起狀子來，切不可中止。」</p></div><div class="modern"><h4>白话 · 33</h4><p>只要能把眼前这一次遮掩过去，往后就可以防着她再犯。自己权当是个受了奸污说不出口的哑巴女人，糊里糊涂过一辈子也罢。
+哪料人想勒住缰绳，马却刹不住脚。叫大伙儿说到这个地步，难道还能装厚道人？
+只得豁出去，宁可不要这个儿媳妇，也得闹上一场了。
+他对着众人叹了一口气：“照理说，家丑不可外扬。如今承蒙各位这么关心我，我也忍不下去了。早就疑心我家那淫妇跟那个畜生有勾当，只因手上没凭据，不好动手。如今有了真凭实据，怎么还忍得住？只是一打官司，少不得要几个证人，各位肯帮我这个忙吗？”
+大家一听，齐声叫好：“这才是个男子汉！我们哪个不到公堂上去作证，哪个就不算人。你快去写状子，千万别半途撒手。”</p></div></div><div class="pair" id="wsx-02-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>玉吾別了眾人，就尋個訟師，寫一張狀道：</p></div><div class="modern"><h4>白话 · 34</h4><p>赵玉吾辞别众人，找个讼师写下状纸。状上说：</p></div></div><div class="pair" id="wsx-02-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>告狀人趙玉吾，為奸拐戕命事：獸惡蔣瑜，欺男幼懦，覬媳姿容，買屋結鄰，穴牆窺誘。豈媳憎夫貌劣，苟合從奸，明去暗來，匪朝伊夕。忽於本月某夜，席捲衣玩乾金，隔牆拋運，計圖挈拐。身覺喊鄰圍救，遭傷幾斃。通裡某等參證，竊思受辱被奸，情方切齒，誆財殺命，勢更寒心。叩天正法，扶倫斬奸。上告。</p></div><div class="modern"><h4>白话 · 35</h4><p>“告状人赵玉吾，控告通奸、拐逃、伤人害命之事。恶棍蒋瑜，行为如同禽兽，欺我儿子年幼懦弱，贪图我儿媳妇的美貌，特地买房与我为邻，凿穿墙壁窥探勾引。
+“儿媳妇嫌丈夫相貌丑陋，便顺从他做下奸情。两人明里来往，暗地私通，已经不只一天两天。忽在本月某天夜里，卷起价值千金的衣物珍玩，隔墙抛送，图谋一同拐逃。我发觉了，喊邻居前来围救，反被打伤，几乎丧命。有街坊某某等人可以到堂作证。想我家蒙受通奸的耻辱，已恨得咬牙切齿，如今又骗钱又害命，更叫人胆寒。叩求青天大老爷依法惩办，扶持人伦，诛除奸人。谨此上告。”</p></div></div><div class="pair" id="wsx-02-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>卻說那時節成都有個知府，做官極其清正，有「一錢太守」之名。又兼不任耳目，不受囑托，百姓有狀告在他手裡，他再不批屬縣，一概親提。審明白了，也不申上司，罪輕的打一頓板子，逐出免供；罪重的立刻斃諸杖下。他生平極重的是綱常倫理之事，他性子極惱的是傷風敗俗之人。凡有姦情告在他手裡，原告沒有一個不贏，被告沒有一個不輸到底。趙玉吾將狀子寫完，竟奔府裡去告。知府閱了狀詞，當堂批個「准」字，帶入後衙。次日檢點隔夜的投文。別的都在，只少了一張告姦情的狀子。知府道，「必定是衙門人抽去了。」及至升堂，將值日書吏夾了又打，打了又夾，只是不招。只得差人教趙玉吾另補狀來。狀子補到，即使差人去拿。</p></div><div class="modern"><h4>白话 · 36</h4><p>话说当时成都有位知府，做官极其清廉正直，得了个“一钱太守”的名声。他又不肯拿别人当自己的耳目，也不接受人家说情请托。百姓递到他手里的状纸，从来不批给下属各县去办，一律亲自提审。审明白了，也不呈报上司。罪轻的打一顿板子，连口供也不用写就赶了出去，罪重的当场乱棍打死。
+他平生最看重的，是人伦纲常，最恼恨的，是败坏风俗的人。凡是告到他手里的奸情案子，原告没有一个不赢，被告没有一个不输个彻底。
+赵玉吾写好状纸，直奔府衙告状。知府看了状词，当堂批了个“准”字，带进后衙。第二天清点头一天收的文书，别的都在，单单少了那张告奸情的状纸。知府说：“准是衙门里有人偷偷抽走了。”
+等到升堂，把当天值班的书吏夹了又打，打了又夹，那人硬是不招。没法子，只好派人叫赵玉吾另补一张状纸。状纸一到，马上派差役去拿人。</p></div></div><div class="pair" id="wsx-02-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>卻說蔣瑜因扇墜在鄰捨身邊，日日去討，見鄰舍只將別話支吾，又聽見趙家婆媳之間，吵吵鬧鬧，甚是疑心；及至差人奉票來拘，才知扇墜果是趙家之物。心上思量道：「或者是他媳婦在樑上窺我，把扇墜丟下來，做個潘安擲果的意思。我因讀書用心，不曾看見也不可知。我如今理直氣壯，到官府面前照直說去，官府是吃鹽米的，料想不好難為我。」故此也不訴狀，竟去聽審。</p></div><div class="modern"><h4>白话 · 37</h4><p>再说蒋瑜，自从把扇坠留在邻居手里，天天去讨。见邻居只拿别的话搪塞，又听见赵家婆媳吵吵闹闹，心里很起疑。等差役拿着票来拘他，这才知道扇坠果真是赵家的。他心想：“说不定是他儿媳妇在房梁上偷看我，学那些往美男子潘安身上扔果子的女人，把扇坠朝我丢下来。我一心念书，没看见，也未可知。我既然有理，到了官老爷面前，只管照实说去。官老爷也是吃盐吃米的人，总不至于平白为难我吧。”所以连申辩的状子也没写，就去听审了。</p></div></div><div class="pair" id="wsx-02-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>不上幾日，差人帶去投到，掛出牌來，第一起就是奸拐戕命事。知府坐堂，先叫玉吾上去問道：「既是蔣瑜奸你媳婦，為什么兒子不告狀，要你做公的出名？莫非你也與媳婦有私，在房裡撞著姦夫，故此爭鋒告狀麼？」玉吾嗑頭道：「青天在上，小的是敦倫重禮之人，怎敢做禽獸聚麀之事？只因兒子年幼，媳婦雖娶過門，還不曾並親，雖有夫婦之名，尚無唱隨之實，況且年輕口訥，不會講話，所以小的自己出名。」</p><p>知府道：「這等，他奸你媳婦有何憑據？什麼人指見？從直講來。」玉吾知道官府明白，不敢駕言，只將媳婦臥房與蔣瑜書房隔壁，因蔣瑜挑逗媳婦，媳婦移房避他，他又跟隨引誘，不想終久被他姦淫上手；後來天理不容，露出贓據，被鄰舍拿住的話，從直說去。知府點頭道：「你這些話倒也像是真情。」又叫干證去審。只見眾人的話與玉吾句句相同，沒有一毫滲漏，又有玉墜做了奸贓，還有什麼疑得？就叫蔣瑜上去道：「你為何引誘良家女子，肆意姦淫？</p><p>又騙了許多財物，要拐她逃走，是何道理？」蔣瑜道：「老爺在上，童生自幼喪父，家貧刻苦，勵志功名，終日刺股懸樑，尚搏不得一領藍衫掛體，哪有功夫去鑽穴逾牆？只因數日之前，不知什麼緣故在書架上撿得玉墜一枚，將來弔在扇上，眾人看見，說是趙家之物，所以不察虛實，就告起狀來。這玉墜是他的不是他的，童生也不知道，只是與他媳婦並沒有一毫姦情。」知府道，「你若與她無奸，這玉墜是飛到你家來的不成？</p><p>不動刑具，你哪裡肯招！」叫皂隸：「夾起來！」皂隸就把夾棍一丟，將蔣瑜鞋襪解去，一雙雪白的嫩腿，放在兩塊檀木之中，用力一收，蔣瑜喊得一聲，暈死去了。</p></div><div class="modern"><h4>白话 · 38</h4><p>没过几天，差役把人带到府衙报到。审案牌一挂出来，头一起就是通奸、拐逃、谋害人命案。知府升堂，先叫赵玉吾上去问：“既是蒋瑜跟你儿媳妇通奸，为什么儿子不告状，倒要你做公公的出名？莫非你也跟儿媳妇有私情，在房里撞见了奸夫，为了争风吃醋才来告状？”赵玉吾磕头说：“青天大老爷在上，小的一向讲人伦、守礼法，哪敢像禽兽一样乱来？只因儿子年纪小，儿媳妇虽然娶过了门，还没圆房。</p><p>有夫妻的名分，还没做成真夫妻。再说他年纪轻，嘴又笨，不会说话，所以小的自己出面。”知府说：“既是这样，蒋瑜跟你儿媳妇通奸，有什么凭据？谁亲眼看见？老老实实说来。”赵玉吾看老爷精明，不敢再凭空编派，只把自以为是实情的一番话说了出来。儿媳妇的卧房紧挨着蒋瑜的书房，蒋瑜挑逗她，她换房躲避，蒋瑜又跟着搬来引诱，终于勾搭成奸。后来天理不容，露出赃物，叫邻居们当场拿住。</p><p>
+知府点头说：“你这几句话，倒像是真情。”又叫证人上来问。众人的话跟赵玉吾句句相合，丝毫不露破绽，又有玉坠当作通奸的物证，还有什么可疑的？便叫蒋瑜上来：“你为什么引诱良家女子，肆意奸淫？又骗去许多财物，想拐她逃走，这是什么道理？”蒋瑜说：“老爷在上，学生从小没了父亲，家里贫寒，一心苦读，立志求取功名。天天就差把头发吊在梁上、拿锥子刺大腿来催自己用功了，连一件秀才穿的蓝衫都还没挣到，哪有空钻墙洞、翻墙头？</p><p>只因几天前，不知怎么在书架上捡到一枚玉坠，拿来挂在扇子上。大家看了，说是赵家的东西，不分青红皂白就告起状来。玉坠究竟是不是他家的，学生也不知道。可跟他儿媳妇，实在没有半点私情。”知府说：“你要跟她没私情，这玉坠难道会自己飞到你家去？不用刑，你哪肯招！”便吩咐差役：“夹起来！”差役一把丢下夹棍，脱去蒋瑜的鞋袜，把他一双雪白细嫩的小腿放在两块檀木中间，用力一收。蒋瑜大叫一声，昏死过去。</p></div></div><div class="pair" id="wsx-02-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>皂隸把他頭髮解開，過了一會，方才甦醒，知府問道：「你招不招？」蔣瑜搖頭道：「並無姦情，叫小的把什麼招得？」知府又叫皂隸重敲。敲了一百，蔣瑜熬不過疼，只得喊道：「小的願招！」知府就叫鬆了。皂隸把夾棍一鬆，蔣瑜又死去一刻，才醒來道：「他媳婦有心到小的是真，這玉墜是她丟過來引誘小的的，小的以禮法自守，並不曾敢去姦淫她。老爺不信，只審那婦人就是了。」知府道：「叫何氏上來！」</p><p>看官，但是官府審姦情，先要看婦人的容貌。若還容貌醜陋，他還半信半疑；若是遇著標緻的，就道她有誨淫之具，不審而自明了。彼時何氏跪在儀門外，被官府叫將上去，不上三丈路，走了一二刻時辰，一來腳小，二來膽怯，及至走到堂上，雙膝跪下好像沒有骨頭的一般，竟要隨風吹倒，那一種軟弱之態，先畫出一幅美人圖了。知府又叫抬起頭來，只見她俊臉一抬，嬌羞百出，遠山如畫，秋波欲流，一張似雪的面孔，映出一點似血的朱唇，紅者愈紅，白者愈白。</p><p>知府看了，先笑一笑，又大怒起來道：「看你這個模樣，就是個淫物了。你今日來聽審，尚且臉上搽了粉，嘴上點了胭脂，在本府面前扭扭捏捏，則平日之邪行可知，姦情一定是真了。」看官，你道這是什麼緣故？只因知府是個老實人，平日又有些懼內，不曾見過美色，只說天下的婦人畢竟要搽了粉才白，點了胭脂才紅，扭捏起來才有風致，不曉得何氏這種姿容態度是天生成的，不但扭捏不來，亦且洗滌不去，他哪裡曉得？</p><p>說完了又道：「你好好把蔣瑜奸你的話從直說來，省得我動刑具。」何氏哭起來道：「小婦人與他並沒有姦情，教我從哪裡說起？」知府叫拶起來，皂隸就吆喝一聲，將她纖手扯出，可憐四個筍尖樣的指頭，套在筆管裡面抽將攏來，教她如何熬得？少不得嬌啼婉轉，有許多可憐的態度做出來。知府道：「他方才說玉墜是你丟去引誘他的，他倒歸罪於你，你怎麼還替他隱瞞？」何氏對著蔣瑜道：「皇天在上，我何曾丟玉墜與你？</p><p>起先我在後面做房，你在後面讀書引誘我，我搬到前面避你，你又跟到前面來。只為你跟來跟去，起了我公婆疑惑之心，所以陷我至此。我不埋怨你就夠了，你倒冤屈我起來！」說完，放聲大哭。知府肚裡思量道：「看她兩邊的話漸漸有些合攏來了。這樣一個標緻後生，與這樣一個嬌豔女子，隔著一層單壁，乾柴烈火，豈不做出事來？如今只看他原夫生得如何，若是原夫之貌好似蔣瑜，還要費一番推敲，倘若相貌庸劣，自然情弊顯然了。」</p><p>就吩咐道：「且把蔣瑜收監，明日帶趙玉吾的兒子來，再審一審，就好定案。」只見蔣瑜送入監中，十分狼狽。禁子要錢，腳骨要醫，又要送飯調理，囊中沒有半文，教他把什麼使費？只得央人去問岳丈借貸。陸家一向原有悔親之心，如今又見他弄出事來，一發是眼中之釘、鼻頭之醋了，哪裡還有銀子借他？就回覆道：「要借貸是沒有，他若肯退親，我情願將財禮送還。」蔣瑜此時性命要緊，哪裡顧得體面？只得寫了退婚文書，央人送去，方才換得些銀子救命。</p></div><div class="modern"><h4>白话 · 39</h4><p>差役把他的头发解散，过了一会儿，他才醒过来。
+知府问：“你招不招？”蒋瑜摇头说：“根本没有奸情，叫小的拿什么招？”知府又叫差役重重敲打夹棍。敲到一百下，蒋瑜实在疼不过，只好喊：“小的愿意招！”知府这才叫人松开。
+夹棍一松，蒋瑜又昏死了好一阵。醒来才说：“他儿媳妇对小的有意，这倒是真的。玉坠是她扔过来勾引小的。小的守着礼法，没敢跟她做那种事。老爷不信，只管审那妇人就是。”</p><p>知府说：“叫何氏上来！”各位，官老爷审奸情，总要先看女人的长相。长得丑的，他还半信半疑，碰上个漂亮的，就说她生就一副引人动邪念的模样，不用审也明白了。这时何氏跪在衙门的第二道门外，听见老爷传唤，不到三丈的路，竟走了一两刻钟。一来脚小，二来胆怯。好容易走到堂上，双膝一跪，身子就跟没骨头似的，仿佛一阵风就能吹倒。单看这副娇弱的姿态，已经活画出一幅美人图来。
+知府又叫她抬头。</p><p>只见那张俊脸一抬，千般娇羞都露了出来。眉毛像远山一样秀美，两眼水汪汪的，像秋水快要流出来。雪白的一张脸，衬着血红的一点樱唇，红的越显得红，白的越显得白。
+知府一看，先笑了一笑，随即又大发雷霆：“瞧你这个模样，就知道是个淫荡货！今天来听审，脸上还搽着粉，嘴上还点着胭脂，在本府面前扭扭捏捏，平日里干些什么勾当可想而知。奸情一定是真的！”各位，你说这是怎么回事？只因知府是个老实人，平时又有点怕老婆，没见识过什么美人。</p><p>只当天下女人非得搽粉才会白，点胭脂才会红，扭捏作态才有风韵。何氏这样的容貌举止，全是天生，装也装不来，洗也洗不掉，他哪里知道？
+说罢又问：“老老实实把蒋瑜跟你通奸的事说来，省得我动刑。”何氏哭起来：“小妇人跟他根本没有奸情，叫我从哪儿说起？”知府叫上拶子，差役吆喝一声，扯出她纤细的手来。可怜四根嫩笋尖儿似的手指，套进笔管似的拶子里，往里一收紧，叫她怎么熬得住？</p><p>少不得痛得哭出声来，哀哀地转着调子，模样十分可怜。知府说：“他刚才说是你把玉坠扔过去勾引他的。他把罪过都推到你身上，你怎么还替他瞒着？”何氏对蒋瑜说：“皇天在上，我几时丢过玉坠给你？起初我住后头，你就在后头读书勾引我。我搬到前头躲你，你又跟到前头来。只因你跟来跟去，惹得我公婆起了疑心，才把我害到这步田地。我没埋怨你就够了，你倒冤枉起我来！”说完，放声大哭。
+知府心想：“听这两边的话，渐渐有点对上了。</p><p>这么个俊俏后生，跟这么个娇艳女子，中间只隔着一堵薄墙，干柴烈火，哪有不出事的？现在只看她本来的丈夫长得怎么样。若是长得比蒋瑜好，还得费些心思琢磨。要是相貌平庸丑陋，里头的弊病自然就清楚了。”便吩咐：“先把蒋瑜关进监里，明天带赵玉吾的儿子来，再审一回，就能定案。”可怜蒋瑜给送进牢里，狼狈不堪。牢头伸手要钱，脚骨受伤要医治，还得叫人送饭照料。口袋里半文钱都没有，拿什么开销？</p><p>只好托人去向未来的岳父借钱。
+陆家原就想悔婚，如今见他又惹出事来，越发觉得他是眼里的钉子、鼻子底下的酸醋，哪肯借银子给他？只回话说：“借钱是没有的。他要肯退婚，我倒情愿把聘礼退给他。”蒋瑜这时性命要紧，哪还顾得上颜面？只得写下退婚文书，托人送去，这才换回些银子救命。</p></div></div><div class="pair" id="wsx-02-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>且說知府因接上司，一連忙了數日，不曾審得這起姦情，及至公務已完，才叫原差帶到，各犯都不叫，先叫趙旭郎上來。</p></div><div class="modern"><h4>白话 · 40</h4><p>再说知府忙着迎接上司，一连忙了好几天，没能接着审这件奸情案。
+好容易办完公务，才叫原来办差的人把一干人等带来。旁人一概不传，先叫赵旭郎上堂。</p></div></div><div class="pair" id="wsx-02-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>旭郎走到丹墀，知府把他仔細一看，是怎生一個模樣？有《西江月》為證：面似退光黑漆，發如鬈累金絲。鼻中有涕眼多脂，滿臉密麻兼痣。劣相般般俱備，誰知更有微疵：瞳人內有好花枝，睜著把官斜視。</p></div><div class="modern"><h4>白话 · 41</h4><p>旭郎走到堂前台阶下，知府仔细一看，你道是怎样一副模样？有首《西江月》描摹得好。
+脸像掉了光泽的黑漆，头发像乱卷着的一团黄丝。鼻子里挂着涕，眼角糊着眼屎，满脸密密的麻点夹着黑痣。难看的地方样样俱全，谁知还添了一点小毛病。眼珠子里好像开出一枝花，眼睛睁得大大的，看老爷却是斜着看。</p></div></div><div class="pair" id="wsx-02-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>知府看了這副嘴臉，心上已自了然。再問他幾句話，一字也答應不來，又知道是個憨物，就道：「不消說了，叫蔣瑜上來。」蔣瑜走到，膝頭不曾著地，知府道：「你如今招不招？」</p></div><div class="modern"><h4>白话 · 42</h4><p>知府一见这副嘴脸，心里早就有了定论。再问他几句话，一个字也答不上来，又知道是个呆子。便说：“不用再说了，叫蒋瑜上来。”蒋瑜走到堂上，膝盖还没挨地，知府就问：“你现在招不招？”</p></div></div><div class="pair" id="wsx-02-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>蔣瑜仍舊照前說去，只是不改口。知府道：「再夾起來！」看官，你道夾棍是件什麼東西，可以受兩次的？熬得頭一次不招，也就是個鐵漢子了；臨到第二番，莫說笞杖徒流的活罪，寧可認了不來換這個苦吃，就是砍頭刖足、凌遲碎剮的極刑，也只得權且認了，捱過一時，這叫做「在生一日，勝死千年」。為民上的要曉得，犯人口裡的話無心中試出來的才是真情，夾棍上逼出來的總非實據。從古來這兩塊無情之木不知屈死了多少良民，做官的人少用它一次，積一次陰功，多用它一番，損一番陰德，不是什麼家常日用的傢伙離他不得的。</p></div><div class="modern"><h4>白话 · 43</h4><p>蒋瑜仍旧照上回的话说，怎么也不改口。知府说：“再夹起来！”各位，夹棍是个什么东西，还能受得了两回？头一回熬得住不招，已经是个铁汉了。到了第二回，别说打板子、服苦役、流放这些留条活命的罪，宁肯认下也不愿换这苦吃，就是砍头、砍脚、凌迟碎剐这样的重刑，也只得暂且认下来，先熬过眼前这一刻。这就叫“能多活一天，胜过死上一千年”。
+做百姓父母官的得知道，犯人嘴里说出来的话，趁他没防备时试探出来的，才听得到实情。用夹棍硬逼出来的，统统算不得真凭实据。自古以来，这两块无情的木头不知冤死了多少好百姓！当官的少用一次，就暗地里积一次德，多用一次，就折损一次阴德。这又不是什么家常日用的东西，难道离了它就不行？</p></div></div><div class="pair" id="wsx-02-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>蔣瑜的腳骨前次夾扁了，此時還不曾復原，怎麼再吃得這個苦起？就喊道：「老爺不消夾，小的招就是了！何氏與小的通姦是實，這玉墜是她送的表記。小的家貧留不住，拿出去賣，被人認出來的。所招是實。」知府就丟下簽來，打了二十。叫趙玉吾上去問道：「姦情審得是真了，那何氏你還要她做媳婦麼？」趙玉吾道：「小的是有體面的人，怎好留失節之婦？情願教兒子離婚。」</p></div><div class="modern"><h4>白话 · 44</h4><p>蒋瑜的脚骨上回给夹扁了，到这会儿还没长好，哪里再受得起？赶紧喊：“老爷，不必夹了，小的招就是！何氏确实跟小的通奸，这玉坠是她送的定情信物。小的家穷，留不住东西，拿出去卖，叫人认了出来。小的招的全是实话。”知府便丢下签来，打了他二十板。
+知府叫赵玉吾上来问：“奸情已经审实。那个何氏，你还要她做儿媳妇吗？”赵玉吾说：“小的也是有头有脸的人，哪能留下个失节的妇人？情愿叫儿子跟她离婚。”</p></div></div><div class="pair" id="wsx-02-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>知府一面教畫供，一面提起筆來判道：審得蔣瑜、趙玉吾比鄰而居，趙玉吾之媳何氏，長夫數年，雖賦桃夭，未經合巹。蔣瑜書室，與何氏臥榻止隔一牆，怨曠相挑，遂成苟合。何氏以玉墜為贈，蔣瑜貧而售之，為眾所獲，交相播傳。趙玉吾恥蒙牆茨之聲，遂有是控。據瑜口供，事事皆實。盜淫處女，擬辟何辭？因屬和姦，姑從輕擬。何氏受玷之身，難與良人相匹，應遣大歸。趙玉吾家范不嚴，薄杖示儆。</p></div><div class="modern"><h4>白话 · 45</h4><p>知府一面叫人在供词上画押，一面提起笔来写判词：“经审，蒋瑜与赵玉吾两家为邻。赵玉吾的儿媳何氏比丈夫年长几岁，虽已嫁进赵家，尚未与丈夫合卺成婚。蒋瑜的书房和何氏的卧床只隔一堵墙，两人各自独处，耐不住寂寞，互相挑逗，终于私通。何氏将玉坠赠给蒋瑜，蒋瑜因穷困拿去变卖，给大伙儿拿住，彼此传扬开来。赵玉吾耻于背上家中淫乱的名声，才有了这场控告。据蒋瑜口供，件件属实。私下奸污处女，就是拟判死罪，还有什么可说？因系双方情愿，姑且从轻拟处。何氏既已失身，难与丈夫再做夫妻，应解除婚姻，送回娘家。赵玉吾治家不严，略打几板，以示警戒。”</p></div></div><div class="pair" id="wsx-02-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>眾人畫供之後，各各討保還家。</p></div><div class="modern"><h4>白话 · 46</h4><p>众人画了押，各自找人作保，回家去了。</p></div></div><div class="pair" id="wsx-02-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>卻說玉吾雖然贏了官司，心上到底氣憤不過，聽說蔣瑜之妻陸氏已經退婚，另行擇配，心上想道：「他奸我的媳婦，我如今偏要娶他的妻子，一來氣死他，二來好在鄰舍面前說嘴。」</p></div><div class="modern"><h4>白话 · 47</h4><p>再说赵玉吾官司虽赢了，心头这口气到底咽不下。听说原来许给蒋瑜的陆姑娘已经退婚，正在另找人家，便想：“他奸污我的儿媳妇，我如今偏要把他的老婆娶过来。一来气死他，二来也好在邻居跟前夸夸口。”</p></div></div><div class="pair" id="wsx-02-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>雖然聽見陸家女兒容貌不濟，只因被那標緻媳婦弄怕了，情願娶個丑婦做良家之寶，就連夜央人說親，陸家貪他豪富，欣然許了。玉吾要氣蔣瑜，分外張其聲勢，一邊大吹大擂、娶親進門，一邊做戲排筵，酬謝鄰里，欣欣烘烘，好不鬧熱。蔣瑜自從夾打回來，怨深刻骨。又聽見妻子嫁了仇人，一發咬牙切齒。</p></div><div class="modern"><h4>白话 · 48</h4><p>虽说听人讲陆家姑娘长得不好，可他已经给那个漂亮媳妇弄怕了，情愿娶个丑媳妇当镇家之宝，当晚就托人去说亲。陆家看中赵家有钱，高高兴兴答应了。
+赵玉吾存心要气蒋瑜，格外铺张。一路上吹吹打打，大摆排场，把新人迎进门，又连着演戏摆酒，酬谢街坊。喜气洋洋，闹哄哄的，好不热闹！
+蒋瑜挨了夹棍板子回来，本就恨到了骨头里。又听说未婚妻嫁进仇人家，更恨得咬牙切齿。</p></div></div><div class="pair" id="wsx-02-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>隔壁打鼓，他在那邊捶胸；隔壁吹簫，他在那邊歎氣。欲待撞死，又因大冤未雪，死了也不瞑目，只得貪生忍恥，過了一月有餘。</p></div><div class="modern"><h4>白话 · 49</h4><p>隔壁敲鼓，他在这边捶胸，隔壁吹箫，他在这边叹气。一心想找个地方撞死，又想天大的冤枉还没洗清，死也闭不上眼，只好忍着羞辱活下来。这样过了一个多月。</p></div></div><div class="pair" id="wsx-02-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>卻說知府審了這樁怪事之後，不想衙裡也弄出一樁怪事來。</p></div><div class="modern"><h4>白话 · 50</h4><p>再说知府审过这桩怪案，哪想自家衙门里也出了桩怪事。</p></div></div><div class="pair" id="wsx-02-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>只因他上任之初，公子病故，媳婦一向寡居，甚有節操。</p></div><div class="modern"><h4>白话 · 51</h4><p>原来他刚上任时，儿子就病死了。儿媳妇一直守寡，很有操守。</p></div></div><div class="pair" id="wsx-02-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>知府有時與夫人同寢，有時在書房獨宿。忽然一日，知府出門拜客，夫人到他書房閒玩，只見他牀頭邊、帳子外有一件東西，塞在壁縫之中，取下來看，卻是一隻繡鞋。夫人仔細識認，竟像媳婦穿的一般。就藏在袖中，走到媳婦房裡，將牀底下的鞋子數一數，恰好有一隻單頭的，把袖中那一隻取出來一比，果然是一雙。夫人平日原有醋癖，此時哪裡忍得住？少不得「千淫婦、萬娼婦」將媳婦罵起來。媳婦於心無愧，怎肯受這樣鬱氣？</p><p>就你一句，我一句，鬥個不了。正鬥在鬧熱頭上，知府拜客回來，聽見婆媳相爭，走來勸解，夫人把他一頓「老扒灰、老無恥」罵得口也不開。走到書房，問手下人道：「為什麼緣故？」手下人將牀頭邊尋出東西、拿去合著油瓶蓋的說話細細說上、知府氣得目定口呆，不知哪裡說起？正要走去與夫人分辯，忽然丫鬟來報導：「大娘子弔死了！」知府急得手腳冰冷，去埋怨夫人，說她屈死人命，夫人不由分說，一把揪住將面上鬍鬚撏去一半。</p><p>自古道：「蠻妻拗子，無法可治。」知府怕壞官箴，只得忍氣吞聲，把媳婦殯殮了，一來肚中氣悶不過，無心做官；二來面上少了鬍鬚，出堂不便，只得往上司告假一月，在書房靜養。終日思量道：「我做官的人，替百姓審明了多少無頭公事，偏是我自家的事再審不明。為什麼媳婦房裡的鞋子會到我房裡來？為什麼我房裡的鞋子又會到壁縫裡去？」</p></div><div class="modern"><h4>白话 · 52</h4><p>知府有时跟夫人同睡，有时独自睡在书房里。
+一天，知府出门拜客，夫人到他书房里闲逛，忽见床头帐子外面有件东西塞在墙缝里。取出来一看，竟是一只绣鞋。夫人仔细辨认，活像儿媳妇穿的。便藏在袖子里，走到儿媳妇房中，数了数床底下的鞋，恰好有一只落了单。拿出袖里那只一比，果然正好一双。
+夫人平日就爱吃醋，这时候哪里忍得住，一声“淫妇”，一声“娼妇”，指着儿媳妇就骂。儿媳妇问心无愧，哪肯受这窝囊气？</p><p>你一句，我一句，吵个没完。
+正吵得热闹，知府拜客回来，听见婆媳争吵，赶去劝解。夫人劈头盖脸骂他“跟儿媳妇私通的老东西”“老不要脸”，骂得他连嘴都张不开。回到书房，问底下人：“这究竟是怎么回事？”底下人就把夫人怎样在床头找出东西，拿过去一对，又怎样像油瓶配盖那样恰恰合上，一五一十告诉了他。
+知府气得目瞪口呆，不知从哪儿说起。正想去跟夫人分辩，忽然丫鬟来报：“少奶奶上吊死了！”</p><p>知府急得手脚冰凉，去埋怨夫人冤死了一条人命。夫人不容他多说，一把揪住他，把他脸上的胡子揪掉了一半。
+老话说：“蛮横的妻子，执拗的儿子，谁也治不了。”知府怕坏了做官的名声，只好忍气吞声，料理儿媳妇的丧事，装殓停灵。一来心里实在憋闷，无心办公，二来脸上少了半边胡子，不便升堂，只好向上司请了一个月的假，在书房里静养。他整天琢磨：“我做官，替百姓审明白了多少没头绪的案子，偏偏自己家里的事怎么也审不清。为什么儿媳妇房里的鞋会跑到我房里来？又为什么到了我房里的鞋会跑到墙缝里去？”</p></div></div><div class="pair" id="wsx-02-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>翻來覆去，想了一月，忽然大叫起來道：「是了，是了！」就喚丫鬟一面請夫人來，一面叫家人伺候。及至夫人請到，知府問前日的鞋子在哪裡尋出來的？夫人指了壁洞道：「在這個所在。你藏也藏得好，我尋也尋得巧。」知府對家人道：「你替我依這個壁洞拆將進去。」家人拿了一把薄刀，將磚頭橇去一塊，回覆道：「裡面是精空的。」知府道：「正在空處可疑，替我再拆。」家人又拆去幾塊磚，只見有許多老鼠跳將出來。</p></div><div class="modern"><h4>白话 · 53</h4><p>他翻来覆去想了一个月，忽然大叫：“有了！有了！”
+便叫丫鬟去请夫人，又喊家人过来听吩咐。夫人来了，知府问那天的鞋是在哪儿找出来的。夫人指着墙洞说：“就在这地方。你藏得倒好，我找得也巧！”知府吩咐家人：“顺着这个墙洞给我往里拆。”家人拿了把薄刀，撬下一块砖，说：“里面全是空的。”知府说：“就这空的地方可疑。再拆！”家人又拆掉几块砖，只见许多老鼠一齐跳了出来。</p></div></div><div class="pair" id="wsx-02-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>知府道：「是了，看裡面有什麼東西？」只見家人伸手進去，一連扯出許多物件來，布帛菽粟，無所不有。</p></div><div class="modern"><h4>白话 · 54</h4><p>知府说：“这就对了！看看里头有什么？”家人伸手进去，接连掏出好些东西，布匹绸缎，豆子粮食，样样都有。</p></div></div><div class="pair" id="wsx-02-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>裡面還有一張綿紙，展開一看，原來是前日查檢不到、疑衙門人抽去的那張姦情狀子。知府長歎一聲道：「這樣冤屈的事，教人哪裡去伸！」夫人也豁然大悟道：「這等看來，前日那只鞋子也是老鼠銜來的，只因前半只尖，後半只禿，它要扯進洞去，扯到半中間，高底礙住扯不進，所以留在洞口了，可惜屈死了媳婦一條性命！」說完，捶胸頓足，悔個不了。</p></div><div class="modern"><h4>白话 · 55</h4><p>里头还有一张绵纸，展开一看，原来就是前些日子查找不到、疑心被衙门里人抽走的那张告奸情的状纸。
+知府长叹一声：“这样的冤枉，叫人上哪儿去申诉！”夫人也恍然大悟：“这么看来，那天那只鞋也是老鼠叼来的。
+“只因鞋子前半截尖，后半截钝，老鼠要往洞里拖，拖到一半，叫高高的鞋底卡住了，拖不进去，才留在洞口。可惜儿媳妇一条命，白白叫我冤死了！”
+说完，捶胸顿足，悔个没完。</p></div></div><div class="pair" id="wsx-02-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>知府睡到半夜，又忽然想起那樁姦情事來，躊躇道：「官府衙裡有老鼠，百姓家裡也有老鼠，焉知前日那個玉墜不與媳婦的鞋子一般，也是老鼠銜去的？」思量到此，等不得天明，就教人發梆，一連發了三梆，天也明了。走出堂去，叫前日的原差將趙玉吾、蔣瑜一干人犯帶來復審。蔣瑜知道，又不知哪頭禍發，冷灰裡爆出炒豆來，只得走來伺候。知府叫蔣瑜、趙玉吾上去，都一樣問道：「你們家裡都養貓麼？」</p><p>兩個都應道：「不養。」知府又問道：「你們家裡的老鼠多麼？」兩個都應道：「極多。」知府就吩咐一個差人，押了蔣瑜回去，「凡有鼠洞，可拆進去，裡面有什麼東西，都取來見我。」差人即將蔣瑜押去。不多時，取了一糞箕的零碎物件來。知府教他兩人細認。不是蔣家的，就是趙家的，內中有一個迦楠香的扇墜，咬去一小半，還剩一大半。趙玉吾道：「這個香墜就是與那個玉墜一齊交與媳婦的。」知府道：「是了，想是兩個結在一處，老鼠拖到洞口，咬斷了線掉下來的。」</p><p>對蔣瑜道：「這都是本府不明，教你屈受了許多刑罰，又累何氏冒了不潔之名，慚愧慚愧。」就差人去喚何氏來，當堂吩咐趙玉吾道：「她並不曾失節，你原領回去做媳婦。」趙玉吾嗑頭道：「小的兒子已另娶了親事，不能兩全，情願聽她別嫁。」知府道：「你娶什麼人家女兒？這等成親得快。」蔣瑜哭訴道：「老爺不問及此，童生也不敢伸冤，如今只得哀告了：他娶的媳婦就是童生的妻子。」知府問什麼緣故，蔣瑜把陸家愛富嫌貧、趙玉吾恃強奪娶的話一一訴上。</p><p>知府大怒道：「他倒不曾奸你媳婦，你的兒子倒好了他的髮妻，這等可惡！」就丟下簽來，將趙玉吾重打四十，還要問他重罪。玉吾道：「陸氏雖娶過門，還不曾與兒子並親，送出來還他就是。」知府就差人立取陸氏到官，要思量斷還蔣瑜。不想陸氏拘到，知府教她抬頭一看，只見發黃臉黑、腳大身矬，與趙玉吾的兒子卻好是天生一對，地產一雙。</p></div><div class="modern"><h4>白话 · 56</h4><p>知府睡到半夜，忽然又想起那桩奸情案，寻思：“衙门里有老鼠，百姓家里也有老鼠。谁知道那枚玉坠，会不会跟儿媳妇的鞋一样，也是老鼠叼过去的？”想到这里，等不到天亮，就叫人敲梆。接连敲了三梆，天也亮了。走出堂去，叫原来办这件差事的人把赵玉吾、蒋瑜等一干人带来复审。蒋瑜听说了，不知从哪头又闯出祸来，冷灰堆里竟又爆出颗炒豆子，只好赶来候审。
+知府叫蒋瑜、赵玉吾上堂，问了两人同一句话：“你们家里养猫吗？”</p><p>两人都说：“不养。”又问：“你们家里老鼠多吗？”两人都说：“多得很。”知府就吩咐一个差役押蒋瑜回家：“凡是老鼠洞，都拆开来，里头有什么，全拿来给我看。”差役立刻押蒋瑜去了。
+没过多久，差役就带了一满簸箕零零碎碎的东西回来。知府叫两个人仔细辨认，每件东西总出不了蒋、赵两家。里头有一枚伽楠香木做的扇坠，给咬掉了小半，还剩下大半。
+赵玉吾说：“这枚香坠，正是跟那枚玉坠一块儿交给儿媳妇的。”</p><p>
+知府说：“这就对了。想来两件系在一处，老鼠拖到洞口，咬断了绳子，玉坠就掉了下去。”又对蒋瑜说：“都是本府糊涂，害你白白受了这么多刑罚，又连累何氏背上不清白的名声。惭愧，惭愧！”便派人把何氏唤来，当堂吩咐赵玉吾：“你儿媳妇并没失节，照旧领回去做媳妇。”赵玉吾磕头说：“小的儿子已经另娶了亲，不能两头兼顾，情愿让她另嫁。”知府问：“你又娶了哪一家的女儿，成亲成得这么快？”</p><p>蒋瑜哭诉道：“老爷不问，学生也不敢申冤。既然问到了，只好求老爷做主。他娶的儿媳妇，就是学生原来定下的妻子。”知府问起缘故，蒋瑜就把陆家怎样嫌贫爱富、赵玉吾怎样仗势把人娶走，一件件诉说出来。
+知府大怒：“他倒没奸污你的儿媳妇，你儿子倒奸污了他的原配妻子，好不可恶！”当即丢下签来，重打赵玉吾四十板，还要治他重罪。
+赵玉吾说：“陆氏虽然娶进了门，还没跟儿子圆房，送出来还他就是。”</p><p>知府立刻派人把陆氏带到堂上，打算把她判还蒋瑜。哪知陆氏一到，知府命她抬起头来，只见头发黄，脸色黑，脚大，个子矮，跟赵玉吾的儿子倒像是天生地设的一对。</p></div></div><div class="pair" id="wsx-02-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>知府就對蔣瑜指著陸氏道：「你看她這個模樣，豈能是你的好逑？」又指著何氏道：「你看她這種姿容，豈是趙旭郎的伉儷？這等看來，分明是造物憐你們錯配姻緣，特地著老鼠做個氤氳使者，替你們改正過來的。本府就做了媒人，把何氏配你。」</p></div><div class="modern"><h4>白话 · 57</h4><p>知府指着陆氏对蒋瑜说：“你看她这副模样，哪里是你的好配偶？”又指着何氏说：“你看她这般容貌，哪里该给赵旭郎做妻子？这么看来，分明是老天爷可怜你们姻缘错配，特地派老鼠来做牵红线的使者，替你们纠正过来。本府就做这个媒人，把何氏许配给你。”</p></div></div><div class="pair" id="wsx-02-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>喚庫吏取一百兩銀子，賜與何氏備妝奩，一面取花紅，喚吹手，就教兩人在丹墀下拜堂，迎了回去。後來蔣瑜、何氏夫妻恩愛異常。不多時宗師科考，知府就將蔣瑜薦為案首，以儒士應試，鄉會聯捷。後來由知縣也升到四品黃堂，何氏受了五花封誥，俱享年七十而終。</p></div><div class="modern"><h4>白话 · 58</h4><p>叫管库房的书吏取一百两银子，送给何氏置办嫁妆。一面拿来花红，叫来吹鼓手，就让两人在公堂前的台阶下拜了堂，迎娶回家。
+后来蒋瑜、何氏小两口恩爱极了。没过多久，提学官主持考试，知府就举荐蒋瑜为头名。他以儒士的身份应考，乡试、会试接连考中。后来从知县一路升上去，也做到了四品知府。何氏得了朝廷颁下的彩色诰封文书。夫妻俩都活到七十岁去世。</p></div></div><div class="pair" id="wsx-02-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>卻說知府自從審屈了這樁詞訟，反躬罪己，申文上司，自求罰俸。後來審事，再不敢輕用夾棍。起先做官，百姓不怕他不清，只怕他太執；後來一味虛衷，凡事以前車為戒，百姓家家戶祝，以為召父再生，後來直做到侍郎才祝只因他生性極直，不會藏匿隱情，常對人說及此事，人都道：「不信川老鼠這等利害，媳婦的鞋子都會拖到公公房裡來。」後來就傳為口號，至今叫四川人為川老鼠。又說傳道：「四川人娶媳婦，公公先要扒灰，如老鼠打洞一般。」尤為可笑。四川也是道德之鄉，何嘗有此惡俗？我這回小說，一來勸做官的，非人命強盜，不可輕動夾足之刑，常把這樁姦情做個殷鑒；二來教人不可像趙玉吾輕嘴薄舌，談人閨閫之事，後來終有報應；三來又為四川人暴白老鼠之名，一舉而三善備焉，莫道野史無益於世。</p></div><div class="modern"><h4>白话 · 59</h4><p>再说知府，自从把这场官司判错，回头反省自己的过失，写了公文呈报上司，自己请求罚俸。此后审案，再也不敢轻易动用夹棍了。
+起先他做官，百姓不担心他不清廉，只怕他太固执。后来他事事拿前一次的教训警戒自己，一味虚心听取人言，百姓家家给他立牌位供奉，都说这是当年爱民如子的召父又活过来了。后来他一直做到侍郎才罢。只因他天性直爽，藏不住隐情，常把这件事说给人听。人人都说：“真想不到四川的老鼠这么厉害，连儿媳妇的鞋都能拖到公公房里去！”</p><p>
+后来这话传成了顺口溜，直到如今还有人管四川人叫“川老鼠”。又有人传说四川人娶儿媳妇，做公公的总要先跟儿媳妇私通，就像老鼠会打洞一样，这就更可笑了。四川也是讲道德的地方，哪有这种坏风俗？我这回讲小说，头一桩是劝做官的，除非碰上人命、强盗大案，别轻易动用夹脚的刑具，要常拿这桩奸情案当教训。第二桩是教人别学赵玉吾，嘴上轻薄，议论人家内室里的私事，到头来总有报应。第三桩又替四川人洗清了这个“老鼠”的骂名。一回故事得了三样好处，可别说野史小说对世人没用！</p></div></div><div class="pair" id="wsx-02-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>【評】</p></div><div class="modern"><h4>白话 · 60</h4><p>【评】</p></div></div><div class="pair" id="wsx-02-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>老鼠畢竟是個惡物，既要成就他夫妻，為什麼不待知府未審之先去拖他媳婦的鞋子，直到蔣瑜受盡刑罰才替他白冤？雖有焦頭爛額之功，難免直突留薪之罪。怪不得蔣瑜夫妻恨他，成親之後，夜夜要打他幾次。</p></div><div class="modern"><h4>白话 · 61</h4><p>老鼠到底是个害人的东西。既然要成全他们这对夫妻，为什么不在知府审案之前，就先去拖他儿媳妇的鞋？偏等蒋瑜吃尽了刑罚，才替他洗冤？虽说出了事以后忙着救火，落了个焦头烂额的功劳，可事前任烟囱直通、柴堆不搬，留下火患的罪过，到底逃不掉。难怪蒋瑜夫妻俩恨它，成亲以后，每晚总要打它几回。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B701.html#wsx-01">上一篇 · 丑郎君怕娇偏得艳</a> <a href="%E5%8D%B703.html#wsx-03">下一篇 · 改八字苦尽甘来</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

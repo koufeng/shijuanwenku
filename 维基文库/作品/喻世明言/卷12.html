@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷十二 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷十二</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-12">众名姬春风吊柳七</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-12">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC12%E5%8D%B7&amp;oldid=1566579" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-12" tabindex="-1"><p class="kicker">喻世明言 · 卷十二</p><h2>众名姬春风吊柳七</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%96%87%E4%BA%BA%E8%BD%B6%E4%BA%8B">文人轶事</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%AD%8C%E5%A6%93">歌妓</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E7%9F%A5%E9%9F%B3">知音</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%AE%98%E5%9C%BA%E5%A4%B1%E6%84%8F">官场失意</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%B8%85%E6%98%8E%E7%A5%AD%E6%89%AB">清明祭扫</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-12">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC12%E5%8D%B7&amp;oldid=1566579" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-12">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>柳永排行第七，擅长填词，深受东京名妓敬慕。他赴余杭上任，途中遇见抄录柳词的江州歌妓谢玉英，相约任满同归。在余杭，他出钱为受人欺凌的周月仙赎身，成全她与黄秀才的婚事。回程未遇玉英，他留下题词，玉英读后赶到东京，两人重聚。</p><p>柳永给吕夷简写寿词，误把一首自负才华的《西江月》一并寄去，得罪宰相，遭弹劾罢官。他改名柳三变，自称奉旨填词。死后谢玉英主丧，陈师师等筹钱安葬，满城歌妓送殡。玉英不久也因哀伤去世，葬在他墓旁。此后众名妓每逢清明便到乐游原“吊柳七”。</p></section><p class="note">第5段“枯搞”据语境译作枯燥。第8段称宋神宗时人，第55段写仁宗问话，均依原文。第14段沿用“閉”“姦”原字形，以保留拆字游戏，“閉字加點”所指未定。第29段“犯者妓者名字”按涉及歌妓姓名解。第43段落款称“玉卿”，与前后“玉英”有异，照录。第54段“太簿”按“太薄”译，第55段“參劫”按“参劾”译。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-12-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>北闕休上書，南山歸敝廬。</p></div><div class="modern"><h4>白话 · 1</h4><p>别再到宫门前上书了，
+还是回南山那间破屋去吧。</p></div></div><div class="pair" id="ysmy-12-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>不才明主棄，多病故人疏。</p></div><div class="modern"><h4>白话 · 2</h4><p>我没才干，贤明的君主弃我不用，
+我又常年多病，老朋友也渐渐疏远。</p></div></div><div class="pair" id="ysmy-12-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>白髮催年老，青陽逼歲除。</p></div><div class="modern"><h4>白话 · 3</h4><p>满头白发催着人老去，
+新春将到，旧岁已近尽头。</p></div></div><div class="pair" id="ysmy-12-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>永懷愁不寐，松月夜窗虛。</p></div><div class="modern"><h4>白话 · 4</h4><p>满怀愁绪，长夜难眠，
+月光穿过松林，照着空寂的夜窗。</p></div></div><div class="pair" id="ysmy-12-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>這首詩，乃是唐朝孟浩然所作。他是襄陽第一個有名的詩人，流寓東京，宰相張說甚重其才，與之交厚。一日，張說在中書省入直，草應制詩，苦思不就。遣堂吏密請孟浩然到來，商量一聯詩句。正爾烹茶細論，忽然唐明皇駕到。孟浩然無處躲避，伏於牀後。明皇早已瞧見，問張說道：「適纔避朕者，何人也？」張說奏道：「此襄陽詩人孟浩然，臣之故友。偶然來此，因布衣，不敢唐突聖駕。」明皇道：「朕亦素聞此人之名，願一見之。」</p><p>孟浩然只得出來，拜伏於地，口稱：「死罪。」明皇道：「聞卿善詩，可將生平得意一首，誦與朕聽？」孟浩然就誦了《北闕休上書》這一首。明皇道：「卿非不才之流，朕亦未為明主；然卿自不來見朕，朕未嘗棄卿也。」當下龍顏不悅，起駕去了。次日，張說入朝，見帝謝罪，因力薦浩然之才，可充館職。明皇道：「前朕聞孟浩然有『流星澹河漢，疏雨滴梧桐』之句，何其清新！又聞有『氣蒸雲夢澤，波撼岳陽樓』之句，何其雄壯！</p><p>昨在朕前，偏述枯搞之辭，又且中懷怨望，非用世之器也。宜聽歸南山，以成其志！」由是終身不用，至今人稱為孟山人。後人有詩嘆云：</p></div><div class="modern"><h4>白话 · 5</h4><p>这首诗是唐朝孟浩然写的。他是襄阳头一位有名的诗人，客居东京，宰相张说很赏识他的才华，两人交情深厚。有一天，张说在中书省值班，奉皇命起草一首诗，苦苦思索，写不出来。便派堂上的小吏悄悄请孟浩然来，商量其中一联。两人正煮茶细谈，忽然唐明皇驾到。孟浩然没地方躲，便趴在坐榻后面。明皇早已看见，问张说：“刚才躲着我的是什么人？”张说奏道：“那是襄阳诗人孟浩然，臣的老朋友，偶然到这里来。</p><p>因为是个平民，不敢冒昧冲撞圣驾。”明皇说：“我也早就听过他的名字，倒想见上一面。”
+孟浩然只好出来，伏地叩拜，连称：“罪该万死。”明皇说：“听说你擅长作诗，可挑一首平生得意之作，念给我听听吗？”孟浩然就把那首“北阙休上书”念了一遍。明皇说：“你并非没有才干的人，我也算不得什么明君。可你自己没来见我，我又几时抛弃过你？”当下脸色不悦，起驾走了。
+第二天张说上朝，见了皇帝，先请罪，趁机极力称赞孟浩然有才华，够资格进馆阁任职。</p><p>明皇说：“从前我听说孟浩然有两句诗，‘一颗流星划过淡淡的银河，几滴疏雨落在梧桐叶上’，多么清新！又听说他有两句，‘水汽蒸腾，笼罩云梦大泽，波涛汹涌，撼动岳阳楼’，多么雄壮！昨天偏在我面前念那些枯燥无味的句子，心里又满是怨气，算不得能经世办事的人才。就让他回南山去，成全他的心愿吧！”从此孟浩然终身没有得到朝廷任用，人们直到今天还叫他“孟山人”。后人写诗感叹道：</p></div></div><div class="pair" id="ysmy-12-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>新詩一首獻當朝，欲望榮華轉寂寥。</p></div><div class="modern"><h4>白话 · 6</h4><p>一首新诗献给当今天子，
+本想求取荣华，反落得一生冷清。</p></div></div><div class="pair" id="ysmy-12-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>不是不才明主棄，從來貴賤命中招。</p></div><div class="modern"><h4>白话 · 7</h4><p>哪是没有才干，才被明君舍弃？
+自古富贵贫贱，都是命里招来的。</p></div></div><div class="pair" id="ysmy-12-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>古人中，有因一言拜相的，又有一篇賦上遇主的，那孟浩然只為錯念了八句詩，失了君王之意，豈非命乎？如今我又說一樁故事，也是個有名才子，只為一首詞上誤了功名，終身坎壈，後來顛倒成了風流佳話。那人是誰？說起來，是宋神宗時人，姓柳，名永，字耆卿。原是建寧府崇安縣人氏，因隨父親作宦，流落東京。排行第七，人都稱為柳七官人。年二十五歲，丰姿灑落，人才出眾；琴、棋、書、畫，無所不通；至於吟詩作賦，尤其本等。</p><p>還有一件，最其所長，乃是填詞。怎麼叫做填詞？假如李太白有《憶秦娥》、《菩薩蠻》，王維有《鬰輪袍》，這都是詞名，又謂之詩餘，唐時名妓多歌之。至宋時，大晟府樂官，博採詞名，填腔進御。這個詞，比切聲調，分配十二律，其某律某調，句長句短，合用平、上、去、入四聲字眼，有個一定不移之格。作詞者，按格填入，務要字與音協，一些杜撰不得，所以謂之填詞。那柳七官人於音律裏面，第一精通，將大晟府樂詞，加添至二百餘調，真個是詞家獨步。</p><p>他也自恃其才，沒有一個人看得入眼，所以縉紳之門，絕不去走，文字之交，也沒有人。終日只是穿花街，走柳巷，東京多少名妓，無不敬慕他，以得見為榮。若有不認得柳七者，眾人都笑他為下品，不列姊妹之數。所以妓家傳出幾句口號，道是：</p></div><div class="modern"><h4>白话 · 8</h4><p>古人有说一句话就当上宰相的，也有凭一篇赋就受到君王赏识的。孟浩然只因选错了八句诗来念，就失了君心，难道不是命吗？如今我再讲一桩故事，也有一位出名的才子，只为一首词耽误了功名，一生坎坷，后来反倒成了一段风流佳话。那人是谁？说起来，是宋神宗时的人，姓柳，名永，字耆卿。祖籍建宁府崇安县，因跟着父亲在外做官，辗转来到东京。他在家排行第七，人家都叫他柳七官人。二十五岁年纪，风度潇洒，相貌出众，琴棋书画样样都通。</p><p>吟诗作赋尤其是他的拿手本领。还有一件最擅长的事，就是填词。
+什么叫填词？譬如李太白有《忆秦娥》《菩萨蛮》，王维有《郁轮袍》，这些都是词调的名字。词又叫“诗余”，唐代的名妓常唱。到了宋朝，大晟府的乐官广泛搜集各种词调，配好曲腔，进呈皇帝。这种词要仔细比照声调，配合十二律。哪一律，哪一调，句子该长该短，什么地方该用平、上、去、入四声里的哪一种字眼，都有固定不变的格式。</p><p>作词的人照着格式把字填进去，务求字音跟曲调相合，一点也不能凭空乱造，这就叫填词。
+柳七官人论起音律来，数他最精通。他把大晟府的乐词增补到二百多调，当真在词人中无人能及。他也仗着自己有才，谁都不放在眼里，官宦人家的门从来不登，连以诗文相交的朋友也没有。整天只管逛花街、走柳巷。东京那么多名妓，没有一个不敬慕他，都以见过他一面为荣。谁要是不认识柳七，大伙儿都笑她不入流，连姐妹都算不上。所以妓院里流传着几句顺口溜：</p></div></div><div class="pair" id="ysmy-12-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>不願穿綾羅，願依柳七哥；</p></div><div class="modern"><h4>白话 · 9</h4><p>宁可不穿绫罗绸缎，
+只愿依偎着柳七哥。</p></div></div><div class="pair" id="ysmy-12-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>不願君王召，願得柳七叫；</p></div><div class="modern"><h4>白话 · 10</h4><p>宁可不要君王召见，
+只愿听到柳七来叫我。</p></div></div><div class="pair" id="ysmy-12-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>不願千黃金，願中柳七心；</p></div><div class="modern"><h4>白话 · 11</h4><p>宁可不要黄金千两，
+只愿合了柳七的心意。</p></div></div><div class="pair" id="ysmy-12-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>不願神仙見，願識柳七面。</p></div><div class="modern"><h4>白话 · 12</h4><p>宁可不见神仙的面，
+只愿结识柳七，见他一面。</p></div></div><div class="pair" id="ysmy-12-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>那柳七官人，真個是朝朝楚館，夜夜秦樓。內中有三個出名上等的行首，往來尤密。一個喚做陳師師，一個喚做趙香香，一個喚做徐冬冬。這三個行首，賠著自己錢財，爭養柳七官人。怎見得？有戲題一詞，名《西江月》為證：</p></div><div class="modern"><h4>白话 · 13</h4><p>那柳七官人当真是天天早上泡在楚馆，夜夜留宿秦楼。其中有三位出了名的头等歌妓，跟他往来尤其密切。一个叫陈师师，一个叫赵香香，一个叫徐冬冬。三人贴着自己的钱财，争先恐后供养柳七官人。怎么见得呢？有他戏题的一首《西江月》为证：</p></div></div><div class="pair" id="ysmy-12-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>調笑師師最慣，香香暗地情多，冬冬與我煞脾和：獨自窩盤三個。『管』字下邊無分，『閉』字加點如何？權將『好』字自停那，『姦』字中間著我。</p></div><div class="modern"><h4>白话 · 14</h4><p>师师最惯跟我调笑，香香暗地里用情最深，冬冬又跟我脾气最合，
+三个都让我一个人占住了。
+“管”字底下那个“官”，我没份儿，“閉”字里给“才”添上一点又怎样？
+姑且把“好”字里的“女”和“子”自己安排妥当，让我待在“姦”字那三个女人中间吧。</p></div></div><div class="pair" id="ysmy-12-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>這柳七官人，詩詞文采，壓於朝士。因此近侍官員，雖聞他恃才高傲，卻也多少敬慕他的。那時天下太平，凡一才一藝之士，無不錄用。有司薦柳永才名，朝中又有人保奏，除授浙江管下餘杭縣宰。這縣宰官兒，雖不滿柳耆卿之意，把做個進身之階，卻也罷了。只是捨不得那三個行首。時值春暮，將欲起程，乃制《西江月》為詞，以寓惜別之意：</p></div><div class="modern"><h4>白话 · 15</h4><p>柳七官人诗词的文采，胜过了朝中那些文士。皇帝身边的官员虽然听说他恃才高傲，多少也都敬慕他。当时天下太平，凡有一技之长的人，无不受到任用。地方官推荐了柳永，说他有才名，朝中又有人上奏保举，便授了他浙江余杭县知县的职务。这个小小的县官虽不合柳耆卿的心意，就当是往上走的一级台阶，也还罢了。只是舍不得那三位名妓。正值暮春，临要出发，他填了首《西江月》，寄托惜别的心情：</p></div></div><div class="pair" id="ysmy-12-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>鳳額繡簾高捲，獸鐶朱戶頻搖。兩竿紅日上花梢，春睡厭厭難覺。好夢狂隨飛絮，閑愁濃勝香醪。不成雨暮與雲朝，又是韶光過了。</p></div><div class="modern"><h4>白话 · 16</h4><p>凤纹门额下，绣帘高高卷起，朱红门上兽头衔着的铜环频频摇动。
+红日已爬上花梢两竿高，沉沉春睡，懒得醒来。
+好梦放纵地追着飞絮去，闲愁比香醇的美酒还浓。
+不能朝朝暮暮共赴云雨，又要白白错过这段好春光了。</p></div></div><div class="pair" id="ysmy-12-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>三個行首，聞得柳七官人浙江赴任，都來餞別。眾妓至者如雲，耆卿口占《如夢令》云：</p></div><div class="modern"><h4>白话 · 17</h4><p>三位名妓听说柳七官人要到浙江上任，都来给他饯行。赶来的歌妓多得像天上的云，耆卿随口吟了一首《如梦令》：</p></div></div><div class="pair" id="ysmy-12-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>郊外綠陰千里，掩映紅裙十隊。惜別語方長，車馬催人速去。偷淚，偷淚，那得分身應你！</p></div><div class="modern"><h4>白话 · 18</h4><p>郊外千里绿荫，映衬着十队穿红裙的姑娘。
+惜别的话正长，车马却催我赶快上路。
+悄悄擦泪，悄悄擦泪，我哪能分成几个人，一一来答应你们！</p></div></div><div class="pair" id="ysmy-12-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>柳七官人別了眾名姬，攜著琴、劍、書箱，扮作游學秀士，迤邐上路，一路觀看風景。行至江州，訪問本處名妓。有人說道：「此處只有謝玉英，才色第一。」耆卿問了住處，逕來相訪。玉英迎接了，見耆卿人物文雅，便邀入個小小書房。耆卿舉目看時，果然擺設得精緻。但見：明窗淨几，竹榻茶罏。牀間掛一張名琴，壁上懸一幅古畫。香風不散，寶爐中常爇沉檀；清風逼人，花瓶內頻添新水。萬卷圖書供玩覽，一枰棋局佐歡娛。</p></div><div class="modern"><h4>白话 · 19</h4><p>柳七官人辞别众位名妓，带着琴、剑和书箱，打扮成四处游学的书生，慢慢上路，一路观赏风景。到了江州，打听当地有哪些名妓。有人说：“这里论才貌，只有谢玉英数第一。”耆卿问明住处，径直上门拜访。玉英出来迎接，见耆卿相貌举止文雅，便请进一间小书房。耆卿抬眼看去，果然陈设得很精致。只见窗明几净，摆着竹榻、茶炉。榻旁挂着一张名琴，墙上悬着一幅古画。香气随风，久久不散，精美的香炉里常燃着沉香和檀香。清凉气息迎面扑来，花瓶里常换新水。万卷图书任人翻阅赏玩，一盘棋局更添几分乐趣。</p></div></div><div class="pair" id="ysmy-12-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>耆卿看他桌上擺著一冊書，題云：「柳七新詞」。撿開看時，都是耆卿平日的樂府，蠅頭細字，寫得齊整。耆卿問道：「此詞何處得來？」玉英道：「此乃東京才子柳七官人所作，妾平昔甚愛其詞，每聽人傳誦，輒手錄成帙。」耆卿又問：「天下詞人甚多，卿何以獨愛此作？」玉英道：「他描情寫景，字字逼真。如《秋思》一篇末云：『黯相望，斷鴻聲裏，立盡斜陽。』《秋別》一篇云：『今宵酒醒何處？楊柳岸曉風殘月。』此等語，人不能道。妾每誦其詞，不忍釋手，恨不得見其人耳。」耆卿道：「卿要識柳七官人否？只小生就是。」玉英大驚，問其來歷。耆卿將餘杭赴任之事，說了一遍。玉英拜倒在地，道：「賤妾凡胎，不識神仙，望乞恕罪。」置酒款待，殷勤留宿。</p></div><div class="modern"><h4>白话 · 20</h4><p>耆卿见她桌上摆着一册书，题着“柳七新词”。随手翻开，都是自己平日填的词，用蝇头小字抄得整整齐齐。耆卿问：“这些词是从哪里得来的？”玉英说：“这是东京才子柳七官人的作品。我一向很爱他的词，每回听见有人传诵，就亲手记下来，积成了这一册。”耆卿又问：“天下词人那么多，你为什么偏爱他的作品？”
+玉英说：“他抒情写景，字字逼真。好比《秋思》篇末说，‘黯然向远处眺望，在失群孤雁的哀鸣声里，站到最后一抹斜阳也消失了。’</p><p>《秋别》里又说，‘今晚酒醒时，我会在哪里？在杨柳依依的岸边，迎着拂晓的风，望着一弯残月。’这样的话，别人说不出来。我每次读他的词，都舍不得放下，只恨没能见过他本人。”耆卿说：“你想认识柳七官人吗？在下就是。”玉英大吃一惊，问他怎么来的。耆卿就把去余杭上任的事说了一遍。玉英拜倒在地，说：“小女子肉眼凡胎，不认得神仙，还请恕罪。”摆酒款待，殷勤留他过夜。</p></div></div><div class="pair" id="ysmy-12-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>耆卿深感其意，一連住了三五日；恐怕誤了憑限，只得告別。玉英十分眷戀，設下山盟海誓，一心要相隨柳七官人，侍奉箕帚。耆卿道：「赴任不便。若果有此心，俟任滿回日，同到長安。」玉英道：「既蒙官人不棄賤妾，從今為始，即當杜門絕客以待。切勿遺棄，使妾有白頭之嘆。」耆卿索紙，寫下一詞，名《玉女搖仙佩》。詞云：</p></div><div class="modern"><h4>白话 · 21</h4><p>耆卿深深感激她的情意，接连住了三五天，怕误了任命文书上限定的日期，只好告别。玉英十分留恋，立下海誓山盟，一心要跟着柳七官人，为他操持家务。耆卿说：“去上任带你不方便。你要真有这份心，等我任满回来的时候，咱们一起到京城去。”玉英说：“既蒙官人不嫌弃我，从今天起，我就关门谢客等你回来。千万别丢下我，让我白等到老来叹息。”耆卿要来纸，写了一首《玉女摇仙佩》。词里说：</p></div></div><div class="pair" id="ysmy-12-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>飛瓊伴侶，偶別珠宮，未返神仙行綴。取次梳妝，尋常言語，有得幾多姝麗？擬把名花比，恐旁人笑我談何容易。細思算，奇葩艷卉，惟是深紅淺白而已。爭如這多情，占得人間千嬌百媚。</p></div><div class="modern"><h4>白话 · 22</h4><p>你本是飞琼仙女的同伴，偶然离开珠宫，还没回到群仙的行列。
+随意梳妆，平常说话，世上有几个美人能像你？
+想把你比作名花，又怕旁人笑我说得太轻巧。
+细细一想，那些奇花艳卉，也不过是红得深些、白得浅些罢了。
+怎比得上你这多情人，把人间的千娇百媚全都占尽！</p></div></div><div class="pair" id="ysmy-12-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>須信畫堂繡閣，皓月清風，忍把光陰輕棄？自古及今，佳人才子，少得當年雙美！恁相偎倚，未消得憐我多才多藝。願嬭嬭蘭心蕙性，枕前言下，表余深意。為盟誓，今生斷不辜鴛被。</p></div><div class="modern"><h4>白话 · 23</h4><p>你要知道，画堂绣阁里、明月清风中，这样的好时光，怎忍心轻易抛下？
+从古到今，才子佳人能在盛年相逢，才貌两全，多么难得！
+就这样相偎相依，也不枉你爱我多才多艺。
+愿娘子有兰花蕙草般的聪慧性情，能从枕边的言语里体会我的深情。
+在此立下盟誓，今生决不辜负这床绣着鸳鸯的锦被。</p></div></div><div class="pair" id="ysmy-12-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>耆卿吟詞罷，別了玉英上路。不一日，來到姑蘇地方，看見山明水秀，到個路旁酒樓上，沽飲三杯。忽聽得鼓聲齊響，臨窗而望，乃是一群兒童，掉了小船，在湖上戲水採蓮。口中唱著吳歌云：</p></div><div class="modern"><h4>白话 · 24</h4><p>耆卿吟完词，辞别玉英上路。走了些日子，来到姑苏一带，见山水明秀，便上路边一家酒楼，买酒喝了三杯。忽听鼓声一齐响起，靠窗一望，原来是一群孩子划着小船，在湖上戏水采莲。嘴里唱着一支吴地小调：</p></div></div><div class="pair" id="ysmy-12-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>採蓮阿姐鬬梳妝，好似紅蓮搭個白蓮爭。紅蓮自道顏色好，白蓮自道粉花香。粉花香，粉花香，貪花人一見便來搶。紅個也忒貴，白個也弗強。當面下手弗得，和你私下商量。好像荷葉遮身無人見，下頭成藕帶絲長。</p></div><div class="modern"><h4>白话 · 25</h4><p>采莲的姐姐们比赛梳妆，就像红莲花跟白莲花在争艳。
+红莲自夸颜色好，白莲自夸粉花香。
+粉花香呀粉花香，贪花的人一见就来抢。
+红的也太金贵，白的也便宜不到哪里去。
+当面不好下手，私底下跟你商量。
+就像那荷叶遮住身子，谁也瞧不见，底下早结了藕，牵出长长的情丝。</p></div></div><div class="pair" id="ysmy-12-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>柳七官人聽罷，取出筆來，也做一隻吳歌，題於壁上。歌云：</p></div><div class="modern"><h4>白话 · 26</h4><p>柳七官人听完，取出笔来，也编了一支吴歌，题在墙上。歌里说：</p></div></div><div class="pair" id="ysmy-12-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>十里荷花九里紅，中間一朵白鬆鬆。白蓮則好摸藕吃，紅蓮則好結蓮蓬。結蓮蓬，結蓮蓬，蓮蓬生得忒玲瓏。肚裏一團清趣，外頭包裹重重。有人吃著滋味，一時劈破難容。只圖口甜，那得知我心裏苦？開花結子一場空。</p></div><div class="modern"><h4>白话 · 27</h4><p>十里荷花九里红，当中一朵白蓬蓬。
+白莲好摸藕来吃，红莲好结莲蓬。
+结莲蓬呀结莲蓬，莲蓬生得好玲珑。
+肚里藏着一团清趣，外头裹了一层又一层。
+有人尝着了滋味，片刻也等不及，立刻把它掰开。
+只图嘴里甜，哪里知道我心里苦？
+开了花，结了子，到头来只剩一场空。</p></div></div><div class="pair" id="ysmy-12-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>這首吳歌，流傳吳下，至今有人唱之。</p></div><div class="modern"><h4>白话 · 28</h4><p>这支吴歌在苏州一带传开，直到今天还有人唱。</p></div></div><div class="pair" id="ysmy-12-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>卻說柳七官人過了姑蘇，來到餘杭縣上任，端的為官清正，訟簡詞稀。聽政之暇，便在大滌、天柱、由拳諸山，登臨游玩，賦詩飲酒。這餘杭縣中，也有幾家官妓，輪番承直。但是訟牒中犯者妓者名字，便不准行。妓中有個周月仙，頗有姿色，更通文墨。一日，在縣衙唱曲侑酒，柳縣宰見他似有不樂之色，問其緣故。月仙低頭不語，兩淚交流。縣宰再三盤問，月仙只得告訴。</p></div><div class="modern"><h4>白话 · 29</h4><p>再说柳七官人过了姑苏，来到余杭县上任，做官果然清廉正直，县里的纠纷少，状子也少。处理公务之余，就到大涤、天柱、由拳等山登高游玩，作诗饮酒。余杭县里也有几家官妓，轮流到衙门当值。凡是状纸里牵涉到歌妓名字的，他一概不准受理。其中有个周月仙，颇有几分姿色，又通文墨。一天在县衙唱曲助酒，柳知县见她脸上似乎不大高兴，就问是什么缘故。月仙低头不语，两行眼泪直往下流。知县再三追问，月仙才不得不说了出来。</p></div></div><div class="pair" id="ysmy-12-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>原來月仙與本地一個黃秀才，情意甚密。月仙一心只要嫁那秀才，奈秀才家貧，不能備辦財禮。月仙守那秀才之節，誓不接客。老鴇再三逼迫，只是不從；因是親生之女，無可奈何。黃秀才書館與月仙只隔一條大河，每夜月仙渡船而去，與秀才相聚，至曉又回。同縣有個劉二員外，愛月仙丰姿，欲與歡會。月仙執意不肯，吟詩四句道：</p></div><div class="modern"><h4>白话 · 30</h4><p>原来月仙跟本地一位黄秀才情意深厚，一心只想嫁给他，无奈秀才家贫，拿不出聘礼。月仙要为黄秀才守身，发誓不接客。老鸨再三逼她，她就是不肯，因是亲生女儿，老鸨也没办法。黄秀才的书馆跟月仙家只隔着一条大河，每晚月仙都坐渡船过去，跟秀才相聚，天一亮又回来。同县有个刘二员外，爱上了月仙的风姿，想跟她欢好。月仙执意不肯，吟了四句诗：</p></div></div><div class="pair" id="ysmy-12-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>不學路旁柳，甘同幽谷蘭；</p></div><div class="modern"><h4>白话 · 31</h4><p>我不学任人攀折的路旁柳，
+甘愿做一株开在幽谷的兰花。</p></div></div><div class="pair" id="ysmy-12-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>遊蜂若相詢，莫作野花看。</p></div><div class="modern"><h4>白话 · 32</h4><p>四处采花的游蜂要来打听，
+请别把我当成路边的野花。</p></div></div><div class="pair" id="ysmy-12-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>劉二員外心生一計，囑咐舟人，教他乘月仙夜渡，移至無人之處，強姦了他，取個執證回話，自有重賞。舟人貪了賞賜，果然乘月仙下船，遠遠撐去。月仙見不是路，喝他住舡。那舟人那裏肯依？直搖到蘆花深處，僻靜所在，將船泊了，走入船艙，把月仙抱住，逼著定要雲雨。月仙自料難以脫身，不得已而從之。雲收雨散，月仙惆悵，吟詩一首：</p></div><div class="modern"><h4>白话 · 33</h4><p>刘二员外想出一条毒计，叮嘱船夫趁月仙夜里渡河，把船划到没人的地方，强奸她，再拿件凭证回来复命，自有重赏。船夫贪图赏钱，果然等月仙一下到船上，就把船撑得远远的。月仙见路线不对，喝令他停船。船夫哪里肯听？一直摇到芦花深处一个僻静的地方，把船停好，钻进船舱，抱住月仙，硬要逼她跟自己交合。月仙知道自己难以脱身，被迫屈从。事后月仙满心悲伤，吟了一首诗：</p></div></div><div class="pair" id="ysmy-12-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>自恨身為妓，遭污不敢言。</p></div><div class="modern"><h4>白话 · 34</h4><p>只恨自己身为歌妓，
+遭人凌辱也不敢声张。</p></div></div><div class="pair" id="ysmy-12-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>羞歸明月渡，嬾上載花船。</p></div><div class="modern"><h4>白话 · 35</h4><p>没脸再回那月光下的渡口，
+也不愿再登上载过我的花船。</p></div></div><div class="pair" id="ysmy-12-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>是夜，月仙仍到黃秀才館中住宿，卻不敢聲告訴，至曉回家。其舟人記了這四句詩，回復劉二員外，員外將一錠銀子，賞了舟人去了。便差人邀請月仙家中侑酒。酒到半酣，又去調戲月仙，月仙仍舊推阻。劉二員外取出一把扇子來，扇上有詩四句，教月仙誦之。月仙大驚，原來卻是舟中所吟四句，當下頓口無言。劉二員外道：「此處牙牀錦被，強似蘆花明月，小娘子勿再推托。」月仙滿面羞慚，安身無地，只得從了劉二員外之命。以後劉二員外日遂在他家佔住，不容黃秀才相處。</p></div><div class="modern"><h4>白话 · 36</h4><p>那晚月仙照旧到黄秀才的书馆留宿，却不敢说出遭遇，天亮才回家。船夫记住那四句诗，回去报给刘二员外。刘二员外赏了他一锭银子，打发他走了。随即派人把月仙请到家里来陪酒。酒喝到一半，又来调戏月仙，月仙照旧推拒。刘二员外拿出一把扇子，上面写着四句诗，叫月仙念。月仙大吃一惊，原来正是自己在船上吟的那四句，一时说不出话。刘二员外说：“我这里有雕花牙床、锦缎被子，总比那芦花丛里的月亮强些，小娘子别再推托了。”月仙满面羞愧，恨不得找条地缝钻进去，只好又屈从了刘二员外。打那以后，刘二员外天天霸占着她，住在她家，不让黄秀才再跟她来往。</p></div></div><div class="pair" id="ysmy-12-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>自古道：「小娘愛俏，鴇兒愛鈔」。黃秀才雖然儒雅，怎比得劉二員外有錢有鈔？雖然中了鴇兒之意，月仙心下只想著黃秀才，以此悶悶不樂。今番被縣宰盤問不過，只得將情訴與。柳耆卿是風流首領，聽得此語，好生憐憫。當日就喚老鴇過來，將錢八十千付作身價，替月仙除了樂籍。一面請黃秀才相見，親領月仙回去，成其夫婦。黃秀才與周月仙拜謝不盡。正是：</p></div><div class="modern"><h4>白话 · 37</h4><p>常言说：“姑娘爱俊俏，老鸨爱钞票。”黄秀才虽说文雅，论钱财怎么比得上刘二员外？这一来虽称了老鸨的心，月仙心里却只想着黄秀才，因此闷闷不乐。这次经不住知县追问，才把实情告诉了他。柳耆卿是风月场上的头号人物，听了这番话，十分怜悯她。当天就把老鸨叫来，拿出八万文钱当作赎身钱，把月仙的名字从官妓名册里除去。一面请黄秀才来相见，让他亲自领月仙回去，成全他俩做了夫妻。黄秀才和周月仙拜谢不尽。正是：</p></div></div><div class="pair" id="ysmy-12-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>風月客憐風月客，有情人遇有情人。</p></div><div class="modern"><h4>白话 · 38</h4><p>风月场上的人懂得怜惜风月场上的人，
+有情人总算遇着了有情人。</p></div></div><div class="pair" id="ysmy-12-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>柳耆卿在餘杭三年，任滿還京。想起謝玉英之約，便道再到江州。原來謝玉英初別耆卿，果然杜門絕客。過了一年之後，不見耆卿通問，未免風愁月恨，更兼日用之需，無從進益，日逐車馬填門，回他不脫。想著五夜夫妻，未知所言真假；又有閑漢，從中攛掇，不免又隨風倒舵，依前接客。有個新安大賈孫員外，頗有文雅，與他相處年餘，費過千金。耆卿到玉英家詢問，正值孫員外邀玉英同往湖口看船去了。耆卿到不遇，知玉英負約，怏怏不樂，乃取花箋一幅，製詞名《擊梧桐》。詞云：</p></div><div class="modern"><h4>白话 · 39</h4><p>柳耆卿在余杭做满三年知县，任满回京。想起跟谢玉英的约定，顺道又到了江州。原来谢玉英刚跟耆卿分别时，果然关门谢客。过了一年，没见耆卿捎信问候，对着风月，难免生出愁怨。再加上日常开销没有进项，每天门口又挤满客人的车马，怎么也推不掉。想想只做了五夜夫妻，还不知道他当时说的是真是假，又有些闲人在旁边撺掇，免不了又见风转舵，照旧接起客来。有个新安大商人孙员外，颇为文雅，跟她相好了一年多，花去千金。耆卿到玉英家里打听，正赶上孙员外邀玉英一起到湖口看船去了。耆卿扑了个空，知道玉英违了约，怏怏不乐，便取了一张花笺，填了一首《击梧桐》。词里说：</p></div></div><div class="pair" id="ysmy-12-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>香靨深深，姿姿媚媚，雅格奇容天與。自識伊來便好看承，會得妖嬈心素。臨岐再約同歡，定是都把平生相許。又恐恩情易破難成，未免千般思慮。</p></div><div class="modern"><h4>白话 · 40</h4><p>香腮上酒窝深深，举手投足千娇百媚，高雅的风度、出众的容貌都是天生的。
+打从认识她，我就格外珍爱她，懂得这可人儿的一片真心。
+分别时又相约重聚，想来已是彼此托付了终身。
+又怕恩情容易破裂，难以成全，不免千般思虑。</p></div></div><div class="pair" id="ysmy-12-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>近日重來，空房而已，苦沒叨叨言語。便認得聽人教當，擬把前言輕負。見說蘭臺宋玉，多才多藝善詞賦。試與問，朝朝暮暮，行云何處去？</p></div><div class="modern"><h4>白话 · 41</h4><p>如今重来，只剩一间空房，苦于再也听不到她絮絮说话。
+这才知道她听了别人的话，打算轻易辜负当初的誓言。
+听说当年兰台上的宋玉多才多艺，最会写词赋，
+倒要问他一声，朝朝暮暮，那巫山神女化作的行云，都往哪儿去了？</p></div></div><div class="pair" id="ysmy-12-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>後寫：</p></div><div class="modern"><h4>白话 · 42</h4><p>后面题着一行字：</p></div></div><div class="pair" id="ysmy-12-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>東京柳永訪玉卿不遇漫題。</p></div><div class="modern"><h4>白话 · 43</h4><p>东京柳永来拜访玉卿，没能相见，随手题下这首词。</p></div></div><div class="pair" id="ysmy-12-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>耆卿寫畢，念了一遍，將詞箋粘於壁上，拂袖而出。回到東京，屢有人舉薦，升為屯田員外郎之職。東京這班名姬，依舊來往。耆卿所支俸錢，及一應求詩求詞餽送下來的東西，都在妓家銷化。</p></div><div class="modern"><h4>白话 · 44</h4><p>耆卿写完，念了一遍，把词笺贴在墙上，拂袖而去。回到东京，屡次有人举荐他，升任屯田员外郎。东京这帮名妓，他照旧来往。领到手的俸钱，以及人家求诗求词送来的种种礼物，全都花在妓院里了。</p></div></div><div class="pair" id="ysmy-12-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>一日，正在徐冬冬家積翠樓戲耍，宰相呂夷簡差堂吏傳命，直尋將來，說道：「呂相公六十誕辰，家妓無新歌上壽，特求員外一闋，幸即揮毫，以便演習。蜀錦二端，吳綾四端，聊充潤筆之敬，伏乞俯納。」耆卿允了，留堂吏在樓下酒飯，問徐冬冬有好紙否，徐冬冬在篋中，取出兩幅芙蓉箋紙，放於案上。耆卿磨得墨濃，蘸得筆飽，拂開一幅箋紙，不打草兒，寫下《千秋歲》一闋云：</p></div><div class="modern"><h4>白话 · 45</h4><p>一天，他正在徐冬冬家的积翠楼玩乐，宰相吕夷简派堂吏传话，一路寻到这里，说：“吕相公六十大寿，家里的歌妓没有新曲子献唱祝寿，特来请柳员外填一首。请您马上动笔，好让她们赶紧排练。奉上蜀锦两端、吴绫四端，姑且算作一点润笔之礼，恳请笑纳。”耆卿答应了，留堂吏在楼下吃酒用饭，问徐冬冬有没有好纸。冬冬从箱子里取出两张芙蓉笺，放在桌上。耆卿把墨磨得浓浓的，笔蘸得饱饱的，铺开一张笺纸，连草稿也不打，写下一首《千秋岁》：</p></div></div><div class="pair" id="ysmy-12-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>泰階平了，又見三台耀。烽火靜，攙槍掃。朝堂耆碩輔，樽俎英雄表。福無艾，山河帶礪人難老。</p></div><div class="modern"><h4>白话 · 46</h4><p>天上象征朝政的星辰各安其位，又见三台星光芒照耀。
+边关烽火已息，预示战乱的妖星也已扫清。
+您是朝中德高望重的辅臣，谈笑宴饮间筹谋国事，是英雄的表率。
+福气绵延无尽，哪怕黄河细如衣带、泰山小如磨刀石，您也不会老去。</p></div></div><div class="pair" id="ysmy-12-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>渭水當年釣，晚應飛熊兆；同一呂，今偏早。烏紗頭未白，笑把金樽倒。人爭羨，二十四遍中書考。</p></div><div class="modern"><h4>白话 · 47</h4><p>当年在渭水边垂钓的吕尚，到晚年才应了周文王梦见飞熊的吉兆。
+同样姓吕，如今您建功立业却早得多。
+乌纱帽下头发还没白，笑着举起金杯，一饮而尽。
+人人争相羡慕，您也能像郭子仪一样，在中书令任上连过二十四次年考。</p></div></div><div class="pair" id="ysmy-12-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>耆卿一筆寫完，還剩下芙蓉箋一紙，餘興未盡，後寫《西江月》一調云：</p></div><div class="modern"><h4>白话 · 48</h4><p>耆卿一气写完，还剩一张芙蓉笺。他余兴未尽，接着又写了一首《西江月》：</p></div></div><div class="pair" id="ysmy-12-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>腹內胎生異錦，筆端舌噴長江。縱教疋絹字難償，不屑與人稱量。</p></div><div class="modern"><h4>白话 · 49</h4><p>我肚里天生有奇丽的锦绣，笔下和口中喷涌出滔滔长江。
+就算一个字给一匹绢，也酬答不了我的文章，我还不屑跟人家称斤论两。</p></div></div><div class="pair" id="ysmy-12-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>我不求人富貴，人須求我文章。風流才子佔詞場，真是白衣卿相。</p></div><div class="modern"><h4>白话 · 50</h4><p>我不求人给我富贵，人家倒要求我写文章。
+风流才子独占了词坛，真是个身穿布衣的公卿宰相。</p></div></div><div class="pair" id="ysmy-12-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>耆卿寫畢，放在桌上。恰好陳師師家差個侍兒來請，說道：「有下路新到一個美人，不言姓名，自述特慕員外，不遠千里而來，今在寒家奉候，乞即降臨。」耆卿忙把詩詞裝入封套，打發堂吏動身去了，自己隨後往陳師師家來。一見了那美人，吃了一驚。那美人是誰？正是：</p></div><div class="modern"><h4>白话 · 51</h4><p>耆卿写完，把词放在桌上。正巧陈师师家派了个侍女来请，说：“从下边州县新来了一位美人，不肯说姓名，只说仰慕柳员外，特地从千里之外赶来。如今正在我们家等候，请您马上过去。”耆卿急忙把写好的词装进封套，打发堂吏走了，自己随后到陈师师家来。一见那美人，吃了一惊。那美人是谁？正所谓：</p></div></div><div class="pair" id="ysmy-12-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>著意尋不見，有時還自來。</p></div><div class="modern"><h4>白话 · 52</h4><p>有心去找，偏找不见，
+有时候她倒自己来了。</p></div></div><div class="pair" id="ysmy-12-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>那美人正是江州謝玉英。他從湖口看船回來，見了壁上這隻《擊梧桐》詞，再三諷詠，想著：「耆卿果是有情之人，不負前約。」自覺慚愧。瞞了孫員外，收拾家私，雇了船隻，一逕到東京來問柳七官人。聞知他在陳師師家往來極厚，特拜望師師，求其引見耆卿。當時分明是斷花再接，缺月重圓，不勝之喜。陳師師問其詳細，便留謝玉英同住。玉英怕不穩便，商量割東邊院子另住。自到東京，從不見客，只與耆卿相處，如夫婦一般。耆卿若往別妓家去，也不阻擋，甚有賢達之稱。</p></div><div class="modern"><h4>白话 · 53</h4><p>那美人正是江州的谢玉英。她从湖口看船回来，见了墙上这首《击梧桐》，反复吟诵，心想：“耆卿果然是个有情有义的人，不曾辜负当初的约定。”自己觉得惭愧，就瞒着孙员外，收拾家当，雇了条船，直奔东京来找柳七官人。听说他跟陈师师交情最深，特地登门拜访师师，求她引见耆卿。两人见面，真是折断的花枝重新接上，残缺的月亮又圆了，欢喜不尽。陈师师问清事情原委，就留谢玉英同住。玉英怕不方便，跟她商量，把东边院子单独隔出来住。自从到了东京，玉英再不接客，只跟耆卿一人相好，跟夫妻一样。耆卿要到别的歌妓家去，她也不拦，人人称赞她贤惠通达。</p></div></div><div class="pair" id="ysmy-12-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>話分兩頭。再說耆卿匆忙中，將所作壽詞封付堂吏，誰知忙中多有錯，一時失於點檢，兩幅箋都封了去。呂丞相拆開封套，先讀了《千秋歲》調，到也歡喜。又見《西江月》調，少不得也念一遍。念到「縱教疋絹字難償，不屑與人稱量」，笑道：「當初裴晉公修福光寺，求文於皇甫湜，湜每字索絹一疋。此子嫌吾酬儀太簿耳！」又念到「我不求人富貴，人須求我文章」，大怒道：「小子輕薄，我何求汝耶？」從此銜恨在心。柳耆卿卻是疏散的人，寫過詞，丟在一邊了，那裏還放在心上。</p></div><div class="modern"><h4>白话 · 54</h4><p>话分两头。再说耆卿匆忙之间把贺寿的词封好交给堂吏，谁知忙中出错，一时没细看，两张笺纸全封了进去。吕丞相拆开封套，先读了那首《千秋岁》，倒也高兴。又见一首《西江月》，少不得也念一遍。念到“即使一字一匹绢也不够酬谢，我不屑同人称量”，笑道：“当初裴晋公修福光寺，请皇甫湜写文章，皇甫湜每个字要一匹绢。这小子是嫌我的酬礼太薄了！”又念到“我不求人给我富贵，人家倒要求我写文章”，勃然大怒道：“小子轻狂！我有什么事要求你？”从此怀恨在心。柳耆卿却是个大大咧咧的人，写过词就丢在一边了，哪里还放在心上。</p></div></div><div class="pair" id="ysmy-12-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>又過了數日，正值翰林員缺，吏部開薦柳永名字；仁宗曾見他增定大晟樂府，亦慕其才，問宰相呂夷簡道：「朕欲用柳永為翰林，卿可識此人否？」呂夷簡奏道：「此人雖有詞華，然恃才高傲，全不以功名為念。見任屯田員外，日夜留連妓館，大失官箴。若重用之，恐士習由此而變。」遂把耆卿所作《西江月》詞誦了一遍。仁宗皇帝點頭。早有知諫院官，打聽得呂丞相銜恨柳永，欲得逢迎其意，連章參劫。仁宗御筆批著四句道：</p></div><div class="modern"><h4>白话 · 55</h4><p>又过了几天，正好翰林有个空缺，吏部把柳永的名字列入举荐名单。仁宗看过他增订的大晟府乐词，也赏识他的才华，问宰相吕夷简：“我想用柳永做翰林，你认识这个人吗？”吕夷简奏道：“这个人虽有写词的才华，却恃才傲物，全不把功名放在心上。现任屯田员外郎，日夜流连妓院，大大违背了官员该守的规矩。要是重用他，只怕读书人的风气从此就变了。”随即把耆卿写的那首《西江月》念了一遍。仁宗点头。早有主管谏院的官员听说吕丞相记恨柳永，想讨好他，接连上奏弹劾。仁宗亲笔批了四句话：</p></div></div><div class="pair" id="ysmy-12-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>柳永不求富貴，誰將富貴求之？</p></div><div class="modern"><h4>白话 · 56</h4><p>柳永既不求人给他富贵，
+谁还拿富贵去求他呢？</p></div></div><div class="pair" id="ysmy-12-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>任作白衣卿相，風前月下填詞。</p></div><div class="modern"><h4>白话 · 57</h4><p>任他去当他的布衣卿相，
+在清风明月下填词吧。</p></div></div><div class="pair" id="ysmy-12-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>柳耆卿見罷了官職，大笑道：「當今做官的，都是不識字之輩，怎容得我才子出頭？」因改名柳三變，人都不會其意，柳七官人自解說道：「我少年讀書，無所不窺，本求一舉成名，與朝家出力；因屢次不第，牢騷失意，變為詞人。以文采自見，使名留後世足矣；何期被薦，頂冠束帶，變為官人。然浮沉下僚，終非所好；今奉旨放落，行且逍遙自在，變為仙人。」從此益放曠不檢，以妓為家。將一個手板上寫道：「奉聖旨填詞柳三變。」欲到某妓家，先將此手板送去，這一家便整備酒肴，伺候過宿。次日，再要到某家，亦復如此。凡所作小詞，落款書名處，亦寫「奉聖旨填詞」五字，人無有不笑之者。</p></div><div class="modern"><h4>白话 · 58</h4><p>柳耆卿见官职被免了，哈哈大笑说：“如今做官的都是些不识字的人，怎么容得下我这个才子出头？”就改名叫柳三变。人家都不明白是什么意思，柳七官人自己解释说：“我年轻时读书，什么书都看，本想一举成名，为朝廷出力。因为屡次落第，满腹牢骚，郁郁不得志，就变成了词人。原想靠文采出名，能留名后世也就够了，谁知有人举荐，戴上官帽，系上官带，又变成了官人。可在下级官员中浮浮沉沉，到底不是我的志趣。如今奉旨罢官，往后就要逍遥自在，变成仙人了。”
+从此他越发放纵，不拘礼法，把妓院当成了家。他在一块手板上写道：“奉圣旨填词柳三变。”想到哪位歌妓家去，就先把手板送去，那家便备好酒菜，等着他来过夜。第二天又想到哪家去，也照此办理。凡是他填的小词，在落款署名的地方，也写上“奉圣旨填词”五个字，见了的人没有不笑的。</p></div></div><div class="pair" id="ysmy-12-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>如此數年。一日，在趙香香家偶然晝寢，夢見一黃衣吏從天而下，道說：「奉玉帝敕旨，《霓裳羽衣曲》已舊，欲易新聲，特借重仙筆，即刻便往。」柳七官人醒來，便討香湯沐浴。對趙香香道：「適蒙上帝見召，我將去矣。各家姊妹可寄一信，不能候之相見也。」言畢，瞑目而坐。香香視之，已死矣。慌忙報知謝玉英，玉英一步一跌的哭將來。陳師師、徐冬冬兩個行首，一時都到，又有幾家曾往來的，聞知此信，也都來趙家。</p></div><div class="modern"><h4>白话 · 59</h4><p>就这样过了几年。一天，他在赵香香家偶然睡了个午觉，梦见一个穿黄衣的小吏从天而降，说：“奉玉皇大帝旨意，《霓裳羽衣曲》已经旧了，想换一支新曲，特来借重您的仙笔，请您即刻动身。”柳七官人醒来，就叫人打来香汤洗澡。对赵香香说：“方才蒙天帝召我，我要走了。请给各家的姐妹们捎个信，我等不到跟她们见面了。”说完闭着眼睛坐在那里。香香过去一看，他已经死了。慌忙派人通知谢玉英，玉英哭着跌跌撞撞地赶来。陈师师、徐冬冬两位名妓也同时赶到，另外几家跟他有过来往的，听见消息，也都来了赵家。</p></div></div><div class="pair" id="ysmy-12-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>原來柳七官人，雖做兩任官職，毫無家計。謝玉英雖說跟隨他終身，到帶著一家一火前來，並不費他分毫之事。今日送終時節，謝玉英便是他親妻一般；這幾個行首，便是他親人一般。當時陳師師為首，斂取眾妓家財帛，製買衣衾棺槨，就在趙家殯殮。謝玉英衰絰做個主喪，其他三個的行首，都聚在一處，帶孝守幕。一面在樂游原上，買一塊隙地起墳，擇日安葬。墳上豎個小碑，照依他手板上寫的增添兩字，刻云：「奉聖旨填詞柳三變之墓」。出殯之日，官僚中也有相識的，前來送葬。只見一片縞素，滿城妓家，無一人不到，哀聲震地。那送葬的官僚，自覺慚愧，掩面而返。不逾兩月，謝玉英過哀，得病亦死，附葬於柳墓之旁。亦見玉英貞節，妓家難得，不在話下。</p></div><div class="modern"><h4>白话 · 60</h4><p>原来柳七官人虽做过两任官，却一点家当也没有。谢玉英虽说跟定了他一辈子，倒是自己带着整副家当来的，没花过他一文钱。如今给他送终，谢玉英就跟他的亲妻子一样，这几位名妓就跟他的亲人一样。当时由陈师师牵头，向众歌妓募集钱帛，置办寿衣、被褥、棺椁，就在赵家入殓停灵。谢玉英穿上丧服，披麻戴孝，主持丧事。其余三位名妓全聚在一处，戴孝守灵。同时在乐游原买了块空地，修起坟墓，选好日子下葬。坟上立了块小碑，照他手板上写的字添了两个字，刻着“奉圣旨填词柳三变之墓”。
+出殡那天，官场上有些旧相识也来送葬。只见眼前白茫茫一片，满城歌妓没有一个不到，哭声震地。来送葬的官员们自觉惭愧，掩着脸回去了。不到两个月，谢玉英因哀伤过度，得病也死了，葬在柳永墓旁。从这里也看得出玉英的贞节，在妓院里实属难得，姑且不说了。</p></div></div><div class="pair" id="ysmy-12-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>自葬後，每年清明左右，春風駘蕩，諸名姬不約而同，各備祭禮，往柳七官人墳上，掛紙錢拜掃，喚做「弔柳七」，又喚做「上風流塚」。未曾「弔柳七」、「上風流塚」者，不敢到樂游原上踏青。後來成了個風俗，直到高宗南渡之後，此風方止。後人有詩題柳墓云：</p></div><div class="modern"><h4>白话 · 61</h4><p>自从下葬以后，每年清明前后，春风和畅，各位名妓便不约而同，各备祭品，到柳七官人坟前挂纸钱、祭扫，叫作“吊柳七”，又叫“上风流冢”。没有“吊柳七”、没“上风流冢”的，都不敢到乐游原踏青。后来这成了一种风俗，一直到宋高宗渡江南下以后才停止。后人有诗题在柳永墓上说：</p></div></div><div class="pair" id="ysmy-12-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>樂游原上妓如雲，盡上風流柳七墳。</p></div><div class="modern"><h4>白话 · 62</h4><p>乐游原上，歌妓们像云一样聚来，
+都去祭扫风流才子柳七的坟墓。</p></div></div><div class="pair" id="ysmy-12-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>可笑紛紛縉紳輩，憐才不及眾紅裙。</p></div><div class="modern"><h4>白话 · 63</h4><p>可笑那么多做官的读书人，
+论起爱惜人才，还比不上这群穿红裙的女子。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B711.html#ysmy-11">上一篇 · 赵伯升茶肆遇仁宗</a> <a href="%E5%8D%B713.html#ysmy-13">下一篇 · 张道陵七试赵升</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

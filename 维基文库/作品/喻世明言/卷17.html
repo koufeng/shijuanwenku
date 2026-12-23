@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷十七 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷十七</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-17">单符郎全州佳偶</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-17">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC17%E5%8D%B7&amp;oldid=1566584" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-17" tabindex="-1"><p class="kicker">喻世明言 · 卷十七</p><h2>单符郎全州佳偶</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%8C%87%E8%85%B9%E4%B8%BA%E5%A9%9A">指腹为婚</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%88%98%E4%B9%B1%E7%A6%BB%E6%95%A3">战乱离散</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%AE%98%E5%A6%93%E8%84%B1%E7%B1%8D">官妓脱籍</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E7%A0%B4%E9%95%9C%E9%87%8D%E5%9C%86">破镜重圆</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-17">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC17%E5%8D%B7&amp;oldid=1566584" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-17">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>西京单、邢两家指腹为婚。金兵攻破顺阳县，邢春娘父母遇害，她被掳卖到全州，改名杨玉，做了官妓。单符郎长大后以单飞英之名到全州任司户，爱慕杨玉，经郑司理相助得知她正是失散的未婚妻。他写信回家，请父亲和春娘的叔父出面，为她脱籍，重续婚约。</p><p>单飞英任满，春娘设宴告别旧日姐妹。李英求她相救，春娘劝丈夫帮李英脱籍，纳为妾。三人回到临安，单母说服丈夫留下李英。飞英后来官至太常卿，春娘抚养李英所生的儿子，儿子也读书登第。</p></section><p class="note">第3、7段作“西京”，第20段春娘自称住“东京孝感坊”，地名分别照译。第8段“樓外摟”按“楼外楼”译。第22段“狎呢”按亲昵解。第25段“日夕天”中间疑脱字，依语境暂译为早晚祷告上天。底本在本卷故事后重录绿天馆主人《叙》（第41至44段），照原位置保留，卷首另有单独入口。第43段“食桃者不費杏”疑“费”为“废”，按不必废弃解。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-17-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>郟鄏門開城倚天，周公拮搆尚依然。</p></div><div class="modern"><h4>白话 · 1</h4><p>郏鄏城门敞开，城墙高耸入天，
+周公苦心营建的都城，至今依然如故。</p></div></div><div class="pair" id="ysmy-17-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>休言道德無關鎖，一閉乾坤八百年。</p></div><div class="modern"><h4>白话 · 2</h4><p>别说道德不能像关卡锁钥一样守住江山，
+凭它关起门来，周家天下就守了八百年。</p></div></div><div class="pair" id="ysmy-17-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>這首詩，單說西京是帝王之都，左成皋，右澠池，前伊闕，後大河；真個形勢無雙，繁華第一；宋朝九代建都於此。今日說一樁故事，乃是西京人氏，一個是邢知縣，一個是單推官。他兩個都在孝感坊下，並門而居。兩家宅眷，又是嫡親姊妹，姨丈相稱。所以往來甚密，雖為各姓，無異一家。先前，兩家未做官時節，姊妹同時懷孕，私下相約道：「若生下一男一女，當為婚姻。」後來單家生男，小名符郎；邢家生女，小名春娘。姊妹各對丈夫說通了，從此親家往來，非止一日。符郎和春娘幼時常在一處游戲，兩家都稱他為小夫婦。以後漸漸長成，符郎改名飛英，字騰實，進館讀書；春娘深居繡閣，各不相見。</p></div><div class="modern"><h4>白话 · 3</h4><p>这首诗专说西京是帝王建都的地方，左有成皋，右有渑池，前面是伊阙，背后是黄河，真是地势天下无双，繁华也数第一。宋朝九代都在这里建都。今天讲个故事，说的是两位西京人，一位邢知县，一位单推官。他们都住在孝感坊，两家大门挨着大门。两位夫人又是亲姐妹，两家孩子各管对方的父亲叫姨丈。所以两家往来极密，虽不同姓，跟一家人没什么两样。
+早先两人还没做官的时候，姐妹俩同时怀孕，私下约定：“要是生下一男一女，就让他们结为夫妻。”后来单家生了男孩，小名符郎，邢家生了女孩，小名春娘。姐妹俩各自跟丈夫说妥，从此两家便当亲家来往，过了许多日子。符郎和春娘小时候常在一起玩耍，两家人都叫他们小夫妻。后来渐渐长大，符郎改名飞英，字腾实，进学堂念书，春娘深居绣房，两人不再见面。</p></div></div><div class="pair" id="ysmy-17-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>其時宋徽宗宣和七年，春三月，邢公選了鄧州順陽縣知縣，單公選了揚州府推官，各要挈家上任。相約任滿之日，歸家成親。單推官帶了夫人和兒子符郎，自往揚州去做官，不題。卻說邢知縣到了鄧州順陽縣，未及半載，值金韃子分道入寇。金將斡離不攻破了順陽，邢知縣一門遇害。春娘年十二歲，為亂兵所掠，轉賣在全州樂戶楊家，得錢十七千而去。春娘從小讀過經書及唐詩千首，頗通文墨，尤善應對。鴇母愛之如寶，改名楊玉，教以樂器及歌舞，無不精絕。正是：</p></div><div class="modern"><h4>白话 · 4</h4><p>那时是宋徽宗宣和七年，春三月。邢公被选派到邓州顺阳县做知县，单公被选派到扬州府做推官，都要带着家眷上任。两家约定任满回家时，就让孩子们成亲。单推官带着夫人和儿子符郎，自去扬州做官，暂且不提。
+再说邢知县到了邓州顺阳县，还不到半年，正赶上金兵分路入侵。金将斡离不攻破顺阳，邢知县一家惨遭杀害。春娘当时十二岁，被乱兵抢走，转卖给全州一户姓杨的乐户，卖她的人拿了一万七千文钱就走了。春娘自小读过经书和上千首唐诗，颇通文墨，尤其善于应答。老鸨爱她如宝，给她改名杨玉，教她弹奏乐器、唱歌跳舞，样样学得精妙无比。正是：</p></div></div><div class="pair" id="ysmy-17-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>三千粉黛輸顏色，十二朱樓讓舞歌。</p></div><div class="modern"><h4>白话 · 5</h4><p>三千美人比姿色都得输给她，
+十二座歌楼比歌舞也得向她让步。</p></div></div><div class="pair" id="ysmy-17-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>只是一件，他終是宦家出身，舉止端詳。每詣公庭侍宴，呈藝畢，諸妓調笑謔浪，無所不至；楊玉嘿然獨立，不妄言笑，有良人風度。為這個上，前後官府，莫不愛之重之。</p></div><div class="modern"><h4>白话 · 6</h4><p>只有一件，她终究出身官宦人家，举止端庄稳重。每次到官府侍宴，表演完毕，别的歌妓任意调笑嬉闹，什么都干得出来，杨玉却独自默默站着，不轻易说笑，很有良家女子的风度。就为这一点，前后几任官员没有不喜爱敬重她的。</p></div></div><div class="pair" id="ysmy-17-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>話分兩頭。卻說單推官在任三年，時金虜陷了汴京，徽宗、欽宗兩朝天子，都被他擄去。虧殺呂好問說下了偽帝張邦昌，迎康王嗣統。康王渡江而南，即位於應天府，是為高宗。高宗懼怕金虜，不敢還西京，乃駕幸揚州。單推官率民兵護駕有功，累遷郎官之職，又隨駕至杭州。高宗愛杭州風景，駐蹕建都，改為臨安府。有詩為證：</p></div><div class="modern"><h4>白话 · 7</h4><p>话分两头。再说单推官在任三年，这期间金兵攻陷汴京，徽宗、钦宗两朝天子都被掳去。多亏吕好问说服了当上傀儡皇帝的张邦昌，迎接康王继承帝位。康王渡江南下，在应天府即位，就是宋高宗。高宗怕金兵，不敢回西京，便移驾扬州。单推官率领民兵护驾有功，接连升迁，做了朝里的郎官，又跟随御驾来到杭州。高宗喜爱杭州的风景，便停驻在这里，定为国都，改称临安府。有诗为证：</p></div></div><div class="pair" id="ysmy-17-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>山外青山樓外摟，西湖歌舞幾時休？</p></div><div class="modern"><h4>白话 · 8</h4><p>青山外还有青山，楼阁外还有楼阁，
+西湖边的歌舞什么时候才能罢休？</p></div></div><div class="pair" id="ysmy-17-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>煖風熏得游人醉，卻把杭州作汴州。</p></div><div class="modern"><h4>白话 · 9</h4><p>和暖的风把游人都熏醉了，
+竟把杭州当成了旧都汴州。</p></div></div><div class="pair" id="ysmy-17-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>話說西北一路地方，被金虜殘害，百姓從高宗南渡者，不計其數，皆散處吳下。聞臨安建都，多有搬到杭州入籍安插。單公時在戶部，閱看戶籍冊子，見有一「邢祥」名字，乃西京人。自思：「邢知縣名禎，此人名祥，敢是同行兄弟？」從游宦以後，邢家全無音耗相通，正在懸念。乃遣人密訪之，果邢知縣之弟，號為「四承務」者。急忙請來相見，問其消息。四承務答道：「自鄧州破後，傳聞家兄舉家受禍，未知的否。」因流淚不止。單公亦愀然不樂。念兒子年齒已長，意欲別圖親事；猶恐傳言未的，媳婦尚在，且待干戈寧息，再行探聽。從此單公與四承務仍認做親戚，往來不絕。</p></div><div class="modern"><h4>白话 · 10</h4><p>话说西北一带遭金兵残害，跟着高宗渡江南下的百姓不计其数，都分散住在江南吴地。听说定都临安，不少人又搬到杭州，入了户籍，安顿下来。单公当时在户部任职，查阅户籍簿，见有个人名叫邢祥，也是西京人。心里想：“邢知县名叫邢祯，这人叫邢祥，莫非是同辈的兄弟？”
+自打两家出门做官，邢家一点消息也没传来，他正挂念着，就派人暗中打听。果然是邢知县的弟弟，人称“四承务”的那位。他急忙请来见面，问邢知县的消息。四承务回答：“自从邓州失守，听说家兄全家遇害，还不知道是真是假。”说完泪流不止。单公也愁眉不展。想到儿子年纪大了，有意另找门亲事，又怕传言不准，媳妇还在人世，姑且等战事平息下来，再行打听。从此单公跟四承务仍以亲戚相待，来往不断。</p></div></div><div class="pair" id="ysmy-17-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>再說高宗皇帝初即位，改元建炎。過了四年，又改元紹興。此時紹興元年，朝廷追敘南渡之功，單飛英受父蔭，得授全州司戶。謝恩過了，擇日拜別父母起程，往全州到任。時年十八歲，一州官屬，只有單司戶年少，且是儀容俊秀，見者無不稱羨。上任之日，州守設公堂酒會飲，大集聲妓。原來宋朝有這個規矩：凡在籍娼戶，謂之官妓，官府有公私筵宴，聽憑點名喚來祗應。這一日，楊玉也在數內。單司戶於眾妓中，只看得他上眼，大有眷愛之意。詩曰：</p></div><div class="modern"><h4>白话 · 11</h4><p>再说高宗皇帝初即位，改年号为建炎。过了四年，又改年号为绍兴。如今是绍兴元年，朝廷追记当初南渡时的功劳，单飞英靠父亲的功勋得到荫补，授了全州司户的职务。谢过皇恩，选好日子，拜别父母，动身前往全州上任。他这年十八岁，全州官员中数单司户最年轻，加上相貌俊秀，见到他的人没有不赞美羡慕的。
+上任那天，知州在公堂上设宴请他喝酒，召集了许多歌妓。原来宋朝有个规矩，凡是登记在官府乐籍上的娼妓，叫作官妓。官府无论公宴私宴，都可以随意点名，叫她们来伺候。这天杨玉也在其中。满堂歌妓，单司户独独看上了她，心里十分爱慕。有诗说：</p></div></div><div class="pair" id="ysmy-17-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>曾綰紅繩到處隨，佳人才子兩相宜。</p></div><div class="modern"><h4>白话 · 12</h4><p>早就系上的红绳，走到哪儿都跟着，
+佳人配才子，两人多么相宜。</p></div></div><div class="pair" id="ysmy-17-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>風流的是張京兆，何日臨窗試畫眉？</p></div><div class="modern"><h4>白话 · 13</h4><p>好一位风流的张京兆，
+哪一天才好在窗前试着替妻子描眉？</p></div></div><div class="pair" id="ysmy-17-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>司理姓鄭，名安，滎陽舊族，也是個少年才子。一見單司戶，便意氣相投，看他顧盼楊玉，已知其意。一日，鄭司理去拜單司戶，問道：「足下清年名族，為何單車赴仕，不攜宅眷？」單司戶答道：「實不相瞞，幼時曾定下妻室，因遭虜亂，存亡未卜，至今中饋尚虛。」司理笑道：「離索之感，人孰無之？此間歌妓楊玉，頗饒雅致，且作望梅止渴，何如？」司戶初時遜謝不敢，被司理言之再三，說到相知的分際，司戶隱瞞不得，只得吐露心腹。司理道：「既才子有意佳人，僕當為曲成之耳。」自此每遇宴會，司戶見了楊玉，反覺有些避嫌，不敢注目；然心中思慕愈甚。司理有心要玉成其事，但懼怕太守嚴毅，做不得手腳。</p></div><div class="modern"><h4>白话 · 14</h4><p>全州的司理官姓郑，名安，出身荥阳望族，也是个年轻才子。他跟单司户一见就意气相投，见他频频回头看杨玉，已经明白了他的心思。一天，郑司理去拜访单司户，问道：“您年纪轻轻，出身名门，怎么独自坐车来做官，不带家眷？”单司户答道：“实不相瞒，我小时候订过一门亲事，后来遇上金兵之乱，未婚妻生死不明，到今天家里还缺个主妇。”
+司理笑道：“独居外地，谁没有寂寞的时候？这里的歌妓杨玉，颇有几分风雅情趣，不如姑且拿她当作望梅止渴，怎么样？”司户起先谦让推辞，连说不敢。司理一再提起，两人话谈到知心朋友的分上，司户再也瞒不住，只得吐露心事。司理说：“既然才子有意佳人，在下少不得从中周旋，成全你们。”从此每逢宴会，司户见到杨玉，反倒有些避嫌，不敢盯着她看，心里却越发思慕。司理有意成全他们，只怕太守严厉刚正，没法暗中安排。</p></div></div><div class="pair" id="ysmy-17-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>如此二年。舊太守任滿升去。新太守姓陳，為人忠厚至誠，且與鄭司理是同鄉故舊。所以鄭司理屢次在太守面前，稱薦單司戶之才品，太守十分敬重。一日，鄭司理置酒，專請單司戶到私衙清話，只點楊玉一名祗候。這一日，比公堂筵宴不同，只有賓主二人，單司戶纔得飽看楊玉，果然美麗！有詞名《憶秦娥》，詞云：</p></div><div class="modern"><h4>白话 · 15</h4><p>这样过了两年。原来的太守任满升走了。新太守姓陈，为人忠厚诚恳，又是郑司理同乡的老朋友。所以郑司理几次在太守面前夸赞单司户的才学人品，太守也十分敬重他。一天，郑司理备了酒，单请单司户到后衙闲谈，只点了杨玉一人来伺候。这天跟公堂上的宴会不同，只有宾主二人，单司户才得以看个够。杨玉果然美丽！有一首《忆秦娥》写她，词里说：</p></div></div><div class="pair" id="ysmy-17-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>香馥馥，樽前有個人如玉。人如玉，翠翹金鳳，內家妝束。嬌羞慣把眉兒蹙，逢客人只唱傷心曲。傷心曲，一聲聲是怨紅愁綠。</p></div><div class="modern"><h4>白话 · 16</h4><p>香气浓浓，酒杯前站着个美玉一般的人儿。
+玉一般的人儿，发间插着翠翘金凤，活像宫里人的打扮。
+娇羞中常常把两道眉儿蹙起，见了客人只唱伤心的曲子。
+伤心的曲子，一声声都在为红花绿叶怨恨发愁。</p></div></div><div class="pair" id="ysmy-17-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>鄭司理開言道：「今日之會，並無他客，勿拘禮法，當開懷暢飲，務取盡歡。」遂斟巨觥來勸單司戶，楊玉清歌侑酒。酒至半酣，單司戶看著楊玉，神魂飄蕩，不能自持，假裝醉態不飲。鄭司理已知其意，便道：「且請到書齋散步，再容奉勸。」那書齋是司理自家看書的所在，擺設著書、畫、琴、棋，也有些古玩之類。單司戶那有心情去看，向竹榻上倒身便睡。鄭司理道：「既然仁兄困酒，暫請安息片時。」忙轉身而出，卻教楊玉斟下香茶一甌送去。單司戶素知司理有玉成之美，今番見楊玉獨自一個送茶，情知是放鬆了，忙起身把門掩上，雙手抱住楊玉求歡。楊玉佯推不允，單司戶道：「相慕小娘子，已非一日，難得今番機會。司理公平昔見愛，就使知覺，必不嗔怪。」楊玉也識破三分關竅，不敢固卻，只得順情。兩個遂在榻上，草草的雲雨一場。有詩為證：</p></div><div class="modern"><h4>白话 · 17</h4><p>郑司理开口说：“今天这场聚会没有别的客人，不用拘着礼数，只管开怀畅饮，务必尽兴。”便斟了满满一大杯酒来劝单司户，杨玉在旁清唱助兴。酒喝到半酣，单司户望着杨玉，心神荡漾，几乎把持不住，就装出一副醉态，说喝不下了。郑司理已明白他的意思，便说：“先请到书房走走，散散酒气，回头再敬您。”
+那书房是司理平常读书的地方，书画琴棋都摆着，还有些古玩。单司户哪有心思看，一到竹榻边就倒头躺下。</p><p>郑司理说：“仁兄既然醉得困了，请先歇一会儿。”赶紧转身出去，却叫杨玉斟盏香茶送进去。单司户早知道司理有心成全，今天见杨玉独自来送茶，知道司理特地留了空当，忙起身掩上门，双手抱住杨玉求欢。
+杨玉装作推辞，不肯答应。单司户说：“我爱慕小娘子已不是一天了，难得今天有这个机会。司理大人平常很看重我，就算知道，也一定不会见怪。”杨玉也猜到几分内情，不敢一味拒绝，只得顺了他的心意。两人就在竹榻上匆匆欢会了一场。有诗为证：</p></div></div><div class="pair" id="ysmy-17-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>相慕相憐二載餘，今朝且喜兩情舒。</p></div><div class="modern"><h4>白话 · 18</h4><p>两情相慕相怜，已有两年多，
+今天总算欢喜，彼此情怀得以舒展。</p></div></div><div class="pair" id="ysmy-17-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>雖然未得通宵樂，猶勝陽臺夢是虛。</p></div><div class="modern"><h4>白话 · 19</h4><p>虽没能尽享一整夜的欢情，
+也胜过楚王阳台上的一场空梦。</p></div></div><div class="pair" id="ysmy-17-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>單司戶私問楊玉道：「你雖然才藝出色，偏覺雅致，不似青樓習氣，必是一個名公苗裔。今日休要瞞我，可從實說與我知道，果是何人？」楊玉滿面羞慚，答道：「實不相瞞，妾本宦族，流落在此，非楊嫗所生也。」司戶大驚，問道：「既系宦族，汝父何官何姓？」楊玉不覺雙淚交流，答道：「妾本姓邢，在東京孝感坊居住，幼年曾許與母姨之子結婚。妾之父授鄧州順陽縣知縣，不幸胡寇猖獗，父母皆遭兵刃，妾被人掠賣至此。」</p><p>司戶又問道：「汝夫家姓甚？作何官職？所許嫁之子，又是何名？」楊玉道：「夫家姓單，那時為揚州推官。其子小名符郎，今亦不知存亡如何。」說罷，哭泣不止。司戶心中已知其為春娘了，且不說破，只安慰道：「汝今日鮮衣美食，花朝月夕，勾你受用。官府都另眼看覷，誰人輕賤你？況宗族遠離，夫家存亡未卜，隨緣快活，亦足了一生矣。何乃自生悲泣耶？」楊玉蹙頞答道：「妾聞『女子生而願為之有家』，雖不幸風塵，實出無奈。</p><p>夫家宦族，即使無恙，妾亦不作團圓之望。若得嫁一小民，荊釵布裙，啜菽飲水，亦是良人家媳婦。比在此中迎新送舊，勝卻千萬倍矣。」司戶點頭道：「你所見亦是。果有此心，我當與汝作主。」楊玉叩頭道：「恩官若能拔妾於苦海之中，真乃萬代陰德也。」</p></div><div class="modern"><h4>白话 · 20</h4><p>单司户私下问杨玉：“你才艺出众，尤其难得的是一身文雅气度，没有青楼里的习气，一定是哪家名门的后人。今天别再瞒我，实话告诉我，你究竟是什么人？”杨玉满脸羞愧，答道：“实不相瞒，我原本是官宦人家的女儿，流落到这里，并非杨婆婆亲生。”
+司户大惊，问道：“既是官宦人家，你父亲做什么官，姓什么？”杨玉忍不住双泪直流，答道：“我本姓邢，家住东京孝感坊，小时候就许配给了姨妈的儿子。</p><p>父亲授了邓州顺阳县知县，不幸遇上金兵猖獗，父母都死在刀下，我被人抢了，卖到这里。”司户又问：“你夫家姓什么？做什么官？跟你订亲的那位公子又叫什么名字？”杨玉说：“夫家姓单，公公那时做扬州推官。他儿子小名符郎，如今也不知道是死是活。”说完哭个不停。
+司户心里已经知道她就是春娘，姑且不说破，只安慰道：“你如今穿得好，吃得好，花前月下，足够享受的了。官府里的人都对你另眼相看，谁敢轻贱你？</p><p>何况亲族远在别处，夫家又生死不明，随遇而安，快快活活，也足够过一辈子。何必自己惹自己伤心落泪呢？”
+杨玉皱眉回答：“我听说‘女儿一生下来，父母就盼着她将来有个家’。我不幸流落风尘，实在是迫不得已。夫家是官宦人家，就算平安无事，我也不敢再盼着团圆了。要是能嫁给一个平民百姓，哪怕戴荆条做的钗，穿粗布裙子，吃豆子喝清水，到底也是正经人家的媳妇，比在这里迎新送旧强上千倍万倍。”</p><p>司户点头道：“你这么想也对。真有这个心，我会替你做主。”杨玉磕头说：“大人要能把我从苦海里救出来，那真是积下万代阴德！”</p></div></div><div class="pair" id="ysmy-17-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>說未畢，只見司理推門進來道：「陽臺夢醒也未？如今無事，可飲酒矣。」司戶道：「酒已過醉，不能復飲。」司理道：「一分酒醉，十分心醉。」司戶道：「一分醉酒，十分醉德。」大家都笑起來。重來筵上，洗盞更酌，是日盡歡而散。</p></div><div class="modern"><h4>白话 · 21</h4><p>话还没说完，只见司理推门进来，说：“阳台上的好梦醒了没有？如今没事了，可以喝酒了吧。”司户说：“已经喝得太醉，不能再喝了。”司理说：“酒只醉了一分，心倒醉了十分。”司户说：“酒只醉了一分，承您的恩德，倒叫我陶醉了十分。”大家都笑起来。重新回到席上，洗净酒杯，再斟上酒，这一天尽兴而散。</p></div></div><div class="pair" id="ysmy-17-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>過了數日，單司戶置酒，專請鄭司理答席，也喚楊玉一名答應。楊玉先到，單司戶不復與狎呢，遂正色問曰：「汝前日有言，為小民婦亦所甘心；我今喪偶，未有正室，汝肯相隨我乎？」楊玉含淚答道：「枳棘豈堪鳳凰所棲，若恩官可憐，得蒙收錄，使得備巾櫛之列，豐衣足食，不用送往迎來，固妾所願也。但恐他日新孺人性嚴，不能相容。然妾自當含忍，萬一徵色發聲，妾情願持齋佞佛，終身獨宿，以報恩官之德耳。」司戶聞言，不覺傪然，方知其厭惡風塵，出於至誠，非誑語也。</p></div><div class="modern"><h4>白话 · 22</h4><p>过了几天，单司户备酒，专门回请郑司理，也只叫杨玉一人来侍宴。杨玉先到了，单司户不再跟她亲昵调笑，反倒正色问道：“你前天说，哪怕做个平民百姓的妻子也甘心。我如今死了妻子，没有正室，你肯跟我吗？”
+杨玉含泪答道：“满是刺的枳树荆条，哪里配让凤凰栖身？大人若肯可怜我，收留我，让我做个伺候您梳洗的侍妾，吃穿不愁，不用再送往迎来，当然是我求之不得的事。只怕日后新夫人性子严厉，容不下我。不过我自会忍气吞声，万一她还是给我脸色看，开口斥责我，我情愿吃斋念佛，一辈子独宿，报答大人的恩德。”司户听了，心里不觉一阵凄惨，才知道她厌恶风尘，确实出于真心，没有半句假话。</p></div></div><div class="pair" id="ysmy-17-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>少停，鄭司理到來，見楊玉淚痕未干，戲道：「古人云『樂極生悲』，信有之乎？」楊玉斂容答道：「憂從中來，不可斷絕耳！」單司戶將楊玉立志從良說話，向鄭司理說了。鄭司理道：「足下若有此心，下官亦願效一臂。」這一日，飲酒無話。</p></div><div class="modern"><h4>白话 · 23</h4><p>过了一会儿，郑司理到了，见杨玉脸上泪痕还没干，打趣道：“古人说‘乐极生悲’，真有这回事吗？”杨玉神情一敛，正色答道：“只是忧愁打心里涌出来，想断也断不了。”单司户把杨玉立志从良的那番话，告诉了郑司理。郑司理说：“您要是有这份心，我也愿意助您一臂之力。”这天照常喝酒，没别的话。</p></div></div><div class="pair" id="ysmy-17-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>席散後，單司戶在燈下修成家書一封，書中備言岳丈邢知縣全家受禍，春娘流落為娼，厭惡風塵，志向可憫。男情願復聯舊約，不以良賤為嫌。單公拆書親看，大驚，隨即請邢四承務到來，商議此事，兩家各傷感不已。四承務要親往全州主張親事，教單公致書於太守，求為春娘脫籍。單公寫書，付與四承務收訖，四承務作別而行。不一日，來到全州，逕入司戶衙中相見，道其來歷。單司戶先與鄭司理說知其事，司理一力攛掇，道：「諺云：『貴易交，富易妻。』今足下甘娶風塵之女，不以存亡易心，雖古人高義，不是過也。」遂同司戶到太守處，將情節告訴。單司戶把父親書札呈上，太守看了，道：「此美事也，敢不奉命？」次日，四承務具狀告府，求為釋賤歸良，以續舊婚事，太守當面批准了。</p></div><div class="modern"><h4>白话 · 24</h4><p>散席以后，单司户在灯下写了一封家书，详细说到岳父邢知县全家遇害，春娘流落为娼，厌恶风尘，一片心志实在令人怜惜。儿子愿意重续当年的婚约，不计较良家与贱籍的分别。单公拆信亲读，大吃一惊，随即把邢四承务请来商议。两家人各自伤感不已。四承务打算亲自去全州主持婚事，请单公写封信给太守，求他替春娘脱去乐籍。单公写好信交给四承务，四承务收下，告别动身。
+走了些日子，到了全州，径直到司户衙门相见，说明来意。</p><p>单司户先把事情告诉郑司理，司理极力赞成，说：“俗话说，‘做了大官就换朋友，发了大财就换妻子。’如今您甘愿娶一个流落风尘的女子，不因她家破人亡而变心，就算古人的高尚情义也不过如此。”于是跟司户一道去见太守，告诉他事情原委。单司户呈上父亲的信，太守看过，说：“这是桩美事，怎敢不照办？”第二天，四承务写了状子递到府里，请求给春娘除去贱籍，恢复良家身份，好续上旧婚约。太守当面批准了。</p></div></div><div class="pair" id="ysmy-17-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>候至日中，還不見發下文牒。單司戶疑有他變，密使人打探消息。見廚司正在忙亂，安排筵席。司戶猜道：「此酒為何而設？豈欲與楊玉舉離別觴耶？事已至此，只索聽之。」少頃，果召楊玉祗候，席間只請通判一人。酒至三巡，食供兩套，太守喚楊玉近前，將司戶願續舊婚，及邢祥所告脫籍之事，一一說了。楊玉拜謝道：「妾一身生死榮辱，全賴恩官提拔。」太守道：「汝今日尚在樂籍，明日即為縣君，將何以報我之德？」</p><p>楊玉答道：「恩官拔人於火宅之中，陰德如山，妾惟有日夕天，願恩官子孫富貴而已。」太守嘆道：「麗色佳音，不可復得。」不覺前起抱持楊玉，說道：「汝必有以報我。」那通判是個正直之人，見太守發狂，便離席起立，正色發作道：「既司戶有宿約，便是孺人，我等俱有同僚叔嫂之誼。君子進退當以禮，不可苟且，以傷雅道。」太守踧踖，謝道：「老夫不能忘情，非判府之言，不知其為過也。今得罪於司戶，當謝過以質耳。」乃令楊玉入內宅，與自己女眷相見。卻教人召司理、司戶二人，到後堂同席，直吃到天明方散。</p></div><div class="modern"><h4>白话 · 25</h4><p>一直等到中午，还没见公文发下来。单司户疑心另有变故，暗地派人去打听消息。只见厨房里忙成一团，正在置办酒席。司户猜想：“这酒是为谁摆的？莫非要举杯给杨玉饯别？事已至此，也只好听凭安排了。”不一会儿，果然传杨玉来侍宴，席上只请了通判一个人。
+酒过三巡，上过两轮菜，太守把杨玉叫到跟前，将单司户愿意续上旧婚约和邢祥递状子请求给她脱籍的事，一一说了。杨玉拜谢道：“我这条命，是生是死，是荣是辱，全仗大人提拔。”</p><p>太守说：“你今天还在乐籍，明天就是受封的县君了，拿什么来报答我的恩德呢？”杨玉答道：“大人把我从着了火的屋子里救出来，积下的阴德有山那么高。我只能早晚祷告上天，祝愿大人的子孙世代富贵。”
+太守叹道：“这么漂亮的容貌，这么动听的歌喉，以后再也得不到了。”不由得起身上前，一把抱住杨玉，说：“你可得拿点什么来报答我。”那通判为人正直，见太守举止失常，立即离席站起，板着脸发作道：“她跟单司户既然早有婚约，就是单夫人。</p><p>我们身为同僚，跟她都有叔嫂之谊。君子一举一动都该合乎礼数，不能随随便便，有伤体面。”
+太守局促不安，赔礼道：“老夫一时动了情，若非通判大人提醒，还不知道自己做错了。如今得罪了单司户，理当赔罪，拿出点诚意来。”于是叫杨玉进内宅，跟自己家的女眷相见，又派人召司理、司户两人来后堂同席，一直喝到天亮才散。</p></div></div><div class="pair" id="ysmy-17-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>太守也不進衙，逕坐早堂，便下文書與楊家翁、媼，教除去楊玉名字。楊翁、楊媼出其不意，號哭而來，拜著太守，訴道：「養女十餘年，費盡心力。今既蒙明判，不敢抗拒。但願一見而別，亦所甘心。」太守遣人傳語楊玉。楊玉立在後堂，隔屏對翁、嫗說道：「我夫妻重會，也是好事。我雖承汝十年撫養之恩，然所得金帛已多，亦足為汝養老之計。從此永訣，休得相念。」嫗兀自號哭不止。太守喝退了楊翁、楊嫗。當時差州司人從，自宅堂中擡出楊玉，逕送至司戶衙中；取出私財十萬錢，權佐資奩之費。司戶再三推辭，太守定教受了。是日，鄭司理為媒，四承務為主婚，如法成親，做起洞房花燭。有詩為證：</p></div><div class="modern"><h4>白话 · 26</h4><p>太守连后衙也不回，径直坐了早堂，当即发下公文给杨家老两口，叫他们把杨玉的名字从乐籍里除掉。杨老头、杨婆婆没料到有这一着，哭喊着赶来，跪拜太守，诉说道：“养个女儿十多年，费尽了心力。如今既蒙大人明断，我们不敢抗命。只求见她一面，道个别，也就甘心了。”太守派人去告诉杨玉。杨玉站在后堂，隔着屏风对老两口说：“我们夫妻重逢，也是好事。我虽受了你们十年抚养之恩，可你们从我身上也得了不少金银绸缎，足够养老。从此永别，不必再惦记了。”
+杨婆婆还是号哭不止。太守喝退杨家老两口，随即派州衙的随从，用轿子从内宅堂上抬出杨玉，径直送到司户衙门。又拿出私房钱十万文，姑且帮她添补嫁妆。司户再三推辞，太守一定要他收下。当天，由郑司理做媒，四承务主婚，按礼成亲，当晚就是洞房花烛之夜。有诗为证：</p></div></div><div class="pair" id="ysmy-17-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>風流司戶心如渴，文雅嬌娘意似狂。</p></div><div class="modern"><h4>白话 · 27</h4><p>风流的司户盼得如饥似渴，
+文雅的娇娘也欢喜得快要发狂。</p></div></div><div class="pair" id="ysmy-17-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>今夜官衙尋舊約，不教人話負心郎。</p></div><div class="modern"><h4>白话 · 28</h4><p>今夜在官衙里重续旧日婚约，
+不让人说他是个负心郎。</p></div></div><div class="pair" id="ysmy-17-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>次日，太守同一府官員都來慶賀，司戶置酒相待。四承務自歸臨安，回復單公去訖。司戶夫妻相愛，自不必說。</p></div><div class="modern"><h4>白话 · 29</h4><p>第二天，太守和全府官员都来道贺，司户设宴款待。四承务自己回临安，向单公复命去了。司户夫妻相亲相爱，自然不必细说。</p></div></div><div class="pair" id="ysmy-17-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>光陰似箭，不覺三年任滿。春娘對司戶說道：「妾失身風塵，亦荷翁嫗愛育；其他姊妹中相處，也有情分契厚的。今將遠去，終身不復相見。欲具少酒食，與之話別，不識官人肯容否？」司戶道：「汝之事，合州莫不聞之，何可隱諱？便治酒話別，何礙大體？」春娘乃設筵於會勝寺中，教人請楊翁、楊嫗，及舊時同行姊妹相厚者十餘人，都來會飲。至期，司戶先差人在會勝寺等候眾人到齊，方纔來稟。楊翁、楊嫗先到，以後眾妓陸續而來。</p><p>從人點客已齊，方敢稟知司戶，請孺人登輿。僕從如雲，前呼後擁，到會勝寺中，與眾人相見。略敘寒喧，便上了筵席。飲至數巡，春娘自出席送酒。內中一妓，姓李名英，原與楊嫗家連居，其音樂技藝，皆是春娘教導，常呼春娘為姊，情似同胞，極相敬愛。自從春娘脫籍，李英好生思想，常有鬰鬰之意。是日，春娘送酒到他面前，李英忽然執春娘之手，說道：「姊今超脫污泥之中，高翔青雲之上，似妹於沉淪糞土，無有出期，相去不啻天堂、地獄之隔，姊今何以救我？」說罷，遂放聲大哭。春娘不勝淒慘，流淚不止。原來李英有一件出色的本事：第一手好針線，能於暗中縫紉，分際不差。正是：</p></div><div class="modern"><h4>白话 · 30</h4><p>光阴似箭，不觉间三年任期已满。春娘对司户说：“我沦落风尘的时候，也承蒙杨家老两口疼爱抚养。别的姐妹里，也有几个相处得格外投缘、情分很深的。如今就要远去，这辈子再也见不着了。我想备点酒菜，跟她们道个别，不知官人肯不肯答应？”司户说：“你的事全州没有不知道的，何必隐瞒？摆桌酒席告别，又有什么不合体统的？”
+春娘便在会胜寺设宴，派人请杨家老两口和当年同行里交情深厚的十多个姐妹，都来喝酒。</p><p>到了那天，司户先派人在会胜寺等着，客人到齐了才许回来禀报。杨家老两口先到，接着众歌妓陆陆续续来了。随从点清人数，见客人都齐了，才敢回禀司户，请夫人上轿。仆从多得像云一样，前呼后拥，到了会胜寺，跟众人相见。略说几句寒暄的话，便入了席。
+酒过几巡，春娘亲自离席向大家敬酒。其中有位歌妓，姓李，名英，原先跟杨婆婆家是紧邻。她的音乐技艺全是春娘教的，平常管春娘叫姐姐，两人情同手足，彼此十分敬爱。</p><p>自从春娘脱籍，李英十分想念，常常郁郁不乐。这天春娘到她面前敬酒，李英忽然拉住春娘的手，说：“姐姐如今脱出污泥，高飞到青云之上。我这个做妹妹的还陷在粪土里，永远没有出头的日子。咱们离得这么远，何止隔了一个天堂、一个地狱！姐姐如今拿什么办法救我呢？”说罢放声大哭。春娘听了，心里凄惨，泪流不止。
+原来李英有一件出众的本事，做得一手绝好的针线活，能在黑暗中缝衣裳，针脚分寸丝毫不差。正是：</p></div></div><div class="pair" id="ysmy-17-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>織髮夫人昔擅奇，神針娘子古來稀。誰人乞得天孫巧？十二樓中一李姬。</p></div><div class="modern"><h4>白话 · 31</h4><p>从前织发夫人以绝技出名，神针娘子自古也少有。
+谁能向天上的织女求得这份灵巧？十二座歌楼里，只有一位李姑娘。</p></div></div><div class="pair" id="ysmy-17-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>春娘道：「我司戶正少一針線人，吾妹肯來與我作伴否？」李英道：「若得阿姊為我方便，得脫此門路，是一段大陰德事。若司戶左右要覓針線人，得我為之，素知阿姊心性，強似尋生分人也。」春娘道：「雖然如此，但吾妹平日與我同行同輩，今日豈能居我之下乎？」李英道：「我在風塵中，每自退姊一步。況今日雲泥迴隔，又有嫡庶之異，即使朝夕奉侍阿姊，比於侍婢，亦所甘心。況敢與阿姊比肩耶？」春娘道：「妹既有此心，奴當與司戶商之。」</p></div><div class="modern"><h4>白话 · 32</h4><p>春娘说：“我们单司户家里正缺一个做针线的人，妹妹肯来跟我做个伴吗？”李英说：“姐姐要能替我想个办法，让我脱离这行，那可真是积大阴德的事。司户身边要找做针线的人，能让我来做，我一向知道姐姐的性情，总比找个生人强。”春娘说：“话虽如此，可妹妹平时跟我同行同辈，今天怎么能屈居我之下呢？”李英说：“我在风尘里时，事事都自愿让姐姐一步。何况今天你我一个在云端，一个在泥里，又有正妻和妾的分别。就是叫我跟丫头一样，早晚伺候姐姐，我也甘心，哪里敢跟姐姐平起平坐？”春娘说：“妹妹既有这份心，我回去跟司户商量。”</p></div></div><div class="pair" id="ysmy-17-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>當晚席散，春娘回衙，將李英之事對司戶說了。司戶笑道：「一之為甚，豈可再乎！」春娘再三攛掇，司戶只是不允，春娘悶悶不悅。一連幾日，李英遣人以問安奶奶為名，就催促那事。春娘對司戶說道：「李家妹情性溫雅，針線又是第一，內助得如此人，誠所罕有。且官人能終身不納姬侍則已，若納他人，不如納李家妹，與我少小相處，兩不見笑。官人何不向守公求之？萬一不從，不過拼一沒趣而已，妾亦有詞以回絕李氏。</p><p>倘僥幸相從，豈非全美！」司戶被孺人強逼數次，不得已，先去與鄭司理說知了，捉了他同去見太守，委曲道其緣故。太守笑道：「君欲一箭射雙雕乎？敬當奉命，以贖前此通判所責之罪。」當下太守再下文牒，與李英脫籍，送歸司戶。司戶將太守所贈十萬錢，一半給與李嫗，以為贖身之費；一半給與楊嫗，以酬其養育之勞。自此春娘與李英姊妹相稱，極其和睦。當初單飛英隻身上任，今日一妻一妾，又都是才色雙全，意外良緣，歡喜無限。後人有詩云：</p></div><div class="modern"><h4>白话 · 33</h4><p>当晚散席，春娘回到官衙，把李英的事说给司户听。司户笑道：“这样的事做一回已经够出格了，怎么还能做第二回！”春娘再三劝他，司户就是不答应，春娘闷闷不乐。接连几天，李英派人借着来给奶奶请安的名义，顺便催问这件事。
+春娘对司户说：“李家妹妹性情温和文雅，针线又数第一，家里能有这样一个帮手，实在难得。再说官人要能一辈子不纳妾也罢了，要是以后纳别人，还不如纳李家妹妹。</p><p>她跟我从小相处，谁也不用怕谁笑话。官人为什么不去求求太守？万一不答应，顶多豁出去碰个钉子，我也有话好回绝李氏。倘若侥幸答应了，岂不两全其美！”
+司户被夫人逼了好几回，实在没法子，先去把事情告诉郑司理，又拉他一起去见太守，委婉地说明原委。太守笑道：“你想一箭射下两只雕吗？我自当照办，好赎回上次让通判责备的那桩过错。”当下又发公文，给李英脱去乐籍，送到司户家里。</p><p>司户把太守所赠十万文钱分了一半给李婆婆，作为赎身钱，另一半给了杨婆婆，酬谢她抚养春娘的辛苦。
+从此春娘和李英仍以姐妹相称，十分和睦。当初单飞英孤身前来上任，如今有了一妻一妾，又都是才貌双全。得了这段意料之外的好姻缘，他欢喜得不得了。后人有诗说：</p></div></div><div class="pair" id="ysmy-17-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>官舍孤居思黯然，今朝彩線喜雙牽。</p></div><div class="modern"><h4>白话 · 34</h4><p>当年独住官舍，心中黯然，
+今天两条姻缘线一同牵上，何等欢喜。</p></div></div><div class="pair" id="ysmy-17-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>符郎不念當時舊，邢氏徒懷再世緣。</p></div><div class="modern"><h4>白话 · 35</h4><p>符郎若不念当年的旧情，
+邢氏也只能空盼来世再续前缘。</p></div></div><div class="pair" id="ysmy-17-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>空手忽擎雙塊玉，污泥挺出並頭蓮。</p></div><div class="modern"><h4>白话 · 36</h4><p>两手空空，忽然捧起一双美玉，
+污泥中挺立起一对并蒂莲。</p></div></div><div class="pair" id="ysmy-17-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>姻緣不論良和賤，婚牒書來五百年。</p></div><div class="modern"><h4>白话 · 37</h4><p>姻缘哪管良家还是贱籍，
+婚书早在五百年前就已写定。</p></div></div><div class="pair" id="ysmy-17-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>單司戶選吉起程，別了一府官僚，挈帶妻妾，還歸臨安宅院。單飛英率春娘拜見舅姑，彼此不覺傷感，痛哭了一場。哭罷，飛英又率李英拜見。單公問是何人，飛英述其來歷。單公大怒，說道：「吾至親骨肉，流落失所，理當收拾，此乃萬不得已之事。又旁及外人，是何道理？」飛英皇恐謝罪，單公怒氣不息。老夫人從中勸解，遂引去李英於自己房中，要將改嫁。李英那裏肯依允，只是苦苦哀求。老夫人見其至誠，且留作伴。過了數日，看見李氏小心婉順，又愛他一手針線，遂勸單公收留與兒子為妾。</p></div><div class="modern"><h4>白话 · 38</h4><p>单司户挑了吉日启程，辞别全府同僚，带着妻妾回到临安家里。单飞英领春娘拜见公婆，大家想起往事，不由得伤感起来，痛哭一场。哭过了，飞英又领李英来拜见。单公问这是什么人，飞英讲了她的来历。单公大怒，说：“咱们自家至亲骨肉流落在外，无处安身，理当接回来，这是万不得已的事。如今怎么又牵扯上个外人，这是什么道理？”
+飞英惊慌赔罪，单公还怒气不消。老夫人从中劝解，把李英带到自己房里，打算另给她找个人家改嫁。李英哪里肯答应，只管苦苦哀求。老夫人见她态度诚恳，暂且留在身边做伴。过了几天，见李氏小心谨慎，温柔和顺，又喜欢她那一手针线活，就劝单公把她留下，给儿子做妾。</p></div></div><div class="pair" id="ysmy-17-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>單飛英遷授令丞。上司官每聞飛英娶娼之事，皆以為有義氣；互相傳說，無不加意欽敬，累薦至太常卿。春娘無子，李英生一子，春娘抱之，愛如己出。後讀書登第，遂為臨安名族。至今青樓傳為佳話。有詩為證：</p></div><div class="modern"><h4>白话 · 39</h4><p>单飞英升任县中的官职，历任县令、县丞一类的职务。上级官员听说飞英娶了歌妓的事，都说他有情有义，彼此传说，人人越发钦佩敬重。经过一再举荐，他官至太常卿。春娘没生儿子，李英生了个男孩，春娘抱来抚养，视如己出。后来孩子读书考取功名，单家就成了临安的名门望族。这桩事直到今天还在青楼里传为佳话。有诗为证：</p></div></div><div class="pair" id="ysmy-17-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>山盟海誓忽更遷，誰向青樓認舊緣？仁義還收仁義報，宦途無梗子孫賢。</p></div><div class="modern"><h4>白话 · 40</h4><p>多少山盟海誓转眼就变了，谁肯到青楼里认下旧日的姻缘？
+待人仁义，终究得到仁义的回报，仕途没有阻碍，子孙也贤能。</p></div></div><div class="pair" id="ysmy-17-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>敘</p></div><div class="modern"><h4>白话 · 41</h4><p>序</p></div></div><div class="pair" id="ysmy-17-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>史統散而小說興。始乎周季，盛於唐，而浸淫於宋。韓非、列禦寇諸人，小說之祖也。《吳越春秋》等書，雖出炎漢，然秦火之後，著述猶希。迨開元以降，而文人之筆橫矣。若通俗演義，不知何昉？按南宋供奉局，有說話人，如今說書之流，其文必通俗，其作者莫可考。泥馬倦勤，以太上享天下之養，仁壽清暇，喜閱話本，命內璫日進一帙，當意，則以金錢厚酬。於是內璫輩廣求先代奇蹟及閭里新聞，倩人敷演進御，以怡天顏。然一覽輒置，卒多浮沉內庭，其傳佈民間者，什不一二耳。然如《翫江樓》、《雙魚墜記》等類，又皆鄙俚淺薄，齒牙弗馨焉。暨施、羅兩公，鼓吹胡元，而《三國志》、《水滸》、《平妖》諸傳，遂成巨觀。要以韞玉違時，銷鎔歲月，非龍見之日所暇也。</p></div><div class="modern"><h4>白话 · 42</h4><p>史家原来独揽的记事之权分散了，小说也就兴起了。它起于周朝末年，盛行于唐，到了宋代，流传得越发广了。韩非、列御寇这些人，可以说是小说的老祖宗。汉朝虽出了《吴越春秋》一类的书，但秦朝那场焚书大火过后，著书立说的人还很少。直到唐玄宗开元年间以后，文人们才大显笔力，各逞才华。
+至于通俗演义，却不知是从什么时候开始的。查南宋宫里的供奉局，设有“说话人”，跟如今说书的人差不多。</p><p>他们用的本子，文字想来一定很通俗，作者是谁，已经没法查考了。传说由泥马渡过江的宋高宗，后来倦于理政，退位做了太上皇，受天下人奉养。他在宫里安享晚年，闲来爱读话本，叫太监每天呈上一册。碰上合心意的，就重重赏钱。太监们便到处搜罗前朝的奇闻和街坊里的新鲜事，请人铺陈成篇，呈上去博他一笑。可他看一遍便搁下了，这些书大半也就散失在深宫里，传到民间的，十部里还不到一两部。</p><p>即便传下来的，像《玩江楼》《双鱼坠记》之类，又都粗俗浅薄，提起来也没什么好滋味。
+等到元朝，施耐庵、罗贯中两位先生大振小说的声势，《三国志》《水浒》《平妖》这几部书便蔚为大观。说到底，这是身怀美才却生不逢时的人拿来消磨岁月的事。要是正逢能施展抱负的时候，哪有这份闲工夫？</p></div></div><div class="pair" id="ysmy-17-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>皇明文治既郁，靡流不波；即演義一斑，往往有遠過宋人者。而或以為恨乏唐人風致，謬矣。食桃者不費杏，絺縠毳錦，惟時所適。以唐說律宋，將有以漢說律唐、以春秋戰國說律漢，不至於盡掃羲聖之一畫不止！可若何？大抵唐人選言，入於文心；宋人通俗，諧於里耳。天下之文心少而里耳多，則小說之資於選言者少，而資於通俗者多。試今說話人當場描寫，可喜可愕，可悲可涕，可歌可舞；再欲捉刀，再欲下拜，再欲決脰，再欲捐金；怯者勇，淫者貞，薄者敦，頑鈍者汗下。雖小誦《孝經》、《論語》，其感人未必如是之捷且深也。噫！不通俗而能之乎？茂苑野史氏，家藏古今通俗小說甚富，因賈人之請，抽其可以嘉惠里耳者，凡四十種，畀為一刻。余顧而樂之，因索筆而弁其首。</p></div><div class="modern"><h4>白话 · 43</h4><p>我大明文教昌盛，各家各派无不兴旺。单看演义这一门，也常有远远超过宋人的作品。有人却可惜它们欠缺唐人那一番风韵，这就错了。吃桃子的人何必丢开杏子？细葛、轻纱、毛裘、锦缎，穿哪一种，只看合不合时节。拿唐人的小说来要求宋人，接着就会有人拿汉人的小说来要求唐人，再拿春秋战国的来要求汉人。这么一路追究下去，不把伏羲画卦的头一道横画也抹得干干净净，怕是不肯罢休。这怎么行呢？</p><p>
+大致说来，唐人讲究遣词造句，合读书人的心意。宋人用通俗的话，寻常百姓听着顺耳。天下讲究文辞的人少，寻常听众多。小说能靠文辞精美打动的读者少，靠通俗易懂打动的读者多。你看如今说书人在场上那么一番描摹，听的人一会儿欢喜，一会儿吃惊，一会儿悲伤落泪，一会儿又手舞足蹈，放声唱起来。一再想拔刀相助，一再想跪下叩拜，一再想以死相报，一再想掏钱周济。胆小的有了勇气，放荡的肯守贞，刻薄的变厚道，连顽固愚钝的人也羞惭得直冒汗。</p><p>即使从小熟读《孝经》《论语》，也未必能这么快、这么深地打动人心。唉！话说得不通俗，能有这份力量吗？
+苏州有位自号茂苑野史的人，家里收藏的古今通俗小说极多。应书商的请求，他从中挑出能让普通人听了得到好处的四十种，交给书商合刻成一部书。我一看就很喜欢，便讨了笔来，写下这篇序放在卷首。</p></div></div><div class="pair" id="ysmy-17-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>綠天館主人題</p></div><div class="modern"><h4>白话 · 44</h4><p>绿天馆主人题。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B716.html#ysmy-16">上一篇 · 范巨卿鸡黍死生交</a> <a href="%E5%8D%B718.html#ysmy-18">下一篇 · 杨八老越国奇逢</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

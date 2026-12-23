@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无声戏 · 第四回 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>无声戏 · 第四回</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本回目录"><h2>本回目录</h2><ol><li><a href="#wsx-04">失千金福因祸至</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-04">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F04&amp;oldid=1339940" target="_blank" rel="noopener noreferrer">核对本回原文</a></div><p class="edition">清 · 李渔，号笠翁。序署伪斋主人 · 据中文维基文库《無聲戲》目录固定修订 818823，序和十二回各据分回固定修订。原文按网页正文段落收录，卷末【評】及评语另列，保留异字和疑缺符号。未逐叶校勘刻本。此处单列本书，《连城璧》本编与外编各有自己的书目。对应篇的同文沿用本库已译句，按本回重分段，异文和新增文字另译。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="wsx-04" tabindex="-1"><p class="kicker">无声戏 · 第四回</p><h2>失千金福因祸至</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%B8%82%E4%BA%95%E7%94%9F%E8%AE%A1">市井生计</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E4%BE%A0%E4%B9%89%E6%81%A9%E4%BB%87">侠义恩仇</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E9%A3%8E%E4%BF%97%E5%A5%87%E9%97%BB">风俗奇闻</a></p><div class="links"><a href="../../index.html#read?book=b-6ff71ba3450d28&amp;chapter=wsx-04">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F04&amp;oldid=1339940" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-wsx-04">回本书目录</a> <a href="#contents">回本回目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>南海富商杨百万靠看相放债。秦世芳有千两家产，开口借五百两，他分文不肯给。穷书生秦世良跟世芳长得一个模样，借票上只敢写五两，杨百万却亲手递笔，让他在“五”和“两”之间加个“百”字。世良买绸缎出海，遇风又遭劫。杨百万再借他五百两，三百两让同行的老仆拐走了，剩下二百两，他带去湖广贩米。</p><p>在米行里，世良重逢世芳，两人结为兄弟。世芳找不到自己那二百两卖田银，偏偏连银子分几封、每封几块，都跟世良袋里的对得上。世良蒙了贼名，赌咒自白，连世芳追来要分给他的一半也不收，空手回乡。世芳靠这笔本钱贩稻谷、卖茶叶，连本带利赚到近三万两，回家才知道出门时把卖田银忘在了枕边。</p><p>世芳把整船绸缎送上门赔罪，世良连本钱也不肯讨。杨百万替他们评理，一人出钱，一人出力，货物对半分。后来两家合产同住，又有两笔旧账终于有了着落。老仆拐银子为救主人，那主人如今当了南海知县，特地报恩。当年劫货的头领成了朝鲜驸马，凭绸缎上的印记找到了货主，托世芳把十倍的本钱带回去还给世良。</p><p>故事收尾，讲述人怕读者不信，又讲了杭州柴乡绅把父亲遗产平分给自己和六个妹妹的事。</p></section><p class="note">本回故事另见《连城璧》本编卷六《遭风遇盗致奇赢　让本还财成巨富》。第2、3段“世入”“磊落之上”据文意读作世人、磊落之士。第4段海上传相法一节及“李世民”从本回，《连城璧》卷六作“李世勣”。第34段“淮楊”“楊州”指淮安、扬州。第33段“？？︱”缺字不补，照“不安”译。第54段“才）祝＊”按才止解。第55段“證）據。＊”夹有符号，“作了”据分遗产情节暂作去世解。第55至57段另叙柴家分产。</p><section class="texts"><h3>原文与逐段白话</h3><a href="#wsx-04-p58">跳到总评</a><div class="pair" id="wsx-04-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詩云：從來形體不欺人，燕頷封侯果是真。</p></div><div class="modern"><h4>白话 · 1</h4><p>有首诗这样说：
+人的形貌向来不会骗人，
+生一副燕子般的下巴能封侯，果真不假。</p></div></div><div class="pair" id="wsx-04-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>虧得世入皮相好，能容豪傑隱風塵。</p></div><div class="modern"><h4>白话 · 2</h4><p>多亏世人只会看个皮相，
+才容得下英雄豪杰隐身在风尘里。</p></div></div><div class="pair" id="wsx-04-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>前面那一回講的是「命」字，這一回卻說個「相」字。相與命這兩件東西，是造化生人的時節搭配定的。半斤的八字，還你半斤的相貌；四兩的八字，還你四兩的相貌，竟像天平上彈過的一般，不知怎麼這等相稱。若把兩樁較量起來，賦形的手段比賦命更巧。怎見得他巧處？世上人八字相同的還多，任你刻數不同，少不得那一刻之中，也定要同生幾個；只有這相貌，億萬蒼生之內，再沒有兩個一樣的。隨你相似到底，走到一處，自然會異樣起來。</p><p>所以古語道：「人心之不同，有如其面。」這不同的所在已見他的巧了，誰知那相同的所在，更見其巧。若是相貌相同，所處的地位也相同，這就不奇了；他偏要使那貴賤賢愚相去有天淵之隔的，生得一模一樣，好顛倒人的眼睛，所以為妙。當初仲尼貌似陽虎，蔡邕貌似虎賁，仲尼是個至聖，陽虎是個權奸，蔡邕是個富貴的文人，虎賁是個下賤的武士，你說哪裡差到哪裡？若要把孔子認做聖人，連陽虎也要認做聖人了；若要把虎賁認做賤相，連蔡邕也要認做賤相了。</p><p>這四個人的相貌雖然畢竟有些分辯，只是這些凡夫俗眼哪裡識別得來？從來負奇磊落之上，個個都恨世多肉眼不識英雄；我說這些肉眼是造化生來護持英雄的，只該感他，不該恨他，若使該做帝王的人個個知道他是帝王，能做豪傑的人個個認得他是豪傑，這個帝王、豪傑一定做不成了。項羽知道沛公該有天下，那鴻門宴上豈肯放他潛歸？淮陰少年知道韓信後為齊王，那胯下之時豈肯留他性命？虧得這些肉眼，才隱藏得過那些異人。</p><p>還有一說，若使後來該富貴的人都曉得他後來富貴，個個去趨奉他，周濟他，他就預先要驕奢淫欲起來了，哪裡還肯警心惕慮，刺股懸樑，造到那富貴的地步？所以造化生人使乖弄巧的去處都有一片深心，不可草草看過。如今卻說一個人相法極高，遇著兩個面貌一樣的，一個該貧，一個該富，他卻能分別出來。後來恰好合著他的相法，與前邊敷演的話句句相反，方才叫做異聞。</p></div><div class="modern"><h4>白话 · 3</h4><p>上一回讲的是个“命”字，这一回却要说个“相”字。相貌和命运这两样东西，是老天造人时就搭配好了的。有半斤重的生辰八字，就给你半斤重的相貌，有四两重的生辰八字，就给你四两重的相貌。简直像放在天平上称过一般，不知怎么会配得这么准。要把这两样本事比一比，老天给人安排长相的手段，比给人安排命运还巧。
+怎么看得出巧来？世上生辰八字相同的人还多着呢。任你说出生的时刻有分别，单是那一刻钟里，少不得也有几个人同时降生。</p><p>唯独相貌，亿万人里，再也找不出两个一模一样的。任凭长得再像，只要两个人站到一处，自然就显出不同来。所以古话说：“人心各不相同，正如人的面孔。”单看这各不相同的地方，已见得老天的手艺巧了。
+谁知在那相同的地方，更显得他的手艺巧。要是相貌相同，所处的地位也相同，那就不稀奇了。他偏要把那些身份贵贱、人品才智相差如同天上地下的，生得一个模子一般，好叫看的人眼花认错，这才妙呢。</p><p>
+当初孔子长得像阳虎，蔡邕长得像个虎贲卫士。孔子是至圣，阳虎是个弄权的奸臣。蔡邕是个享尽富贵的文人，那卫士是个地位低下的武夫。你说这一头跟那一头差得有多远？凭相貌认定孔子是圣人，连阳虎也得认作圣人。凭相貌认定那卫士一脸穷贱相，连蔡邕也得说是一脸穷贱相了。
+这两对人的相貌，到底各有些区别，可凡人的一双俗眼哪里分辨得出来？自古身怀奇才、胸襟磊落的人，个个都恨世上空长了一双肉眼的人太多，认不出英雄。</p><p>
+依我说，这些肉眼原是老天生来保护英雄的，只该感谢他们，哪该恨他们？假使那命里该做帝王的，人人都知道他是帝王，有本事做豪杰的，人人都认得他是豪杰，那这个帝王、豪杰，铁定是做不成了。项羽要是知道沛公刘邦该得天下，在鸿门宴上肯放他偷偷跑回去吗？淮阴的少年要是知道韩信日后会做齐王，叫他钻裤裆的时候，肯留他一条性命吗？多亏有这些肉眼，才把那些非常之人给藏住了。
+还有一层道理。</p><p>假使一个人日后注定富贵，大家都预先知道了，个个去巴结他，接济他，他早就要骄奢放纵起来了。哪里还肯时时警醒自己，拿锥子刺大腿，把头发吊在梁上，发愤苦读，一步步走到富贵的地位？所以老天造人，那些卖弄聪明、耍花样的地方，都大有深意，不能随便看过就算了。
+如今却要说一个人，看相的本领极高。遇见两个长得一模一样的人，一个命里该穷，一个命里该富，他竟分辨得出来。后来恰恰应了他看相时说的话，跟前头铺陈的那些话句句相反，这才称得上是一桩奇闻。</p></div></div><div class="pair" id="wsx-04-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>弘治年間，廣東廣州府南海縣，有個財主姓楊，因他家資有百萬之富，人都稱他為楊百萬。當初原以飄洋起家，後來曉得飄洋是樁險事，就回過頭來，坐在家中，單以放債為事。只是他放債的規矩有三樁異樣：第一樁，利錢與開當鋪的不同，當鋪裡面當一兩二兩，是三分起息，若當到十兩二十兩，就是二分多些起息了。他翻一個案道，借得少的畢竟是個窮人，哪裡納得重利錢起？借得多的定是有家事的人，況且本大利亦大，拿我的本去趁出利來，便多取他些也不為虐。</p><p>所以他的利錢論十的是一分，論百的是二分，論千的是三分。人都說他不是生財，分明是行仁政，所以再沒有一個賴他的；第二樁，收放都有個日期，不肯零星交兑。每月之中、初一、十五收，初二、十六放。其餘的日子，坐在家中與人打雙陸、下象棋，一些正事也不做。人知道他有一定的規矩，不是日期再不去纏擾他；第三樁，一發古怪，他借銀子與人，也不問你為人信實不信實，也不估你家私還得起還不起，只要看人的相貌何如。</p><p>若是相貌不濟，票上寫得多的，他要改少了；若是相貌生得齊整，票上寫一倍，他還借兩倍與你。這是什麼緣故？只因他當初在海上，遇個異人傳授他的相法，一雙眼睛竟是兩塊試金石，人走到他面前，一生為人的好歹、衣祿的厚薄，他都了然於胸中。這個術法別人拿去趁錢，他卻拿來放債，其實放債放得著，一般也是趁錢。當初唐朝李世民在軍中選將，要相那面貌豐厚、像個有福的人，才教他去出征。那些卑微庸劣的，一個也不用。人問他什麼緣故？他道薄福之人，豈可以成功名？也就是這個道理。</p></div><div class="modern"><h4>白话 · 4</h4><p>明朝弘治年间，广东广州府南海县有个姓杨的财主，因家产有百万之多，人人都叫他杨百万。他当初靠出海做买卖起家，后来明白漂洋过海是件冒险的事，便回过头来，安坐家中，专做放债的生意。
+只是他放债的规矩，有三样跟旁人不同。头一样，利钱跟开当铺的不同。当铺里当一两二两银子，从三分利算起，当到十两二十两，就从两分多一点算起了。他偏把这规矩倒过来，说：“借得少的，准是个穷人，哪里交得起重利？</p><p>借得多的，必定是有家业的人。何况本钱大，赚头也大，拿我的本钱去赚了利，我多收他一点，也算不得刻薄。”所以他的利钱，按十两计的算一分，按百两计的算两分，按千两计的算三分。人家都说，哪里是在赚钱，分明是在行仁政。所以从来没有一个人赖他的账。
+第二样，收账、放债都有规定的日子，他不肯零零星星收付银子。每月初一、十五收，初二、十六放。其余日子坐在家里，跟人玩双陆，下象棋，一点正事也不干。</p><p>大伙儿知道他有一定的规矩，没到日子，决不去缠他。
+第三样越发古怪。他借银子给人，既不打听你为人守不守信用，也不估量你有多少家产、还不还得起，只看你相貌如何。要是相貌不济，借票上写的数目大，他就得往小里改。要是相貌长得齐整，票上写一份，他倒肯借两份给你。这是为什么呢？原来他早年在海上碰到个奇人，教给他一套看相的本事。他那一双眼睛，简直就是两块试金石。人走到他跟前，这一辈子为人是好是坏，衣食福分是厚是薄，他心里就全明白了。</p><p>
+这门看相的本事，别人拿去挣钱，他却拿来放债。其实放债放得准，一样也是挣钱。当初唐朝的李世民在军中挑选将领，得先看看，谁的面相丰厚，像个有福气的人，才派谁出征。那些形貌卑微庸俗的，一个也不用。人家问他为什么，他说：“福薄的人，怎么成就得了功名？”也就是这个道理。</p></div></div><div class="pair" id="wsx-04-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>楊百萬祇因有此相法，所以借去的銀子，再沒有一主落空。</p></div><div class="modern"><h4>白话 · 5</h4><p>杨百万有这套看相的本事，放出去的银子，从没一笔落过空。</p></div></div><div class="pair" id="wsx-04-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>那時節南海縣中有個百姓，姓秦名世良，是個儒家之子。</p></div><div class="modern"><h4>白话 · 6</h4><p>那时候南海县有个平民，姓秦，名世良，出身在读书人家。</p></div></div><div class="pair" id="wsx-04-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>少年也讀書赴考，後來因家事蕭條，不能餬口，只得廢了舉業，開個極小的舖子，賣些草紙燈心之類。常常因手頭乏鈔，要問楊百萬借些本錢，只怕他的眼睛利害，萬一相得不好，當面奚落幾句，豈不被人輕賤？所以只管苦捱。捱到後面，一日窮似一日，有些過不去了，只得思量道：「如今的人，還要拿了銀子去央人相面，我如今又不費一文半分，就是銀子不肯借，也討個終身下落了回來，有什麼不好？」</p><p>就寫個五兩的借票，等到放銀的日期走去伺候。從清晨立到巳牌時分，只見楊百萬走出廳來，前前後後跟了幾十個家人，有持筆硯的，有拿算盤的，有捧天平的，有抬銀子的。楊百萬走到中廳，朝外坐下，就像官府升堂一般，吩咐一聲收票。只見有數百人一齊取出票來，捱擠上去，就是府縣裡放告投文，也沒有這等鬧熱。秦世良也隨班擁進，把借票塞與家人收去，立在階下，聽候唱名。只見楊百萬果然逐個喚將上去，從頭至腳相過一番，方才看票。</p><p>也有改多為少的，也有改少為多的。那改少為多的，兑完銀子走下來，個個都氣勢昂昂，面上有驕人之色；那改多為少的，銀子便接幾兩下來，看他神情蕭索，氣色闇然，好像秀才考了劣等的一般，個個都低頭掩面而去。世良看見這些光景，有些懊侮起來道：「銀子不過是借貸，終究要還，又不是白送的，為什麼受人這等怠慢？」欲待不借，怎奈票子又被他收去。</p></div><div class="modern"><h4>白话 · 7</h4><p>少年时也曾读书应试，后来家道衰落，连肚子也填不饱，只得撂下考功名的学业，开一间极小的铺子，卖些草纸、灯芯之类的东西。
+他常常因为手头缺钱，想问杨百万借点本钱，只怕杨百万那双眼睛厉害，万一看出自己命相不好，当面奚落几句，岂不叫人瞧不起？所以只管苦熬。熬到后来，一天穷似一天，眼看有些过不下去了，只得想道：“如今人家还得拿着银子去求人看相。我这一趟，一个钱也不花，就算他不肯借银子，也能讨句准话回来，知道这辈子会落个什么下场，有什么不好？”</p><p>
+就写了一张借五两银子的借票，等到放债那天，赶去等候。
+从大清早一直站到巳时，约莫上午九点到十一点之间，才见杨百万走到厅上来。前前后后跟了几十个家人，有拿笔砚的，有捧算盘的，有端天平的，有抬银子的。杨百万来到厅堂正中，面朝外坐下，活像官府升堂一般，吩咐一声：“收票！”
+只见几百人一齐掏出借票，争先恐后挤上前去。就是府县衙门开门放告，百姓投递状子，也没这么热闹。</p><p>秦世良也随大伙儿挤进去，把借票塞给家人收下，站在台阶下面等着唱名。
+只见杨百万果然一个个叫上去，先从头到脚相看一番，才去看借票。有把数目从多改少的，也有从少改多的。那些数目从少改多的，兑好银子走下来，个个昂首挺胸，脸上一副看不起人的神气。那些数目从多改少的，虽也领了几两银子下来，瞧他那神情沮丧、脸色灰暗的样子，活像秀才考了个劣等，个个都低下头，遮住脸走了。
+秦世良见了这番情形，有几分后悔起来，想道：“这银子不过借来用用，终归得还，又不是白送的，何苦受人家这般轻慢？”想不借了，无奈借票又叫人家收了去。</p></div></div><div class="pair" id="wsx-04-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>正在疑慮之間，只見並排立著一個借債的人，面貌身材與他一樣，竟像一副印板印下來的。世良道：「他的相貌與我相同，他若先叫上去，但看他的得失，就是我的吉凶了。」不曾想得完，那人已喚上去了。世良定著眼睛看，側著耳朵聽，只見楊百萬將此人相過一番，就查票上的數目，卻是五百兩。楊百萬笑道：「兄哪裡借得五百兩起？」那人道：「不肖雖窮，也還有千金薄產，只因在家坐不過，要借些本錢到江湖上走走，這銀子是有抵頭的，怎見得就還不起？」楊百萬道：「兄不要怪我說，你這個尊相，莫說千金，就是百金也留不祝無論做生意不做生意，將來這些尊產少不得同歸於盡。不如請回去坐坐，還落得安逸幾年，省得受那風霜勞碌之苦。」那人道：「不借就是了，何須說得這等盡情！」討了票子，一路唧唧噥噥，罵將出去。</p></div><div class="modern"><h4>白话 · 8</h4><p>正犹豫着，忽见身边并排站着个来借钱的，容貌身材都跟自己一样，简直像用同一块印版印出来的。世良想：“他跟我长得一样。他要是先叫上去，只看他得意还是失意，就知道我是吉是凶了。”还没想完，那人已被叫了上去。世良睁大眼睛看，侧着耳朵听。只见杨百万把那人相了一番，便查票上的数目，却是五百两。杨百万笑道：“老兄哪借得起五百两银子？”那人说：“我虽穷，倒也有千两银子的薄产。</p><p>只因在家闲不住，想借些本钱到江湖上闯一闯。借这笔银子是有家产抵押的，你怎么就看出我还不起？”杨百万说：“老兄别怪我直说，凭您这副尊容，别说千两，就是百两也留不住。不管做不做买卖，将来您这份家产少不得也要一齐葬送掉。还不如请回家去坐坐，倒落得安逸几年，省得吃那风吹霜打、奔波劳碌的苦。”那人说：“不借就算了，何苦把话说得这么绝！”讨回借票，一路嘟嘟囔囔，骂着走了出去。</p></div></div><div class="pair" id="wsx-04-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>世良道：「兔死狐悲，我的事不消說了。」竟要討出票子，托故回家，不想已被他喚著名字，只得上去討一場沒趣了下來。</p></div><div class="modern"><h4>白话 · 9</h4><p>世良想：“兔死狐悲，我的事也不用说了。”正要讨回借票，找个借口回家，不料已叫到了自己的名字，只好上去讨一场没趣再下来了。</p></div></div><div class="pair" id="wsx-04-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>誰想楊百萬看到他的相貌，不覺眼笑眉歡，又把他的手掌捏了一捏，就立起身來道：「失敬了。」竟查票子，看到五兩的數目，大笑起來道：「兄這個尊相，將來的家資不在小弟之下，為什麼只借五兩銀子？」世良道：「老員外又來取笑了。晚生家裡四壁蕭然，朝不謀夕，只是這五兩銀子還愁老員外不肯，怎麼說這等過分的話，敢是譏誚晚生麼？」楊百萬又把他仔細一相道：「豈有此理，兄這個財主，我包得過。</p><p>任你要借一千、五百，只管兑去，料想是有得還的。」世良道：「就是老員外肯借，晚生也不敢擔當，這等量加幾兩罷。」楊百萬道：「幾兩、幾十兩的生意豈是兄做的？你竟借五百兩去，隨你做什麼生意，包管趁錢，還不要你費一些氣力，受一毫辛苦，現現成成做個安逸財主就是。」說完，就拿筆遞與世良改票，世良沒奈何，只得依他，就在「五」字之下、「兩」字之上夾一個「百」字進去。寫完，楊百萬又留他吃了午飯，把五百兩銀子兑得齊齊整整，教家人送他回來。</p></div><div class="modern"><h4>白话 · 10</h4><p>谁知杨百万一看他的相貌，竟不由得眉开眼笑，又把他的手掌捏了一捏，站起身来说：“失敬了！”随即去查借票，见上面写着五两，哈哈大笑道：“老兄这副贵相，将来的家产决不在小弟之下，为什么只借五两银子？”世良说：“老员外又拿我取笑了。
+“晚辈家徒四壁，早上还不知道晚饭在哪里。就这五两银子，还愁老员外不肯借，怎么说起这么过头的话来，莫非是讥笑晚辈吗？”杨百万又把他仔细相了一相，说：“哪有这回事？</p><p>老兄准是个大财主，这一点我敢担保。随你要借一千两、五百两，只管兑了去，料想是还得出的。”世良说：“就算老员外肯借，晚辈也担不起。这样吧，酌量给我添几两就好。”杨百万说：“几两、几十两的买卖，哪是老兄做的？你只管借五百两去，不管做什么生意，包你赚钱。还用不着费半点力气、吃一丝辛苦，现成做个清闲自在的财主就是。”说完便把笔递给世良，叫他改票。世良没法，只得依他，就在“五”字底下、“两”字上头，添进去一个“百”字。写完，杨百万又留他吃了午饭，把五百两银子兑得整整齐齐，叫家人送他回去。</p></div></div><div class="pair" id="wsx-04-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>世良暗笑道：「我不信有這等奇事，兩個人一樣的相貌，他有千金產業，尚且一釐不肯借他；我這等一個窮鬼，就拚五百兩銀子放在我身上，難道我果然會做財主不成？不要管他，他既拼得放這樣飄海的本錢，我也拚得去做飄海的生意。聞得他的人家原是洋裡做起來的，我如今不入虎穴，焉得虎子？也到洋裡去試試。」就與走番的客人商議，說要買些小貨，跟去看看外國的風光。眾人因他是讀過書的，筆下來得，有用著他的去處，就許了相帶同行，還不要他出盤費。世良喜極，就將五百兩銀子都買了綢緞，隨眾一齊下船。他平日的筆頭極勤，隨你什麼東西，定要涂幾個字在上面。又因當初讀書時節，刻了幾方圖書，後來不習舉業，沒有用處，捏在手中，不住的東印西印，這也是書呆子的慣相。</p></div><div class="modern"><h4>白话 · 11</h4><p>世良暗笑：“我才不信有这等奇事！两个人一模一样的长相，那人有千两银子的产业，他连一厘也不肯借。我这么个穷鬼，他倒舍得把五百两银子押在我身上。难道我还真能做财主不成？管他呢！他既舍得放出这么大一笔本钱，不怕打了水漂，我也舍得拿去做漂洋过海的买卖。听说他那份家业原是从海上挣来的。我如今不入虎穴，焉得虎子？也到海上试试去。”便找那些跑海外的商人商量，说想买些小货，跟他们去见识见识海外的风光。众人见他读过书，笔头好，有用得着他的地方，便答应带他同行，连路费也不要他出。世良大喜，把五百两银子全买了绸缎，跟着大伙儿一起上船。
+他平日里笔头极勤，不管什么东西，总要在上头涂上几个字。
+又因当初读书时刻过几方印章，后来不再考功名，印章没了用场，便捏在手里，不住地东盖一下，西盖一下。这也是书呆子惯有的毛病。</p></div></div><div class="pair" id="wsx-04-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>一日舟中無事，將自己綢緞解開，逐匹上用一顆圖書，用完捆好，又在蒲包上寫「南海秦記」四個大字。眾人都笑他道：「你的本錢忒大，寶貨忒多，也該做個記號，省得別人冒認了去。」世良臉上羞得通紅，正要掩飾幾句，忽聽得舵工喊道：「西北方黑雲起了，要起風暴，快收進島去。」那些水手聽見，一齊立起身來，落篷的落篷，搖櫓的搖櫓，剛剛收進一個島內，果然怪風大作，雷雨齊來。後船收不及的，翻了幾隻。</p></div><div class="modern"><h4>白话 · 12</h4><p>有一天，船上没事，他把自己的绸缎包解开，在每一匹上都盖了个印，盖完重新捆好，又在蒲草包上写了“南海秦记”四个大字。众人都笑他：“你的本钱太大，宝货太多，也该做个记号，省得别人冒领了去。”世良羞得满脸通红，正要说几句话遮掩过去，忽听掌舵的喊：“西北边起了黑云，要刮风暴，快把船开到岛里去！”水手们一听，一齐站了起来，落帆的落帆，摇橹的摇橹。船刚刚驶进一个海岛的湾里，果然怪风大作，雷雨交加，跟在后头的船躲避不及，翻了好几只。</p></div></div><div class="pair" id="wsx-04-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>世良同滿船客人，個個張牙吐舌，都說虧舵工收船得早。等了兩個時辰，依舊青天皎潔，正要開船，只見島中走出一伙強盜，雖不上十餘人，卻個個身長力大，手持利斧，跳上船來，喝道：「快拿銀子買命！」眾人看見勢頭不好，一齊跪下道：「我們的銀子都買了貨物，腰間盤費有限，盡數取去就是。」只見有個頭目立在岸上，須長耳大，一表人材，對眾人道：「我只要貨物，不要銀子，銀子賞你們做盤費轉去，可將貨物盡搬上來。」眾強盜得了鈞令，一齊動手，不上數刻，剩下一隻空船。</p></div><div class="modern"><h4>白话 · 13</h4><p>世良跟满船客商，个个惊得张口吐舌，都说多亏掌舵的把船收得早。等了两个时辰，天空又照旧一片晴朗。
+正要开船，忽见岛上跑出一伙强盗，虽说也就十来个人，却个个身高力大，手拿利斧，跳上船来，喝道：“快拿银子买命！”
+众人见势不妙，一齐跪下，说：“我们的银子全买了货，身边只有一点路费，尽管都拿去吧！”只见岸上站着个头领，长胡须，大耳朵，一表人才，对大伙儿说：“我只要货物，不要银子。银子赏给你们做回去的路费。把货物统统搬上来！”众强盗得了这道大令，一齐动手，不到几刻工夫，只剩下一条空船。</p></div></div><div class="pair" id="wsx-04-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>頭目道：「放你們去罷。」駕掌曳起風篷，方才離了虎穴。滿船客人個個都號啕痛哭，埋怨道：「不該帶了個沒時運的人，累得大家晦氣。」世良又恨自家命窮，又受別人埋怨，又慮楊百萬這主本錢如何下落，真是上天無路，入地無門。</p></div><div class="modern"><h4>白话 · 14</h4><p>头领说：“放你们走吧！”
+船老大升起风帆，总算逃出了虎穴。满船客商个个号啕大哭，埋怨道：“真不该带个倒霉的人出来，连累大伙儿都跟着晦气。”世良既恨自己命苦，又受别人埋怨，还愁杨百万这笔本钱如何交代，真是上天无路，入地无门。</p></div></div><div class="pair" id="wsx-04-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>不上數日，依舊到了家中。思量道：「丑媳婦免不得見公婆，如今本錢劫去，也要與他說個明白，難道躲得過世不成？」</p></div><div class="modern"><h4>白话 · 15</h4><p>没过几天，又回到了家中。世良心想：“丑媳妇免不了见公婆。如今本钱让人劫去了，也得跟他说明白，难道还能躲一辈子不成？”</p></div></div><div class="pair" id="wsx-04-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>只得走到楊百萬家，恰好遇著個收銀的日子，那天平裡面鏗鏗鏘鏘，好像戲台上的鑼鼓，響個不祝等得他收完，已是將要點燈的時候。世良面上無顏，巴不得暗中相見。楊百萬見他走到面前，吃一驚道：「你做什麼生意，這等回頭得快？就是得利，也該再做幾轉，難道就拿來還我不成？」世良聽見，一發羞上加羞，說不出口，仰面笑了一笑，然後開談。少不得是「慚愧」二字起頭，就把買貨飄洋、避風遇盜的話說了一遍，深深唱個喏道：「這都是晚生命薄，扶持不起，有負老員外培植之恩，料今生不能補報，只好待來世變為犬馬，償還恩債。」</p></div><div class="modern"><h4>白话 · 16</h4><p>只得硬着头皮走到杨百万家去。
+恰好赶上收银子的日子，只听天平盘里叮叮当当，活像戏台上的锣鼓，响个不停。等他把银子收完，已经快到点灯的时候了。
+世良正觉得没脸见人，巴不得天黑了才好跟他见面。
+杨百万见他走到跟前，吃了一惊，说：“你做的什么买卖，这么快就转回来了？就是赚了钱，也该再做几转，难道这么快就拿来还我不成？”
+世良一听，越发羞得开不了口，仰起脸笑了一笑，这才开腔。少不得拿“惭愧”二字开头，把买货出海、躲避风暴反遇强盗的事讲了一遍。又恭恭敬敬地唱声喏，深深作了个揖，说：“都怪晚辈命薄，扶不起来，辜负了老员外一番栽培的恩情。想来今生是没法报答了，只好等下辈子变牛做马，还您这笔恩情债。”</p></div></div><div class="pair" id="wsx-04-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>說完，立在旁邊，低頭下氣，不知楊百萬怎生發作，非罵即打。誰知他一毫也不介意，倒陪個笑臉道：「勝敗乃兵家之常，做生意的人失風遇盜之事，哪裡保得沒有遭把？就是學生當初飄洋，十次之中也定然遇著一兩次。自古道：『生意不怕折，只怕歇。『你切不可因這一次受驚，就冷了求財之念，譬如擲骰子的，一次大輸，必有一次大贏。我如今再借五百兩與你，你再拿去飄洋，還你一本數十利。」世良聽見，笑起來道：「老員外，你的本錢一次丟不怕，還要丟第二次麼？」楊百萬道：「我若不扶持你做個財主，人都要笑我沒有眼睛。你放心兑去，只要把膽放潑些，不要說不是自己的本錢，畏首畏尾，那生意就做不開了。自古道：「貌不虧人。』有你這個尊相，偷也偷個財主來。今晚且別，明日是放銀的日期，我預先兑五百兩等你。」世良別了。</p></div><div class="modern"><h4>白话 · 17</h4><p>说完就垂头丧气地站在一旁，不知道杨百万会怎样发作，想必不是骂就是打。
+谁知他一点也没放在心上，倒赔着笑脸说：“胜败是兵家常事。
+“做买卖的人，碰上风浪、遇见强盗这样的事，哪能保得住一回都碰不上？就是我当年出海，十回里也准有一两回遇上。古话说，‘做生意不怕折本，只怕歇手。’你可千万别因为受了这一场惊吓，就凉了发财的心。好比掷骰子，有一回大输，必定有一回大赢。我如今再借五百两银子给你，你再拿去出海，包你赚回本钱的几十倍。”</p><p>世良听了，笑道：“老员外，您的本钱，丢了一回还不怕，还要再丢第二回吗？”杨百万说：“我要是不扶持你做成个财主，人家都要笑我没长眼睛。你放心兑了去，只管把胆子放大些。别想着本钱是人家的，就畏首畏尾，那样生意可就做不开了。古话说，‘相貌不亏人。’有你这副贵相，就是偷，也能偷出个财主来。今晚暂且告别，明天是放银子的日子，我预先兑出五百两等你。”世良告辞了。</p></div></div><div class="pair" id="wsx-04-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>到第二日，當真又寫一張借票，隨眾走去。只見果然有五百兩銀子封在那邊，上面寫一筆道：大富長者秦世良客本。</p></div><div class="modern"><h4>白话 · 18</h4><p>第二天果真又写了一张借票，跟着众人一同前去。只见那儿果然封好了五百两银子，上面写着一行字：“大富长者秦世良出门经商的本钱。”</p></div></div><div class="pair" id="wsx-04-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>眾人的銀子都不曾發，楊百萬先取這一宗，當眾人交與世良道：「銀子你收去，我還有一句先凶後吉的話吩咐你。萬一這主銀子又有差池，你還來問我借。我的眼睛再不會錯的，任你折本趁錢，總歸到做財主了才祝」眾人都把他細看，也有贊歎果然好相的，也有不則聲的，都要辦著眼睛看他做財主。</p></div><div class="modern"><h4>白话 · 19</h4><p>别人的银子都还没发，杨百万先取了这一笔，当着大伙儿的面交给世良，说：“银子你收下。我还有一句先凶后吉的话要嘱咐你。万一这笔银子又出了差错，你还来找我借。我这双眼睛决不会看错的，任你赔本也好，赚钱也好，总要等你做了财主才算完。”大伙儿都仔细打量他，有的赞叹果然生得一副好相貌，有的一声不吭，个个都要睁大眼睛等着瞧他做财主。</p></div></div><div class="pair" id="wsx-04-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>世良謝了楊百萬回來，算計道：「他的意思極好，只是吩咐的話決不可依。他教我把膽放潑些，我前番只因潑壞了事，如今怎麼還好潑得？況且財主口裡的話極是有准的，他方才那先凶後吉的言語不是什麼好采頭，切記要謹慎。飄洋的險事斷然不可再試了，就是做別的生意，也要留個退步。我如今把二百兩封好了，掘個地窖，藏在家中，只拿三百兩去做生意。若是路上好走，沒有驚嚇，到第二次一齊帶去作本。萬一時運不通，又遇著意外之事，還留得一小半，回來又好別尋生理。」</p></div><div class="modern"><h4>白话 · 20</h4><p>世良谢过杨百万，回到家里，盘算道：“他的心意好极了，嘱咐的话可万万听不得。他叫我把胆子放大些，上一回我就坏在胆子太大，如今怎么还敢再冒险？况且财主嘴里说出来的话极准，刚才那番先凶后吉的话，算不得什么好兆头。千万记着要谨慎！漂洋过海的险事，断然不能再试。就是做别的生意，也得给自己留条后路。我如今把二百两银子封好，挖个地窖，藏在家里，只拿三百两去做买卖。
+“要是路上走得顺当，没受什么惊吓，到第二趟就一起带了去做本钱。万一时运不济，又碰上意外的事，还留得一小半，回家也好另谋生计。”</p></div></div><div class="pair" id="wsx-04-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>算計定了，就將二百兩藏入地窖，三百兩束縛隨身，竟往湖廣販米。路上搭著一個老漢同行，年紀有六十多歲，說家主是襄陽府的經歷，因解糧進京，回來遇著響馬，把回批劫去，到省稟軍門，軍門不信，將家主禁在獄中。如今要進京去乾文書來知會，只是衙門使用與往來盤費，須得三百餘金。家主是個窮官，不能料理，將來決有性命之憂。說了一遍，竟淚下起來。</p></div><div class="modern"><h4>白话 · 21</h4><p>算计停当，就把二百两藏进地窖，三百两扎在身上，径往湖广贩米。路上结伴同行的有个老汉，六十多岁，说他家主人在襄阳府当经历，因押运粮食进京，回来时遇上了拦路的强盗，把交粮的回执劫走了。到省城禀告军门大人，军门大人不信，把他家主人关进了牢里。如今要进京去讨一份公文来说明情由，光是衙门里的花销跟来往路费，就得三百多两银子。主人是个穷官，筹措不来，将来怕是性命难保。说着说着，竟掉下泪来。</p></div></div><div class="pair" id="wsx-04-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>世良見他是個義僕，十分憐憫，只是愛莫能助，與他同行同宿，過了幾晚。</p></div><div class="modern"><h4>白话 · 22</h4><p>世良见他是个忠义的老仆，十分同情，只是爱莫能助。两人一路同行同宿，过了几个晚上。</p></div></div><div class="pair" id="wsx-04-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>一日宿在飯店，天明起來束裝，不見了一個盛銀子的順袋。</p></div><div class="modern"><h4>白话 · 23</h4><p>一天住在饭店里，天亮起来捆扎行李，忽然少了一个装银子的钱袋。</p></div></div><div class="pair" id="wsx-04-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>世良大驚，說店中有賊。主人家查點客人，單少了那個同行的老漢。世良知道被他拐去，趕了許多路，並無蹤影，只得捶胸頓足，哭了一場，依舊回家。心上思量道：「虧我留個退步，若依了財主的話，如今屁也沒得放了。」只得把地窖中的銀子掘將起來，仍往湖廣販米。到了地頭，尋個行家住下，因客多米少，坐了等貨。</p></div><div class="modern"><h4>白话 · 24</h4><p>世良大惊，说店里出了贼。店主人清点住客，只少了那个跟他同行的老汉。
+世良知道银子叫他拐走了，赶出好远，也没见个踪影，只得捶胸顿脚，大哭一场，照旧回了家。心里想：“亏我留了一条后路。要是听了那财主的话，如今连个屁也没得放了。”只得把地窖里的银子挖出来，还是去湖广贩米。
+到了地方，找了家米行住下。因为客商多，米少，只好坐等来货。</p></div></div><div class="pair" id="wsx-04-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>一日見行中有個客人，面貌身材與世良相似，聽他說話，也是廣東的聲音，世良問道：「兄數月之前可曾問楊百萬借銀子麼？」那客人道：「去便去一次，他不曾有得借我。」世良道：「我道有些面善，那日小弟也在那邊，聽見他說兄的話過於莽戇，小弟也替兄不平。」那客人道：「他的話雖太直，眼睛原相得不差。小弟自他相過之後，弄出一樁人命官司，千金薄產費去三分之二。如今只得將餘剩田地賣了二百金，出來做客，若趁錢便好，萬一折本，就要合著他的話了。」世良道：「他的話斷凶便有准，斷吉一些也不驗。」就將楊百萬許他做財主、自己被劫被拐的話細說一番。那客人道：「我聞得他相中一人，說將來也有他的家事，不想就是老兄，這等失敬了。」</p></div><div class="modern"><h4>白话 · 25</h4><p>一天见行里有个客商，容貌身材跟世良相似，听他说话，也是广东口音。世良便问：“老兄几个月前，是不是去找杨百万借过银子？”
+那客商说：“去倒是去过一回，他可没借给我。”世良说：“我就说怎么有些面熟。那天我也在场，听见他说老兄的那番话，实在太鲁莽直率了，我也替老兄不平。”那客商说：“他的话虽说太直，看相那双眼睛倒真没看错。我自打让他相过以后，惹上了一桩人命官司，千两银子的薄产花掉了三分之二。如今只得把剩下的田地卖了二百两银子，出来经商。赚得钱还好，万一赔了本，可就应了他的话了。”世良说：“他说凶倒是准，一说吉就半点也不灵了。”便把杨百万断定他能做财主，自己却先遭劫、后受骗的经过细说了一遍。
+那客商说：“我听说他看中了一个人，说日后家产能有他那么多，不想就是老兄，失敬，失敬！”</p></div></div><div class="pair" id="wsx-04-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>就問世良的姓名，世良對他說過，少不得也回問姓名，他道：「小弟也姓秦，名世芳，在南海縣西鄉居祝」世良道：「這也奇了，面貌又相同，姓又相同，名字也像兄弟一般，前世定有些緣分，兄若不棄，我兩個結為手足何如？」世芳道：「照楊百萬的相法，老兄乃異日之陶朱，小弟實將來之餓莩，怎敢仰攀？」世良道：「休得取笑。」兩人辦下三牲，寫出年紀生日，世芳為兄，世良為弟，就在神前結了金石之盟。兩個搬做一房，日間促膝而談，夜間抵足而睡，情意甚是綢繆。</p></div><div class="modern"><h4>白话 · 26</h4><p>便问世良姓名。世良告诉了他，少不得也要回问一声。他说：“小弟也姓秦，名世芳，住在南海县西乡。”世良说：“这就奇了，长相一样，姓氏一样，连名字也像一对亲兄弟，前世准有些缘分。老兄要是不嫌弃，咱们结为手足怎么样？”世芳说：“照杨百万的相法，老兄是未来的陶朱公，小弟却是将来饿死在路边的人，怎么敢高攀？”世良说：“别取笑了。”
+两人备好三牲祭礼，写下年龄生日，排定世芳为兄，世良为弟，就在神前立下金石不变的盟誓。两人搬到同一间房里，白天促膝谈心，夜里脚对着脚睡，情分十分亲密。</p></div></div><div class="pair" id="wsx-04-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>一日主人家道：「米到了，請兑銀子買貨。」世良盡為弟之道，讓世芳先買。世芳進去取銀子，忽然大叫起來道：「不好了，銀子被人偷去了！」走出來埋怨主人家說：「我房裡並無別人往來，畢竟是你家小廝送茶送飯看在眼裡，套開鎖來取去了。我這二百兩不是銀子，是一家人的性命。你若不替我查出來，我就死在你家，決不空手回去！」主人家道：「舍下的小廝俱是親丁，決無做賊之理。這主銀子畢竟到同房共宿的客人裡面去查，查不出來，然後鳴神發咒，我主人家是沒得賠的。」</p></div><div class="modern"><h4>白话 · 27</h4><p>一天，米行老板说：“米到了，请兑银子买货吧。”世良尽做弟弟的本分，让世芳先买。世芳进屋取银子，忽然大叫起来：“不好了！银子叫人偷去了！”跑出来埋怨米行老板说：“我房里没有别人来往，准是你家的小厮送茶送饭，看在眼里，拿东西捅开锁，把银子拿走了。我这二百两哪里是银子，是一家人的性命！你要不给我查出来，我就死在你家，决不空手回去！”米行老板说：“我家的小厮全是自家亲属，决不会做贼。这笔银子，得先在同房过夜的客人里头查。查不出来，再请神赌咒好了。我这做主人的可没钱赔。”</p></div></div><div class="pair" id="wsx-04-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>世芳道：「同房共宿的只有這個舍弟，他難道能做這樣歹事不成？」主人家道：「你這兄弟又不是同宗共祖的，又不是一向結拜的，不過是萍水相逢，偶然投契，如今的盟兄盟弟裡面無所不至的事都做出來，就是你信得他過，我也信他不過。」世良道：「這等說，明明是我偷來了，何不將我的行李取出來搜一搜？」主人家道：「自然要搜，不然怎得明白？」世良氣忿忿走進房去，把行李盡搬出來，教世芳搜。世芳不肯搜，世良自己開了順袋，取出一封銀子道：「這是我自己的二百兩，此外若再有一封，就是老兄的了。」主人家道：「怎麼他是二百兩，你恰好也是二百兩，難道一些零頭都沒有？這也有些可疑。」</p></div><div class="modern"><h4>白话 · 28</h4><p>世芳说：“跟我同房过夜的只有我这个弟弟，难道他会干这种坏事？”米行老板说：“你这个弟弟，既不是同宗同祖的，也没跟你结拜多少年。无非是萍水相逢，偶然投缘。如今结拜的哥哥弟弟，什么事干不出来！就是你信得过他，我也信不过。”世良说：“照这么说，明摆着是我偷的了。何不把我的行李拿出来搜一搜？”米行老板说：“当然要搜，不搜怎么弄得明白？”世良气冲冲进屋，把行李全搬了出来，叫世芳搜。
+世芳不肯搜。世良自己打开钱袋，取出一包银子，说：“这是我自己的二百两。要是还有一包，就是老兄的了。”米行老板说：“怎么他是二百两，你恰好也是二百两？难道连一点零头都没有？这也有些可疑。”</p></div></div><div class="pair" id="wsx-04-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>就問世芳道：「你的銀子是多少一封，每封是多少件數，可還記得？」世芳道：「我的銀子是血產賣來的，與性命一般，怎麼記不得？」就把封數件數說了一遍。主人家又問世良道：「你的封數件數也要說來，看對不對。」世良的銀子原是借來就分開的，藏在地下已經兩月，後面取出來見原封不動，就不曾解開，如今哪裡記得？就答應道：「我的銀子藏多時了，封數便記得，件數卻記不得。」主人家道：「看兄這個光景也不像有銀子藏多時的，這句話一發可疑。</p><p>如今只看與他的件數對不對就知道了。」竟把銀子拆開一看，恰好與世芳說的封數、件數一一相同。主人家道：「如今還有什麼辨得？」就把銀子遞與世芳，世芳又細細看了一遍道：「數目也相同，銀水也相似，只是紙包與字跡全然不是，也還有些可疑。」主人家道：「有你這樣呆客人，他既偷了去，難道不會換幾張紙包包，寫幾個字混混？如今銀子查出來了，隨你認不認，只是不要胡賴我家小廝。」說完，竟進去了。</p></div><div class="modern"><h4>白话 · 29</h4><p>就问世芳：“你的银子多少两一封，每封有几块，还记得吗？”世芳说：“我那银子是卖了自家辛苦挣下的田产换来的，跟命一样要紧，怎么会不记得？”就把分了几封，每封几块，一一说了。米行老板又问世良：“你的也得说说，分几封，每封几块，看看对得上对不上。”
+世良那笔银子是一借来就分开的，在地底下藏了两个月。后来取出来，见原封没动，就没拆开，如今哪里还记得清？便答道：“我这银子藏了好久，有几封还记得，每封几块可不记得了。”</p><p>米行老板说：“瞧老兄这模样，也不像个有银子能藏上好久的人。这话就更可疑了。如今只看跟他说的块数对不对得上，就明白了。”当下拆开银包一看，恰好跟世芳说的封数、块数一一相同。米行老板说：“如今还有什么好辩的？”便把银子递给世芳。世芳又翻来覆去细看了一遍，说：“数目相同，银子的成色也相似。只是包银子的纸和上头的笔迹，全不是原来的，这事还有些疑点。”米行老板说：“哪有你这么呆的客人！</p><p>他既偷了去，难道不会换几张纸包一包，写几个字糊弄人？如今银子找出来了，认不认随你，别再胡乱冤枉我家小厮就是。”说完，径自进去了。</p></div></div><div class="pair" id="wsx-04-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>世良氣得目定口呆，有話也說不出。世芳道：「賢弟，這樁事教劣兄也難處。欲待不認，我的銀子查不出，一家性命難存；欲待認了，又恐有屈賢弟。如今只得用個兩全之法。大家認些晦氣，各分一半去做本錢，胡盧提結了這個局罷。」世良道：「豈有此理！若是小弟的銀子，老兄分毫認不得；若是老兄的銀子，小弟分毫取不得。事事都可以仗義，只有這項銀子是仗不得義的。老兄若仗義讓與小弟，就是獨為君子；小弟若仗義讓與老兄，就是甘為小人了。」世芳道：「這等怎麼處？」</p></div><div class="modern"><h4>白话 · 30</h4><p>世良气得两眼发直，张着嘴，连话也说不出。
+世芳说：“贤弟，这事叫做哥哥的也难办。我想不认这笔银子，可我的银子查不出来，一家人性命难保。想认下来呢，又怕冤枉了贤弟。如今只好用个两全的法子，咱们各认一点倒霉，一人分一半去做本钱，糊里糊涂把这件事了结了吧。”世良说：“哪有这个道理！要是小弟的银子，老兄一分一毫也认不得。要是老兄的银子，小弟一分一毫也拿不得。别的事都可以讲义气，单这笔银子讲不得义气。老兄要是讲义气，让给小弟，倒是你独自做了君子。小弟要是讲义气，让给老兄，那就是我甘心认了自己是小人。”世芳说：“那怎么办？”</p></div></div><div class="pair" id="wsx-04-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>世良道：「如今只好明之於神。若是老兄肯發咒，說此銀斷斷是你的，小弟情願空手回去；若是小弟肯發咒，說此銀斷斷是我的，老兄也就說不得要袖手空回。小弟寧可別處請罪了。」</p></div><div class="modern"><h4>白话 · 31</h4><p>世良说：“如今只好在神明面前辨个清楚。要是老兄敢赌咒，说这银子确确实实是你的，小弟情愿空手回去。要是小弟敢赌咒，说这银子确确实实是我的，那就没法子，老兄也只能两手空空回去了。
+“小弟宁可另找个机会向你赔罪。”</p></div></div><div class="pair" id="wsx-04-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>世芳道：「賢弟不消這等固執，管仲是千古的賢人，他當初與鮑叔交財也有糊塗的時節。鮑叔知道他家貧，也朦朧不加責備。如今神聖面前不是兒戲得的，還是依劣兄，各分一半的是。」</p></div><div class="modern"><h4>白话 · 32</h4><p>世芳说：“贤弟不用这么固执。管仲是千古贤人，当初跟鲍叔牙合伙做买卖，钱财上也有糊涂的时候。鲍叔牙知道他家穷，也就睁只眼闭只眼，没责备他。如今到了神明面前，可开不得玩笑，还是依做哥哥的，一人分一半吧。”</p></div></div><div class="pair" id="wsx-04-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>兩個人爭論不止，那些眾客人與主人家都替世芳不服道：「明明是你的銀子，怎麼有得分與他？」又對世良道：「我這行裡是財帛聚會的所在，不便容你這等匪人，快把飯錢算算稱還了走。」世良是個有血性的人，哪裡受得這樣話起？就去請了城隍、關聖兩分紙馬，對天跪拜說：「這項銀兩若果然是我偷他的，教我如何如何。」只表自己的心，再不咒別人一句。拜完，將飯帳一算，立刻稱還，背了包裹就走。</p><p>世芳苦留不住，只得瞞了眾人，分那一百兩，趕到路上去送他，他只是死推不受。別了世芳，竟回南海，依舊去見楊百萬，哭訴自己命窮，不堪扶植，辜負兩番周濟之恩，慚愧無地。說話之間，露出許多？？︱不安之態。楊百萬又把好言安慰一番，到底不悔，還要把銀子借他，被他再三辭脫。從此以後，糾集幾個蒙童學生處館過日。那些地方鄰里因楊百萬許他做財主，就把「財主」二字做了他的別號，遇見了也不稱名，也不道姓，只叫「老財主」，一來笑他不替楊百萬爭氣，二來見得楊百萬的眼睛也會相錯了人。</p></div><div class="modern"><h4>白话 · 33</h4><p>两个人争论不休。众客商和米行老板都替世芳抱不平，说：“明明是你的银子，怎么还要分给他？”
+又对世良说：“我们这行里是钱财聚集的地方，留不得你这样的坏人。快算算饭钱，称足银子付清了走人。”世良是个有血性的人，哪里受得了这种话？当即去请了城隍爷、关圣帝君两份纸印的神像，朝天跪拜道：“这笔银子，要当真是我偷他的，叫我如何如何！”只表明自己的心迹，没咒旁人一句。拜完，算清饭账，马上称了银子还清，背起包袱就走。</p><p>
+世芳苦留不住，只得背着众人，分出那一百两银子，追到路上去送他。世良却死活推辞，怎么也不肯收。
+别了世芳，世良径直回到南海，照旧去见杨百万，哭诉自己命苦，实在扶不起来，辜负了他两回周济的恩情，惭愧得无地自容。说话间流露出种种不安的神色〔原文“不安”前有“？？︱”〕。
+杨百万又好言安慰一番，到底也不后悔，还要借银子给他，叫他一再推辞掉了。从此以后，世良收了几个刚开蒙的孩子，靠教书过日子。</p><p>
+左邻右舍只因杨百万断定他能做财主，就拿“财主”两个字当了他的绰号。见了面，既不称名，也不道姓，只管喊一声“老财主”。一来笑他不给杨百万争气，二来也叫人看看，杨百万那双眼睛也有看走眼的时候。</p></div></div><div class="pair" id="wsx-04-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>卻說秦世芳自別世良之後，要將銀子買米，不想因送世良遲了一日，米被別人買去了，止剩下幾百擔稻子。主人家道：「你若不買，又有幾日等貨，不如買下來，自己礱做米，一般好裝去賣，省得耽擱工夫。」世芳道：「也說得是。」就盡二百兩銀子買了，因有便船下瓜洲，等不得礱，竟將稻子搬運下船，要思量裝到地頭，舂做米賣。不想那一年淮楊兩府飢饉異常，家家戶戶做種的稻子都舂米吃了，等到播種之際，一粒也無，稻子竟賣到五兩一擔。世芳貨到，千人萬人爭買，就是珍珠也沒有這等值錢。不上半月工夫，賣了一本十利，二百兩銀子變做二千，不知哪裡說起。又在楊州買了一宗▉茶，裝到京師去賣，京師一向只吃松蘿，不吃▉茶的，那一年疫病大作，發熱口乾的人吃了▉茶，即便止渴，世芳的茶葉竟當了藥賣。</p></div><div class="modern"><h4>白话 · 34</h4><p>再说秦世芳跟世良分手后，要拿银子去买米。没想到为送世良走耽搁了一天，米都叫别人买走了，只剩几百担没脱壳的稻谷。米行老板说：“你要是不买，又得等几天才有货。不如买下来，自己把谷子碾成米，一样好装船去卖，省得耽误工夫。”世芳说：“说得也是。”就把二百两银子全买了稻谷。
+恰好有顺路的船下瓜洲，他等不及碾米，便把稻谷搬上船去，打算运到地头再舂成米卖。
+谁知那一年淮安、扬州两府闹了大饥荒，家家户户把留作种子的稻谷全舂成米吃了。</p><p>等到播种时，一粒谷种也没有，稻谷竟卖到五两银子一担。世芳的货一到，成千上万的人抢着买，就是珍珠也没这么值钱。不出半个月，这笔买卖就赚了个一本十利，二百两银子变成了两千两，真不知从哪儿说起。
+他又在扬州买了一批茶叶，运到京城去卖。京城人向来只喝松萝茶，不喝别的茶。偏那年瘟疫大起，发烧口干的人喝了茶，立刻就能解渴，世芳的茶叶竟当药卖了。</p></div></div><div class="pair" id="wsx-04-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>不上數月，又是一本十利。世芳做到這個地步，真是平地登仙，思量楊百萬的說話，竟是狗屁，恨不得飛到家中，問他的嘴。</p></div><div class="modern"><h4>白话 · 35</h4><p>没过几个月，又是一本十利。
+世芳生意做到这地步，真像平地里升了仙。想起杨百万说的那些话，简直是放狗屁，恨不得马上飞回家，问问他那张嘴还有什么话可说。</p></div></div><div class="pair" id="wsx-04-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>就在京師搭了便船，路上又置些北貨，帶到揚州發賣。雖然不及以前的利息，也有個四五分錢。此時連本算來，將有三萬之數。又往蘇州買做綢緞，帶回廣東。不一日到了自家門前，貨物都放在船上，自己一人先走進去。妻子見他回來，大驚小怪地問道：「你這一向在哪裡，做些什麼勾當？」世芳道：「我出門去做生意，你難道不曉得，要問起來？」妻子道：「這等，你生意做得何如？」世芳大笑道：「一本百利，如今竟是個大財主了。」</p><p>妻子一發大驚道：「這等，你本錢都沒有，把什麼趁來的？」世芳道：「你的話好不明白，我把田地賣了二百兩銀子，帶去做生意的，怎麼說本錢都沒有？」妻子道：「你那二百兩銀子現在家中，何曾帶去？」世芳不解其故，只管定著眼睛相妻子。妻子道：「你那日出門之後，我晚間上牀去睡，在枕頭邊摸著一封銀子，就是那宗田價。只說你本錢掉在家中，畢竟要回來取，誰知望了一向，再不見到。我只怕你沒有盤費，流落在異鄉，你怎麼倒會做起財主來？」</p><p>世芳呆了半日，方才歎一口氣道：「銀子便趁了這些，負心人也做得夠了。」妻子問什麼緣故？世芳就將下處尋不見銀子，疑世良偷去的話說了一遍。</p></div><div class="modern"><h4>白话 · 36</h4><p>他就在京城搭了顺路的船，沿途又买了些北方货物，带到扬州卖掉。虽说比不上先前的赚头，也赚了四五成。这时连本带利算起来，将近三万两银子，又到苏州买了绸缎，带回广东。
+没过多少天，到了自家门前。货物都留在船上，世芳独自先走进家门。妻子见他回来，大惊小怪地问：“这阵子你上哪儿去了，都干了些什么？”世芳说：“我出门做生意，你难道不知道，还要来问？”妻子说：“那你生意做得怎么样？”</p><p>世芳大笑：“一本百利，如今我可真是个大财主了。”妻子越发吃惊：“你连本钱都没带，拿什么赚来的？”世芳说：“你这话说得好糊涂！我把田地卖了二百两银子，带出去做买卖的，怎么说连本钱都没有？”妻子说：“你那二百两银子还在家里，什么时候带出去过？”
+世芳不明白这是怎么回事，睁着眼睛直愣愣地盯住妻子。
+妻子说：“你那天出门后，我晚上上床睡觉，在枕头边摸到一包银子，正是那笔卖田的钱。</p><p>只当你把本钱落在家里，准会回来取，谁知盼了这么久，总不见你回来。我只怕你身边没了路费，流落在外乡，你怎么倒做起财主来了？”世芳呆了好半天，才叹口气说：“银子倒是赚了这么些，忘恩负义的人也算做够了！”妻子问什么缘故，世芳就把在住处找不见银子，怀疑是世良偷去的事说了一遍。</p></div></div><div class="pair" id="wsx-04-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>妻子道：「這等，你的本錢是那個人的銀子了。銀子雖是他的，時運卻是你自己的。如今拚得把這二百兩送去還他就是。」世芳道：「豈有此理，有本才有利，我若不是他這主本錢，莫說做生意，就是盤纏也沒得回來。那時節把他的銀子錯來也罷了，還教他認一個賊去。仔細想來，我成得個什麼人？如今只有一說，將本利一齊送去還他，隨他多少分些與我，一來賠他當日之罪，二來也見我不是有意負心，這才是個男子。」</p><p>妻子道：「自己天大的造化，趁得這主銀子，怎麼白白拿去送人？你就送與他，他只說自己本錢上生出來的，也決不感激你，為什麼做這樣呆事？」世芳見妻子不明道理，隨口答應了幾句，當晚把貨物留在舟中，不發上岸，只說裝到別處去賣。次日殺了豬羊，還個願心，請鄰舍吃盅喜酒。第三日坐了貨船，竟往南海去訪世良的蹤跡。問到他家，只見一間稀破的茅屋，幾堵傾塌的土牆，兩扇柴門，上面貼一副對聯道：數奇甘忍辱形穢且藏羞世芳見了，知道為他而發，甚是不安。</p></div><div class="modern"><h4>白话 · 37</h4><p>妻子说：“照这么说，你用的本钱是那个人的银子了。银子虽是他的，好运气却是你自己的。如今狠下心来，把这二百两银子送去还他就是了。”
+世芳说：“哪有这道理？有本钱才有利钱。要是没有他这笔本钱，别说做买卖，我连回来的路费都没有。那时候错拿了他的银子也罢了，还叫他背了个贼名。细想起来，我算个什么人？如今只有一个办法，把本钱和赚的利钱一齐送去还他，随他肯分多少给我。一来赔我当日的罪，二来也叫他明白我并非有意忘恩负义，这才是个男子汉。”</p><p>妻子说：“自己交了天大的好运，赚来这笔银子，怎么白白拿去送人？
+“你就是送给他，他只说是自己的本钱生出来的，决不会感激你。何苦做这种傻事？”世芳见妻子不明事理，随口敷衍了几句。当晚便把货物留在船上，不卸上岸，只说要运到别处去卖。第二天杀了猪羊还愿，请邻居们喝了杯喜酒。第三天坐上货船，径往南海寻访世良去了。
+一路问到他家，只见一间破得不成样的茅屋，几堵坍塌的土墙，两扇柴门，门上贴着一副对联：
+命里不走运，甘心忍下这场屈辱，
+相貌不如人，姑且藏起这脸羞惭。
+世芳一见，知道这副对子是为自己而写的，心里十分不安。</p></div></div><div class="pair" id="wsx-04-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>推開門來，只見許多蒙童坐在那邊寫字，世良朝外坐了打嗑睡，衣衫甚是襤褸。世芳走到面前，叫一聲「賢弟醒來」，世良嚇出一身冷汗，還像世芳趕來羞辱他的一般，連忙走下來作揖，口裡「千慚愧、萬慚愧」，世芳作了一個揖，竟跪下來嗑頭，口裡只說「劣兄該死」，世良不知哪頭事發，也跪下來對拜。</p></div><div class="modern"><h4>白话 · 38</h4><p>推开门来，只见一群刚开蒙的孩子坐在那里写字，世良面朝外坐着打瞌睡，一身衣衫破破烂烂。
+世芳走到跟前，叫了一声：“贤弟醒醒！”世良吓出一身冷汗，仿佛世芳追到家里来羞辱他似的，赶紧走下座来作揖，嘴里千声惭愧，万声惭愧。
+世芳回了一个揖，竟跪下来磕头，嘴里只说：“做哥哥的该死！”
+世良不知出了什么事，也跪下来跟他对拜。</p></div></div><div class="pair" id="wsx-04-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>拜完了分賓主坐下，世良問道：「老兄一向生意好麼？」世芳道：「生意甚是趁錢，不上一年，做了上百個對合，這都是賢弟的福分。劣兄今日一來負荊請罪，二來連本連利送來交還原主，請賢弟驗收。」世良大驚道：「這是什麼說話？小弟不解。」</p></div><div class="modern"><h4>白话 · 39</h4><p>拜完了，才分宾主坐下。
+世良问：“老兄这一向生意可好？”世芳说：“生意赚得好极了，不到一年，竟赚了上百倍，全是托贤弟的福。做哥哥的今天来，一是负荆请罪，二是把本钱利钱一齐送还原主，请贤弟验收。”
+世良大吃一惊：“这话从何说起？小弟听不明白。”</p></div></div><div class="pair" id="wsx-04-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>世芳把到家見妻子，說本錢不曾帶去的話述了一遍，世良笑一笑道：「這等說來，小弟的賊星出命了。如今事已長久，盡可隱瞞，老兄肯說出來，足見盛德。小弟是一個命薄之人，不敢再求原本，只是洗去了一個賊名，也是樁僥倖之事，心領盛情了。」世芳道：「說哪裡話，劣兄若不是賢弟的本錢，莫說求利，就是身子也不得回家，豈有負恩之理？如今本利共有三萬之數，都買了綢緞，現在舟中，賢弟請去發了上來。</p><p>劣兄雖然去一年工夫，也不過是僥天之幸，不曾受什麼辛苦。賢弟若念結義之情，多少見惠數百金，為心力之費則可；若還推辭不受，是自己獨為君子，教劣兄做貪財負義的小人了。」說完，竟扯世良去收貨。世良立住道：「老兄不要矯情，世上哪有自己求來的富貴，舍與別人之理？古人常道：『不義取財，如以身為溝壑。』小弟若受了這些東西，只當把身子做了茅坑，凡世間不潔之物，都可以丟來了，這是斷然不要的。」</p><p>世芳變起臉來道：「賢弟若苦苦不受，劣兄把綢緞發上來，堆在空野之中，買幾擔乾柴，放一把火，燒去了就是。」世良見他言詞太執，只得陪個笑臉道：「老兄不要性急，今日晚了，且在小館荒宿，明早再做商量，多少領些就是。」一邊說，一邊扯個學生到旁邊，唧唧噥噥地商議，無非是要預支束脩，好做東道主人之意。世芳知道了，就叫世良過來道：「賢弟不消費心，劣兄昨日到家，因一路平安，還個小願，現帶些祭餘在船上，取來做夜宵就是。」世良也曉得束脩預支不來，落得老實些，做個主人擾客。當晚敘舊談心，歡暢不了。</p></div><div class="modern"><h4>白话 · 40</h4><p>世芳便把回到家见了妻子，才知道本钱根本没带出去的事，讲了一遍。
+世良笑了笑，说：“照这么说，害我背贼名的那颗灾星，总算出了我的命宫。事情过去这么久，尽可以瞒到底，老兄肯说出来，足见您品德高尚。小弟是个命薄的人，不敢再指望拿回本钱。单是洗掉了一个贼名，已经是万幸。我心领您的盛情了。”世芳说：“这叫什么话！要是没有贤弟的本钱，做哥哥的别说能获利，连人也回不了家，哪有忘恩负义的道理？</p><p>如今连本带利共有三万两，全买了绸缎，就在船上。请贤弟去把货卸上来。我虽说花了一年工夫，也不过侥幸托了老天的福，没吃什么苦。贤弟要是念着结义的情分，多少赏我几百两银子，算是补偿我这点心力，也就够了。要是再推辞不收，那就是自己独做好人，叫做哥哥的当个贪财负义的小人了。”
+说完，拉着世良就要去收货。
+世良站住不动，说：“老兄别硬要做这份人情了。世上哪有自己挣来的富贵，拱手让给别人的道理！</p><p>古人常说，‘取不义之财，就像把自己的身子当成了沟壑。’小弟要是收了这些东西，就等于拿自己做了茅坑，世上一切不干净的东西都可以往里头扔了。这我断断不能要。”世芳沉下脸来说：“贤弟要是怎么也不肯收，做哥哥的就把绸缎卸上来，堆在荒郊野地里，买几担干柴，放一把火烧掉就是！”世良见他把话说得这么死，只得赔着笑脸说：“老兄别急。今天晚了，就在我这小小的学馆里将就住一晚，明早再商量，多少收下一些就是了。”</p><p>一边说，一边拉了学生到旁边嘀嘀咕咕地商量，无非是想预支点学费，好尽一尽地主之谊。
+世芳看出来了，就把世良叫过来，说：“贤弟不必费心。我昨天回到家里，为一路平安，还了个小愿，船上还带着些祭过神的酒肉，拿来做夜宵就是。”世良也知道学费预支不来，乐得老实一点，让做主人的叨扰客人一回。当晚两人叙旧谈心，快活极了。</p></div></div><div class="pair" id="wsx-04-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>說話之間，偶然談起楊百萬來，世芳道：「他空負半生風鑒之名，一些眼力也沒有，只劣兄一人就可見了。他說我無論做生意不做生意，千金之產，同歸於盡。我坐家的命雖然不好，做生意的時運卻甚是亨通，如今這些貨物雖不是自己的東西，料賢弟是仗義之人，多少決分些與我，我拿去營運起來，怕不掙個小小人家？可見他口裡的話都是精胡說的，我明日要去問他的口，賢弟可陪我去，且看他把什麼言語支吾？」世良道：「我去倒要去，只是借他一千銀子，本利全無，不好見面。」</p></div><div class="modern"><h4>白话 · 41</h4><p>闲谈时，偶然说起了杨百万。世芳说：“他白白担了半辈子会看相的名声，其实半点眼力也没有。单看我一个人就知道了。他说我做不做生意，千两银子的家产都得一齐葬送掉。我待在家里的命虽不好，出门做买卖的运气倒好得很。如今这批货虽说不是我的东西，料想贤弟是个讲义气的人，多少准会分我一点。我拿去经营起来，还怕挣不下一份小小的家业？可见他嘴里的话全是胡说八道。明天我要去找他当面问个明白，贤弟陪我去，且看他拿什么话来搪塞。”世良说：“去我倒肯去，只是借了他一千两银子，本钱利钱都没有，没脸去见他。”</p></div></div><div class="pair" id="wsx-04-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>世芳大笑道：「你如今有了三萬，還愁什麼一千？明日就當我面前，把本利算一算，發些綢緞還他就是了。」世良大喜道：「極說得是。」兩個睡了一晚，次日是楊百萬放銀的日期。世芳道：「我若竟去問他，他決要賴口，說去年並無此話，你難道好替我證他不成？我如今故意寫一張借票，只說問他借一千兩銀子，他若不借，然後翻出陳話來，取笑他一場，使他無言對我，然後暢快。」算計定了，就寫票同世良走去，依舊照前番的規矩，先把票子遞了，伺候唱名。</p><p>唱到秦世芳的名字，世芳故意裝做失志落魄的模樣，走上去等他相。楊百萬從頭至腳大概看了一遍，又把他臉上仔仔細細相了半個時辰，就對家人道：「兑與他不妨，還得起的。」世芳道：「老員外相仔細些，萬一銀子放落空不要懊侮。」楊百萬道：「若是去年借與你，就要落空；今年借去，再不會落空的。」世芳道：「原來老員外也認得是去年借過的，既然如此，同是一個人，為什麼去年就借不起，今年就借得起？</p><p>難道我的臉上多生出一雙耳朵，另長出一個鼻子來了不成？」楊百萬道：「論你相貌，是個徹底的窮人，只是臉上氣色比去年大不相同。去年是一團的滯氣，不但生意不趁錢，還有官府口舌，我若把銀子借你，只好貼你打官司；你如今臉上，不但滯氣沒有了，又生出許多陰騭紋來，畢竟做了天大一件好事，才有這等氣色，將來正要發財。你如今莫說一千，二千也只管借去。只是有一句話要吩咐你，你自己的福分有限，須要幫著個大財主，與他合做生意，沾些時運過來，還你本少利多；若自己單槍獨馬去做，雖不折本，也只好趁些蠅頭小利而已。」</p><p>世芳被他這些話說得毛骨驚然，不覺跪下來道：「老員外不是凡人，乃是神仙下界點化眾生的，敢不下拜。」楊百萬扶起來道：「怎見得我是神仙？」世芳道：「晚生今日不是來借銀子，是來問口的，不想晚生的毛病，句句被老員外說著，不但不敢問口，竟要寫伏辯了。」就把去年相了回去，弄出人命官司，後來賣田作本，掉在家中不曾帶去，錯把世良的銀子認做本錢，拿去做生意屢次得彩，回來知道緣故，將本利送還世良的話，備細說過一遍。</p><p>世良也走過去說：「去年湖廣相遇的，就是這位仁兄。他如今連本利送來還我，我決無受他之理。煩老員外勸他，將貨物裝回，省得陷人於不義。」楊百萬聽了，仰天大笑一頓，對眾人道：「我楊老兒的眼睛可會錯麼？」指著世良道：「我去年原說他，隨你折本趁錢，總歸到做財主了才祝如今折本折出上萬銀子來，可是折出來的財主麼？我又說他不要費一毫氣力，受一毫辛苦，現現成成做個安逸財主。如今別人替他走過千山萬水，趁了銀子送上門來，可是個安逸財主麼？」階下立著數百人，齊聲喝采道：「好相法，真是神仙！莫說秦兄該下跪，連我們都要拜服了。」</p></div><div class="modern"><h4>白话 · 42</h4><p>世芳大笑：“你如今有了三万两，还愁那一千两？明天就当着我的面，把本钱利钱算一算，卸些绸缎还他就是了。”世良大喜，说：“正是这个道理。”两人睡了一夜，第二天正是杨百万放银子的日子。世芳说：“我要是直接去问他，他必定抵赖，说去年没说过这话。你难道好替我当面作证不成？如今我故意写张借票，只说要问他借一千两银子。他要是不肯，我再把旧话翻出来，取笑他一场，叫他无话可答，这才痛快。”</p><p>拿定了主意，就写好借票，同世良一起去了。照着上回的规矩，先递上借票，等着唱名。
+唱到秦世芳的名字，世芳故意装出一副穷困潦倒的模样，走上去等他看相。杨百万从头到脚粗粗看了一遍，又盯着他的脸细看了半个时辰，便对家人说：“兑给他不妨，还得起的。”世芳说：“老员外再仔细相相，万一银子放出去收不回来，可别后悔。”杨百万说：“要是去年借给你，就收不回来。今年借给你，决不会落空。”</p><p>世芳说：“原来老员外还认得我就是去年来借过钱的人。既然如此，同一个人，为什么去年借不起，今年就借得起？难道我脸上多长了一双耳朵，另生出个鼻子来了不成？”杨百万说：“论你这相貌，是个穷到底的人。只是脸上的气色，跟去年大不相同。
+“去年是一团晦暗不通的气色，做生意赚不到钱，还要惹上官非口舌。我把银子借给你，也不过贴补你打官司罢了。如今你脸上，那团晦气没有了，还多出好些积了阴德才有的纹路。</p><p>准是做了一件天大的好事，才有这样的气色，往后正要发财呢。如今别说一千两，就是两千两也只管借去。只有一句话要嘱咐你。你自己的福分有限，得帮着个大财主，跟他合伙做买卖，沾他些好运气，包你本钱少，赚头大。要是自己单枪匹马去干，虽不至于赔本，也只能赚点蝇头小利罢了。”世芳听了这一席话，只觉毛骨悚然，不由得跪下来说：“老员外哪是凡人，分明是神仙下凡来点化众生的，我怎么敢不拜！”</p><p>杨百万把他扶起来，说：“怎么见得我是神仙？”世芳说：“晚辈今天来，原是想跟您算一算嘴上那笔账，哪里是来借银子的！不想我身上的毛病，句句都叫老员外说中了。如今哪还敢来质问您，简直得写张认输服罪的供状才是。”就把去年相过面回去，如何惹上人命官司，后来卖田做本钱，又把银子落在家里没带出去，错把世良的银子认作自己的本钱，拿去做买卖，回回都交好运，回来才知道原委，便把本钱利钱全送还世良的经过，原原本本讲了一遍。</p><p>
+世良也走上前说：“我去湖广碰见的，就是这位仁兄。他如今连本带利送还给我，我断没有收下的道理。烦请老员外劝他把货运回去，免得叫我成了不义之人。”杨百万听了，仰天大笑一阵，对众人说：“我杨老头这双眼睛可曾看错过？”指着世良说：“去年我就跟他说过，管你赔本也好，赚钱也好，总要等你做了财主才算完。如今赔本赔出上万两银子来，可不就是个赔出来的财主？我又说他不用费半点力，吃半点苦，现成做个清闲自在的财主。</p><p>如今别人替他跑遍了千山万水，赚了银子送上门来，可不就是个清闲自在的财主？”台阶下站着几百个人，一齐喝彩：“好相法！真是神仙！别说秦兄该下跪，连我们都要拜服了。”</p></div></div><div class="pair" id="wsx-04-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>楊百萬又仰天笑了一頓，對世良道：「這主錢財，你要辭也辭不得，不是我得罪他講，他若不發這片好心，做這樁好事，莫說三萬，就是三十萬也依舊會去的。我如今替你酌處，一個出了本錢，一個費了心力，對半均分，再沒得說。」世芳道：「既蒙老員外吩咐，不敢不遵。只是這項本錢，原是他借老員外的，利錢自然該在公帳裡除，難道教他獨認不成？」楊百萬道：「也說得是。」就叫家人把利錢一算，連本結個總帳，共該一千三百兩。</p><p>世芳要一總除還，世良不肯道：「你只受得二百兩，其餘的你不曾見面，難道強盜劫去的、拐子拐去的也要你認不成？」楊百萬道：「一發說得是。」就依世良，只算二百兩的本利。世芳教人發了幾箱綢緞，替他交明白了。楊百萬又替他把船上貨物對半分開，世良的發了上岸，世芳的留在舟中。當晚楊百萬大排筵席，做戲相待，一來旌獎他二人尚義，二來誇示自家的相法不差。</p></div><div class="modern"><h4>白话 · 43</h4><p>杨百万又仰天笑了一阵，对世良说：“这笔钱，你想推也推不掉。恕我说句得罪他的话，他要是不发这片好心，做这桩好事，别说三万两，就是三十万两，照样保不住。如今我替你们做主，一个出了本钱，一个费了心力，两人对半平分，再没什么好说的。”世芳说：“既蒙老员外吩咐，不敢不听。只是这笔本钱原是他向老员外借的，利钱自然该从公账里扣，哪能叫他一个人担着？”杨百万说：“也有道理。”</p><p>就叫家人把利钱一算，连本结个总账，共该一千三百两。世芳要从公账里全数扣出来还清，世良不肯，说：“你只用过二百两，其余的连面都没见过。难道强盗劫去的、骗子拐走的，也要你来认账？”杨百万说：“这话更对了。”就依世良的意思，只算那二百两的本息。世芳叫人卸了几箱绸缎，替他交割清楚。杨百万又替他俩把船上的货物对半分开，世良那份卸上岸，世芳那份留在船上。当晚杨百万大摆筵席，叫人演戏款待他们，一来表彰两人讲义气，二来也好夸耀自己看相看得准。</p></div></div><div class="pair" id="wsx-04-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>世芳第二日別了世良將一半貨物裝載回去。走到自家門前，只見兩扇大門忽然粉碎，竟像刀斲斧砍的一般。走進去問妻子，妻子睡在牀上叫苦連天。問她什麼緣故？妻子道：「自從你去之後，夜間有上百強盜打進門來，說你有幾萬銀子到家，將我捆了，教拿銀子買命。我說銀子貨物都是丈夫帶出去了，他只不信，直把我弔到天明方才散去。如今渾身紫脹，命在須臾。」</p></div><div class="modern"><h4>白话 · 44</h4><p>第二天世芳告别世良，装着那一半货物回家。走到自家门口，只见两扇大门竟碎得不成样子，像给人拿刀斧劈砍过一般。走进去找妻子问，见她躺在床上叫苦连天，忙问怎么回事。妻子说：“你走以后，有天夜里，上百个强盗打进门来，说你有几万两银子到家，把我绑了，叫我拿银子买命。我说银子货物都让丈夫带出去了，他们偏不信，一直把我吊到天亮才散去。如今我浑身又紫又肿，眼看就要没命了。”</p></div></div><div class="pair" id="wsx-04-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>世芳聽了，歎口氣道：「楊百萬活神仙也！他說我若不起這點好心，銀子終究要去，如今一發驗了。若不是我裝去還他，放在家中，少不得都被強盜劫去。這等看起來，我落得做了一個好人，還拾到一半貨物。」妻子道：「如今有了這些東西，鄉間斷然住不得了，趁早進城去。」世芳道：「楊百萬原教我幫著個財主，沾他些時運，我如今看起來，以前的時運分明是世良兄弟的了。我何不搬進城去，依傍著他，莫說再趁大錢，就是保得住這些身家，也夠得緊了。」就把傢伙什物連妻子一齊搬下貨船，依舊載到城中，與世良合買一所廳房同祝結契的朋友做了合產的兄弟，況且面貌又不差，不認得的竟說是同胞手足。</p></div><div class="modern"><h4>白话 · 45</h4><p>世芳听了，叹口气说：“杨百万真是活神仙！他说我要是没发这点好心，银子到底要丢，如今越发应验了。我要是没把货运去还世良，只管放在家里，免不了全叫强盗劫走。这么看来，我倒落得做了个好人，还白捡了一半货物。”妻子说：“如今有了这批东西，乡下断然住不得了，趁早进城去吧。”世芳说：“杨百万原叫我去帮着一位大财主做买卖，沾他些好运气。如今看来，先前那份好运，分明是世良兄弟的。我何不搬进城去，依傍着他？别说再赚大钱，就是保得住这副身家性命，也就够了。”便把家具什物连同妻子一齐搬上货船，重新运到城里，跟世良合买了一所带厅堂的宅子同住。从前是结拜的朋友，如今成了同住一家、共用一份家产的兄弟。况且相貌又没什么分别，不认识的人都说他俩是同胞手足。</p></div></div><div class="pair" id="wsx-04-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>一日世良與世芳商議道：「這些綢緞在本處變賣沒有什麼利錢，你何不同了飄洋的客人到番裡去走走，趁著好時運，或者飄得著也不可知。」世芳道：「我也正有此意。」就把妻子托與世良照管，將兩家分開的貨物依舊合將攏來，世芳載去飄洋不提。</p></div><div class="modern"><h4>白话 · 46</h4><p>一天，世良跟世芳商量：“这些绸缎在本地卖，没什么赚头。你何不跟出海的商人一道，到外国去走一趟？趁着好运气，或许出海还能撞上好买卖呢。”世芳说：“我也正有这个意思。”就把妻子托给世良照管，先前两家分开的货物又合到一处，由世芳装船出海，暂且不提。</p></div></div><div class="pair" id="wsx-04-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>卻說南海到了一個新知縣，是個貢士出身，由府幕升來的。</p></div><div class="modern"><h4>白话 · 47</h4><p>再说南海县来了一位新知县，贡士出身，从府衙的幕职升上来。</p></div></div><div class="pair" id="wsx-04-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>到任不多時，就差人訪問：「這邊有個百姓，叫做秦世良，請來相會。」差人問到世良家裡，世良道：「我與他並無相識，天下同名同姓的多，決不是我。」差人道：「是不是也要進去見見。」就把世良扯到縣中，傳梆進去，知縣請進私衙，教世良在書房坐了一會。只見簾裡有人張了一張，走將進去，知縣才出來相見。世良要跪，知縣不肯，竟與他分庭抗禮，對面送坐。把世良的家世問了一遍，就道：「本縣聞得台兄是個儒雅之士，又且素行可嘉，所以請來相會。以後不要拘官民之禮，地方的利弊常來賜教，就是人有什麼分上相央，只要順理，本縣也肯用情，不必過於廉介。」世良謝了出去，思量道：「我與他無一面之交，又沒有人舉薦，這是哪裡說起，難道是我前世的父親不成？」隔了幾時，又請進去吃酒，一日好似一日。</p></div><div class="modern"><h4>白话 · 48</h4><p>到任没多久，便派差人去打听，说：“这儿有个百姓叫秦世良，请他来见一面。”差人一路问到世良家里，世良说：“我跟老爷素不相识，天下同名同姓的人多着呢，准不是我。”差人说：“是也好，不是也好，总得进去见见。”便拉着世良到了县衙，敲梆通报进去。
+知县请他进了内衙，让世良在书房里坐了一会儿。只见帘子里有人探头张望了一下，又退了进去，知县这才出来相见。世良要下跪，知县不肯，竟跟他平起平坐，彼此以同辈的礼节相见，请他坐在对面。</p><p>
+知县把世良的家世问了一遍，便说：“本县听说老兄是位儒雅的读书人，平日的品行又值得称道，所以特地请来相见。往后不必拘守官民之间的礼节，地方上有什么利弊，常来指教我。就算有人托你来讲人情，只要合乎情理，本县也肯通融。你也不必过分拘于清廉，什么都推辞。”世良道谢出来，心想：“我跟他从来没见过面，又没人引荐，这是从哪儿说起？难道他是我前世的父亲不成？”又过了些日子，知县再请他进去喝酒，两人的交情一天好过一天。</p></div></div><div class="pair" id="wsx-04-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>地方上人見知縣禮貌他，哪個不趨奉，有事就來相央。替他進個徽號，叫做「白衣鄉紳」。壞法的錢他也不趁，順禮的事他也不辭，不上一年，受了知縣五六千金之惠。一日進去吃酒，談到綢繆之處，世良問道：「治民與老爺前世無交，今生不熟，不知老爺為什麼緣故一到就問及治民，如今天高地厚之恩再施不厭，求老爺說個明白，好待治民放心。」</p></div><div class="modern"><h4>白话 · 49</h4><p>地方上的人见知县这样礼待世良，哪一个不来巴结？有事就来求他，还送给他一个尊号，叫“白衣乡绅”，说他没功名也有乡绅的体面。违法乱纪的钱他不赚，合情合理的事他也不推辞。不到一年，托知县的福，得了五六千两银子的好处。
+一天进去喝酒，谈到十分亲热的时候，世良问道：“小民跟老爷，前世没交情，今生也不熟。真不明白，老爷怎么一到这里就打听小民，如今又一再施下天高地厚的大恩，总不嫌烦。求老爷说明白，也好让小民放下心来。”</p></div></div><div class="pair" id="wsx-04-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>知縣道：「這個緣故論禮是不該說破的，我見兄是盛德之人，且又相知到此，料想決不替我張揚，所以不妨直告。我前任原是湖廣襄陽府的經歷，只因解糧進京，轉來失了回批，軍門把我監禁在獄。我著個老僕進京幹部文來知會，老僕因我是個窮官，沒有銀子料理，與兄路上同行，見兄有三百兩銀子帶在身邊，他只因救主心堅，就做了樁不良之事，把兄的銀子拐進京去，替我乾了部文下來，我才能夠復還原職。我初意原要設處這項銀子差人送來奉還的，不想機緣湊巧，我就升了這邊的知縣，所以一到就請兄相會。又怕別人來冒認，所以留在書房，教老僕在簾裡識認，認得是了，我才出來相會。後來用些小情，不過是補還前債的意思，沒有什麼他心。」說完了，就叫老僕出來，嗑頭謝罪。</p></div><div class="modern"><h4>白话 · 50</h4><p>知县说：“这桩缘故，按理不该说破。我看老兄是个有德行的人，咱们又相知到这地步，料想你决不会替我张扬，说实话也就无妨了。我上一任官是湖广襄阳府的经历。只因押运粮食进京，回来路上丢了交粮的回执，军门大人就把我关进了牢里。我派一个老仆进京去讨一份部里的公文来说明情况。那老仆见我是个穷官，没银子办事，路上跟老兄同行，见你身边带着三百两银子。他一心要救主人，就做了件不光彩的事，把老兄的银子拐到京城，替我讨到了部里的公文，我这才得以官复原职。我起初打算筹出这笔银子，派人送来奉还。谁知机缘凑巧，我竟升了这里的知县，所以一到任就请老兄相见。又怕有人来冒认，才留你在书房坐着，叫老仆隔着帘子辨认。认准了是你，我才出来相见。后来给你行些小方便，无非是想补还旧债，再没别的心思。”说完就叫老仆出来，磕头赔罪。</p></div></div><div class="pair" id="wsx-04-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>世良扶起道：「這等，你是個義士了，可敬可敬。」世良別了知縣出去，絕口不提，自此以後往來愈加稠密。</p></div><div class="modern"><h4>白话 · 51</h4><p>世良把他扶起来，说：“这么说，你是个义士了。可敬，可敬！”世良辞别知县出去，对这件事绝口不提。从此以后，两人来往越发密切。</p></div></div><div class="pair" id="wsx-04-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>卻說世芳開船之後，遇了順風，不上一月，飄到朝鮮。一般也像中國，有行家招接上岸，替他尋人發賣。一日聞得公主府中要買綢緞，行家領世芳送貨上門，請駙馬出來看貨。那駙馬耳大須長，絕好一個人品，會說中國的話，問世芳道：「你是哪裡人？叫什麼名字？」世芳道：「小客姓秦，名世芳，是南海人。」駙馬道：「這等，秦世良想是你兄弟麼？」世芳道：「正是，不知千歲哪裡和他熟？」駙馬道：「我也是中國人，當初因飄洋壞了船隻，貨物都沉在海中，喜得命不該死，抱住一塊船板浮入島內。</p><p>因手頭沒有本錢，只得招集幾個弟兄劫些貨物作本。後面來到這邊，本處國王見我相貌生得魁梧，就招我做駙馬。我一向要把劫來的資本加利寄還中國之人，只是不曉得原主的名字。內中有一宗綢緞，上面有秦世良的圖書字號，所以留心訪問，今日恰好遇著你，也是他的造化。我如今一倍還他十倍，煩你帶去與他。你的貨不消別賣，我都替你用就是了。」說完，教人收進去，吩咐明日來領價。世芳過了一晚，同行家走去，果然發出兩宗銀子，一宗是昨日的貨價，一宗是寄還世良的資本。</p></div><div class="modern"><h4>白话 · 52</h4><p>再说世芳开船后，遇上顺风，不到一个月就漂到了朝鲜。那里和中国一样，有牙行的人招呼客商上岸，替他们找买主卖货。一天听说公主府里要买绸缎，牙行的人就领世芳送货上门，请驸马出来验货。
+那驸马耳朵大，胡须长，好一副堂堂的相貌，还会说中国话，问世芳：“你是哪里人？叫什么名字？”世芳说：“小商人姓秦，名世芳，是南海人。”驸马说：“这么说，秦世良想必是你兄弟了？”
+世芳说：“正是。</p><p>不知千岁在哪儿跟他相熟的？”驸马说：“我也是中国人。当初漂洋过海，船坏了，货物全沉在海里。幸亏命不该绝，抱住一块船板，漂到一座岛上。因为手里没了本钱，只得招集几个弟兄，劫些货物做本钱。后来到这边来，本地国王见我生得魁梧，便招我做了驸马。我一直想把劫来的本钱加上利钱，寄还给中国那些商人，只是不知道原主的姓名。其中有一批绸缎，上面有秦世良的印章和商号，所以我处处留心打听。</p><p>今天正巧碰到你，也是他的福气。
+“我如今拿他一份，还他十份，烦你替我带回去给他。你的货也不必另找买主，我这里全用得着，替你包下就是。”说完叫人把货收进去，吩咐明天来领货款。
+世芳过了一夜，跟牙行的人一道去了。果然交出来两笔银子，一笔是昨天的货款，另一笔是托他带回去还世良的本钱和利钱。</p></div></div><div class="pair" id="wsx-04-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>世芳收了，又教行家替他置貨。不數日買完，發下本船，一路順風順水，直到廣州。</p></div><div class="modern"><h4>白话 · 53</h4><p>世芳收下银子，又叫牙行的人替他买货。没几天货物买齐，装回自己的船上，一路顺风顺水，直抵广州。</p></div></div><div class="pair" id="wsx-04-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>世良見世芳回來，不勝之喜，只曉得這次飄洋得利，還不曉得討了陳帳回來。世芳對他細說，方才驚喜不了。常常對著鏡子自己笑道：「不信我這等一個相貌，就有這許多奇福。奇福又都從禍裡得來，所以更不可解。銀子被人冒認了去，加上百倍送還，這也夠得緊了。誰想遇著的拐子，又是個孝順拐子，撞著的強盜，又是個忠厚強盜，個個都肯還起冷帳來，哪裡有這樣便宜失主！」世良只因色心淡薄，到此時還不曾娶妻。楊百萬十分愛他，有個女兒新寡，就與他結了親，妝奩甚厚，一發錦上添花。與世芳到老同居，不分爾我。後來直富了三代才）祝＊看官，你說這樁故事，奇也不奇？照秦世良看起來，相貌生得好的，只要不做歹事，後來畢竟發積，糞土也會變做黃金；照秦世芳看起來，就是相貌生得不好的，只要肯做好事，一般也會發積，餓莩可以做得財主。我這一回小說，就是一本相書。</p></div><div class="modern"><h4>白话 · 54</h4><p>世良见世芳回来，喜不自胜，只知道这一趟出海赚了钱，还不知道连笔陈年旧账也讨回来了。等世芳细细讲给他听，这才惊喜万分。他常对着镜子自个儿笑道：“真不敢信，凭我这么一副相貌，竟有这许多奇福。偏偏这奇福又全是从祸里得来的，越发叫人想不明白。银子叫人家错认了去，竟翻了上百倍送回来，已经够了。谁知碰上的骗子，偏是个孝顺的骗子，遇见的强盗，偏是个忠厚的强盗，一个个都肯来还早已不指望收得回的旧账。</p><p>上哪里找我这么占便宜的失主！”世良只因对女色一向看得淡，到这时还没娶妻。杨百万十分喜欢他，正好有个女儿新近守寡，便把女儿嫁给了他，两家结成亲家。嫁妆十分丰厚，越发锦上添花。他跟世芳一直住到老，彼此不分你我。后来这份富贵一直传了三代才罢。看官，你说这桩故事，奇也不奇？照秦世良看来，生得好相貌的人，只要不干坏事，日后准能发财，连粪土也能变成黄金。照秦世芳看来，就算相貌生得不好，只要肯做好事，照样能发财，命里该饿死的人，也能做成个财主。
+我这篇小说，就是一本看相的书。</p></div></div><div class="pair" id="wsx-04-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>看官看完了，大家都把鏡子照一照，生得上相的不消說了，萬一尊容欠好，須要千方百計弄出些陰騭紋來，富貴自然不求而至了。只是一件，這回小說，一百個人看見，九十九個不信，都道「財與命相連，如今的人論錢論分，尚且與人爭奪；哪裡有自己趁了幾萬銀子，載上門去送與人的？這都是捏出來的謊話」；不知輕財重義的人，莫說當初，就是如今也還有。只是自己做不出來，眼睛又不曾看見，所以就覺得荒唐。我且再說一個現在的人，只舉他生平一事，借來做個證）據。＊浙江省城內，有個姓柴的鄉紳，是先朝參議公之子。兄弟並無一人，妹子倒有六個，一個是同胞生的，三個是繼母生的，兩個是庶母生的。繼母嫁來之時，妝奩極厚，莫說資財之多，婢僕之盛，就是金珠也值數千金。後來尊公作了，繼母也作了，從來父之待女，尚不能與兒子一般，況且兄之待妹，豈能夠與手足一樣？</p></div><div class="modern"><h4>白话 · 55</h4><p>各位看完了，大家拿镜子照一照。生来一副好相貌的，自然用不着说。万一尊容欠佳，千万想方设法做些好事，让脸上添出几道阴德纹来，富贵自然不求自到了。
+只有一件事，这回小说一百个人看了，九十九个不信，都说：“钱财连着性命。如今的人一钱一分都要跟人争，哪有自己赚了几万两银子，还装上船去送给人家的道理？全是捏造的谎话！”他们不知道，看轻钱财、看重道义的人，别说从前，就是如今也还有。</p><p>只是自己做不出来，又没亲眼见过，才觉得荒唐。我再讲一个眼下还在的人，单拣他一生中一件事，借来做个证据。
+浙江省城里，有位姓柴的乡绅，是前朝一位参议的儿子。兄弟一个没有，妹妹倒有六个，一个同母所生，三个是继母生的，两个是庶母生的。继母嫁来时，嫁妆极其丰厚。别说带来的财物有多少，奴仆有多少，单是金子、珍珠就值几千两。后来父亲去世了，继母也去世了。向来做父亲的待女儿，尚且赶不上待儿子。何况做哥哥的待妹妹，哪里能跟待亲兄弟一样呢？</p></div></div><div class="pair" id="wsx-04-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>獨他不然，把尊公所遺的宦橐，竟作七股分開，自己得一分，六個妹子各得一分。姊妹與兄弟一樣分家，這是從古僅見之事。</p></div><div class="modern"><h4>白话 · 56</h4><p>偏偏他就办得不同。他把父亲做官积下的钱财，分成整整七份，自己拿一份，六个妹妹一人一份。姐妹跟兄弟一样分家产，这可是自古以来少有的事。</p></div></div><div class="pair" id="wsx-04-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>父親的宦資既然分與姊妹，繼母的奩資也該分與自家了？他又不然，珍珠不留一粒，金子不留一分，僮僕不留一個，盡與繼母所生之三女，做個楚弓楚得，並同胞、庶母之妹，皆不得與焉。庶母所生之妹未嫁之時，其夫家有事，曾將田產來賣與他，他一一承受，每年替他辦糧，把租米所糶的銀子一毫不動；待遣嫁之時，連文券一齊交付與他，做個完壁歸趙。至於同胞的妹子，丈夫中了進士，若把勢利的人，就要偏厚他些了；他反於奩資之內，除去一千金，道她做了夫人，不愁沒得穿戴，該損些下來，加厚諸妹。</p><p>待同胞者如此，待繼母、庶母者又如此，即此一事之中，具有幾樁盛德。看官，你說這樣的事，可是今人做得出的？他卻不是古人，年紀不過六十多歲，因是野史，不便載名。自己也舉了孝廉，兒子也登了仕路，可見盛德之人，自有盛德之報。這樁事杭州人沒有一個不贊他的，難道也是謊話不成？但凡看書的，遇著忠孝節義之事，須要把無的認作有，虛的認做實，才起發得那種願慕之心；若把「盡信書則不如無書」這兩句話，預先橫在胸中，那希聖希賢之事，一世也做不來了。</p></div><div class="modern"><h4>白话 · 57</h4><p>父亲做官积下的钱财既分给了妹妹，继母的嫁妆也该分给自己一点了吧？他又不这样办。珍珠一粒不留，金子一分不留，奴仆一个不留，全给了继母亲生的三个女儿。就像楚人丢弓，仍归楚人所得。连他同母和庶母所生的妹妹，都没分到。庶母生的妹妹还没出嫁时，未婚夫家出了事，曾把田产卖给他。他全买下来，每年替对方完纳田赋，把卖掉田租稻米得来的银子存着，丝毫不动。等到嫁妹妹的时候，连同田契一起交了过去，来了个完璧归赵。</p><p>至于同母的妹妹，丈夫中了进士，换个势利的人，总要格外多给她些，他反倒从嫁妆里扣下一千两，说：“她做了夫人，不愁没得穿、没得戴，该少给她些，给其他妹妹添上。”待同母的妹妹是这样，待继母、庶母生的妹妹又是那样，单这一件事里，就有好几种难得的德行。
+看官，你说这像是现在的人做得出的事吗？他偏偏不是古人，年纪不过六十来岁。只因这里写的是野史，不便列出名字。他自己中了举，儿子也走上了仕途。</p><p>可见有大德行的人，自然得大福报。这件事杭州人没有一个不夸他的，难道也是谎话不成？大凡读书的人，碰见忠孝节义的事，哪怕没有，也要当作有，哪怕是虚构的，也要当作真事，才能激发心里那份向往。要是预先把“全信书上的话，还不如没有书”这两句搁在心里挡着，那这一辈子休想学圣人、学贤人了。</p></div></div><div class="pair" id="wsx-04-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>【評】</p></div><div class="modern"><h4>白话 · 58</h4><p>【评】</p></div></div><div class="pair" id="wsx-04-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>人都羨慕秦世良，我獨羨慕秦世芳。秦世良的財主是天做的，秦世芳的財主是人做的。天做的財主學不來，羨慕他沒用處；人做的財主學得來，羨慕他有用處。</p></div><div class="modern"><h4>白话 · 59</h4><p>人人都羡慕秦世良，唯独我羡慕秦世芳。秦世良当上财主，是天给的。秦世芳当上财主，是自己做出来的。天给的财主，学不来，羡慕他也没用。靠人做出来的财主，学得来，羡慕他才有用。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B703.html#wsx-03">上一篇 · 改八字苦尽甘来</a> <a href="%E5%8D%B705.html#wsx-05">下一篇 · 女陈平计生七出</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

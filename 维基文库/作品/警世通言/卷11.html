@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷十一 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷十一</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-11">苏知县罗衫再合</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-11">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC11%E5%8D%B7&amp;oldid=13349402" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-11" tabindex="-1"><p class="kicker">警世通言 · 卷十一</p><h2>苏知县罗衫再合</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%85%AC%E6%A1%88">公案</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%B0%B4%E7%9B%97">水盗</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%AE%A4%E4%BA%B2">认亲</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E4%BF%A1%E7%89%A9">信物</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%8A%A5%E6%81%A9">报恩</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%A4%8D%E4%BB%87">复仇</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-11">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC11%E5%8D%B7&amp;oldid=13349402" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-11">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>苏云带着怀孕的郑氏赴兰溪任知县，在仪真换船，遭船主徐能一伙劫杀。徐用拦住哥哥的板斧，苏云被捆了扔进水里，遇救后在三家村教书。徐用又放走郑氏，朱婆陪她逃出后投井。郑氏在庵后生下儿子，用罗衫裹好，插上一股金钗，托老尼放在柳树下。追来的徐能捡起孩子，养大取名徐继祖。</p><p>继祖赴考路过涿州，遇到亲祖母，得了一件领口有焦洞的男式罗衫。后来他做了御史，接到郑氏告徐能的状纸，从奶爹姚大处取来血衣金钗，两件衫子花样相合。苏云也循梦中签诗到南京告状。继祖让他在酒席上认贼，举扇发令拿人，凭信物与父母相认。</p><p>继祖放了救人的徐用，恢复苏姓，改名苏泰。姚大被勒死，徐能等伏法。苏家父子查明苏雨病故，送灵柩归葬，酬谢故人。苏泰途中娶了王尚书的女儿，一家终于在涿州团聚。</p></section><p class="note">苏云的状纸依原位置另列一段。第35段“坐舱钱”是船主为借官员名号免税而倒贴的银子。第40段写黄天荡，第41段又提邵伯湖。第45段“弃”“伊”用后稷与伊尹典故。“尼庵”“道姑”等称谓照原段。第51段两次写下马。第53、55段会试、京中任职及涿州相遇的年数与年龄未尽相合。第54、55段郑氏在当涂接官亭告状，第64段转述作采石驿。第56段“免你本身一刀”与第67段狱中缢死照应。第67段“蘇(雲)［泰］”从校字译苏泰。第37段翁、范未登船，第63段七人被认作船中强盗，第66段分别量刑。第69段抄没六家，另叙奶娘。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-11-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>早潮才罷晚潮來，一月周流六十回。
+不獨光陰朝復暮，杭州老去被潮催。</p></div><div class="modern"><h4>白话 · 1</h4><p>早潮才退，晚潮又来，一个月里来来去去六十回。
+哪里只是时光从早到晚不停地过，人在杭州，连老都是叫潮水催老的。</p></div></div><div class="pair" id="jsty-11-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這四句詩，是唐朝白樂天杭州錢塘江看潮所作。話中說杭州府有一才子，姓李，名宏，字敬之。此人胸藏錦繡，腹隱珠璣，奈時運未通，三科不第。時值深秋，心懷抑鬱，欲渡錢塘，往嚴州訪友，命童子收拾書囊行李，買舟而行。撶出江口，天已下午，李生推篷一看，果然秋江景緻，更自非常。有宋朝蘇東坡《江神子》詞為證：</p></div><div class="modern"><h4>白话 · 2</h4><p>这四句诗是唐朝白居易在杭州钱塘江看潮时写的。话说杭州府有位才子，姓李，名宏，字敬之。满肚子好文章，出口成章，偏偏还没交上好运，接连考了三科都没中。这时已是深秋，他心里烦闷，想到钱塘江对岸去，再往严州访友，吩咐书童收拾书袋行李，雇船出发。船划出江口，已是下午。李生推开船篷一看，秋天的江景果然格外出色。有宋朝苏东坡一首《江神子》写得好。</p></div></div><div class="pair" id="jsty-11-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>鳳凰山下雨初晴，水風清，晚霞明。一朵芙蓉開過尚盈盈。何處飛來雙白鷺，如有意，慕娉婷。
+忽聞江上弄哀箏，苦含情，遣誰聽。煙斂雲收依約是湘靈。欲待曲終尋問取，人不見，數峰青。</p></div><div class="modern"><h4>白话 · 3</h4><p>凤凰山下雨刚停，水面吹来的风好清爽，晚霞好明亮。一朵荷花，花期已过，还是那么轻盈动人。哪里飞来一对白鹭，仿佛也有心来爱慕她的美姿。
+忽听江上有人弹起哀切的筝曲，满腔深情倾诉给谁听？雾散云收，依稀像是湘水女神。想等曲子弹完去问一声，人已不见，只剩几座青山。</p></div></div><div class="pair" id="jsty-11-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>李生正看之間，只見江口有一座小亭，匾曰「秋江亭」。舟人道：「這亭子上每日有遊人登覽，今日如何冷靜？」李生想道：「似我失意之人，正好乘著冷靜時去看一看。」叫：「家長，與我移到秋江亭去。」舟人依命，將船放到亭邊，停橈穩纜。李生上岸，步進亭子，將那四面窗槅推開，倚欄而望，見山水相銜，江天一色。李生心喜，叫童子將桌椅拂淨，焚起一爐好香，取瑤琴於卓上，操了一回。曲終音止，舉眼見牆壁上多有留題，字跡不一。獨有一處連真帶草，其字甚大。李生起而觀之，乃是一首詞，名《西江月》，是說酒、色、財、氣四件的短處：</p></div><div class="modern"><h4>白话 · 4</h4><p>李生正看着，忽见江口有座小亭，匾上写着“秋江亭”。船夫说：“这亭子天天有人来游赏，今天怎么这么冷清？”李生心想：“我这失意的人，正好趁冷清上去看看。”便叫道：“船家，劳你把船移到秋江亭去。”船夫依言把船驶到亭边，收起桨，系紧缆绳。李生上岸进了亭子，把四面窗扇都推开，倚着栏杆望去，只见山连着水，江天一色。李生看得欢喜，叫书童擦干净桌椅，点上一炉好香，把琴取来放在桌上，弹了一阵。曲终声歇，抬头见墙上有许多游人题的诗词，笔迹各不相同。唯独一处楷书里夹着草书，字写得很大。李生起身去看，原来是首《西江月》，专讲酒、色、财、气这四样东西的坏处。</p></div></div><div class="pair" id="jsty-11-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>酒是燒身硝焰，色為割肉鋼刀，財多招忌損人苗，氣是無煙火藥。
+四件將來合就，相當不欠分毫。勸君莫戀最為高，才是修身正道。</p></div><div class="modern"><h4>白话 · 5</h4><p>酒是烧身的硝火，色是割肉的钢刀，钱财多了招人忌恨，埋下害人的祸根，意气如同无烟的火药。
+四样放在一处比，谁也不差谁半分。劝你一样也别迷恋，这才是修养身心的正路。</p></div></div><div class="pair" id="jsty-11-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>李生看罷，笑道：「此詞未為確論，人生在世，酒色財氣四者脫離不得。若無酒，失了祭享宴會之禮；若無色，絕了夫妻子孫人事；若無財，天子庶人皆沒用度；若無氣，忠臣義士也盡委靡。我如今也作一詞與他解釋，有何不可。」當下磨墨濃，蘸得筆飽，就在《西江月》背後，也帶草連真，和他一首：</p></div><div class="modern"><h4>白话 · 6</h4><p>李生看完笑道：“这词说得可不大公道。人活一世，酒色财气四样都离不开。没了酒，拿什么行祭祀宴会的礼？没了色，哪还有夫妻之情、子孙后代？没了财，上至天子，下到百姓，哪来日用开销？没了气，忠臣义士也都得萎靡不振。我也填首词替它们辩解辩解，有什么不可以？”当下把墨研浓，笔蘸得饱饱的，紧挨着那首《西江月》后头，也用草楷相间的字，和了一首。</p></div></div><div class="pair" id="jsty-11-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>三杯能和萬事，一醉善解千愁，陰陽和順喜相求，孤寡須知絕後。
+財乃潤家之寶，氣為造命之由，助人情性反為仇，持論何多差謬！</p></div><div class="modern"><h4>白话 · 7</h4><p>三杯酒下肚，什么事都好商量，一醉就能消解千般愁。男女情投意合，欢欢喜喜结成伴侣，要知道孤男寡女一辈子独居就要断后了。
+钱财是让家里过得滋润的宝贝，志气能叫人自己挣出个前程。明明有助于人的性情，倒当作仇敌，你这番议论错得多离谱！</p></div></div><div class="pair" id="jsty-11-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>李生寫罷，擲筆於卓上。見香菸未燼，方欲就坐，再撫一曲，忽然畫簷前一陣風起。</p></div><div class="modern"><h4>白话 · 8</h4><p>李生写完，把笔往桌上一扔。见炉里的香还没烧完，正想坐下来再弹一曲，忽然彩绘的屋檐前刮起一阵风来。</p></div></div><div class="pair" id="jsty-11-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>善聚庭前草，能開水上萍。
+惟聞千樹吼，不見半分形。</p></div><div class="modern"><h4>白话 · 9</h4><p>能把庭前的草卷到一起，能把水上的浮萍吹开。
+只听见千树吼叫，半点儿也看不见它的形影。</p></div></div><div class="pair" id="jsty-11-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>李生此時，不覺神思昏迷，伏几而臥。朦朧中，但聞環珮之聲，異香滿室，有美女四人，一穿黃，一穿紅，一穿白，一穿黑，自外而入，向李生深深萬福。李生此時似夢非夢，便問：「四女何人？為何至此？」四女乃含笑而言：「妾姊妹四人，乃古來神女，遍遊人間。前日有詩人在此遊玩，作《西江月》一首，將妾等辱罵，使妾等羞愧無地。今日蒙先生也作《西江月》一首，與妾身解釋前冤，特來拜謝。」李生心中開悟，知是酒色財氣四者之精，全不畏懼，便道：「四位賢姐，各請通名。」四女各言詩一句，穿黃的道：「杜康造下萬家春。」穿紅的道：「一面紅妝愛殺人。」穿白的道：「生死窮通都屬我。」穿黑的道：「氤氳世界滿乾坤。」原來那黃衣女是酒，紅衣女是色，白衣女是財，黑衣女是氣。李生心下了然，用手輕招四女：「你四人聽我分剖。</p></div><div class="modern"><h4>白话 · 10</h4><p>这时李生不知不觉犯了迷糊，伏在小桌上睡着了。朦胧间只听见佩玉叮当，满屋异香，四位美人从外面走了进来，一个穿黄，一个穿红，一个穿白，一个穿黑，都向李生深深行了个万福礼。李生似梦非梦，开口问道：“四位是什么人？为什么到这里来？”
+四人含笑答道：“我们姐妹四个是自古就有的神女，走遍了人间。前些天有个诗人来这里游玩，填了一首《西江月》，把我们痛骂了一顿，叫我们羞得没处躲。</p><p>今天蒙先生也填了一首《西江月》，替我们洗清了冤屈，特来拜谢。”
+李生恍然大悟，知道是酒色财气四样东西的精灵，一点也不害怕，便说：“请四位姐姐各报个名吧。”四人各说了一句诗。黄衣的说：“杜康造出我，给万家带来春意。”红衣的说：“一脸红妆，叫人爱得要命。”白衣的说：“死活穷达，全归我管。”黑衣的说：“我弥漫世间，充满天地。”原来黄衣的是酒，红衣的是色，白衣的是财，黑衣的是气。李生心里一清二楚，轻轻朝四人招了招手，说：“你们四位听我来分说。</p></div></div><div class="pair" id="jsty-11-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>香甜美味酒為先，美貌芳年色更鮮。
+財積千箱稱富貴，善調五氣是真仙。」</p></div><div class="modern"><h4>白话 · 11</h4><p>论香甜美味，酒排在头里，论青春美貌，色最鲜妍。
+钱财攒上千箱称得上富贵，能调和体内五气的才是真仙。”</p></div></div><div class="pair" id="jsty-11-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>四女大喜，拜謝道：「既承解釋，復勞褒獎，乞先生於吾姊妹四人之中，選擇一名無過之女，奉陪枕蓆，少效恩環。」李生搖手，連聲道：「不可，不可！小生有志攀月中丹桂，無心戀野外閒花。請勿多言，恐虧行止。」四女笑道：「先生差矣。妾等乃巫山洛水之儔，非路柳牆花之比。漢司馬相如文章魁首，唐李衛公開國元勳，一納文君，一收紅拂，反作風流話柄，不聞取譏於後世。況佳期良會，錯過難逢，望先生三思！」李生到底是少年才子，心猿意馬，拿把不定，不免轉口道：「既賢姐們見愛，但不知那一位是無過之女？小生情願相留。」言之未已，只見那黃衣酒女急急移步上前道：「先生，妾乃無過之女。」李生道：「怎見賢姐無過？」酒女道：「妾亦有《西江月》一首：</p></div><div class="modern"><h4>白话 · 12</h4><p>四人大喜，拜谢道：“您替我们分辩，又费心夸奖我们，请先生在我们四姐妹当中挑一位没过错的，陪您同床共枕，也好略报您的恩情。”李生直摆手，连声说：“使不得，使不得！我有志科场折桂，无心采摘野花。请别再提了，免得有损品行。”
+四人笑道：“先生想错了。我们跟巫山神女、洛水女神是一类，怎么能把我们当成路边的柳、墙头的花呢？汉朝司马相如文章第一，唐朝卫国公李靖是开国元勋，一个娶了卓文君，一个收留了红拂女，都传为风流佳话，没听说后世有人取笑他们。</p><p>何况这么好的相会机会，错过了就难再有，还请先生仔细想想！”
+李生到底是个年轻才子，听得心神摇荡，拿不定主意，忍不住改口说：“既然姐姐们这么抬爱，只不知哪一位没有过错？我情愿留她下来。”话还没说完，黄衣酒女就抢上前来，说：“先生，我就是那个没过错的。”李生问：“姐姐怎么见得没过错？”酒女说：“我也有一首《西江月》。</p></div></div><div class="pair" id="jsty-11-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>善助英雄壯膽，能添錦繡詩腸。
+神仙造下解愁方，雪月風花玩賞。</p></div><div class="modern"><h4>白话 · 13</h4><p>我善于替英雄壮胆，也能给诗人添几分锦绣才情。
+神仙配下我这剂解愁良方，赏雪、赏月、迎风、看花都少不了我。”</p></div></div><div class="pair" id="jsty-11-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>又道：「還有一句要緊言語，先生聽著：</p></div><div class="modern"><h4>白话 · 14</h4><p>她又说：“还有一句顶要紧的话，先生听好。</p></div></div><div class="pair" id="jsty-11-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>好色能生疾病，貪杯總是清狂。
+八仙醉倒紫雲鄉，不羨公侯卿相。」</p></div><div class="modern"><h4>白话 · 15</h4><p>贪色会惹出一身病，贪杯至多落个清狂。
+八位酒仙醉倒在紫云深处，哪里还羡慕那些公侯将相！”</p></div></div><div class="pair" id="jsty-11-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>李生大笑道：「好個『八仙醉倒紫雲鄉』，小生情願相留。」方留酒女，只見那紅衣色女向前，柳眉倒豎，星眼圓睜，道：「先生不要聽賤婢之言！賤人，我且問你：你只講酒的好處就罷了，何重己輕人，亂講好色的能生疾病？終不然三四歲孩兒害病，也從好色來？你只誇己的好處，卻不知己的不好處：</p></div><div class="modern"><h4>白话 · 16</h4><p>李生大笑道：“好一句‘八位酒仙醉倒在紫云深处’！我情愿留你下来。”刚留了酒女，红衣色女就走上前来，柳眉倒竖，两眼圆睁，说：“先生别听这贱丫头胡说！贱人，我问你，你只管说酒的好处就完了，凭什么抬高自己、贬低别人，胡扯什么好色会生病？难道三四岁的孩子得病也因为好色？你光夸自己的好处，倒不知道自己有什么坏处。</p></div></div><div class="pair" id="jsty-11-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>平帝喪身因酒毒，江邊李白損其軀。
+勸君休飲無情水，醉後教人心意迷！」</p></div><div class="modern"><h4>白话 · 17</h4><p>汉平帝死在毒酒上，李白也为酒丧身江边。
+劝你别喝这无情的水，一醉就叫人神志迷乱！”</p></div></div><div class="pair" id="jsty-11-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>李生道：「有理。古人亡國喪身，皆酒之過，小生不敢相留。」只見紅衣女妖妖嬈嬈的走近前來，道：「妾身乃是無過之女，也有《西江月》為證：</p></div><div class="modern"><h4>白话 · 18</h4><p>李生说：“有道理。古人丢了江山、送了性命，都是酒惹的祸。我不敢留你了。”只见红衣女风姿绰约地走近前来，说：“我才是没过错的，也有首《西江月》作证。</p></div></div><div class="pair" id="jsty-11-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>每羨鴛鴦交頸，又看連理花開。無知花鳥動情懷，豈可人無歡愛。
+君子好逑淑女，佳人貪戀多才。紅羅帳裏兩和諧，一刻千金難買。」</p></div><div class="modern"><h4>白话 · 19</h4><p>常羡慕鸳鸯交颈相依，又见连理枝上花儿开。连不懂事的花鸟都动了情，人怎么能没有欢爱？
+君子想娶贤淑的姑娘，佳人爱慕多才的郎君。红罗帐里两情和美，片刻欢娱千金难买。”</p></div></div><div class="pair" id="jsty-11-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>李生沉吟道：「真個『一刻千金難買』！」才欲留色女，那白衣女早已發怒罵道：「賤人，怎麼說『千金難買』？終不然我到不如你？說起你的過處盡多：</p></div><div class="modern"><h4>白话 · 20</h4><p>李生低声念道：“真是‘片刻欢娱千金难买’！”刚想把色女留下，那白衣女早已动了怒，骂道：“贱人，什么叫‘千金难买’？难道我倒比不上你？说起你的过错，可就多了。</p></div></div><div class="pair" id="jsty-11-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>尾生橋下水涓涓，吳國西施事可憐。
+貪戀花枝終有禍，好姻緣是惡姻緣。」</p></div><div class="modern"><h4>白话 · 21</h4><p>尾生痴等的桥下流水潺潺，吴国西施的故事叫人叹惋。
+贪恋美色终究有祸，好姻缘也成了恶姻缘。”</p></div></div><div class="pair" id="jsty-11-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>李生道：「尾生喪身，夫差亡國，皆由於色，其過也不下於酒。請去！請去！」遂問白衣女：「你卻如何？」白衣女上前道：</p></div><div class="modern"><h4>白话 · 22</h4><p>李生说：“尾生丧命，夫差亡国，都为了一个色字。你的过错也不比酒小。请回吧，请回吧！”又问白衣女：“你怎么样？”白衣女上前说：</p></div></div><div class="pair" id="jsty-11-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>收盡三才權柄，榮華富貴從生。縱教好善聖賢心，空手難施德行。
+有我人皆欽敬，無我到處相輕。休因閒氣鬥和爭，問我須知有命。</p></div><div class="modern"><h4>白话 · 23</h4><p>天、地、人的大权我一手包揽，荣华富贵全由我生。纵然你有圣贤那样的好善之心，两手空空也难行善积德。
+有我，人人敬重你，没我，走到哪里都受轻视。别为一点闲气跟人争斗，要想得到我，须知还得命里有这份福。</p></div></div><div class="pair" id="jsty-11-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>李生點頭道：「汝言有理，世間所敬者財也。我若有財，取科第如反掌耳。」才動喜留之意，又見黑衣女粉臉生嗔，星眸帶怒，罵道：「你為何說『休爭閒氣』？為人在世，沒了氣還好？我想著你：</p></div><div class="modern"><h4>白话 · 24</h4><p>李生点点头说：“你说得有理。世人敬的就是钱财。我要是有了钱，求个科名简直易如反掌。”刚高高兴兴动了留她的念头，又见黑衣女粉脸含嗔，两眼冒火，骂道：“你为什么说‘别争闲气’？人活在世上，没了气还行吗？依我看你呀，</p></div></div><div class="pair" id="jsty-11-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>有財有勢是英雄，命若無時枉用功。
+昔日石崇因富死，銅山不助鄧通窮。」</p></div><div class="modern"><h4>白话 · 25</h4><p>有钱有势就是英雄，命里没有，费尽心机也是白搭。
+从前石崇就因富有而丧命，邓通穷困时，连座铜山也救不了他。”</p></div></div><div class="pair" id="jsty-11-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>李生搖首不語，心中暗想：「石崇因財取禍，鄧通空有錢山不救其餓，財有何益？」便問氣女：「卿言雖則如此，但不知卿於平昔間處世何如？」黑衣女道：「像妾處世呵：</p></div><div class="modern"><h4>白话 · 26</h4><p>李生摇摇头，没说话，心里想：“石崇为钱遭祸，邓通空有一座钱山也免不了挨饿，钱财有什么用？”便问气女：“你话虽说得不错，可不知你平时在世上做些什么？”黑衣女说：“要说我在世上的用处啊，</p></div></div><div class="pair" id="jsty-11-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>一自混元開闢，陰陽二字成功。含為元氣散為風，萬物得之萌動。
+但看生身六尺，喉間三寸流通。財和酒色盡包籠，無氣誰人享用？」</p></div><div class="modern"><h4>白话 · 27</h4><p>自从混沌初开，阴阳两气就造就了天地。我聚在一起是元气，散开来就是风，万物有了我才萌芽生长。
+只看你这六尺高的身子，也靠喉咙口三寸地方有气进出。财、酒、色，全在我掌握中，没了气，谁还享用得了？”</p></div></div><div class="pair" id="jsty-11-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>氣女說罷，李生還未及答，只酒色財三女齊聲來講：「先生休聽其言，我三人豈被賤婢包籠乎？且聽我數他過失：</p></div><div class="modern"><h4>白话 · 28</h4><p>气女刚说完，李生还没来得及答话，酒、色、财三女就一齐开口：“先生别听她的！我们三个怎么会受这贱丫头摆布？且听我们数数她的过错。</p></div></div><div class="pair" id="jsty-11-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>霸王自刎在烏江，有智周瑜命不長。
+多少陣前雄猛將，皆因爭氣一身亡。</p></div><div class="modern"><h4>白话 · 29</h4><p>楚霸王在乌江自刎，足智多谋的周瑜也活不长。
+战场上多少英雄猛将，都为了争一口气丢了性命。</p></div></div><div class="pair" id="jsty-11-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>先生也不可相留！」</p></div><div class="modern"><h4>白话 · 30</h4><p>先生也留她不得！”</p></div></div><div class="pair" id="jsty-11-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>李生躊躕思想：「呀！四女皆為有過之人。四位賢姐，小生褥薄衾寒，不敢相留，都請回去。」四女此時互相埋怨，這個說：「先生留我，為何要你短？」那個說：「先生愛我，為何要你爭先？」話不投機，一時間打罵起來。酒罵色，盜人骨髓；色罵酒，專惹非災；財罵氣，能傷肺腑；氣罵財，能損情懷。直打得酒女烏雲亂，色女寶髻歪，財女捶胸叫，氣女倒塵埃。一個個蓬鬆鬢髮遮粉臉，不整金蓮撒鳳鞋。</p><p>四女打在一團，攪在一處。李生暗想：「四女相爭，不過為我一人耳。」方欲向前勸解，被氣女用手一推，「先生閃開，待我打死這三個賤婢！」李生猛然一驚，衣袖拂著琴絃，噹的一聲響，驚醒回來，擦磨睡眼，定睛看時，那見四女蹤跡！李生撫髀長嘆：「我因關心太切，遂形於夢寐之間。據適間夢中所言，四者皆為有過，我為何又作這一首詞讚揚其美？使後人觀吾此詞，恣意於酒色，沉迷於財氣，我即為禍之魁首。如今欲要說他不好，難以悔筆。也罷，如今再題四句，等人酌量而行。」就在粉牆《西江月》之後，又揮一首：</p></div><div class="modern"><h4>白话 · 31</h4><p>李生迟疑了一阵，心想：“哎呀，原来四个都有过错。”便说：“四位姐姐，我这里被褥单薄，实在不敢留客，都请回去吧。”四人这下互相埋怨起来。这个说：“先生要留我，谁叫你来揭我的短？”那个说：“先生看上了我，谁叫你抢在前头？”话不投机，转眼间又打又骂。酒骂色吸人骨髓，色骂酒专惹横祸，财骂气伤人肺腑，气骂财坏人心情。直打得酒女一头乌发乱糟糟，色女的发髻歪到一边，财女捶着胸口直叫，气女跌倒在尘土里。</p><p>一个个鬓发蓬乱遮住了粉脸，脚下也顾不得收拾，绣鞋都甩掉了。
+四人扭打成一团，李生暗想：“她们争来争去，还不都是为了我一个人。”正要上前劝架，叫气女一把推开：“先生闪开，等我打死这三个贱丫头！”李生猛地一惊，衣袖拂过琴弦，当的一响，惊醒过来。揉揉睡眼，定睛一看，哪里有四人的影子！
+李生拍着大腿长叹道：“我对这件事太上心，竟做起梦来了。照刚才梦里说的，四样都有过错，我怎么又写了首词夸它们好呢？</p><p>假使后人看了我这首词，纵情酒色，沉迷财气，我岂不成了头一个祸首？如今想说它们不好，写出去的字又不好收回。也罢，再题四句，让大家自己斟酌着办。”便在白墙上那首《西江月》后头，又提笔写道：</p></div></div><div class="pair" id="jsty-11-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>飲酒不醉最為高，好色不亂乃英豪。
+無義之財君莫取，忍氣饒人禍自消。</p></div><div class="modern"><h4>白话 · 32</h4><p>喝酒能不醉最是高明，爱美色又能不乱来才算英豪。
+不义之财别伸手，忍一口气，饶人一步，灾祸自然消了。</p></div></div><div class="pair" id="jsty-11-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>這段評話，雖說酒色財氣一般有過，細看起來，酒也不會飲的，氣也有耐得的，無如財色二字害事。但是貪財好色的又免不得吃幾杯酒，免不得淘幾場氣，酒氣二者又總括在財色裏面了。今日說一樁異聞，單為財色二字弄出天大的禍來。後來悲歡離合，做了錦片一場佳話，正是：</p></div><div class="modern"><h4>白话 · 33</h4><p>这段说书，虽说酒色财气都有过错，仔细想想，酒也有人不会喝，气也有人忍得下，最容易坏事的还数财和色。不过贪财好色的人又免不了喝几杯酒，生几场气，酒和气也就都包在财色里头了。今天讲一桩奇事，单为财色两个字，闹出天大的祸来。后来几番悲欢离合，倒成了一段锦绣般的佳话。正是：</p></div></div><div class="pair" id="jsty-11-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>說時驚破奸人膽，話出傷殘義士心。</p></div><div class="modern"><h4>白话 · 34</h4><p>说起来，惊破了奸人的胆，讲出来，伤透了义士的心。</p></div></div><div class="pair" id="jsty-11-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>卻說國初永樂年間，北直隸涿州，有個兄弟二人，姓蘇，其兄名雲，其弟名雨。父親早喪，單有母親張氏在堂。那蘇雲自小攻書，學業淹貫，二十四歲上，一舉登科，殿試二甲，除授浙江金華府蘭溪縣大尹。蘇雲回家，住了數月，憑限已到，不免擇日起身赴任。蘇雲對夫人鄭氏說道：「我早登科甲，初任牧民，立心願為好官，此去止飲蘭溪一杯水。所有家財，盡數收拾，將十分之三留為母親供膳，其餘帶去任所使用。」</p><p>當日拜別了老母，囑咐兄弟蘇雨：「好生侍養高堂，為兄的若不得罪於地方，到三年考滿，又得相見。」說罷，不覺慘然淚下。蘇雨道：「哥哥榮任是美事，家中自有兄弟支持，不必掛懷。前程萬里，須自保重！」蘇雨又送了一程方別。蘇雲同夫人鄭氏，帶了蘇勝夫妻二人，伏事登途，到張家灣地方，蘇勝稟道：「此去是水路，該用船隻，偶有順便回頭的官座，老爺坐去穩便。」蘇知縣道：「甚好。」原來坐船有個規矩，但是順便回家，不論客貨私貨，都裝載得滿滿的，卻去攬一位官人乘坐，借其名號，免他一路稅課，不要那官人的船錢，反出幾十兩銀子送他，為孝順之禮，謂之坐艙錢。</p><p>蘇知縣是個老實的人，何曾曉得恁樣規矩，聞說不要他船錢，已自勾了，還想甚麼坐艙錢。那蘇勝私下得了他四五兩銀子酒錢，喜出望外，從旁攛掇。蘇知縣同家小下了官艙，一路都是下水，渡了黃河，過了揚州廣陵驛，將近儀真。因船是年遠的，又帶貨太重，發起漏來，滿船人都慌了。蘇知縣叫快快攏岸，一時間將家眷行李都搬上岸來。只因搬這一番，有分教蘇知縣全家受禍。正合著二句古語，道是：漫藏誨盜，冶容誨淫。</p></div><div class="modern"><h4>白话 · 35</h4><p>话说明朝开国不久，永乐年间，北直隶涿州有兄弟俩，姓苏，哥哥叫苏云，弟弟叫苏雨。父亲早死，家中只有老母张氏。苏云从小读书，学问渊博，二十四岁一考就中了进士，殿试名列二甲，派到浙江金华府兰溪县做知县。他回家住了几个月，眼看任命文凭上定的期限到了，只好挑个日子动身上任。
+苏云对夫人郑氏说：“我年轻轻就考中了进士，头一回做地方官，立定心要做个好官。这一趟去，我只喝兰溪一杯水。</p><p>把家里钱财全收拾起来，留三成供养母亲，其余带到任上开销。”临行那天拜别老母，嘱咐弟弟苏雨：“好生侍奉母亲。做哥哥的要是没得罪当地百姓，等三年任满考核，我们就能再见了。”说着说着，不禁伤心落泪。苏雨说：“哥哥光荣上任，这是好事。家里有我撑着，不必挂心。往后前程远大，自己多保重！”又送了一程才分别。
+苏云和郑夫人带着仆人苏胜夫妻俩一路服侍。走到张家湾，苏胜禀道：“往下是水路，该坐船了。</p><p>正巧有条供官员乘坐的船要回去，老爷搭上它，又顺路又稳当。”苏知县说：“好极了。”原来船行有个规矩，凡是顺道回乡的船，不管替客人运的货还是自家的私货，装得满满的，再去揽一位当官的来坐，借他的名头免去一路的税。船钱分文不收，还要倒送几十两银子孝敬他，叫作“坐舱钱”。苏知县是个老实人，哪里懂这些规矩，听说不用付船钱已经心满意足，哪还想得到坐舱钱。苏胜私下得了船家四五两银子的酒钱，喜出望外，在一旁竭力撺掇。</p><p>
+苏知县带着家眷上了官舱，顺流而下，渡过黄河，过了扬州广陵驿，快到仪真时，船年头久了，货又装得太重，竟漏起水来。满船的人都慌了。苏知县忙叫靠岸，赶紧把家眷接上岸，行李也都搬了上去。只为搬了这么一回，竟害得苏知县一家遭殃。恰好应了两句古话，财物随便摆，让人起盗心，打扮得太妖艳，让人起淫心。</p></div></div><div class="pair" id="jsty-11-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>卻說儀真縣有人慣做私商的人，姓徐名能，在五壩上街居住。久攬山東王尚書府中一隻大客船，裝載客人，南來北往，每年納還船租銀兩。他合著一班水手，叫做趙三、翁鼻涕、楊辣嘴、范剝皮、沈鬍子，這一班都不是個良善之輩。又有一房家人，叫做姚大。時常攬了載，約莫有些油水看得入眼時，半夜三更悄地將船移動，到僻靜去處，把客人謀害，劫了財帛。如此十餘年，徐能也做了些家事。這些夥計，一個個羹香飯熟，飽食暖衣，正所謂「為富不仁，為仁不富」。</p><p>你道徐能是儀真縣人，如何卻攬山東王尚書府中的船隻？況且私商起家千金，自家難道打不起一隻船？是有個緣故，王尚書初任南京為官，曾在揚州娶了一位小奶奶，後來小奶奶父母卻移家於儀真居住，王尚書時常周給。後因路遙不便，打這隻船與他，教他賃租用度。船上豎的是山東王尚書府的水牌，下水時，就是徐能包攬去了。徐能因為做那私商的道路，到不好用自家的船，要借尚書府的名色，又有勢頭，人又不疑心他，所以一向不致敗露。</p></div><div class="modern"><h4>白话 · 36</h4><p>仪真县五坝上街住着一个惯做私商的人，姓徐名能，长期包租山东王尚书府里的一条大客船，载着客人南来北往，每年交租银。他手下一伙水手，叫赵三、翁鼻涕、杨辣嘴、范剥皮、沈胡子，没一个好人。另有一户家仆，男的叫姚大。每逢揽了客，估摸着有油水可捞，值得动手，就趁半夜三更偷偷把船挪到僻静地方，杀人抢钱。十几年来，徐能也攒下了一份家业，手下的伙计个个有热汤热饭，吃得饱穿得暖。</p><p>真是人们常说的“想发财就顾不得仁义，讲仁义就发不了财”。
+你说徐能是仪真人，怎么会包下山东王尚书府里的船？再说，靠做私商挣了上千两银子，自己还造不起一条船？这里头有个缘故。王尚书当初在南京做官，曾在扬州娶了一房妾。后来这位小夫人的父母搬到仪真居住，王尚书常接济他们。后来嫌路远不便，就造了这条船给他们，让他们靠船租过活。船上竖的是山东王尚书府的牌子，一下水就叫徐能包了去。徐能做那种私下的勾当，用自己的船倒不方便，得借尚书府的名号，既有势力，别人也不会起疑，所以一直没露馅。</p></div></div><div class="pair" id="jsty-11-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>今日也是蘇知縣合當有事，恰好徐能的船空閒在家。徐能正在岸上尋主顧，聽說官船發漏，忙走來看，看見搬下許多箱籠囊篋，心中早有七分動火。結末又走個嬌嬌滴滴少年美貌的奶奶上來，徐能是個貪財好色的都頭，不覺心窩發癢，眼睛裏迸出火來。又見蘇勝搬運行李，料是個僕人，在人叢中將蘇勝背後衣袂一扯。蘇勝回頭，徐能陪個笑臉問道：「是那裏去的老爺，莫非要換船麼？」蘇勝道：「家老爺是新科進士，選了蘭溪縣知縣，如今卻到任，因船發了漏，權時上岸，若就個好船換得，省得又落主人家。」</p><p>徐能指著河裏道：「這山東尚書府中水牌在上的，就是小人的船，新修整得好，又堅固又幹淨，慣走浙直水路，水手又都是得力的。今晚若下船時，明早祭了神福，等一陣順風，不幾日就吹到了。」蘇勝歡喜，便將這話稟知家主。蘇知縣叫蘇勝先去看了艙口，就議定了船錢。因家眷在上，不許搭載一人。徐能俱依允了。當下先秤了一半船錢，那一半直待到縣時找足。蘇知縣家眷行李重複移下了船。徐能慌忙去尋那一班不做好事的幫手，趙三等都齊了，只有翁、范二人不到。</p><p>買了神福，正要開船，岸上又有一個漢子跳下船來道：「我也相幫你們去！」徐能看見，呆了半晌。原來徐能有一個兄弟，叫做徐用，班中都稱為徐大哥、徐二哥。真個是有性善有性不善，徐能慣做私商，徐用偏好善，但是徐用在船上，徐能要動手腳，往往被兄弟阻住，十遍到有八九遍做不成，所以今日徐能瞞了兄弟不去叫他。那徐用卻自有心，聽得說有個少年知縣換船到任，寫了哥子的船，又見哥哥去喚這一班如狼似虎的人，不對他說，心下有些疑惑，故意要來船上相幫。徐能卻怕兄弟阻擋他這番穩善的生意，心中嘿嘿不喜。正是：</p></div><div class="modern"><h4>白话 · 37</h4><p>这天也是苏知县该出事，偏巧徐能的船闲在家里。他正在岸边招揽客人，听说官船漏水，赶忙来看。一见搬下那么多箱笼包袱，早就动了七分心。最后又上来一位娇滴滴的年轻美貌夫人。徐能最是贪财好色，看得心里直发痒，眼里迸出火来。又见苏胜在搬行李，猜是个仆人，便挤在人堆里，从背后拉了拉他的衣袖。
+苏胜回过头来，徐能赔笑问：“你们老爷上哪儿去，要换船吗？”苏胜说：“我家老爷是新科进士，选了兰溪知县，正要上任。</p><p>船漏了水，暂时上岸来。要是立刻能换条好船，倒省得再去投宿。”徐能朝河里一指：“挂着山东尚书府牌子的就是我的船，才修整过，又结实又干净，浙江和直隶的水路走惯了，水手也都能干。今晚要是上船，明早祭过神，等来一阵顺风，几天就吹到了。”
+苏胜高高兴兴把这话禀报了主人。苏知县叫他先去看过船舱，随即讲定船钱。因为有家眷在船上，一个外客也不许搭载。徐能满口答应。当场称给他一半银子，另一半到了县里再付清。</p><p>苏知县的家眷行李又都移到船上。徐能急急去找那伙干坏事的帮手，赵三等人都来了，单缺翁、范两个。买好了祭神的酒肉，正要开船，又从岸上跳下来一个汉子，嚷道：“我也来帮你们一把！”徐能一看，愣了半天。
+原来徐能有个弟弟叫徐用，伙计们都管兄弟俩叫徐大哥、徐二哥。人的天性真有善恶之分。徐能惯做害人的私商，徐用偏爱行善。只要徐用在船上，徐能想动手脚，多半被弟弟拦住，十回倒有八九回干不成。</p><p>所以今天徐能瞒着弟弟，没去叫他。徐用却留了心，听说有位年轻知县上任，中途换船雇了哥哥的船，又见哥哥去叫那伙如狼似虎的人，偏不跟自己说，心里起疑，特地要来船上帮忙。徐能只怕弟弟把这笔稳拿的买卖搅黄了，闷声不响，心里很不痛快。正是：</p></div></div><div class="pair" id="jsty-11-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>涇渭自分清共濁，薰蕕不混臭和香。</p></div><div class="modern"><h4>白话 · 38</h4><p>泾河渭河，清浊自然分明，香草臭草，气味混不到一块。</p></div></div><div class="pair" id="jsty-11-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>卻說蘇知縣臨欲開船，又見一個漢子趕將下來，心中到有些疑慮，只道是趁船的，叫蘇勝：「你問那方才來的是甚麼人？」蘇勝去問了來，回覆道：「船頭叫做徐能，方才來的叫做徐用，就是徐能的親弟。」蘇知縣想道：「這便是一家了。」是日開船，約有數里，徐能就將船泊岸，說道：「風還不順，眾弟兄且吃神福酒。」徐能飲酒中間，只推出恭上岸，招兄弟徐用對他說道：「我看蘇知縣行李沉重，不下千金，跟隨的又止一房家人，這場好買賣不可挫過，你卻不要阻擋我。」</p><p>徐用道；「哥哥，此事斷然不可！他若任所回來，盈囊滿篋，必是貪贓所致，不義之財，取之無礙。如今方才赴任，不過家中帶來幾兩盤費，那有千金？況且少年科甲，也是天上一位星宿，哥哥若害了他，天理也不容，後來必然懊悔。」徐能道：「財採到不打緊，還有一事，好一個標緻奶奶！你哥正死了嫂嫂，房中沒有個得意掌家的，這是天付姻緣，兄弟這番須作成做哥的則個！」徐用又道：「從來相女配夫。</p><p>既是奶奶，必然也是宦家之女，把他好夫好婦拆散了，強逼他成親，到底也不和順，此事一發不可。」這裏兄弟二人正在唧唧噥噥，船艄上趙三望見了，正不知他商議甚事，一跳跳上岸來。徐用見趙三上岸，洋洋的到走開了。趙三問徐能：「適才與二哥說甚麼？」徐能附耳述了一遍。趙三道：「既然二哥不從，到不要與他說了，只消兄弟一人便與你完成其事。今夜須如此如此，這般這般。」徐能大喜道：「不枉叫做趙一刀。」</p><p>原來趙三為人粗暴，動不動自誇道：「我是一刀兩段的性子，不學那粘皮帶骨。」因此起個異名，叫做趙一刀。當下眾人飲酒散了，權時歇息。看看天晚，蘇知縣夫婦都睡了。約至一更時分，聞得船上起身，收拾篷索。叫蘇勝問時，說道：「江船全靠順風，趁這一夜風使去，明早便到南京了。老爺們睡穩莫要開口，等我自行。」那蘇知縣是北方人，不知水面的勾當，聽得這話，就不問他了。</p></div><div class="modern"><h4>白话 · 39</h4><p>苏知县见临开船又赶下来一个汉子，倒也有些疑心，以为是搭船的，叫苏胜去问：“刚才来的是谁？”苏胜问了回来禀道：“船老大叫徐能，刚来的叫徐用，是徐能的亲弟弟。”苏知县心想：“那就是一家人了。”
+当天船行了几里，徐能就靠岸停下，说：“风还不顺，弟兄们先喝了祭神的酒吧。”喝到一半，徐能借口解手上岸，把弟弟徐用招来，说：“我看苏知县的行李那么沉，少说也值一千两，随身只带了一户仆人。</p><p>这笔好买卖可不能错过，你别拦我。”徐用说：“哥哥，这事万万做不得！要是他从任上回来，口袋箱子都塞得满满的，想必是贪赃得来的。不义之财，拿了也没什么。如今他才去上任，家里带来的不过几两路费，哪有上千两？何况年纪轻轻就中了进士，也是天上一位星宿。哥哥害了他，天理难容，日后一定会后悔。”
+徐能说：“钱财倒是小事，还有一件，瞧那位夫人多标致！你嫂子刚死，我屋里缺个中意的当家人，这是老天赐的姻缘。</p><p>好兄弟，这一回务必成全哥哥！”徐用又说：“向来是看女子的身份给她配丈夫。她既然是位官太太，想必也是官宦人家的女儿。把人家好好一对夫妻拆散，逼她跟你成亲，到头来夫妻也不会和顺。这就更使不得了。”
+兄弟俩正嘀嘀咕咕，船尾的赵三看见了，不知他们商量什么，一纵身跳上岸来。徐用见他来了，便若无其事地走开。赵三问徐能：“刚才跟二哥说什么？”徐能贴着他耳朵说了一遍。赵三道：“既然二哥不肯，就别跟他说了。</p><p>只我一个兄弟就能帮你办成。今晚得这么着，这么着……”徐能大喜道：“不枉叫你赵一刀！”原来赵三性子粗暴，动不动就夸口说：“我是个一刀两断的脾气，学不来那种拖泥带水的做派。”因此得了个外号叫赵一刀。
+众人喝完酒散了，各自歇着。转眼天黑，苏知县夫妻都睡下了。约摸一更，听见船上人起身收拾船帆绳索。叫苏胜一问，船上人说：“走江的船全靠顺风，趁这一夜风赶路，明早就到南京了。老爷们安心睡，别出声，交给我们走就是。”苏知县是北方人，不懂水上的勾当，听了就没再问。</p></div></div><div class="pair" id="jsty-11-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>卻說徐能撐開船頭，見風色不順，正中其意，拽起滿篷，倒使轉向黃天蕩去。那黃天蕩是極野去處，船到蕩中，四望無際。姚大便去拋鐵錨，楊辣嘴把定頭艙門口，沈鬍子守舵，趙三當先提著一口潑風刀，徐能手執板斧隨後，只不叫徐用一人。卻說蘇勝打鋪睡在艙口，聽得有人推門進來，便從被窩裏鑽出頭向外張望，趙三看得真，一刀砍去，正劈著脖子，蘇勝只叫得一聲：「有賊！」又復一刀砍殺，拖出艙口，向水裏攛下去了。</p><p>蘇勝的老婆和衣睡在那裏，聽得嚷，摸將出來，也被徐能一斧劈倒。姚大點起火把，照得艙中通亮。慌得蘇知縣雙膝跪下，叫道：「大王，行李分毫不要了，只求饒命！」徐能道：「饒你不得！」舉斧照頂門砍下，卻被一人攔腰抱住道：「使不得！」卻便似：秋深逢赦至，病篤遇仙來！你道是誰？正是徐能的親弟徐用，曉得眾人動撣，不幹好事，走進艙來，卻好抱住了哥哥，扯在一邊，不容他動手。徐能道：「兄第，今日騎虎之勢，罷不得手了。」</p><p>徐用道：「他中了一場進士，不曾做得一日官，今日劫了他財帛，佔了他妻小，殺了他家人，又教他刀下身亡，也忒罪過。」徐能道：「兄弟，別事聽得你，這一件聽不得你，留了他便是禍根，我等性命難保，放了手！」徐用越抱得緊了，便道：「哥哥，既然放他不得，拋在湖中，也得個全屍而死。」徐能道：「便依了兄弟言語。」徐用道：「哥哥撇下手中兇器，兄弟方好放手。」徐能果然把板斧撇下，徐用放了手。</p><p>徐能對蘇知縣道：「免便免你一斧，只是松你不得。」便將棕纜捆做一團，如一隻餛飩相似，向水面撲通的攛將下去。眼見得蘇知縣不活了，夫人鄭氏只叫得苦，便欲跳水。徐能那裏容他，把艙門關閉，撥回船頭，將篷扯滿，又使轉來。原來江湖中除了頂頭大逆風，往來都使得篷。</p></div><div class="modern"><h4>白话 · 40</h4><p>徐能把船撑离岸边，见风向不顺，正合心意，扯足了帆，掉头往黄天荡驶去。那黄天荡是个极荒僻的地方，船到荡中，四下一望无边。姚大去抛铁锚，杨辣嘴把住前舱门，沈胡子守着舵，赵三提一把快刀走在头里，徐能手拿板斧跟在后头，唯独没叫徐用。
+苏胜在舱口打地铺，听见有人推门进来，从被窝里探头往外看。赵三看得真切，一刀砍去，正中脖子。苏胜只来得及喊一声“有贼”，又挨一刀，送了命。</p><p>赵三把他拖出舱口，扔进水里。苏胜的妻子穿着衣服睡在一边，听见喊声，摸黑出来，也叫徐能一斧劈倒。姚大点起火把，照得舱里通明。苏知县吓得双膝跪下，喊道：“大王，行李我一分一毫都不要了，只求饶命！”徐能说：“饶不得你！”举起斧子照着他头顶砍下去，忽然有人拦腰一把抱住他，叫道：“使不得！”这一下就像临到深秋行刑忽然等来赦令，病到垂危忽然遇上神仙！
+你说是谁？正是徐能的亲弟弟徐用。</p><p>他发觉众人行动，知道不干好事，赶进舱来，正好抱住哥哥，拖到一边，不许他动手。徐能说：“兄弟，如今骑虎难下，收不了手了。”徐用说：“他好容易考中个进士，一天官也没做上，今天你们抢了他的钱，霸占他妻子，杀了他家仆，还要他死在刀下，未免太作孽了。”徐能说：“兄弟，别的事我都能听你的，这一件可不行。留下他就是个祸根，咱们的命都保不住。松手！”徐用越发抱紧了，说：“哥哥，既然饶不了他，把他抛进湖里，好歹死了也留个全尸。”</p><p>徐能说：“就依兄弟。”徐用说：“哥哥丢了手里的凶器，我才好松手。”
+徐能果真丢下板斧，徐用这才放开。徐能对苏知县说：“这一斧倒是免了，可放不得你。”就拿棕缆把他捆成一团，活像个馄饨，扑通一声扔进水里。眼看苏知县活不成了，郑夫人叫声苦，也要跳水。徐能哪肯让她跳，关起舱门，拨回船头，扯满帆，又往回驶。原来在江湖上行船，除非是迎面刮来的大逆风，往返都能用帆。</p></div></div><div class="pair" id="jsty-11-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>儀真至邵伯湖，不過五十餘里，到天明，仍到了五壩口上。徐能回家，喚了乘肩輿，教管家的朱婆先扶了奶奶上轎，一路哭哭啼啼，竟到了徐能家裏。徐能分付朱婆：「你好生勸慰奶奶：『到此地位，不由不順從，不要愁煩。今夜若肯從順，還你終身富貴，強似跟那窮官。』說得成時，重重有賞。」朱婆領命，引著奶奶歸房。徐能叫眾人將船中箱籠，盡數搬運上岸，打開看了，作六分均分。殺倒一口豬，燒利市紙，連翁鼻涕、范剝皮都請將來，做慶賀筵席。</p><p>徐用心中甚是不忍，想著哥哥不仁，到夜來必然去逼蘇奶奶，若不從他，性命難保，若從時，可不壞了他名節。雖在席中，如坐針氈。眾人大酒大肉，直吃到夜。徐用心生一計，將大折碗滿斟熱酒，碗內約有斤許。徐用捧了這碗酒，到徐能面前跪下。徐能慌忙來攙道：「兄弟為何如此？」徐用道：「夜來船中之事，做兄弟的違拗了兄長，必然見怪。若果然不怪，可飲兄弟這甌酒。」徐能雖是強盜，兄弟之間，到也和睦，只恐徐用疑心，將酒一飲而盡。</p><p>眾人見徐用勸了酒，都起身把盞道：「今日徐大哥娶了新嫂，是個大喜，我等一人慶一杯。」此時徐能七八已醉，欲推不飲，眾人道：「徐二哥是弟兄，我們異姓，偏不是弟兄？」徐能被纏不過，只得每人陪過，吃得酩酊大醉。</p></div><div class="modern"><h4>白话 · 41</h4><p>从仪真到邵伯湖，不过五十几里。天一亮，船又到了五坝口。徐能回家叫来一顶小轿，让管家的朱婆先扶夫人上轿。郑夫人一路哭哭啼啼，直到了徐能家。徐能吩咐朱婆：“好好劝慰夫人，就说，‘到了这个地步，不依也得依，别愁了。今晚肯顺从，包你一辈子享受富贵，强过跟着那个穷官。’要是说成了，重重有赏。”朱婆领命，领着夫人回房去了。
+徐能叫众人把船上的箱笼全搬上岸，打开看过，平均分成六份。</p><p>又杀了一头猪，烧了求吉利的纸钱，把翁鼻涕、范剥皮也请来，摆酒庆贺。徐用心里实在不忍，想到哥哥心狠，入夜一定去逼苏夫人。她要是不从，恐怕性命难保，要是从了，岂不毁了名节？虽坐在席上，却如坐针毡。
+众人大碗酒大块肉，直吃到晚上。徐用想出一条计，拿只大碗斟满热酒，约有一斤，双手捧着走到徐能面前跪下。徐能忙去搀他，说：“兄弟，这是干什么？”徐用说：“昨晚船上的事，做弟弟的违拗了哥哥，你一定怪我。</p><p>要是真不怪我，就请喝了兄弟这碗酒。”徐能虽是强盗，兄弟两个倒还和睦，只怕徐用多心，端起碗一饮而尽。众人见徐用敬了酒，都起身举杯说：“今天徐大哥娶了新嫂子，大喜事，我们一人敬一杯。”这时徐能已经七八分醉，想推辞不喝，众人说：“徐二哥是兄弟，我们不同姓，难道就算不得兄弟？”徐能给缠得没法，只好一个个陪着喝过，喝得烂醉如泥。</p></div></div><div class="pair" id="jsty-11-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>徐用見哥哥坐在椅上打瞌睡，只推出恭，提了燈籠，走出大門，從後門來，門卻鎖了。徐用從牆上跳進屋裏，將後門鎖裂開，取燈籠藏了。廚房下兩個丫頭在那裏燙酒，徐用不顧，徑到房前。只見房門掩著，裏面說話聲響，徐用側耳而聽，卻是朱婆勸鄭夫人成親，正不知勸過幾多言語了，鄭夫人不允，只是啼哭。朱婆道：「奶奶既立意不順從，何不就船中尋個自盡？今日到此，那裏有地孔鑽去？」鄭夫人哭道：「媽媽，不是奴家貪生怕死，只為有九個月身孕在身，若死了不打緊，我丈夫就絕後了。」</p><p>朱婆道：「奶奶，你就生下兒女來，誰容你存留？老身又是婦道家，做不得程嬰、杵臼，也是枉然。」徐用聽到這句話，一腳把房門踢開，嚇得鄭夫人魂不附體，連朱婆也都慌了。徐用道：「不要忙，我是來救你的。我哥哥已醉，乘此機會，送你出後門去逃命，異日相會，須記的不干我徐用之事。」鄭夫人叩頭稱謝。朱婆因說了半日，也十分可憐鄭夫人，情願與他作伴逃走。徐用身邊取出十兩銀子，付與朱婆做盤纏，引二人出後門，又送了他出了大街，囑付「小心在意」，說罷，自去了。好似：捶碎玉籠飛綵鳳，掣開金鎖走蛟龍。</p></div><div class="modern"><h4>白话 · 42</h4><p>徐用见哥哥坐在椅子上打起瞌睡，就借口出去解手，提上灯笼出大门，绕到后门一看，门上了锁。他翻墙跳进院子，弄开后门的锁，取了灯笼藏好。厨房有两个丫头在烫酒，他不去管，径直走到卧房前。只见房门虚掩，里头有人说话，侧耳一听，原来是朱婆在劝郑夫人成亲。也不知已经劝了多少话，郑夫人就是不答应，只管哭。
+朱婆说：“夫人既然打定主意不肯依从，怎么不干脆在船上自尽？如今到了这里，哪里还有地缝让你钻出去？”</p><p>郑夫人哭道：“妈妈，我也不是贪生怕死，只因怀了九个月的身孕。我死了不打紧，我丈夫可就没后了。”朱婆说：“夫人，就算你生下孩子，谁又容你留下？我也是个妇道人家，做不了程婴、公孙杵臼那样舍命救孤儿的人，还是白费事。”
+听到这里，徐用一脚踢开房门，吓得郑夫人魂都飞了，连朱婆也慌了。徐用说：“别慌，我是来救你的。我哥哥已经醉了，趁这个机会，送你从后门出去逃命。日后相见，可要记得这件事跟我徐用无关。”</p><p>郑夫人叩头道谢。朱婆说了这半天话，心里也十分可怜郑夫人，情愿陪她一起逃走。徐用从身上拿出十两银子，交给朱婆作路费，领二人出了后门，又送出大街，嘱咐一声“千万小心”，说完自去了。好比砸碎玉笼飞出彩凤，扯开金锁走了蛟龙。</p></div></div><div class="pair" id="jsty-11-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>單說朱婆與鄭夫人尋思黑夜無路投奔，信步而行，只揀僻靜處走去，顧不得鞋弓步窄。約行十五六里，蘇奶奶心中著忙，到也不怕腳痛，那朱婆卻走不動了。沒奈何，彼此相扶，又捱了十餘里，天還未明。朱婆原有個氣急的症候，走了許多路，發喘起來，道：「奶奶，不是老身有始無終，其實寸步難移，恐怕反拖累奶奶。且喜天色微明，奶奶前去，好尋個安身之外。老身在此處途路還熟，不消掛念。」鄭夫人道：「奴家患難之際，只得相撇了，只是媽媽遇著他人，休得漏了奴家消息！」朱婆道：「奶奶尊便，老身不誤你的事。」鄭夫人才回得身，朱婆嘆口氣想道：「沒處安身，索性做個乾淨好人。」望著路旁有口義井，將一雙舊鞋脫下，投井而死。鄭夫人眼中流淚，只得前行。</p></div><div class="modern"><h4>白话 · 43</h4><p>只说朱婆和郑夫人，想着黑夜里无处投奔，只好信步往前，专挑僻静的地方走，也顾不上缠着小脚迈不开步。走了约十五六里，苏夫人心里着急，倒不觉得脚痛，朱婆却走不动了。没奈何，两人互相搀扶着又熬了十几里路，天还没亮。
+朱婆原有气喘的毛病，赶了这许多路，喘了起来，说：“夫人，我也不想半路撂下你，可实在一步也迈不动了，再走怕要拖累你。幸好天有点亮了，你往前去，找个安身的地方吧。这一带的路我还熟，不用惦记我。”郑夫人说：“我在患难之中，只好撇下妈妈了。只是妈妈要是碰见别人，千万别泄露我的行踪！”朱婆说：“夫人只管走，我不会误你的事。”
+郑夫人刚转过身，朱婆叹了口气，心想：“我也没处安身，索性把好人做到底吧。”望见路旁有一口供行人取水的井，就脱下一双旧鞋，投井死了。郑夫人眼里噙着泪，只得继续往前走。</p></div></div><div class="pair" id="jsty-11-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>又行了十里，共三十餘里之程，漸覺腹痛難忍。此時天色將明，望見路傍有一茅庵，其門尚閉。鄭夫人叩門，意欲借庵中暫歇。庵內答應開門。鄭夫人抬頭看見，驚上加驚，想道：「我來錯了，原來是僧人！聞得南邊和尚們最不學好，躲了強盜，又撞了和尚，卻不晦氣。千死萬死，左右一死，且進門觀其動靜。」那僧人看見鄭夫人丰姿服色，不像個以下之人，甚相敬重，請入淨室問訊。敘話起來，方知是尼僧。</p><p>鄭夫人方才心定，將黃天蕩遇盜之事，敘了一遍。那老尼姑道：「奶奶暫住幾日不妨，卻不敢久留，恐怕強人訪知，彼此有損……」說猶未了，鄭夫人腹痛一陣緊一陣。老尼年逾五十，也是半路出家的，曉得有些道兒，問道：「奶奶這痛陣，到像要分娩一般？」鄭夫人道：「實不相瞞，奴家懷九個月孕，因星夜走急了路，肚疼，只怕是分娩了。」老尼道：「奶奶莫怪我說，這裏是佛地，不可汙穢。奶奶可往別處去，不敢相留。」</p><p>鄭夫人眼中流淚，哀告道：「師父，慈悲為本，這十方地面不留，教奴家更投何處？想是蘇門前世業重，今日遭此冤劫，不如死休！」老尼心慈，道：「也罷，庵後有個廁屋，奶奶若沒處去，權在那廁屋裏住下，等生產過了，進庵未遲。」鄭夫人出於無奈，只得捧著腹肚，走到庵後廁屋裏去。雖則廁屋，喜得不是個露坑，到還乾淨。鄭夫人到了屋內，一連幾陣緊痛，產下一個孩兒。老尼聽得小兒啼哭之聲，忙走來看，說道：「奶奶且喜平安。</p><p>只是一件，母子不能並留。若留下小的，我與你託人撫養，你就休住在此；你若要住時，把那小官人棄了。不然佛地中啼啼哭哭，被人疑心，查得根由，又是禍事。」</p></div><div class="modern"><h4>白话 · 44</h4><p>又走十里，算起来一共走了三十几里，渐渐腹痛难忍。这时天快亮了，望见路边有座茅草盖的小庵，门还关着。郑夫人上前敲门，想借个地方歇歇。庵里应声开了门。郑夫人抬头一看，更添一惊，心想：“来错了，原来是个和尚！听说南方的和尚最不学好，躲开强盗，又碰上和尚，可不倒霉！死千回死万回，横竖是个死，先进去看看动静再说。”
+那出家人见郑夫人的姿容打扮不像寻常下人，很是敬重，请进清静的小屋，行礼问候。</p><p>谈起话来，才知道原来是位尼姑。郑夫人这才放下心，把黄天荡遇盗的事说了一遍。老尼姑说：“夫人在这儿暂住几天倒不碍事，却不敢久留，怕强盗打听出来，彼此都要吃亏……”
+话还没说完，郑夫人肚子一阵比一阵痛得厉害。老尼姑已过五十，又是半路出家，懂些门道，问道：“夫人这么一阵阵地痛，倒像是要生了？”郑夫人说：“实不相瞒，我怀了九个月的身孕，连夜赶路赶急了，肚子痛，怕是真要生了。”</p><p>老尼姑说：“夫人别怪我说，这里是佛门净地，不能沾染污秽。请到别处去，我不敢留你。”郑夫人流着泪哀求道：“师父，出家人慈悲为本，这里收容四方来人，要是也不肯收留我，叫我还能投奔哪里？想必苏家前世造孽太重，今天蒙受这么大的冤屈灾难，还不如死了算了！”
+老尼姑心软，说：“也罢，庵后有间厕所，夫人要是没处去，暂且住在那屋里，等生完孩子再进庵也不迟。”郑夫人无可奈何，只得捧着肚子走进庵后那间屋。</p><p>虽是厕所，好在没有敞开的粪坑，倒还干净。刚进去，接连几阵剧痛，生下一个男孩。老尼姑听见婴儿啼哭，赶忙来看，说：“恭喜夫人平安。只是有一件，母子不能都留下。留下小的，我替你托人抚养，你就不能住在这儿。你要留下，就得舍了这位小公子。不然，佛门里传出孩子的哭声，惹人起疑，查出根底，又是一场祸事。”</p></div></div><div class="pair" id="jsty-11-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>鄭夫人左思右量，兩下難捨，便道：「我有道理。」將自己貼肉穿的一件羅衫脫下，包裹了孩兒，拔下金釵一股，插在孩兒胸前，對天拜告道：「夫主蘇雲，倘若不該絕後，願天可憐，遣個好人收養此兒。」祝罷，將孩兒遞與老尼，央他放在十字路口。老尼念聲「阿彌陀佛」，接了孩兒，走去約莫半里之遙，地名大柳村，撇於柳樹之下。分明路側重逢棄，疑是空桑再產伊。老尼轉來，回覆了鄭夫人，鄭夫人一慟幾死，老尼勸解，自不必說。老尼淨了手，向佛前唸了血盆經，送湯送水價看覷鄭夫人。鄭夫人將隨身簪珥手釧，盡數解下，送與老尼為陪堂之費。等待滿月，進庵做了道姑，拜佛看經。過了數月，老尼恐在本地有是非，又引他到當塗縣慈湖老庵中潛住，更不出門，不在話下。</p></div><div class="modern"><h4>白话 · 45</h4><p>郑夫人想来想去，两头都舍不下，便说：“我有个办法。”脱下贴身穿的一件罗衫，裹好孩子，从头上拔下一股金钗，插在孩子胸前的衣裳上，向天叩拜祷告：“我丈夫苏云要是命里不该绝后，求老天可怜，派个好人收养这孩子。”祷告完毕，把孩子递给老尼姑，求她放到十字路口去。老尼姑念声“阿弥陀佛”，接过孩子，走出约半里路，到了一处叫大柳村的地方，把孩子放在柳树下。分明是又在路旁遇见了被遗弃的后稷，恍惚间，像是空心桑树里又生出了伊尹。</p><p>
+老尼姑回来告诉郑夫人，郑夫人伤心大哭，差点断了气，老尼姑自免不了一番劝解。老人洗净手，到佛前念了《血盆经》，又送汤送水照看郑夫人。郑夫人把随身的簪子、耳环、手镯全取下来，送给老尼姑作在庵里食宿的费用。等坐满了月子，进庵做了道姑，每日拜佛念经。过了几个月，老尼姑怕留在本地惹出是非，又带她到当涂县慈湖一座老庵里隐居，再不出门，这里暂且不提。</p></div></div><div class="pair" id="jsty-11-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>卻說徐能醉了，睡在椅上，直到五鼓方醒。眾人見主人酒醉，先已各散去訖。徐能醒來，想起蘇奶奶之事，走進房看時，卻是個空房，連朱婆也不見了。叫丫鬟問時，一個個目睜口呆，對答不出。看後門大開，情知走了，雖然不知去向，也少不得追趕。料他不走南路，必走北路，望僻靜處，一直追來。也是天使其然，一徑走那蘇奶奶的舊路，到義井跟頭，看見一雙女鞋，原是他先前老婆的舊鞋，認得是朱婆的，疑猜道：「難道他特地奔出去，到於此地，捨得性命？」</p><p>巴著井欄一望，黑洞洞地，不要管他，再趕一程。又行十餘里，已到大柳村前，全無蹤跡。正欲回身，只聽得小孩子哭響，走上一步看時，那大柳樹之下一個小孩兒，且是生得端正，懷間有金釵一股，正不知什麼人撇下的，心中暗想：「我徐能年近四十，尚無子息，這不是皇天有眼，賜與我為嗣？」輕輕抱在懷裏，那孩兒就不哭了。徐能心下十分之喜，也不想追趕，抱了孩子就回。到得家中，想姚大的老婆，新育一個女兒，未及一月死了，正好接奶。把那一股釵子，就做賞錢，賞了那婆娘，教他好生餵乳，「長大之時，我自看顧你。」不在話下。有詩為證：</p></div><div class="modern"><h4>白话 · 46</h4><p>再说徐能喝醉了，睡在椅子上，直到五更才醒。众人见主人醉了，早已各自散去。徐能醒来，想起苏夫人，进房一看，空荡荡的，连朱婆也不见了。叫丫鬟来问，一个个目瞪口呆，答不上话。见后门大开，知道人跑了，虽不知往哪里去，也少不得追赶。料她们不走南路就走北路，便朝僻静处一路追来。
+也像是天意使然，他走的恰恰是苏夫人走过的路。到了那口公用水井旁，看见一双女鞋，原是他亡妻的旧鞋，认得如今是朱婆穿的，心里纳闷：“难道她特意跑这么远，到这儿来舍命？”</p><p>攀着井栏一望，黑洞洞的。管她呢，再追一程。
+又走了十几里，已到大柳村前，还是全无人影。正要回去，忽听见孩子哭，走近一看，大柳树下有个婴儿，生得十分端正，怀里还有一股金钗，不知是谁丢下的。心里暗想：“我徐能快四十岁了，还没个儿女，这岂不是老天有眼，赐给我一个儿子接续香火？”轻轻抱进怀里，孩子就不哭了。徐能满心欢喜，也不想再追，抱着孩子就往回走。
+到家后想起姚大的老婆刚生了个女儿，不满一个月就死了，正好接着喂奶。便把那股金钗当赏钱给了她，叫她好好喂养，说：“等他长大了，我自然会照顾你。”这且不提。有诗为证。</p></div></div><div class="pair" id="jsty-11-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>插下薔薇有刺藤，養成乳虎自傷生。
+凡人不識天公巧，種就殃苗待長成。</p></div><div class="modern"><h4>白话 · 47</h4><p>亲手插下蔷薇，长出了带刺的藤，亲手养大乳虎，反倒害了自己的性命。
+人哪知道老天安排得这样巧，种下了祸苗，只等它长成。</p></div></div><div class="pair" id="jsty-11-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>話分兩頭。再說蘇知縣被強賊攛入黃天蕩中，自古道「死生有命」，若是命不該活，一千個也休了。只為蘇知縣後來還有造化，在水中半沉半浮，直𣵞到向水閘邊。恰好有個徽州客船泊於閘口，客人陶公夜半正起來撒溺，覺得船底下有物，叫水手將篙摘起，卻是一個人，渾身捆縛，心中駭異，不知是死的是活的？正欲推去水中，有這等異事，那蘇知縣在水中浸了半夜，還不曾死，開口道：「救命！救命！」</p><p>陶公見是活的，慌忙解開繩索，將薑湯灌醒，問其緣故。蘇知縣備細告訴，被山東王尚書船家所劫，如今待往上司去告理。陶公是本分生理之人，聽得說要與山東王尚書家打官司，只恐連累，有懊悔之意。蘇知縣看見顏色變了，怕不相容，便改口道：「如今盤費一空，文憑又失，此身無所著落，倘有安身之處，再作道理。」陶公道：「先生休怪我說，你若要去告理，在下不好管得閒事；若只要個安身之處，敝村有個市學，倘肯相就，權住幾時。」</p><p>蘇知縣道：「多謝！多謝！」陶公取些乾衣服，教蘇知縣換了，帶回家中。這村名雖喚做三家村，共有十四五家，每家多有兒女上學，卻是陶公做領袖，分派各家輪流供給，在家教學，不放他出門。看官牢記著，那蘇知縣自在村中教學，正是：</p></div><div class="modern"><h4>白话 · 48</h4><p>话分两头。再说苏知县被强盗扔进黄天荡。俗话说“死生有命”，要是命里不该活，有一千条命也完了。只因苏知县日后还有福气，在水里半沉半浮，一直漂到向水闸边。正巧有条徽州客船停在闸口，船上客商陶公半夜起来小便，觉得船底下有东西，叫水手拿篙挑起来，竟是个人，浑身给捆得紧紧的。心里惊疑，不知是死是活，正要推回水里，说来真怪，苏知县泡了半夜，居然没死，还开口叫道：“救命！</p><p>救命！”
+陶公见是个活人，赶忙解开绳索，灌了姜汤把他救醒，问他怎么回事。苏知县细说被山东王尚书府船家抢劫的经过，说如今要去上司衙门告状。陶公是个安分做买卖的人，一听说要跟山东王尚书家打官司，怕牵连自己，已有些后悔。苏知县见他脸色变了，怕他不肯收留，便改口说：“如今路费没了，任命文凭也丢了，我连个落脚的地方都没有。要是能找个地方安身，再作打算。”
+陶公说：“先生别怪我直说。</p><p>你要去告状，我不便管这个闲事。若只求安身，我们村里有座学堂，先生要是肯将就，可以暂住一阵。”苏知县连声道谢。陶公取了干衣服给他换上，带回家去。那村子名叫三家村，其实有十四五户人家，家家大都有孩子上学。陶公牵头，安排各家轮流供养苏知县，让他在家教书，不放他出门。看官记住了，苏知县就这样留在村里教书。正是：</p></div></div><div class="pair" id="jsty-11-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>未司社稷民人事，權作之乎者也師。</p></div><div class="modern"><h4>白话 · 49</h4><p>还没替地方和百姓办上一天事，先权且当个教人念之乎者也的先生。</p></div></div><div class="pair" id="jsty-11-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>卻說蘇老夫人在家思念兒子蘇雲，對次子蘇雨道：「你哥哥為官，一去三年，杳無音信，你可念手足之情，親往蘭溪任所，討個音耗回來，以慰我懸懸之望。」蘇雨領命，收拾包裹，陸路短盤，水路搭船，不則一月，來到蘭溪。那蘇雨是樸實莊家，不知委曲，一徑走到縣裏。值知縣退衙，來私宅門口敲門。守門皂隸急忙攔住，問是甚麼人。蘇雨道：「我是知縣老爺親屬，你快通報。」皂隸道：「大爺好利害，既是親屬，可通個名姓，小人好傳雲板。」</p><p>蘇雨道：「我是蘇爺的嫡親兄弟，特地從涿州家鄉而來。」皂隸兜臉打一啐，罵道：「見鬼，大爺自姓高，是江西人，牛頭不對馬嘴！」正說間，後堂又有幾個閒蕩的公人聽得了，走來幫興，罵道：「那裏來這光棍，打他出去就是。」蘇雨再三分辨，那個聽他。正在那裏七張八嘴，東扯西拽，驚動了衙內的高知縣，開私宅出來，問甚緣由。蘇雨聽說大爺出衙，睜眼看時，卻不是哥哥，已自心慌，只得下跪稟道：「小人是北直隸涿州蘇雨，有親兄蘇雲，於三年前，選本縣知縣，到任以後杳無音信。</p><p>老母在家懸望，特命小人不遠千里，來到此間，何期遇了恩相。恩相既在此榮任，必知家兄前任下落。」高知縣慌忙扶起，與他作揖，看坐，說道：「你令兄向來不曾到任，吏部只道病故了，又將此缺補與下官。既是府上都沒消息，不是覆舟，定是遭寇了。若是中途病亡，豈無一人回籍？」蘇雨聽得，哭將起來道：「老母家中懸念，只望你衣錦還鄉。誰知死得不明不白，教我如何回覆老母？」高知縣傍觀，未免同袍之情，甚不過意，寬慰道：「事已如此，足下休得煩惱。</p><p>且在敝治寬住一兩個月，待下官差人四處打聽令兄消息，回府未遲。一應路費，都在下官身上。」便分付門子，於庫房取書儀十兩，送與蘇雨為程敬，著一名皂隸送蘇二爺於城隍廟居住。蘇雨雖承高公美意，心下痛苦，晝夜啼哭，住了半月，忽感一病，服藥不愈，嗚呼哀哉。未得兄弟生逢，又見孃兒死別。高知縣買棺親往殯殮，停柩於廟中，分付道士，小心看視。不在話下。</p></div><div class="modern"><h4>白话 · 50</h4><p>苏老夫人在家惦记儿子苏云，对小儿子苏雨说：“你哥哥一去做官就是三年，一点音信都没有。你念着手足之情，亲自到兰溪任上走一趟，打听个消息回来，也了我这日日悬望的心。”苏雨听了母亲的话，收拾包袱，走陆路就一程程换脚力，走水路就搭船，不到一个月，到了兰溪。
+苏雨是个老实庄稼人，不懂衙门里的规矩，径直走进县衙。赶上知县退堂，就去敲内宅的门。守门衙役忙拦住问他是谁。苏雨说：“我是知县老爷的亲属，快去通报。”</p><p>衙役说：“我们老爷厉害得很。既是亲属，请报上姓名，我好敲云板通报。”苏雨说：“我是苏老爷的亲弟弟，特地从涿州老家来的。”衙役迎面啐了一口，骂道：“活见鬼！我们老爷姓高，是江西人。这是哪儿跟哪儿！”
+后堂里几个闲逛的差役听见了，也过来凑热闹，骂道：“哪儿来的无赖？打出去就是了。”苏雨再三分辩，谁肯听他？正七嘴八舌、东拉西扯，惊动了衙内的高知县，开了内宅的门出来问怎么回事。</p><p>苏雨听说老爷出来了，睁眼一看，果然不是哥哥，心里就慌了，忙跪下禀道：“小人是北直隶涿州人苏雨，亲哥哥苏云三年前选了本县知县，上任后再没音信。老母在家日夜盼望，特地叫我千里迢迢赶来，哪想到遇见了大人。大人既在这里做官，想必知道前任家兄的下落。”
+高知县赶忙扶起他，作揖让座，说：“令兄一直没到任，吏部只当他病故了，才把这个缺补给我。既然家里也没消息，那就不是翻了船，就是遇上了强盗。</p><p>要是半路病死，难道一个人都没回乡报信？”苏雨听了哭道：“老娘在家牵肠挂肚，只盼你衣锦还乡。谁知死得这样不明不白，叫我怎么回去跟老娘说？”
+高知县在旁看着，顾念同僚之情，也很过意不去，宽慰道：“事已至此，你别太难过。且在我县里安心住上一两个月，我派人四处打听令兄的消息，到时再回家也不迟。路费全包在我身上。”便吩咐门子到库房取十两银子作礼金，送给苏雨作路费，派一名衙役送苏二爷到城隍庙住下。</p><p>苏雨虽蒙高知县一番好意，心里却痛苦不堪，日夜啼哭。住了半个月，忽然得了场病，吃药也不见好，一命呜呼。兄弟俩活着没能相见，母子俩又成了死别。高知县买了棺材，亲自去为他收殓，把灵柩停在庙里，吩咐道士小心照看。这里暂且不表。</p></div></div><div class="pair" id="jsty-11-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>再說徐能，自抱那小孩兒回來，教姚大的老婆做了乳母，養為己子。俗語道：只愁不養，不愁不長。那孩子長成六歲，聰明出眾，取名徐繼祖，上學攻書。十三歲經書精通，遊庠補廩。十五歲上登科，起身會試，從涿州經過。走得乏了，下馬歇腳。見一老婆婆，面如秋葉，發若銀絲，自提一個磁瓶向井頭汲水。徐繼祖上前與婆婆作揖，求一甌清水解渴。老婆婆老眼朦朧，看見了這小官人，清秀可喜，便留他家裏吃茶。</p><p>徐繼祖道：「只怕老娘府上路遠。」婆婆道：「十步之內，就是老身舍下。」徐繼祖真個下馬，跟到婆婆家裏。見門庭雖象舊家，甚是冷落，後邊房屋都被火焚了，瓦礫成堆，無人收拾，止剩得廳房三間，將土牆隔斷，左一間老婆婆做個臥房，右一間放些破傢伙，中間雖則空下，傍邊供兩個靈位，開寫著長兒蘇雲，次兒蘇雨。廳側邊是個耳房，一個老婢在內燒火。老婆婆請小官人於中間坐下，自己陪坐，喚老婢潑出一盞熱騰騰的茶，將托盤託將出來道：「小官人吃茶。」</p><p>老婆婆看著小官人，目不轉睛，不覺兩淚交流。徐繼祖怪而問之。老婆婆道：「老身七十八歲了，就說錯了句言語，料想郎君不怪。」徐繼祖道：「有話但說，何怪之有！」老婆婆道：「官人尊姓？青春幾歲？」徐繼祖敘出姓名，年方一十五歲，今科僥倖中舉，赴京會試。老婆婆屈指暗數了一回，撲簌簌淚珠滾一個不住。徐繼祖也不覺慘然，道：「婆婆如此哀楚，必有傷心之事！」</p></div><div class="modern"><h4>白话 · 51</h4><p>再说徐能，自从把那孩子抱回家，便让姚大的妻子当奶娘，认作自己的儿子。俗话说，只愁养不活，不愁长不大。孩子到了六岁，格外聪明，取名徐继祖，送去上学。十三岁就精通经书，考中秀才，又补了廪生，能领官给的口粮。十五岁中举，动身去参加会试。
+路过涿州，走得累了，下马歇脚。见一位老婆婆，脸色像枯黄的秋叶，头发白如银丝，亲自提着个瓷瓶到井边打水。徐继祖上前作揖，求婆婆给碗清水解渴。</p><p>老婆婆虽已老眼昏花，却见这小相公长得清秀可爱，便请他到家里喝茶。徐继祖说：“只怕老人家府上离这儿远。”婆婆说：“不到十步就是我家。”徐继祖果真下了马，跟婆婆到了家里。
+那门庭虽还看得出是个老户人家，却十分冷清。后头房子全让火烧了，瓦砾成堆，没人收拾。只剩三间厅房，用土墙隔开，左边一间做婆婆的卧房，右边一间堆着破家具，中间空着，靠边供了两个牌位，上头写的是长子苏云、次子苏雨。</p><p>厅旁有间耳房，一个老女仆在里头烧火。
+老婆婆请小相公在当中坐下，自己坐在一旁陪着，叫老女仆沏了碗滚热的茶，用托盘端出来，说：“小相公请喝茶。”婆婆一双眼睛盯着小相公，动也不动，不觉泪水直流。徐继祖觉得奇怪，问她怎么了。婆婆说：“我七十八岁了，就算说错了话，想来公子也不会怪我。”徐继祖说：“有话只管说，怎么会怪您呢！”婆婆问：“公子贵姓？今年多大了？”徐继祖报了姓名，说今年十五岁，侥幸中了这一科举人，正要进京会试。老婆婆屈指暗暗一算，眼泪扑簌簌滚个不停。徐继祖也不由得难过起来，说：“婆婆这样伤心，一定有件难过的事吧！”</p></div></div><div class="pair" id="jsty-11-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>老婆婆道：「老身有兩個兒子，長子蘇雲，叨中進士，職受蘭溪縣尹，十五年前，同著媳婦赴任，一去杳然。老身又遣次男蘇雨親往任所體探，連蘇雨也不回來。後來聞人傳說，大兒喪於江盜之手，次兒沒於蘭溪。老身痛苦無伸，又被鄰家失火，延燒臥室。老身和這婢子兩口，權住這幾間屋內，坐以待死。適才偶見郎君面貌與蘇雲無二，又剛是十五歲，所以老身感傷不已。今日天色已晚，郎君若不嫌貧賤，在草舍權住一晚，吃老身一餐素飯。」</p><p>說罷又哭。徐繼祖是個慈善的人，也是天性自然感動，心內到可憐這婆婆，也不忍別去，就肯住了。老婆婆宰雞煮飯，管待徐繼祖，敘了二三更的話，就留在中間歇息。次早，老婆婆起身，又留吃了早飯，臨去時依依不捨，在破箱子內取出一件不曾開折的羅衫出來相贈，說道：「這衫是老身親手做的，男女衫各做一件，卻是一般花樣。女衫把與兒婦穿去了，男衫因打摺時被燈煤落下，燒了領上一個孔，老身嫌不吉利，不曾把與亡兒穿，至今老身收著。</p><p>今日老身見了郎君，就如見我蘇雲一般。郎君受了這件衣服，倘念老身衰暮之景，來年春闈得第，衣錦還鄉，是必相煩，差人於蘭溪縣打聽蘇雲、蘇雨一個實信見報，老身死亦瞑目。」說罷放聲痛哭。徐繼祖沒來由，不覺也掉下淚來。老婆婆送了徐繼祖上馬，哭進屋去了。</p></div><div class="modern"><h4>白话 · 52</h4><p>老婆婆说：“我有两个儿子，大儿子苏云侥幸中了进士，派做兰溪知县。十五年前，带着媳妇去上任，一去就没了消息。我又派小儿子苏雨亲自去任上打听，连苏雨也没回来。后来听人传说，大儿子死在江上强盗手里，二儿子死在兰溪。我满心苦痛无处诉说，偏又赶上邻居家失火，连我的卧房也烧了。如今我和这老丫头两个人，暂时住在这几间屋子里等死。刚才偶然看见公子，长相跟苏云一模一样，年纪又恰好十五，所以我心里难过得很。</p><p>今天天色已晚，公子要是不嫌我家穷，就在这破屋子里将就一晚，吃我一顿粗茶淡饭吧。”说完又哭。
+徐继祖心地善良，也是骨肉天性使然，打心里怜惜这位婆婆，不忍告辞，就答应住下。老婆婆杀鸡做饭招待他，两个人说话说到二三更，留他在中间那间屋里睡了。
+第二天一早，老婆婆起来又留他吃过早饭。临走依依不舍，从破箱里拿出一件折好后还没展开过的罗衫送他，说：“这件衫子是我亲手做的，男衫女衫各一件，花样一模一样。</p><p>女衫让儿媳妇穿走了，男衫叠起来时，掉了点灯花下来，把领子烧了个窟窿。我嫌不吉利，没给死去的儿子穿，一直收到今天。我今天见了公子，就像见了我的苏云。公子收下这件衣裳，倘若还记得我这老婆子的晚景，明年春天会试得中，衣锦还乡，千万劳你派个人到兰溪县打听苏云、苏雨的确切消息，回来告诉我，我死也瞑目了。”说完放声痛哭。徐继祖也不知怎么，眼泪跟着掉了下来。老婆婆送他上马，哭着进屋去了。</p></div></div><div class="pair" id="jsty-11-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>徐繼祖不勝傷感。到了京師，連科中了二甲進士，除授中書。朝中大小官員，見他少年老成，諸事歷練，甚相敬重。也有打聽他未娶，情願賠了錢，送女兒與他做親。徐繼祖為不曾稟命於父親，堅意推辭。在京二年，為急缺風憲事，選授監察御史，差往南京刷卷，就便回家省親歸娶，剛好一十九歲。徐能此時已做了太爺，在家中耀武揚威，甚是得志。正合著古人兩句：常將冷眼觀螃蟹，看你橫行得幾時？</p></div><div class="modern"><h4>白话 · 53</h4><p>徐继祖心里十分伤感。到了京城，接着又考中二甲进士，授了中书的官职。朝廷里大大小小的官员见他年纪虽轻，办事却老练稳重，都很敬重他。也有人打听出他还没娶亲，情愿倒贴钱把女儿嫁给他。徐继祖因为没请示过父亲，一概坚辞不受。在京两年，赶上监察官员急需补缺，选授监察御史，派往南京查核案卷，也好顺路回家省亲完婚，这时他刚满十九岁。徐能如今成了官老爷的爹，在家里耀武扬威，得意极了。恰合古人两句话，冷眼瞧着那螃蟹，看你横行到几时！</p></div></div><div class="pair" id="jsty-11-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>再說鄭氏夫人在慈湖尼庵，一住十九年，不曾出門。一日照鏡，覺得龐兒非舊，潸然淚下，想道：「殺夫之仇未報，孩兒又不知生死，就是那時有人收留，也不知落在誰手，住居何鄉。我如今容貌憔瘦，又是道姑打扮，料無人認得。況且吃了這幾年安逸茶飯，定害庵中，心中過意不去。如今不免出外託缽，一來也幫貼庵中，二來往儀真一路去，順便打聽孩兒消息。常言：大海浮萍，也有相逢之日。或者天可憐，有近處人家拾得，撫養在彼，母子相會，對他說出根由，教他做個報仇之人，卻不了卻心願。」</p><p>當下與老尼商議停妥，託了缽盂，出庵而去。一路抄化，到於當塗縣內，只見沿街搭彩，迎接刷卷御史徐爺。鄭夫人到一家化齋，其家乃是里正，辭道：「我家為接官一事，甚是匆忙，改日來佈施罷！」卻有間壁一個人家，有女眷閒立在門前觀看搭彩，看這道姑，生得十分精緻，年也卻不甚長，見化不得齋，便去叫喚他。鄭氏聞喚，到彼問訊過了，那女眷便延進中堂，將素齋款待，問其來歷。鄭氏料非賊黨，想道：「我若隱忍不說，到底終無結末。」</p><p>遂將十九年前苦情，數一數二，告訴出來。誰知屏後那女眷的家長伏著，聽了半日，心懷不平，轉身出來，叫道姑：「你受恁般冤苦，見今刷卷御史到任，如何不去告狀申理？」鄭氏道：「小道是女流，幼未識字，寫不得狀詞。」那家長道：「要告狀，我替你寫。」便去買一張三尺三的綿紙，從頭至尾寫道：「告狀婦鄭氏，年四十二歲，係直隸涿州籍貫。夫蘇雲，由進士選授浙江蘭溪縣尹。於某年相隨赴任，路經儀真，因船漏過載。</p><p>豈期船戶積盜徐能，糾夥多人，中途劫夫財，謀夫命，又欲奸騙氏身。氏幸逃出，庵中潛躲，迄今一十九年，沉冤無雪。徐盜見在五壩街住。懇乞天台捕獲正法，生死銜恩，激切上告！」鄭氏收了狀子，作謝而出。走到接官亭，徐御史正在寧太道周兵備船中答拜，船頭上一清如水。</p></div><div class="modern"><h4>白话 · 54</h4><p>再说郑夫人在慈湖尼姑庵里一住十九年，没出过门。一天照镜子，见自己容貌大变，不禁掉下泪来，心想：“杀夫之仇还没报，孩子也不知死活。就算当时有人收留了，也不知道落在谁手里，住在什么地方。我如今又瘦又憔悴，又是道姑打扮，料想没人认得出来。何况这些年安安稳稳吃现成茶饭，尽给庵里添累，我也过意不去。如今不如捧着钵出去化缘，一来帮补庵里，二来朝仪真那边去，顺路打听孩子的消息。</p><p>常言说，大海里的浮萍，也有碰头的日子。兴许老天可怜，叫附近人家捡去，就养在那一带。母子相见，告诉他事情的根由，让他替我报仇，岂不就了了心愿？”当下跟老尼姑商量妥当，托起钵盂，出了庵门。
+一路化缘，走到当涂县城，只见沿街搭起彩棚，迎接来查案卷的徐御史。郑夫人到一家化斋，主人正是里正，推辞说：“我家为了迎接长官，正忙得很，请改天再来受布施吧！”隔壁一户人家有位妇人闲站在门前看人搭彩棚，见这道姑相貌十分清秀，年纪也不算大，没讨到斋饭，就开口招呼她。</p><p>郑氏听见，走过去行了礼。妇人请她进厅堂，拿素斋招待，问她的来历。郑氏料想这不是贼人的同伙，心想：“我要是再忍着不说，这件事到底没个了结。”便把十九年前的苦事一五一十全讲了出来。
+谁知那妇人的丈夫一直躲在屏风后面，听了半天，心中不平，转身出来叫住道姑：“你受了这么大的冤屈，眼下查卷御史到任，怎么不去告状申冤？”郑氏说：“我是个女人，从小没读过书，写不了状子。”</p><p>男主人说：“你要告状，我替你写。”便去买一张三尺三寸长的绵纸，从头写到尾，状子上说：
+“告状妇人郑氏，四十二岁，直隶涿州人。丈夫苏云考中进士，选授浙江兰溪知县。某年我随丈夫上任，途经仪真，因船漏水，另换了一条船。哪知船主徐能是个惯盗，纠集同伙多人，半路抢了我丈夫的钱财，谋害我丈夫的性命，还想奸占我。我侥幸逃脱，躲在庵中，到今天已有十九年，沉冤未雪。徐贼现住五坝街。</p><p>恳求大人把他捉拿归案，依法处死。活人死人都感念您的大恩。悲愤难抑，特来上告！”
+郑氏收下状子，道谢出门。走到接官亭，徐御史正在宁太道周兵备的船舱里回拜，船头清清静静，一个闲人也没有。</p></div></div><div class="pair" id="jsty-11-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>鄭氏不知利害，徑蹌上船。管船的急忙攔阻，鄭氏便叫起屈來。徐爺在艙中聽見，也是一緣一會，偏覺得音聲悽慘，叫巡捕官接進狀子，同周兵備觀看。不看猶可，看畢時，唬得徐御史面如土色。屏去從人，私向周兵備請教；「這婦人所告，正是老父。學生欲待不准他狀，又恐在別衙門告理。」周兵備呵呵大笑道：「先生大人，正是青年，不知機變，此事亦有何難？可分付巡捕官帶那婦人明日察院中審問。</p><p>到那其間，一頓板子，將那婦人敲死，可不絕了後患？」徐御史起身相謝道：「承教了。」辭別周兵備，分付了巡捕官說話，押那告狀的婦人，明早帶進衙門面審。當下回察院中安歇，一夜不睡，想道：「我父親積年為盜，這婦人所告，或是真情。當先劫財殺命，今日又將婦人打死，卻不是冤上加冤？若是不打殺他時，又不是小可利害。」驀然又想起三年前涿州遇見老嫗，說兒子蘇雲被強人所算，想必就是此事了。</p><p>又想道：「我父親劫掠了一生，不知造下許多冤業，有何陰德，積下兒子科第？我記得小時上學，學生中常笑我不是親生之子，正不知我此身從何而來。此事除非奶公姚大知其備細。」心生一計，寫就一封家書，書中道：「到任忙促，不及回家，特地迎接父叔諸親，南京衙門相會。路上乏人伏侍，可先差奶公姚大來當塗採石驛，莫誤，莫誤！」次日開門，將家書分付承差，送到儀真五壩街上太爺親拆。巡捕官帶鄭氏進衙，徐繼祖見了那鄭氏，不由人心中慘然，略問了幾句言語，就問道：「那婦人有兒子沒有？</p><p>如何自家出身告狀？」鄭氏眼中流淚，將庵中產兒，並羅衫包裹，和金釵一股，留於大柳村中始末，又備細說了一遍。徐繼祖委決不下，分付鄭氏：「你且在庵中暫住，待我察訪強盜著實，再來喚你。」鄭氏拜謝去了。徐繼祖起馬到採石驛住下，等得奶公姚大到來。</p></div><div class="modern"><h4>白话 · 55</h4><p>郑氏不知轻重，径直冲上船去。管船的人急忙拦住，郑氏就喊起冤来。徐御史在舱里听见，也是命里该有这场相逢，偏觉得这声音格外凄惨，叫巡捕官收进状子，和周兵备一起看。不看倒好，看完，吓得徐御史面如土色。支开随从，私下请教周兵备：“这妇人告的正是家父。晚辈想不准她的状，又怕她上别的衙门去告。”周兵备哈哈大笑说：“大人正当青年，还不懂得随机应变。这事有什么难？只管吩咐巡捕官，明天带这妇人到察院审问。</p><p>到时候一顿板子把她打死，岂不就永绝后患了？”徐御史起身道谢：“领教了。”辞别周兵备，吩咐巡捕官把告状妇人押下，明早带进衙门面审。
+他回到察院歇下，一夜没睡，心想：“父亲做了多年强盗，这妇人告的恐怕是实情。当初抢了钱财害了性命，今天再把这妇人打死，岂不是冤上加冤？可要是不打死她，后果也非同小可。”忽又想起三年前在涿州遇见的老婆婆，说儿子苏云遭强人暗算，想必就是这件事。</p><p>又想：“父亲抢了一辈子，不知造了多少冤孽，积了什么阴德，能换来儿子考中进士？我记得小时候上学，同学们常笑我不是亲生的。我究竟是从哪里来的？这事恐怕只有奶娘的丈夫姚大知道底细。”
+他想出一条计策，写了封家书，信中说：“到任事忙，来不及回家，特地迎请父亲、叔父和各位亲人在南京衙门相会。路上缺人服侍，可先派奶爹姚大到当涂采石驿来，千万别耽搁，千万别耽搁！”第二天衙门一开，就把家书交给办差的，叫送往仪真五坝街，交太爷亲拆。</p><p>
+巡捕官带郑氏进了衙门。徐继祖一见她，心里就不由得难过起来。略问几句，又问：“你这妇人有儿子没有？怎么亲自出面来告状？”郑氏流着泪，把在庵里生下儿子、用罗衫包好、放上一股金钗、留在大柳村的经过，又细细讲了一遍。徐继祖实在拿不定主意，吩咐郑氏：“你且回庵里住着，等我查实了强盗的事，再来传你。”郑氏拜谢而去。徐继祖上马到了采石驿，住下来等奶爹姚大赶到。</p></div></div><div class="pair" id="jsty-11-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>日間無話，直至黃昏深後，喚姚大至於臥榻，將好言撫慰，問道：「我是誰人所生？」姚大道：「是太爺生的。」再三盤問，只是如此。徐爺發怒道：「我是他生之子，備細都已知道。你若說得明白，念你妻子乳哺之恩，免你本身一刀。若不說之時，發你在本縣，先把你活活敲死！」姚大道：「實是太爺親生，小的不敢說謊。」徐爺道：「黃天蕩打劫蘇知縣一事，難道你不知？」姚大又不肯明言。徐爺大怒，便將憲票一幅，寫下姚大名字，發去當塗縣打一百討氣絕繳。</p><p>姚大見僉了憲票，著了忙，連忙磕頭道：「小的願說，只求老爺莫在太爺面前洩漏。」徐爺道：「凡事有我做主，你不須懼怕！」姚大遂將打劫蘇知縣，謀蘇奶奶為妻，及大柳樹下拾得小孩子回家，教老婆接奶，備細說了一遍。徐爺又問道：「當初裹身有羅衫一件，又有金釵一股，如今可在？」姚大道：「羅衫上染了血跡，洗不淨，至今和金釵留在。」此時徐爺心中已自了然，分付道：「此事只可你我二人知道，明早打發你回家，取了釵子、羅衫，星夜到南京衙門來見我。」</p><p>姚大領命自去。徐爺次早，一面差官，「將盤纏銀兩好生接取慈湖庵鄭道姑到京中來見我。」一面發牌起程，往南京到任。正是少年科第榮如錦，御史威名猛似雷。</p></div><div class="modern"><h4>白话 · 56</h4><p>白天没说什么，直等到天黑了好一阵，才把姚大叫到床前，先好言安抚，问他：“我是谁生的？”姚大说：“太爷生的。”一再追问，还是这句话。徐御史发怒道：“我是别人家的孩子，底细我全知道了。你肯说清楚，我念在你妻子给我喂奶的恩情上，免你挨这一刀。要是不说，把你送到本县衙门，先活活打死你！”姚大说：“实在是太爷亲生的，小人不敢撒谎。”徐御史说：“黄天荡抢劫苏知县那件事，难道你不知道？”</p><p>姚大还是不肯明说。
+徐御史大怒，拿出一张御史衙门的公文，写下姚大的名字，要发往当涂县，打他一百板，等断气了再来缴令。姚大见公文签了，慌忙磕头道：“小人愿意说，只求老爷别在太爷面前泄露。”徐御史说：“凡事有我做主，你不用怕！”姚大便把抢劫苏知县、图谋娶苏夫人为妻、在大柳树下捡了个孩子回家、叫自己妻子接着喂奶的经过，仔细讲了一遍。
+徐御史又问：“当初裹着孩子的有一件罗衫，还有一股金钗，如今还在吗？”</p><p>姚大说：“罗衫沾了血，洗不干净，至今跟金钗都还留着。”这时徐御史心里已经明白，吩咐道：“这事只能你我二人知道。明早放你回家，拿了钗子和罗衫，连夜到南京衙门来见我。”姚大领命去了。次日一早，徐御史一面派人去办事，吩咐说：“带上路费，好好接慈湖庵的郑道姑到南京来见我。”一面发下出行的牌子，启程去南京上任。正是年少登科，荣华如锦，御史威名，声如霹雳。</p></div></div><div class="pair" id="jsty-11-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>且說蘇雲知縣在三家村教學，想起十九年前之事，老母在家，音信隔絕，妻房鄭氏懷孕在身，不知生死下落，日夜憂惶，將此情告知陶公，欲到儀真尋訪消息。陶公苦勸安命，莫去惹事。蘇雲乘清明日各家出去掃墓，乃寫一謝帖留在學館之內，寄謝陶公，收拾了筆墨出門。一路賣字為生，行至常州烈帝廟，日晚投宿。夢見烈帝廟中，燈燭輝煌，自己拜禱求籤，籤語云：</p></div><div class="modern"><h4>白话 · 57</h4><p>再说苏云知县在三家村教书，想起十九年前的事，老母在家，音信断绝，妻子郑氏当时怀着身孕，如今生死下落全不知道，日夜忧心焦急。他把心事告诉陶公，想去仪真打听消息。陶公苦苦劝他安于命运，别去惹事。苏云趁清明节各家都出去扫墓，写了一封谢帖留在学堂里，托人转达对陶公的谢意，收拾笔墨出了门。一路靠卖字糊口，走到常州烈帝庙，天晚了，就在庙里借宿。夜里梦见烈帝庙中灯烛辉煌，自己叩拜祈祷，求得一支签，签上写着：</p></div></div><div class="pair" id="jsty-11-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>陸地安然水面兇，一林秋葉遇狂風。
+要知骨肉團圓日，只在金陵豸府中。</p></div><div class="modern"><h4>白话 · 58</h4><p>陆地上平安，水面上凶险，一林秋叶遭逢了狂风。
+要知道至亲骨肉哪天能团圆，就在金陵御史的衙门里。</p></div></div><div class="pair" id="jsty-11-p59"><div class="original" lang="zh-Hant"><h4>原文 · 59</h4><p>五更醒來，記得一字不忘，自家暗解道：「江中被盜遇救，在山中住這幾年，首句『陸地安然水面兇』已自應了。『一林秋葉遇狂風』，應了骨肉分飛之象。難道還有團圓日子？金陵是南京地面，御史衙門號為豸府。我如今不要往儀真，徑到南都御史衙門告狀，或者有伸冤之日。」天明起來，拜了神道，討其一筊，「若該往南京，乞賜聖笤。」擲下果然是個聖筊。蘇公歡喜，出了廟門，直至南京，寫下一張詞狀，到操江御史衙門去出告，狀云：</p></div><div class="modern"><h4>白话 · 59</h4><p>五更醒来，签诗记得一个字不差。他暗自解释：“在江上遇盗获救，这几年住在山里，头一句‘陆地上平安，水面上凶险’已经应验了。‘一林秋叶遭逢了狂风’，正合我们一家骨肉分散的情形。难道还有团圆的日子？金陵就是南京，御史衙门又叫豸府。我如今不去仪真了，径直到南京御史衙门告状，说不定还有申冤的一天。”
+天亮起身，拜过神，求掷一次筊杯问吉凶，祷告道：“要是我该去南京，求赐一个圣筊。”掷下去，果然得了个表示应允的圣筊。苏公大喜，出了庙门，直奔南京，写好一纸诉状，到操江御史衙门告状。状上写道：</p></div></div><div class="pair" id="jsty-11-p60"><div class="original" lang="zh-Hant"><h4>原文 · 60</h4><p>告狀人蘇雲，直隸涿州人。忝中某科進士，初選蘭溪知縣，攜家赴任，行至儀真，禍因舟漏，重僱山東王尚書家船隻過載。豈期舟子徐能、徐用等，慣於江洋打劫，夜半移船僻處，縛雲拋水。幸遇救免，教授餬口，行李一空，妻僕不知存亡。勢宦養盜，非天莫剿，上告！</p></div><div class="modern"><h4>白话 · 60</h4><p>告状人苏云，直隶涿州人。侥幸考中某科进士，初次选授兰溪知县，带着家眷上任。走到仪真，祸从船漏而起，只好另雇山东王尚书家的船，换船装运行李。谁知船夫徐能、徐用等人，惯在江上打劫，半夜把船挪到偏僻地方，捆住我扔进水里。幸而有人救了性命，如今靠教书糊口。行李被抢一空，妻子仆人不知死活。有权势的官宦人家窝藏强盗，除大人外没人能剿除，特来上告！</p></div></div><div class="pair" id="jsty-11-p61"><div class="original" lang="zh-Hant"><h4>原文 · 61</h4><p>那操江林御史，正是蘇爺的同年，看了狀詞，甚是憐憫。即刻行個文書，支會山東撫按，著落王尚書身上要強盜徐能、徐用等。剛剛發了文書，刷卷御史徐繼祖來拜。操院偶然敘及此事，徐繼祖有心，別了操院出門，即時叫聽事官：「將操院差人喚到本院御門，有話分付。」徐爺回衙門，聽事官喚到操院差人進衙磕頭，稟道：「老爺有何分付？」徐爺道：「那王尚書船上強盜，本院已知一二。今本院賞你盤纏銀二兩，你可暫停兩三日，待本院喚你們時，你可便來，管你有處緝拿真贓真盜，不須到山東去得。」</p><p>差人領命去了。少頃，門上通報太爺到了。徐爺出迎，就有跼蹐之意。想著養育教訓之恩，恩怨也要分明，今日且盡個禮數，當下差官往河下接取到衙。原來徐能、徐用起身時，連這一班同夥趙三、翁鼻涕、楊辣嘴、范剝皮、沈鬍子，都倚仗通家兄弟面上，備了百金賀禮，一齊來慶賀徐爺。這是天使其然，自來投死。姚大先進衙磕頭。徐爺教請太爺、二爺到衙，鋪氈拜見。徐能端然而受。次要拜徐用，徐用抵死推辭，不肯要徐爺下拜，只是長揖。</p><p>趙三等一夥，向來在徐能家，把徐繼祖當做子侄之輩，今日高官顯耀，時勢不同，趙三等口稱「御史公」，徐繼祖口稱「高親」，兩下賓主相見，備飯款待。</p></div><div class="modern"><h4>白话 · 61</h4><p>那位操江御史林大人，恰是跟苏老爷同科的进士。看过状纸，深表同情，立刻发下公文，通知山东巡抚、巡按，责成王尚书交出强盗徐能、徐用等人。公文刚发出去，查卷御史徐继祖就来拜会。林御史无意中谈起这件事，徐继祖却听在心里。辞别林御史一出门，立刻叫来听事官：“把操江衙门派出的差人叫到我衙门来，我有话吩咐。”
+徐御史回衙后，听事官把差人带进来。差人磕头禀道：“老爷有什么吩咐？”</p><p>徐御史说：“王尚书船上那伙强盗的事，我已经知道一些。如今赏你二两银子作路费，你先停两三天，等我叫你们时，你就来。包你找得到地方，拿住真贼，搜出真赃，用不着跑一趟山东。”差人领命去了。
+不一会儿，门上通报太爷到了。徐御史出迎，心里已觉得很不自在。想起徐能养育教导自己的恩情，恩和怨总要分清，今天姑且尽足礼数，便派人到河边迎接。原来徐能、徐用动身时，赵三、翁鼻涕、杨辣嘴、范剥皮、沈胡子这一伙，都仗着两家常来常往、兄弟相称，备了一百两银子的贺礼，一起前来道喜。</p><p>这真是天意使然，自己送上门来找死。
+姚大先进衙磕头。徐御史请太爷、二爷进来，铺了毡子下拜。徐能端端正正受了礼。轮到拜徐用，徐用说什么也不肯让他跪拜，彼此只作了个长揖。赵三等人从前在徐能家里，一向拿徐继祖当子侄辈看待。今天他做了大官，显赫一时，情势不同了。赵三等人开口称“御史公”，徐继祖称他们“贵亲”，彼此行过宾主之礼，摆饭招待。</p></div></div><div class="pair" id="jsty-11-p62"><div class="original" lang="zh-Hant"><h4>原文 · 62</h4><p>至晚，徐繼祖在書房中，密喚姚大，討他的金釵及帶血羅衫看了。那羅衫花樣與涿州老婆婆所贈無二。「那老婆婆又說我的面龐與他兒子一般，他分明是我的祖母，那慈湖庵中道姑是我親孃，更喜我爺不死，見在此間告狀，骨肉團圓，在此一舉。」</p></div><div class="modern"><h4>白话 · 62</h4><p>到了晚上，徐继祖在书房里悄悄叫来姚大，要过金钗和带血的罗衫一看，那罗衫的花样跟涿州老婆婆送的一模一样。他想：“老婆婆还说我的脸长得跟她儿子一样。她分明是我祖母，慈湖庵的道姑是我亲娘。更可喜的是，爹爹还活着，眼下就在这里告状。一家骨肉能不能团圆，全看这一回了。”</p></div></div><div class="pair" id="jsty-11-p63"><div class="original" lang="zh-Hant"><h4>原文 · 63</h4><p>次日大排筵宴在後堂，管待徐能一夥七人，大吹大擂介飲酒。徐爺只推公務，獨自出堂，先教聚集民壯快手五六十人，安排停當，聽候本院揮扇為號，一齊進後堂擒拿七盜。又喚操院公差，快快請告狀的蘇爺，到衙門相會。不一時，蘇爺到了，一見徐爺便要下跪。徐爺雙手扶住，彼此站立，問其情節，蘇爺含淚而語。徐爺道：「老先生休得愁煩，後堂有許多貴相知在那裏，請去認一認。」蘇爺走入後堂。一者此時蘇爺青衣小帽，二者年遠了，三者出其不意，徐能等已不認得蘇爺了。</p><p>蘇爺時刻在唸，到也還認得這班人的面貌，看得仔細，吃了一驚，倒身退出，對徐爺道：「這一班人，正是船中的強盜，為何在此？」徐爺且不回話，舉扇一揮，五六十個做公的蜂擁而入，將徐能等七人，一齊捆縛。徐能大叫道：「繼祖孩兒，救我則個！」徐爺罵道：「死強盜，誰是你的孩兒？你認得這位十九年前蘇知縣老爺麼？」徐能就罵徐用道：「當初不聽吾言，只叫他全屍而死，今日悔之何及！」又叫姚大出來對證，各各無言。徐爺分付巡捕官：「將這八人與我一總髮監，明日本院自備文書，送到操院衙門去。」</p></div><div class="modern"><h4>白话 · 63</h4><p>第二天，后堂大摆筵席，招待徐能等七人，吹吹打打，开怀饮酒。徐御史借口有公务，独自出了后堂，先叫人召集五六十个壮丁、捕快，安排妥当，等他挥扇为号，一齐进后堂捉拿七个贼人。又叫操江衙门的差人赶紧去请告状的苏老爷来衙门相会。
+不多时苏老爷到了，一见徐御史就要下跪。徐御史双手扶住，两人站着说话。问起案情，苏老爷含泪讲述。徐御史说：“老先生别发愁，后堂里有好些您的老相识，请去认一认。”</p><p>苏老爷走进后堂。一来他如今穿着青衣，戴着小帽，二来年头久了，三来出其不意，徐能等人早已认不出他。他自己却时时记在心上，还认得这伙人的面貌。仔细一看，大吃一惊，倒退着出来，问徐御史：“这一伙正是船上的强盗，怎么会在这里？”
+徐御史先不答话，举起扇子一挥，五六十名差役一拥而入，把徐能等七人全捆了。徐能大叫：“继祖孩儿，快救我！”徐御史骂道：“死强盗，谁是你的孩儿？</p><p>你可认得这位十九年前的苏知县老爷？”徐能转头骂徐用：“当初不听我的，非叫他留个全尸，如今后悔还来得及吗！”又叫姚大出来对质，一个个都没话说了。徐御史吩咐巡捕官：“把这八个人一齐关进监牢，明天我亲自备好公文，送往操江御史衙门。”</p></div></div><div class="pair" id="jsty-11-p64"><div class="original" lang="zh-Hant"><h4>原文 · 64</h4><p>發放已畢，分付關門，請蘇爺復入後堂。蘇爺看見這一夥強賊，都在酒席上擒拿，正不知甚麼意故，方欲待請問明白，然後叩謝，只見徐爺將一張交椅，置於面南，請蘇爺上坐，納頭便拜。蘇爺慌忙扶住道：「老大人素無一面，何須過謙如此？」徐爺道：「愚男一向不知父親蹤跡，有失迎養，望乞恕不孝之罪！」蘇爺還說道：「老大人不要錯了！學生並無兒子。」徐爺道：「不孝就是爹爹所生，如不信時，有羅衫為證。」</p><p>徐爺先取涿州老婆婆所贈羅衫，遞與蘇爺，蘇爺認得領上燈煤孔，道：「此衫乃老母所制，從何而得？」徐爺道：「還有一件。」又將血漬的羅衫及金釵取來。蘇爺觀看，又認得：「此釵乃吾妻首飾，原何也在此？」徐爺將涿州遇見老母，及採石驛中道姑告狀，並姚大招出情由，備細說了一遍。蘇爺方才省悟，抱頭而哭。事有湊巧，這裏恰才父子相認，門外傳鼓報道：「慈湖觀音庵中鄭道姑已喚到。」徐爺忙教請進後堂。</p><p>蘇爺與奶奶別了一十九年，到此重逢。蘇爺又引孩兒拜見了母親。痛定思痛，夫妻母子，哭做一堆，然後打掃後堂，重排個慶賀筵席。正是：</p></div><div class="modern"><h4>白话 · 64</h4><p>事情安排完毕，徐御史吩咐关门，请苏老爷重回后堂。苏老爷见这伙强盗全在酒席上落网，不懂是什么缘故，正想问个明白再磕头道谢，却见徐御史搬了把交椅朝南放好，请他上座，自己倒跪下磕起头来。苏老爷慌忙扶住，说：“大人，咱们素昧平生，何必这么客气？”徐御史说：“儿子一直不知道父亲的下落，没能迎来奉养，求您饶恕儿子不孝！”苏老爷还说：“大人别弄错了，我并没有儿子。”
+徐御史说：“我就是爹爹的亲生儿子。</p><p>不信，有罗衫作证。”先把涿州老婆婆送的罗衫递给苏老爷。苏老爷认出领口被灯花烧的小洞，问：“这是老母亲亲手做的，你从哪里得来？”徐御史说：“还有一件。”又拿出沾血的罗衫和金钗。苏老爷一看，又认出来了：“这钗是我妻子的首饰，怎么也在这里？”徐御史把在涿州遇见老太太、道姑在采石驿告状、姚大招供的来龙去脉细细讲了一遍。苏老爷这才明白，父子俩抱头痛哭。
+事情凑得真巧，父子刚刚相认，门外传鼓禀报：“慈湖观音庵的郑道姑已传到了。”</p><p>徐御史忙叫请进后堂。苏老爷和夫人分别十九年，今天在这里重逢。苏老爷又领着儿子拜见母亲。苦难过去，再想起当年的痛苦，夫妻母子哭成一团。随后收拾后堂，重摆筵席庆贺。正是：</p></div></div><div class="pair" id="jsty-11-p65"><div class="original" lang="zh-Hant"><h4>原文 · 65</h4><p>樹老抽枝重茂盛，雲開見月倍光明。</p></div><div class="modern"><h4>白话 · 65</h4><p>老树抽出新枝，重又枝繁叶茂，云开见月，月色加倍明亮。</p></div></div><div class="pair" id="jsty-11-p66"><div class="original" lang="zh-Hant"><h4>原文 · 66</h4><p>次早，南京五府六部六科十三道，及府縣官員，聞知徐爺骨肉團圓，都來拜賀。操江御史將蘇爺所告狀詞，奉還徐爺，聽其自審。徐爺別了列位官員，分付手下，取大毛板伺候。於監中吊出眾盜，一個個腳鐐手扭，跪於階下。徐爺在徐家生長，已熟知這班兇徒殺人劫財，非止一事，不消拷問。只有徐用平昔多曾諫訓，且蘇爺夫婦都受他活命之恩，叮囑兒子要出脫他。徐爺一筆出豁了他，趕出衙門，徐用拜謝而去。</p><p>山東王尚書窵遠無干，不須推究。徐能、趙三首惡，打八十。楊辣嘴、沈鬍子在船上幫助，打六十。姚大雖也在船上出尖，其妻有乳哺之恩，與翁鼻涕、范剝皮各只打四十板。雖有多寡，都打得皮開肉綻，鮮血迸流。姚大受痛不過，叫道：「老爺親許免小人一刀，如何失信？」徐爺又免他十板，只打三十。打完了，分付收監。徐爺退於後堂，請命於父親，草下表章，將此段情由，具奏天子。先行出姓，改名蘇泰，取否極泰來之義；次要將諸賊不時處決，各賊家財，合行籍沒為邊儲之用；表尾又說：「臣父蘇雲，二甲出身，一官未赴，十九年患難之餘，宦情已淡。臣祖母年逾八帙，獨居故里，未知存亡。臣年十九未娶，繼祀無望。懇乞天恩給假，從臣父暫歸涿州，省親歸娶。」云云。奏章已發。</p></div><div class="modern"><h4>白话 · 66</h4><p>次日一早，南京五府、六部、六科、十三道和府县官员听说徐御史骨肉团圆，都来道贺。操江御史把苏老爷的状纸送还徐御史，由他自己审理。徐御史送别各位官员，吩咐手下备好粗大的板子，把众贼从牢里提出来。一个个脚上戴镣，手上戴铐，跪在台阶下。他在徐家长大，早知道这伙凶徒杀人抢钱不止一回，无须拷问。
+唯有徐用平日常劝阻哥哥，苏老爷夫妻又都受过他的救命之恩，嘱咐儿子要开脱他。</p><p>徐御史大笔一挥，免了他的罪，赶出衙门。徐用拜谢而去。山东王尚书远在外地，与案情无关，不必追究。徐能、赵三是元凶，各打八十板。杨辣嘴、沈胡子在船上帮凶，各打六十。姚大虽也在船上出力作恶，因他妻子有哺乳之恩，跟翁鼻涕、范剥皮一样，各只打四十。板数虽有多有少，都打得皮开肉绽，鲜血直流。姚大疼得受不了，叫道：“老爷亲口许下免小人一刀，怎么失信？”徐御史又给他免了十板，只打三十。</p><p>打完，吩咐收监。
+徐御史退回后堂，请示过父亲，起草奏章，把事情始末详细禀报皇帝。先请脱离徐姓，改名苏泰，取的是坏运气到了头，好运气就来了的意思。又请立即处决众贼，各家财产一律没收，充作边防军需。奏章末尾又说：“臣父苏云是二甲进士出身，头一任官还没到任，经历十九年患难，做官的心已经淡了。臣的祖母年逾八十，独居故乡，不知生死。臣年十九，尚未娶妻，接续宗祀还没有着落。恳请皇上开恩准假，让臣跟随父亲暂回涿州，探望亲人，回乡成婚。”奏章就此递了上去。</p></div></div><div class="pair" id="jsty-11-p67"><div class="original" lang="zh-Hant"><h4>原文 · 67</h4><p>此時徐繼祖已改名蘇泰，將新名寫帖，遍拜南京各衙門。又寫年侄帖子，拜謝了操江林御史。又記著祖母言語，寫書差人往蘭溪縣查問蘇雨下落。蘭溪縣差人先來回報，蘇二爺十五年前曾到，因得病身死，高知縣殯殮，棺寄在城隍廟中。蘇爺父子痛哭了一場，即差的當人，齎了盤費銀兩，重到蘭溪，於水路僱船裝載二爺靈柩回涿州祖墳安葬。不一日，奏章準了下來，一一依準，仍封蘇(雲)［泰］為御史之職，欽賜父子馳驛還鄉。刑部請蘇爺父子同臨法場監斬諸盜。蘇泰預先分付獄中將姚大縊死，全屍也算免其一刀。徐能嘆口氣道：「我雖不曾與蘇奶奶成親，做了三年太爺，死亦甘心了。」各盜面面相覷，延頸受死。但見：</p></div><div class="modern"><h4>白话 · 67</h4><p>这时徐继祖已经改名苏泰，便用新名字写了名帖，遍访南京各衙门。又以父亲同科晚辈的身份写了张帖子，去拜谢操江林御史。他还记得祖母的嘱咐，写信派人到兰溪县查问苏雨的下落。兰溪县先派人来回报，说苏二爷十五年前来过，因病去世，高知县替他收殓，棺材寄放在城隍庙。苏老爷父子痛哭一场，立刻派可靠的人带上路费，再到兰溪，从水路雇船运苏二爷的灵柩回涿州，葬入祖坟。
+没过多久，奏章批了下来，所请一一照准，仍授苏泰御史之职，特许父子二人乘驿马赶回家乡。刑部请苏老爷父子同到法场，监督斩决众贼。苏泰事先吩咐在狱中把姚大勒死，给他留了全尸，也算免了他一刀。徐能叹了口气说：“我虽然没能跟苏夫人成亲，好歹做了三年太爷，死也甘心了。”众贼你看着我，我看着你，伸长脖子等死。只见：</p></div></div><div class="pair" id="jsty-11-p68"><div class="original" lang="zh-Hant"><h4>原文 · 68</h4><p>兩聲破鼓響，一棒碎鑼鳴。
+監斬官如十殿閻王，劊子手似飛天羅剎。
+刀斧劫來財帛，萬事皆空；
+江湖使盡英雄，一朝還報。
+森羅殿前，個個盡驚兇鬼至；
+陽間地上，人人都慶賊人亡！</p></div><div class="modern"><h4>白话 · 68</h4><p>破鼓咚咚响两声，破锣挨了一棒，哐当一响。
+监斩官好比十殿阎王，刽子手活像飞天罗刹。
+靠刀斧抢来的钱财，到头来一切成空。
+在江湖上逞尽威风，一朝全得偿还。
+阴曹地府森罗殿前，个个惊叫凶鬼来了，
+阳间地上，人人庆贺贼人丧命！</p></div></div><div class="pair" id="jsty-11-p69"><div class="original" lang="zh-Hant"><h4>原文 · 69</h4><p>在先上本時，便有文書知會揚州府官、儀真縣官，將強盜六家，預先趕出人口，封鎖門戶，縱有金寶如山，都為官物。家家女哭兒啼，人離財散，自不必說。只有姚大的老婆，原是蘇御史的乳母，一步一哭，到南京來求見御史老爺。蘇御史因有乳哺之恩，況且丈夫已經正法，罪不及孥；又恐奶奶傷心，不好收留，把五十兩銀子賞他為終身養生送死之資，打發他隨便安身。京中無事，蘇太爺辭了年兄林操江，御史公別了各官，起馬前站，打兩面金字牌，一面寫著「奉旨省親」，一面寫著「欽賜歸娶」，旗幡鼓吹，好不齊整，鬧嚷嚷的從揚州一路而回。</p><p>道經儀真，蘇太爺甚是傷感，鄭老夫人又對兒子說起朱婆投井之事，又說虧了庵中老尼。御史公差地方訪問義井。居民有人說，十九年前，是曾有個死屍，浮於井面，眾人撈起三日，無人識認，只得斂錢買棺盛殮，埋於左近一箭之地。地方回覆了，御史公備了祭禮，及紙錢冥錠，差官到義井墳頭，通名致祭。又將白金百兩，送與庵中老尼，另封白銀十兩，付老尼啟建道場，超度蘇二爺、朱婆及蘇勝夫婦亡靈。這叫做以直報怨，以德報德。蘇公父子親往拈香拜佛。</p></div><div class="modern"><h4>白话 · 69</h4><p>早在递奏章时，就有公文通知扬州府和仪真县的官员，先把六户强盗家里的人全赶出来，查封门户，哪怕金银财宝堆成山，也全归官府。家家女人痛哭，孩子啼叫，人离财散，自不必说。唯独姚大的妻子，原是苏御史的奶娘，一步一哭，到南京来求见御史老爷。苏御史念她有哺乳之恩，况且丈夫已经伏法，罪不该殃及妻儿，只怕母亲看了伤心，不便留在身边，就给她五十两银子，供她养老送终，让她自己找地方安身。</p><p>
+南京的事办完了，苏太爷辞别同科的林御史，苏御史也向各位官员告辞，上马启程。前头打着两面金字牌，一面写着“奉旨省亲”，一面写着“钦赐归娶”。旗幡齐整，鼓乐喧天，热热闹闹地取道扬州回乡。
+经过仪真，苏太爷十分伤感。郑老夫人又跟儿子讲起朱婆投井的事，说当年也多亏庵里的老尼姑。苏御史派当地人去打听那口公用水井的事。有居民说，十九年前确有一具尸体浮在井面上，众人捞起后三天都没人认领，只得凑钱买棺材收殓，葬在离井约一箭远的地方。</p><p>当地人来回话后，苏御史备好祭品、纸钱和纸锭，派官员到井旁的坟头，报上自己的名字祭奠。又送老尼姑一百两银子，另包十两银子托她办场法事，超度苏二爷、朱婆和苏胜夫妻的亡魂。这叫用公道来报怨，用恩德来报恩。苏家父子亲自前去上香拜佛。</p></div></div><div class="pair" id="jsty-11-p70"><div class="original" lang="zh-Hant"><h4>原文 · 70</h4><p>諸事已畢，不一日行到山東臨清，頭站先到渡口驛，驚動了地方上一位鄉宦，那人姓王名貴，官拜一品尚書，告老在家。那徐能攬的山東王尚書船，正是他家。徐能盜情發了，操院拿人，鬧動了儀真一縣，王尚書的小夫人家屬，恐怕連累，都搬到山東，依老尚書居住。後來打聽得蘇御史審明，船雖尚書府水牌，止是租賃，王府並不知情。老尚書甚是感激，今日見了頭行，親身在渡口驛迎接，見了蘇公父子，滿口稱謝，設席款待。席上問及：「御史公欽賜歸娶，不知誰家老先兒的宅眷？」蘇雲答道：「小兒尚未擇聘。」王尚書道：「老夫有一末堂幼女，年方二八，才貌頗稱，倘蒙御史公不棄老朽，老夫願結絲蘿。」蘇太爺謙讓不遂，只得依允，就於臨清暫住，擇吉行聘成親。有詩為證：</p></div><div class="modern"><h4>白话 · 70</h4><p>诸事办完，不几天走到山东临清。打前站的人先到渡口驿，惊动了当地一位退休的官员，姓王名贵，做过一品尚书，年老辞官在家。徐能包租的那条山东王尚书府的船，正是他家的。徐能当强盗的事败露，操江衙门抓人，闹得仪真全县都知道了。王尚书小夫人的家人怕受牵连，都搬到山东，依靠老尚书过日子。后来打听到苏御史已经审明，船虽挂着尚书府的牌子，只是租给人用，王家并不知情，老尚书心里很是感激。
+今天见了开道的人，便亲自到渡口驿迎接。见了苏家父子，连声道谢，摆酒款待。席上问道：“御史公奉旨回乡成亲，不知是哪位老先生家的千金？”苏云说：“小儿还没选定人家下聘。”王尚书说：“我有个最小的女儿，今年刚十六岁，才学相貌都还相称。御史公若不嫌弃老夫，老夫情愿结这门亲。”苏太爷再三谦让，推辞不过，只得答应，就在临清暂住，选好日子下聘成婚。有诗为证。</p></div></div><div class="pair" id="jsty-11-p71"><div class="original" lang="zh-Hant"><h4>原文 · 71</h4><p>月下赤繩曾綰足，何須射中雀屏目。
+當初恨殺尚書船，誰想尚書為眷屬。</p></div><div class="modern"><h4>白话 · 71</h4><p>月下老人早用红绳系住了两人的脚，何必再去射中屏风上孔雀的眼睛求亲？
+当初恨透了尚书家的船，谁想如今反倒跟尚书结成亲家。</p></div></div><div class="pair" id="jsty-11-p72"><div class="original" lang="zh-Hant"><h4>原文 · 72</h4><p>三朝以後，蘇公便欲動身，王尚書苦留。蘇太爺道：「久別老母，未知存亡，歸心已如箭矣！」王尚書不好擔閣。過了七日，備下千金妝奩，別起夫馬，送小姐隨夫衣錦還鄉。一路無話，到了涿州故居，且喜老夫人尚然清健，見兒子媳婦俱已半老，不覺感傷；又見孫兒就是向年汲水所遇的郎君，歡喜無限。當初只恨無子，今日抑且有孫。兩代甲科，僕從甚眾，舊居火焚之餘，安頓不下，暫借察院居住。起建御史第，府縣都來助工，真個是「不日成之」。蘇雲在家，奉養太夫人直至九十餘歲方終。蘇泰歷官至坐堂都御史。夫人王氏，所生二子，將次子承繼為蘇雨之後，二子俱登第。至今閭里中傳說蘇知縣報冤唱本。後人有詩云：</p></div><div class="modern"><h4>白话 · 72</h4><p>成婚第三天，苏公就想动身，王尚书苦苦挽留。苏太爷说：“离开老母这么久，不知道她老人家还在不在，我早已归心似箭！”王尚书不好再耽搁。过了七天，备下价值千金的嫁妆，另雇人夫马匹，送小姐随丈夫衣锦还乡。
+一路无话，到了涿州老家，幸好老夫人身子还很硬朗。见儿子媳妇都已人到中年，不免伤感，再看孙子正是当年打水遇见的那位公子，欢喜得不得了。当初只恨没了儿子，如今连孙子都有了。两代都是进士，随从又多，旧居遭火烧后住不下，暂借察院安身。动工建造御史府，府县都派人帮忙，真是没几天就盖成了。
+苏云留在家里奉养太夫人，老人活到九十多岁才去世。苏泰一路升到坐堂都御史。夫人王氏生了两个儿子，把小儿子过继给苏雨接续香火，两个儿子后来都中了进士。直到今天，乡里还流传着苏知县申冤的唱本。后人有诗说：</p></div></div><div class="pair" id="jsty-11-p73"><div class="original" lang="zh-Hant"><h4>原文 · 73</h4><p>月黑風高浪沸揚，黃天蕩裏賊猖狂。
+平陂往復皆天理，那見兇人壽命長？</p></div><div class="modern"><h4>白话 · 73</h4><p>月黑风高，波浪翻腾，黄天荡里强盗猖狂。
+平地会变斜坡，去的还会回来，都是天理，哪里见过作恶的人长命百岁？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B710.html#jsty-10">上一篇 · 钱舍人题诗燕子楼</a> <a href="%E5%8D%B712.html#jsty-12">下一篇 · 范鳅儿双镜重圆</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

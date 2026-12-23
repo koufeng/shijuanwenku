@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷二十三 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷二十三</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-23">张舜美灯宵得丽女</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-23">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC23%E5%8D%B7&amp;oldid=1566590" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-23" tabindex="-1"><p class="kicker">喻世明言 · 卷二十三</p><h2>张舜美灯宵得丽女</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%85%83%E5%AE%B5%E7%81%AF%E4%BC%9A">元宵灯会</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%AF%97%E8%AF%8D%E4%BC%A0%E6%83%85">诗词传情</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E7%A7%81%E5%A5%94%E5%A4%B1%E6%95%A3">私奔失散</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%A7%82%E9%9F%B3%E6%89%98%E6%A2%A6">观音托梦</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E7%A0%B4%E9%95%9C%E9%87%8D%E5%9C%86">破镜重圆</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-23">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC23%E5%8D%B7&amp;oldid=1566590" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-23">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>引子写汴梁的张生拾到系着香囊的红帕，依约在次年灯夜认出鸳鸯灯，与霍员外的第八房妾相会。老尼姑出计，两人改名远走苏州，白头偕老。</p><p>越州秀才张舜美在杭州元宵灯市遇见刘素香。素香抛下折成方胜的词笺，邀他登门。两人相约私奔镇江，却在北关门被人潮冲散。素香留下绣鞋，装作投水，独赴镇江寻人未果，获尼姑收留。舜美误信她已死，病愈后发誓不再娶。</p><p>三年后，舜美中了解元，赴京途中被大风阻在镇江。素香梦见观音报信，次日在大慈庵与舜美重逢。舜美又中进士，夫妻回乡拜见双方父母，带着丫鬟小英同去上任。</p></section><p class="note">第2至9段引子中的“张生”和第13段起的“张舜美”分属两段故事。第15段“歸到鳳池賒”末字存疑，依归朝观图之意暂译。第25段“那步”按请对方移步译。第28段“彩鑾燈”依前文作彩鸾灯。第33段“回未半里多地”据问路情境暂译。第40段《生查子》的署名依小说作秦少游。第46段“段絹”按缎绢译。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-23-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>太平時節元宵夜，千里燈毬映月輪。多少王孫並士女，綺羅叢裏盡懷春。</p></div><div class="modern"><h4>白话 · 1</h4><p>太平年景的元宵之夜，
+千里灯球映着一轮明月。
+多少王孙公子、青年男女，
+穿行在罗绮丛中，个个动了春心。</p></div></div><div class="pair" id="ysmy-23-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>話說東京汴梁，宋天子徽宗放燈買市，十分富盛。且說在京一個貴官公子，姓張，名生，年方十八，生得十分聰俊，未娶妻室。因元宵到乾明寺看燈，忽於殿上拾得一紅綃帕子，帕角繫一個香囊。細看帕上，有詩一首云：</p></div><div class="modern"><h4>白话 · 2</h4><p>话说北宋京城东京汴梁，徽宗皇帝准许张灯，开放夜市，一派繁华兴盛。京城有位显贵人家的公子，姓张名生，刚满十八岁，生得聪明俊秀，还没娶妻。元宵节到乾明寺看灯，忽然在大殿上拾到一方红绡手帕，帕角系着一个香囊。拿起来细看，帕子上题着一首诗：</p></div></div><div class="pair" id="ysmy-23-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>「囊裏真香心事封，鮫綃一幅淚流紅。慇懃聊作江妃佩，贈與多情置袖中。」詩尾後又有細字一行云：「有情者拾得此帕，不可相忘。請待來年正月十五夜，於相藍後門一會，車前有鴛鴦燈是也。」張生吟諷數次，歎賞久之，乃和其詩曰：</p></div><div class="modern"><h4>白话 · 3</h4><p>“把心事和真香一同封进香囊，
+一方薄如蝉翼的丝帕，沾满了和着胭脂的红泪。
+姑且拿它当作江妃赠人的佩玉，
+送给那有情人，珍藏在衣袖里。”
+诗末又有一行小字：“有情人若拾到这方手帕，千万不要忘了我。请等到明年正月十五夜，在相国寺后门见一面。车前挂着鸳鸯灯的就是我。”张生反复吟诵了几遍，赞叹好久，也照着原韵和了一首：</p></div></div><div class="pair" id="ysmy-23-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>「濃麝因知玉手封，輕綃料比杏腮紅。雖然未近來春約，已勝襄王魂夢中。」</p></div><div class="modern"><h4>白话 · 4</h4><p>“闻到浓浓的麝香，便知是那双玉手亲封，
+红绡轻薄，料想能跟她的杏腮比红。
+虽说离明年春天的约会还远，
+却已胜过楚襄王在梦里会神女的情景。”</p></div></div><div class="pair" id="ysmy-23-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>自此之後，張生以時挨日，以日挨月，以月挨年。倏忽間，烏飛電走，又換新正。將近元宵，思赴去年之約，乃於十四日晚，候於相藍後門。果見車一輛，燈掛雙鴛鴦，呵衛甚眾。張生驚喜無措，無因問答，乃誦詩一首，或先或後，近車吟詠，云：</p></div><div class="modern"><h4>白话 · 5</h4><p>从这以后，张生一个时辰一个时辰地熬着过日子，一天一天熬成月，一月一月熬成年。转眼间，日月飞驰，又到了新年正月。眼看元宵将近，他惦记着去年那场约会，十四日晚上就先到相国寺后门守候。果然看见一辆车，车前挂着一双鸳鸯灯，前呼后拥护卫的人很多。张生又惊又喜，不知怎么办才好，找不到机会搭话，便作了首诗，忽前忽后，贴近车旁吟道：</p></div></div><div class="pair" id="ysmy-23-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>「何人遺下一紅綃？暗遣吟懷意氣饒。料想佳人初失去，幾回纖手摸裙腰。」</p></div><div class="modern"><h4>白话 · 6</h4><p>“谁丢下了一方红绡手帕，
+暗地里惹得我满怀诗兴？
+想那美人刚发觉手帕丢了时，
+一双纤纤小手，不知往裙腰上摸了多少回。”</p></div></div><div class="pair" id="ysmy-23-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>車中女子聞生吟諷，默念：「昔日遺香囊之事諧矣！」遂啟簾窺生。見生容貌皎潔，儀度閒雅，愈覺動情。遂令侍女金花者，通達情款，生亦會意。須臾，香車遠去，已失所在。</p></div><div class="modern"><h4>白话 · 7</h4><p>车中女子听见张生吟诗，心里暗想：“那天留下香囊的事有着落了！”便掀帘偷看张生。见他面容白净俊秀，举止从容文雅，越发心动。便叫侍女金花过去传达心意，张生也领会了。不多会儿，香车远去，已不见了踪影。</p></div></div><div class="pair" id="ysmy-23-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>次夜，生復伺於舊處。俄有青蓋舊車，迤邐而來，更無人從，車前掛雙鴛鴦燈。生睹車中，非昨夜相遇之女，乃一尼耳。車夫連稱：「送師歸院去。」生遲疑間，見尼轉手而招生。生潛隨，至乾明寺，老尼迎門謂曰：「何歸遲也？」尼入院，生隨入小軒，軒中已張燈列宴。尼乃卸去道裝，忽見綠鬢堆雲，紅裳映月。生女聯坐，老尼侍傍。酒行之後，女曰：「願見去年相約之媒。」生取香囊、紅綃，付女視之。</p><p>女方笑曰：「京都往來人眾，偏落君手，豈非天賜爾我姻緣耶？」生曰：「當時得之，亦曾奉和。」因舉其詩。女喜曰：「真我夫也。」於是與生就枕，極盡歡娛。頃而雞聲四起，謂生曰：「妾乃霍員外家第八房之妾。員外老病，經年不到妾房。妾每夜焚香祝天，願遇一良人，成其夫婦。幸得見君子，足慰平生。妾今用計脫身，不可復入。此身已屬之君，情願生死相隨；不然，將置妾於何地也？」生曰：「我非木石，豈忍分離？但尋思無計。若事發相連，不若與你懸梁同死，雙雙做風流之鬼耳。」說罷，相抱悲泣。</p></div><div class="modern"><h4>白话 · 8</h4><p>第二天晚上，张生又在老地方等候。不久，一辆覆着青色车篷的旧车缓缓驶来，没带一个随从，车前挂着一双鸳鸯灯。张生往车里一看，却不是昨晚遇见的女子，倒是个尼姑。车夫连声喊：“送师父回院去！”张生正在犹豫，见那尼姑转过手来，朝他招了招。
+张生悄悄跟去，一直到乾明寺。有个老尼姑到门口来迎，说：“怎么回来得这么迟？”车里的尼姑进了院子，张生跟着走进一间小屋。屋里早已点好灯，摆好了酒席。</p><p>尼姑一脱下出家人的衣裳，眼前忽然现出一头乌发，浓密如云，红裙映着月色。张生和女子挨着坐下，老尼姑在旁照应。
+喝过几杯，女子说：“想见见去年替咱俩订下约会的那位媒人。”张生取出香囊、红绡，递给她看。女子这才笑道：“京城来来往往那么多人，偏落到你手里，岂不是上天赐给你我的姻缘？”张生说：“当初拾到的时候，我也曾和了一首诗。”便念给她听。女子欢喜道：“你真是我的好丈夫！”</p><p>于是跟张生同床共枕，尽情欢爱。
+不多久，四下鸡声响起，女子对张生说：“我是霍员外家的第八房小妾。员外年老多病，整年不到我房里来。我每天夜里焚香祷告上天，盼能遇见个好男人，结成夫妻。幸好今天见到了你，这一辈子也算有了安慰。我这回设法脱身出来，已经不能再回去了。我的身子既然给了你，情愿生死相随。不然，你打算把我安置在哪里呢？”张生说：“我又不是木头石块，怎么忍心跟你分开？只是想来想去，没个办法。万一事情败露，彼此牵连，不如跟你在梁上一同吊死，两个一起做一对风流鬼吧。”说完，两人抱头痛哭。</p></div></div><div class="pair" id="ysmy-23-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>老尼從外來，曰：「你等要成夫婦，但恨無心耳，何必做沒下梢事！」生女雙雙跪拜求計。老尼曰：「汝能遠涉江湖，變更姓名於千里之外，可得盡終世之情也。」女與生俯首受計。老尼遂取出黃白一包，付生曰：「此乃小娘子平日所寄，今送還官人，以為路資。」生亦回家，收拾細軟，打做一包。是夜，拜別了老尼，雙雙出門，走到通津邸中借宿。次早僱舟，自汴涉淮，直至蘇州平江，創第而居。兩情好合，諧老百年。正是：</p></div><div class="modern"><h4>白话 · 9</h4><p>老尼姑从外头进来，说：“你们想做夫妻，只怕没那份决心罢了，何苦做这没下场的傻事！”张生和女子双双跪下，求她出个主意。老尼姑说：“你们要是肯远走江湖，到千里之外改名换姓，就能相爱着过一辈子了。”女子和张生都低头应了。
+老尼姑便拿出一包金银，交给张生，说：“这是小娘子平日寄放在我这儿的，如今还给官人，拿去做盘缠。”张生也回家收拾了些轻便值钱的东西，打成一个包袱。当晚，两人拜别老尼姑，双双出了门，到通津的一家客店借宿。第二天一早雇船，从汴水驶入淮河，直下苏州平江，盖起宅子住下。两人情投意合，白头偕老。正是：</p></div></div><div class="pair" id="ysmy-23-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>意似鴛鴦飛比翼，情同鸞鳳舞和鳴。</p></div><div class="modern"><h4>白话 · 10</h4><p>心意相投，像成双的鸳鸯比翼齐飞，
+情深相爱，像鸾鸟和凤凰对舞和鸣。</p></div></div><div class="pair" id="ysmy-23-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>今日為甚說這段話？卻有個波俏的女子，也因燈夜遊玩，撞著個狂蕩的小秀才，惹出一場奇奇怪怪的事來。未知久後成得夫婦也否？且聽下回分解。正是：</p></div><div class="modern"><h4>白话 · 11</h4><p>今天为什么先讲这段故事？还有一个活泼俏丽的女子，也是在灯夜出门游玩，碰上个放浪不羁的年轻秀才，惹出一场稀奇古怪的事来。不知道到头来能不能做成夫妻？且听下面分解。正是：</p></div></div><div class="pair" id="ysmy-23-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>燈初放夜人初會，梅正開時月正圓。</p></div><div class="modern"><h4>白话 · 12</h4><p>刚开灯市的夜里，两人才初次相会，
+梅花正开的时候，月亮也正圆。</p></div></div><div class="pair" id="ysmy-23-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>且道那女子遇著甚人？那人是越州人氏，姓張，雙名舜美，年方弱冠，是一個輕俊標緻的秀士，風流未遇的才人。偶因鄉試來杭，不能中選，遂淹留邸舍中，半年有餘。正逢著上元佳節，舜美不免關閉房門，遊玩則個。況杭州是個熱鬧去處，怎見得杭州好景？柳耆卿有首《望海潮》詞，單道杭州好處，詞云：</p></div><div class="modern"><h4>白话 · 13</h4><p>且说这位女子遇上了什么人？那人是越州人，姓张，双名舜美，刚满二十岁，是个轻盈俊俏、相貌出众的秀才，也是个风流多才却还没得志的年轻人。恰因来杭州参加乡试，没能考中，便在客店里一住就是半年多。正赶上元宵佳节，舜美免不了锁上房门，出去玩一趟。何况杭州本来就是个热闹去处。要问杭州风光好在哪里，柳耆卿有首《望海潮》，专说杭州的好处。词里唱道：</p></div></div><div class="pair" id="ysmy-23-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>「東南形勝，三吳都會，錢塘自古繁華。煙柳畫橋，風簾翠幕，參差十萬人家。雲樹繞堤沙，怒濤捲霜雪，天塹無涯。市列珠璣，戶盈羅綺，競奢華。</p></div><div class="modern"><h4>白话 · 14</h4><p>“东南一带的形胜之地，三吴一带的大都会，
+钱塘自古繁华。
+烟雾笼着垂柳，彩画装点桥梁，
+帘子随风飘动，翠绿的帷幕掩映着高低错落的十万户人家。
+密如云团的大树围绕着沙堤，
+怒涛卷起霜雪般的浪花，钱塘江这道天然屏障一望无边。
+市上陈列着珍珠美玉，家家堆满绫罗绸缎，
+你争我比，看谁更奢华。</p></div></div><div class="pair" id="ysmy-23-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>重湖疊巘清佳，有三秋桂子，十里荷花。絃管弄晴，菱歌泛夜，嬉嬉的釣叟蓮娃。千騎擁高牙，乘時聽簫鼓，吟賞煙霞。異日圖將好景，歸到鳳池賒。」</p></div><div class="modern"><h4>白话 · 15</h4><p>里外两重湖水，层层叠叠的山峰，多么清丽美好，
+秋天有桂花飘香，夏日有十里荷花。
+晴空里响着弦乐管乐，夜色里飘着采菱的歌，
+钓鱼的老翁、采莲的姑娘，人人喜笑颜开。
+上千骑人马簇拥着高高的牙旗，
+趁着好时节，听箫声鼓声，吟诗赏玩烟霞。
+他日把这好景画下来，
+带回朝廷的凤池，慢慢欣赏。”</p></div></div><div class="pair" id="ysmy-23-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>舜美觀看之際，勃然興發，遂口占《如夢令》一詞以解懷，云：</p></div><div class="modern"><h4>白话 · 16</h4><p>舜美一路看去，忽然兴致大发，便随口填了一首《如梦令》，抒发心情：</p></div></div><div class="pair" id="ysmy-23-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>「明月娟娟篩柳，春色溶溶如酒。今夕試華燈，約伴六橋行走。回首，回首，樓上玉人知否？」</p></div><div class="modern"><h4>白话 · 17</h4><p>“皎洁的月光从柳丝间筛落，
+浓浓的春色像酒一样醉人。
+今晚试点华灯，
+相约结伴走一走六桥。
+回头看，又回头看，
+楼上的美人可知道我的心？”</p></div></div><div class="pair" id="ysmy-23-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>且誦且行之次，遙見燈影中，一個丫鬟，肩上斜挑一盞彩鸞燈，後面一女子，冉冉而來。那女子生得鳳髻鋪雲，蛾眉掃月，生成媚態，出色嬌姿。舜美一見了那女子，沉醉頓醒，竦然整冠，湯瓶樣搖擺過來。為甚的做如此模樣？元來調光的人，只在初見之時，就便使個手段。凡萍水相逢，有幾般討探之法。做子弟的，聽我把調光經表白幾句：</p></div><div class="modern"><h4>白话 · 18</h4><p>他边吟边走，远远望见灯影里，一个丫鬟肩上斜挑一盏彩鸾灯，后面有个女子缓缓走来。那女子梳着凤凰般的高髻，乌发铺开如云，两道细眉弯弯，像扫上去的新月。妩媚出自天生，娇姿格外出众。舜美一看见她，满身醉意顿时醒了，猛地挺直身子，整好帽子，摆出一副长颈汤瓶似的架势，摇摇摆摆走了过来。
+他为什么摆出这副模样？原来惯会调情的人，头一面见着就要使点手段。凡是萍水相逢，有好几种试探人家心思的法子。爱风流的公子哥儿们，听我把这套调情的门道讲上几句：</p></div></div><div class="pair" id="ysmy-23-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>雅容賣俏，鮮服誇豪。遠覷近觀，只在雙眸傳遞；捱肩擦背，全憑健足跟隨。我既有意，自當送情；他肯留心，必然答笑。點頭須會，咳嗽便知。緊處不可放遲，閒中偏宜著鬧。訕語時，口要緊；刮涎處，臉須皮。冷面撇清，還察其中真假；回頭攬事，定知就裏應承。說不盡百計討探，湊成來十分機巧。假饒心似鐵，弄得意如糖。</p></div><div class="modern"><h4>白话 · 19</h4><p>摆出文雅的样子卖俏，穿上鲜亮的衣裳显阔。
+远远地瞧，近近地看，两只眼睛专管传情。挨着肩，擦着背，全靠两条好腿一路紧跟。
+我既然动了心，自然得把情意递过去。她要肯留心，必定回我一笑。她一点头，你就得领会。她一咳嗽，你就得听懂。
+紧要关头，脚下可不能放慢。没什么动静，偏要弄点热闹。搭讪时嘴得把得住关，死缠着讨好时脸皮可得厚。
+她冷着脸撇清，还得看看是真是假。她回过头来逗你，就准知道她心里应了。
+说不尽这一百种试探的花样，凑起来便是十足的机巧。任她心肠硬如铁，也能哄得她心里甜如糖。</p></div></div><div class="pair" id="ysmy-23-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>說那女子被舜美撩弄，禁持不住，眼也花了，心也亂了，腿也蘇了，腳也麻了，癡呆了半晌。四目相睃，面面有情。那女子走得緊，舜美也跟得緊；走得慢，也跟得慢；但不能交接一語。不覺又到眾安橋，橋上做賣做買，東來西去的，挨擠不過。過得眾安橋，失卻了女子所在，只得悶悶而回。開了房門，風兒又吹，燈兒又暗，枕兒又寒，被兒又冷，怎生睡得？心裏丟不下那個女子，思量：「再得與他一會也好。」你看世間有這等的癡心漢子，實是好笑。正是：</p></div><div class="modern"><h4>白话 · 20</h4><p>再说那女子给舜美这么一逗，哪里还把持得住？眼也花了，心也乱了，腿也酥了，脚也麻了，愣了好半天。四只眼睛互相瞟着，两张脸上都有情意。女子走得快，舜美就跟得快，女子走得慢，他也跟得慢。只是始终没能搭上一句话。
+不知不觉又到了众安桥。桥上做买卖的、东来西往的，挤得水泄不通。好容易挤过众安桥，女子却不见了，舜美只得闷闷不乐地回去。打开房门，风儿又吹，灯儿又暗，枕头又寒，被子又冷，怎么睡得着？心里放不下那个女子，想着：“哪怕能再见她一面也好啊。”你看世上竟有这样痴心的汉子，实在好笑。正是：</p></div></div><div class="pair" id="ysmy-23-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>半窗花影模糊月，一段春愁著摸人。</p></div><div class="modern"><h4>白话 · 21</h4><p>花影映了半扇窗，月色朦胧，
+一段春愁，缠得人无处躲藏。</p></div></div><div class="pair" id="ysmy-23-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>舜美甫能夠捱到天明，起來梳裹了。三餐已畢，只見街市上人，又早收拾看燈。舜美身心按捺不下，急忙關閉房門，逕往夜來相遇之處。立了一會，轉了一會，尋了一會，靠了一會，呆了一會，只是等不見那女子來。遂調《如夢令》一詞消遣，云：</p></div><div class="modern"><h4>白话 · 22</h4><p>舜美好容易挨到天亮，起身梳洗穿戴。一天三顿饭吃过，只见街市上的人又早早收拾起来，要出门看灯。舜美再也按捺不住，急忙锁上房门，直奔昨夜相遇的地方。站了一会儿，转了一会儿，找了一会儿，倚着歇了一会儿，又发了一会儿呆，总等不见那女子来。便填了首《如梦令》消磨时光：</p></div></div><div class="pair" id="ysmy-23-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>「燕賞良宵無寐，笑倚東風殘醉。未審那人兒，今夕玩游何地？留意，留意，幾度欲歸還滯。」</p></div><div class="modern"><h4>白话 · 23</h4><p>“赏玩这美好的夜晚，哪里睡得着，
+带着几分残醉，含笑倚在东风里。
+不知那个人儿，
+今夜又在哪儿游玩？
+留心看，留心看，
+几次想要回去，又停下脚来。”</p></div></div><div class="pair" id="ysmy-23-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>吟畢，又等了多時。正爾要回，忽見小鬟挑著彩鸞燈，同那女子從人叢中挨將出來。那女子瞥見舜美，笑容可掬，況舜美也約莫著有五六分上手。那女子逕往鹽橋，進廣福廟中拈香。禮拜已畢，轉入後殿。舜美隨於後。那女子偶爾回頭，不覺失笑一聲。舜美呆著老臉，陪笑起來。他兩個挨挨擦擦，前前後後，不復顧忌。那女子回身捽袖中，遺下一個同心方勝兒。舜美會意，俯而拾之，方就燈下拆開一看，乃是一幅花箋紙。不看萬事全休，只因看了，直教一個秀才害了一二年鬼病相思，險些送了一條性命。你道花箋上寫的甚麼文字？原來也是個《如夢令》，詞云：</p></div><div class="modern"><h4>白话 · 24</h4><p>吟完，又等了好久。正要回去，忽见那小丫鬟挑着彩鸾灯，跟女子一道从人丛里挤了出来。女子一眼瞥见舜美，满脸是笑。舜美也估摸着，这事已有五六分把握了。
+女子直奔盐桥，走进广福庙里上香。拜罢，转入后殿。舜美紧随其后。女子偶然回头，忍不住扑哧一笑，舜美厚着脸皮，也陪着笑起来。两人挤挤挨挨，一前一后，再没什么顾忌。女子转过身，衣袖一抖，落下一只折成同心方胜形状的纸结。舜美会意，弯腰拾起来，凑到灯下拆开一看，原来是一张带花纹的信笺。
+这一眼不看，倒也罢了。只因看了，竟叫这秀才害上一两年见鬼的相思病，险些送了一条命。你说花笺上写着什么？原来也是一首《如梦令》，词里写道：</p></div></div><div class="pair" id="ysmy-23-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>「邂逅相逢如故，引起春心追慕。高掛彩鸞燈，正是兒家庭戶。那步，那步，千萬來宵垂顧。」</p></div><div class="modern"><h4>白话 · 25</h4><p>“偶然相逢，却像早已相识，
+从此春心萌动，一味把你爱慕。
+门前高挂着彩鸾灯，
+那里便是我家。
+请移步，请移步，
+明天夜里千万赏光前来。”</p></div></div><div class="pair" id="ysmy-23-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>詞後復書云：「女之敝居，十官子巷中，朝南第八家。明日父母兄嫂趕江干舅家燈會，十七日方歸，止妾與侍兒小英在家。敢邀仙郎惠然枉駕，少慰鄙懷。妾當焚香掃門，迎候翹望。妾劉素香拜柬。」舜美看了多時，喜出望外。那女子已去了，舜美步歸邸舍，一夜無眠。</p></div><div class="modern"><h4>白话 · 26</h4><p>词后又写道：“小女子住在十官子巷里，朝南的第八家。明天父母兄嫂都到江边舅舅家去赶灯会，十七日才回来。家里只有我和丫鬟小英。斗胆请郎君屈驾光临，稍稍安慰我这颗心。我当烧好香，扫净门前，翘首等候。刘素香拜上。”舜美拿着看了好半天，喜出望外。那女子已经走了。舜美步行回到客店，整夜没合眼。</p></div></div><div class="pair" id="ysmy-23-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>次早又是十五日。舜美捱至天晚，便至其處。不敢造次突入，乃成《如夢令》一詞，來往歌云：</p></div><div class="modern"><h4>白话 · 27</h4><p>第二天一早，已是正月十五。舜美熬到天黑，便来到素香说的地方。他不敢冒冒失失闯进去，就填了一首《如梦令》，在门口来回走着唱道：</p></div></div><div class="pair" id="ysmy-23-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>「漏滴銅壺聲咽，風送金猊香烈。一見彩鑾燈，頓使狂心煩熱。應說，應說，昨夜相逢時節。」</p></div><div class="modern"><h4>白话 · 28</h4><p>“铜漏壶里水滴声幽咽，
+风送来金狮香炉里浓浓的香气。
+一见那盏彩鸾灯，
+这颗痴狂的心顿时热得发慌。
+该说说，该说说，
+昨夜你我相逢的那一刻。”</p></div></div><div class="pair" id="ysmy-23-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>女子聽得歌聲，掀簾而出，果是燈前相見可意人兒。遂迎迓到於房中，吹滅銀燈，解衣就枕。他兩個正是曠夫怨女相見，如餓虎逢羊，蒼蠅見血，那有工夫問名敘禮？且做一班半點兒事。</p></div><div class="modern"><h4>白话 · 29</h4><p>女子听见歌声，掀帘出来，果然是灯前见过的那位意中人。便把他迎到房里，吹灭银灯，解开衣裳，同枕而卧。一个是久未有伴的男子，一个是满怀幽怨的姑娘，相逢就像饿虎遇上羊，苍蝇见了血，哪还有工夫互问姓名、客气见礼？先且亲热一番。</p></div></div><div class="pair" id="ysmy-23-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>有《南鄉子》一首，單題著交歡趣向。道是：</p></div><div class="modern"><h4>白话 · 30</h4><p>有一首《南乡子》，专写两人欢爱的滋味。唱道：</p></div></div><div class="pair" id="ysmy-23-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>粉汗濕羅衫，為雨為雲底事忙？兩隻腳兒肩上閣，難當！顰蹙春山入醉鄉。忒殺太顛狂，口口聲聲叫我郎。舌送丁香嬌欲滴，初嘗。非蜜非糖滋味長。</p></div><div class="modern"><h4>白话 · 31</h4><p>香汗和着脂粉，湿透了罗衫，
+翻云覆雨，忙的是哪一桩？
+两只小脚搁在肩头上，
+真叫人受不住！
+秀眉紧蹙，恍惚如入醉乡。
+实在太痴狂，
+一声又一声，叫着“我的郎”。
+红润的小舌送来丁香般的芬芳，娇嫩欲滴，
+才尝第一回，
+既不是蜜，也不是糖，滋味却绵长。</p></div></div><div class="pair" id="ysmy-23-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>兩個講歡已罷，舜美曰：「僕乃途路之人，荷承垂盼，以凡遇仙。自思白面書生，愧無纖毫奉報。」素香撫舜美背曰：「我因愛子胸中錦繡，非圖你囊裏金珠。」舜美稱謝不已。素香忽然長歎，流淚而言曰：「今日已過，明日父母回家，不能復相聚矣。如之奈何？」兩個沉吟半晌，計上心來。素香曰：「你我莫若私奔他所，免使兩地永抱相思之苦，未知郎意何如？」舜美大喜曰：「我有遠族，見在鎮江五條街，開個招商客店，可往依焉。」素香應允。</p></div><div class="modern"><h4>白话 · 32</h4><p>两人欢爱过后，舜美说：“我不过是个过路人，承蒙你看得起，就像凡人遇见了仙女。只想到自己是个白面书生，没一星半点东西能报答你，实在惭愧。”素香抚着舜美的背，说：“我爱的是你胸中的锦绣才华，又不图你口袋里的黄金珠宝。”舜美连连道谢。
+素香忽然长叹一声，落下泪来，说：“今天一过，明天父母就回家了，咱们再也不能相聚。这可怎么办呢？”两人低头想了好一会儿，心里有了个主意。素香说：“你我不如一起私奔到别处，免得永远分在两地，受相思的苦。不知道郎君的意思怎么样？”舜美大喜：“我有个远房亲戚，眼下在镇江五条街开了家招待客商的客店，咱们可以去投靠他。”素香答应了。</p></div></div><div class="pair" id="ysmy-23-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>是夜，素香收拾了一包金珠，也妝做一個男兒打扮，與舜美攜手迤邐而行。將及二鼓，方纔行到北關門下。你道因何三四里路，走了許多時光？只為那女子小小一雙腳兒，只好在屧廊緩步，芳徑輕移，擎擡繡閣之中，出沒湘裙之下。腳又穿著一雙大靴，教他跋長途，登遠道，心中又慌，怎地的拖得動？且又城中人要出城，城外人要入城，兩下不免撒手，前後隨行。出得第二重門，被人一湧，各不相顧。那女子逕出城門，從半塘橫去了。舜美慮他是婦人，身體柔弱，挨擠不出去，還在城裏也不見得，急回身尋問把門軍士。軍士說道：「適間有個少年秀才，尋問同輩，回未半里多地。」舜美自思：「一條路往錢塘門，一條路往師姑橋，一條路往褚家堂，三四條叉路，往那一條好？」躊躇半晌，只得依舊路趕去。至十官子巷，那女子家中，門已閉了，悄無人聲。急急回至北關門，門又閉了。整整尋了一夜。</p></div><div class="modern"><h4>白话 · 33</h4><p>这一夜，素香收拾了一包黄金珠宝，也扮成个男子模样，同舜美手拉手，慢慢往前走。快到二更，才走到北关门下。你说才三四里路，怎么走了那么久？只因那女子一双小脚，平常只宜在响屧廊上缓缓漫步，在花香小径上轻轻挪移，在绣楼里抬一抬，在细绢裙下露一露。如今脚上又套了一双大靴子，叫她赶长路，走远道，心中又慌，哪还拖得动脚？
+偏偏城里的人要出城，城外的人要进城。两人免不了松开手，一前一后跟着走。</p><p>刚出第二道门，人群一涌，便彼此照应不上了。女子径直出了城门，从半塘横穿过去。舜美却想，她是个女人，身子单弱，挤不出去，说不定还在城里，忙回头去问守门的军士。军士说：“刚才有个年轻秀才，也在找同行的人，才往回走，不到半里地。”
+舜美心想：“一条路通钱塘门，一条路通师姑桥，一条路通褚家堂。这三四条岔路，走哪一条才好？”迟疑了半天，只得沿原路追去。赶到十官子巷那女子家里，门已关了，静悄悄没个人声。急忙再赶回北关门，城门也关上了。就这样整整找了一夜。</p></div></div><div class="pair" id="ysmy-23-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>巴到天明，挨門而出。至新馬頭，見一夥人圍得緊緊的，看一隻繡鞋兒。舜美認得是女子脫下之鞋，不敢開聲。眾人說：「不知何人家女孩兒，為何事來，溺水而死，遺鞋在此。」舜美聽罷，驚得渾身冷汗。復到城中探信，滿城人喧嚷，皆說十官子巷內劉家女兒，被人拐去，又說投水死了，隨處做公的緝訪。這舜美自因受了一晝夜辛苦，不曾吃些飯食；況又痛傷那女子死於非命，回至店中，一臥不起，寒熱交作，病勢沉重將危。正是：</p></div><div class="modern"><h4>白话 · 34</h4><p>好容易盼到天亮，他挤着城门出去。走到新码头，见一群人围得严严实实，正在看一只绣花鞋。舜美认出是那女子脱下来的鞋，不敢作声。众人说：“不知是哪家的姑娘，不知为了什么事来的，淹死在水里，把鞋留在这儿了。”
+舜美一听，吓出一身冷汗。又回城里打听消息，满城嚷嚷，都说十官子巷刘家的女儿叫人拐走了，又说是投水死了，到处都有公差查访。舜美本已辛苦了一天一夜，没吃一点东西，又为那女子横死伤心，回到客店，往床上一躺，再也起不来了。身上一阵冷一阵热，病势沉重，眼看性命垂危。正是：</p></div></div><div class="pair" id="ysmy-23-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>相思相見知何日，多病多愁損少年。</p></div><div class="modern"><h4>白话 · 35</h4><p>日夜相思，不知何日才能相见？
+多病又多愁，消磨了少年的好年华。</p></div></div><div class="pair" id="ysmy-23-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>且不說舜美臥病在牀。卻說劉素香自北關門失散了舜美，從二更直走到五更，方至新馬頭。自念：「舜美尋我不見，必然先往鎮江一路去了。」遂暗暗地脫下一隻繡花鞋在地。為甚的？他惟恐家中有人追趕，故托此相示，以絕父母之念。素香乘天未明，賃舟沿流而去。數日之間，雖水火之事，亦自謹慎，梢人亦不知其為女人也。比至鎮江，打發舟錢登岸，隨路物色，訪張舜美親族。又忘其姓名、居止，問來問去，看看日落山腰，又無宿處。偶至江亭，少憩之次。此時乃是正月二十二日，況是月出較遲。是夜，夜色蒼然，漁燈隱映，不能辨認咫尺。素香自思：「為他拋離鄉井，父母兄弟又無消息，不若從浣紗女游於江中。」哭了多時，只恨那人不知妾之死所。不覺半夜光景，亭隙中射下月光來。遂移步凭欄，四顧澄江，渺茫千里。正是：</p></div><div class="modern"><h4>白话 · 36</h4><p>暂且不说舜美卧病在床。再说刘素香在北关门跟舜美失散，从二更一直走到五更，才到新码头。心想：“舜美找不着我，准是先往镇江那一路去了。”便悄悄脱下一只绣花鞋，留在地上。为什么？她怕家里派人追赶，故意留下这个假象，好叫父母死了找她的心。
+素香趁天还没亮，雇船顺流而去。几天里，连大小便都格外小心，船夫也看不出她是个女人。到了镇江，付了船钱上岸，一路寻找打听张舜美的亲戚。</p><p>偏又忘了那人的姓名和住处。问来问去，眼看太阳落到半山腰，连个住处也没有。偶然走到江边一座亭子里，坐下歇脚。
+这天是正月二十二，月亮出来得又迟。夜色苍茫，渔灯若隐若现，近在眼前的东西也看不清。素香心想：“我为他抛下了故乡，父母兄弟又全无消息，不如追随那浣纱的西施，一同到江水里去吧。”哭了许久，只恨心上人连自己死在哪儿都不知道。不觉已到半夜，月光从亭子的缝隙中照了下来。她移步靠在栏杆上，放眼四望，一江澄澈的水，浩渺千里。正是：</p></div></div><div class="pair" id="ysmy-23-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>一江流水三更月，兩岸青山六代都。</p></div><div class="modern"><h4>白话 · 37</h4><p>三更的月亮照着一江流水，
+两岸青山环抱着六朝故都。</p></div></div><div class="pair" id="ysmy-23-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>素香嗚嗚咽咽，自言自語，自悲自歎，不覺亭角暗中，走出一個尼師，向前問曰：「人耶？鬼耶？何自苦如此？」素香聽罷，答曰：「荷承垂問，敢不實告。妾乃浙江人也，因隨良人之任，前往新豐。卻不思慢藏誨盜，梢子因瞰良人囊金、賤妾容貌，輒起不仁之心。良人、婢僕皆被殺害，獨留妾一身。梢子欲淫污妾，妾誓死不從。次日梢子飲酒大醉，妾遂著先夫衣冠，脫身奔逃，偶然至此。」素香難以私奔相告，假托此一段說話。尼師聞之，愀然曰：「老身在施主家，渡江歸遲，天遣到此亭中與娘子相遇，真是前緣。娘子肯從我否？」素香曰：「妾身回視家鄉，千山萬水。得蒙提挈，乃再生之賜。」尼師曰：「出家人以慈悲方便為本，此分內事，不必慮也。」素香拜謝。</p></div><div class="modern"><h4>白话 · 38</h4><p>素香呜呜咽咽，自言自语，独自悲叹。不料从亭角暗处走出个尼姑，上前问道：“你是人还是鬼？何苦这样折磨自己？”素香听了，回答说：“多谢师父垂问，我怎敢不说实话？我是浙江人，跟着丈夫去新丰上任。没想到财物没藏好，招来了贼心。船夫瞧见丈夫袋里的黄金，又看上我的容貌，就起了歹念。丈夫和婢女仆人全被杀害，单留我一个。船夫想糟蹋我，我誓死不肯。第二天船夫喝醉了酒，我便穿戴上亡夫的衣帽，脱身逃了出来，偶然走到这里。”
+素香不好把私奔的事告诉她，编了这一段话。尼姑听了，神情悲悯地说：“我刚从施主家里出来，过江回来晚了。上天安排我来这亭里跟娘子相遇，真是前世的缘分。娘子肯跟我走吗？”素香说：“我回头望家乡，隔着千山万水。师父肯拉我一把，真是给了我第二条命。”尼姑说：“出家人以慈悲为怀，给人行方便本是分内的事，不必多虑。”素香拜谢。</p></div></div><div class="pair" id="ysmy-23-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>天明，隨至大慈庵。屏去俗衣，束髮簪冠，獨處一室。諸品經咒，目過輒能成誦。旦夕參禮神佛，拜告白衣大士，並持大士經文，哀求再會。尼師見其貞順，自謂得人，不在話下。</p></div><div class="modern"><h4>白话 · 39</h4><p>天一亮，素香便跟她到了大慈庵。脱下俗家衣裳，束起头发，戴上冠，独自住一间屋子。各样经文咒语，她过眼就能背诵。早晚礼拜神佛，向白衣观音祈祷，又虔心诵读观音经，苦求能和舜美再见一面。尼姑见她贞静温顺，自觉收了个好弟子，暂且不提。</p></div></div><div class="pair" id="ysmy-23-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>再說舜美在那店中，延醫調治，日漸平復。不肯回鄉，只在邸舍中溫習經史。光陰荏苒，又逢著上元燈夕。舜美追思去年之事，仍往十官子巷中一看。可憐景物依然，只是少個人在目前。悶悶歸房，因誦秦少遊學士所作《生查子》，詞云：</p></div><div class="modern"><h4>白话 · 40</h4><p>再说舜美在客店里请医生调治，身体一天天复原。他不肯回乡，只留在客店里温习经书史籍。时光流过，又到了元宵灯夜。舜美想起去年的事，照旧到十官子巷里去看了一回。可怜景物还是老样子，只少了眼前那个人。闷闷地回房，吟起秦少游学士填的一首《生查子》。词里说：</p></div></div><div class="pair" id="ysmy-23-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>「去年元夜時，花市燈如晝。月在柳梢頭，人約黃昏後。</p></div><div class="modern"><h4>白话 · 41</h4><p>“去年元宵那一夜，
+花市里灯光明亮，像白天一样。
+月亮升到柳梢头，
+我跟心上人约在黄昏以后相见。</p></div></div><div class="pair" id="ysmy-23-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>今年元夜時，月與燈依舊。不見去年人，淚濕春衫袖。」</p></div><div class="modern"><h4>白话 · 42</h4><p>今年又是元宵夜，
+月亮和灯火还是老样子。
+偏偏见不着去年的那个人，
+眼泪把春衫的袖子都打湿了。”</p></div></div><div class="pair" id="ysmy-23-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>舜美無情無緒，灑淚而歸。慚愧物是人非，悵然絕望，立誓終身不娶，以答素香之情。</p></div><div class="modern"><h4>白话 · 43</h4><p>舜美什么兴致也没有，流着眼泪回来。眼见景物没变，人却不在了，既觉惭愧，又惆怅绝望，便发誓终身不娶，以报答素香的一片深情。</p></div></div><div class="pair" id="ysmy-23-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>在杭州倏忽三年，又逢大比，舜美得中首選解元。赴鹿鳴宴罷，馳書歸報父母，親友賀者填門。數日後，將帶琴、劍、書籍，上京會試。一路風行露宿。舟次鎮江江口，將欲渡江，忽狂風大作。移舟傍岸，少待風息。其風數日不止，只得停泊在彼。</p></div><div class="modern"><h4>白话 · 44</h4><p>在杭州一晃三年，又逢大考。舜美乡试中了第一名，成了解元。参加完宴请新科举人的鹿鸣宴，赶紧写信回去给父母报喜。前来道贺的亲友挤满了门。
+几天后，他带上琴、剑和书籍，上京参加会试。一路风餐露宿，船停在镇江江口，正要渡江，忽然狂风大作。只得把船移到岸边，等风小些再走。谁知大风好几天也不停，只好在那儿一直泊着。</p></div></div><div class="pair" id="ysmy-23-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>且說劉素香在大慈庵中，荏苒首尾三載。是夜，忽夢白衣大士報云：「爾夫明日來也。」恍然驚覺，汗流如雨。自思：「平素未嘗如此，真是奇怪！」不言與師知道。</p></div><div class="modern"><h4>白话 · 45</h4><p>再说刘素香在大慈庵里，前前后后也住了三年。这天夜里，忽然梦见白衣观音来报信：“你丈夫明天就来了。”一下子惊醒，汗如雨下。心想：“平常从来没做过这样的梦，真是奇怪！”她没把这事告诉师父。</p></div></div><div class="pair" id="ysmy-23-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>舜美等了一日又是一日，心中好生不快，遂散步獨行，沿江閒看。行至一松竹林中，中有小庵，題曰「大慈之庵」，清雅可愛。趨身入內，庵主出迎，拉至中堂供茶。也是天使其然，劉素香向窗楞中一看，諕得目睜口呆，宛如酒醒夢覺。尼師忽入換茶，素香乃具道其由。尼師出問曰：「相公莫非越州張秀才乎？」舜美駭然曰：「僕與吾師素昧平生，何緣垂識？」尼師又問曰：「曾娶妻否？」舜美簌簌淚下，乃應曰：「曾有妻劉氏素香，因三載前元宵夜觀燈失去，未知存亡下落。今僕雖不才，得中解元，便到京得進士，終身亦誓不再娶也。」師遂呼女子出見。兩個抱頭慟哭。多時，收淚而言曰：「不意今生再得相見！」悲喜交集，拜謝老尼。乃沐浴更衣，詣大士前焚香百拜。次以白金百兩，段絹二端，奉尼師為壽。兩下相別，雙雙下舟。真個似缺月重圓，斷弦再續，大喜不勝。</p></div><div class="modern"><h4>白话 · 46</h4><p>舜美等了一天又一天，心里很不痛快，便独自出去散步，沿江闲看。走到一片松竹林里，见林中有座小庵，题着“大慈之庵”四个字，清幽雅致，十分可爱。舜美快步走进去，庵主出来迎接，拉他到正堂奉茶。
+也是上天有意安排，刘素香往窗棂外一看，惊得瞪大了眼睛，张着嘴说不出话，恍如醉后醒来，又像大梦初醒。尼姑进来换茶，素香便把前因后果全告诉了她。尼姑出去问道：“相公莫非是越州的张秀才？”</p><p>舜美惊讶地说：“我跟师父素不相识，您怎么会认得我？”尼姑又问：“可曾娶妻？”
+舜美眼泪簌簌直落，回答说：“我曾有妻子刘氏，名叫素香。三年前元宵夜看灯时走散了，至今不知是生是死，流落何处。如今我虽没多大本事，也已中了个解元，就算上京再中了进士，也立誓这辈子决不再娶。”
+尼姑这才叫女子出来相见。两人抱头痛哭了好半天，收住眼泪说：“想不到这辈子还能见着你！”两人悲喜交集，拜谢老尼姑。</p><p>随后沐浴更衣，到观音像前上香，磕了一百个头。又拿出白银一百两、缎绢两匹，奉给师父做贺礼。辞别师父，两人一同上船。真像缺了的月亮又圆了，断了的琴弦又接上了，欢喜得不得了。</p></div></div><div class="pair" id="ysmy-23-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>一路至京，連科進士，除授福建興化府莆田縣尹。謝恩回鄉，路經鎮江，二人復訪大慈庵，贈尼師金一笏。回至杭州，逕到十官子巷，投帖拜望。劉公看見車馬臨門，大紅貼子寫著「小婿張舜美」，只道誤投了。正待推辭，只見少年夫婦，都穿著朝廷命服，雙雙拜於庭下。父母兄嫂見之大驚，悲喜交集。丈母道：「因元宵失卻我兒，聞知投水身死，我們苦得死而復生。不意今日再得相會，況得此佳婿，劉門之幸。」乃大排筵會，作賀數日，令小英隨去。二人別了丈人、丈母，到家見了父母。舜美告知前事，令妻出拜公姑。張公、張母大喜過望，作宴慶賀。不數日，同妻別父母，上任去訖。久後，舜美官至天官侍郎，子孫貴盛。有詩為證：</p></div><div class="modern"><h4>白话 · 47</h4><p>一路到了京城，舜美接着又中了进士，授福建兴化府莆田县尹。谢恩回乡时路过镇江，两人又去大慈庵探望，送给师父一锭黄金。回到杭州，直奔十官子巷，递上名帖求见。刘老爹见车马停在门前，大红帖子上写着“小婿张舜美”，只当是送错了人家。正要推辞，忽见一对年轻夫妻，都穿着朝廷颁给的礼服，双双拜倒在院子里。
+父母兄嫂一见，大吃一惊，悲喜交集。丈母娘说：“自从元宵节丢了女儿，又听说她投水死了，我们伤心得死去活来。没想到今天还能相见，又得了这样一个好女婿，实在是刘家的福气！”当下大摆筵席，庆贺好几天，又叫小英跟着他们去。
+两人辞别岳父岳母，回到张家见父母。舜美把往事说了，叫妻子出来拜见公婆。张老爹、张妈妈喜出望外，也摆酒庆贺。没过几天，舜美便同妻子辞别父母，上任去了。后来舜美官至吏部侍郎，子孙显贵兴旺。有诗为证：</p></div></div><div class="pair" id="ysmy-23-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>間別三年死復生，潤州城下念多情。今宵然燭頻頻照，笑眼相看分外明。</p></div><div class="modern"><h4>白话 · 48</h4><p>分别三年，死去的人竟又活了回来，
+润州城下，相逢时才知彼此一往情深。
+今夜点着蜡烛，一遍遍照着看，
+两人含笑相望，眼睛分外明亮。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B722.html#ysmy-22">上一篇 · 木绵庵郑虎臣报冤</a> <a href="%E5%8D%B724.html#ysmy-24">下一篇 · 杨思温燕山逢故人</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

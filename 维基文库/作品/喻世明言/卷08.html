@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷八 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷八</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-08">吴保安弃家赎友</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-08">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC08%E5%8D%B7&amp;oldid=1566575" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-08" tabindex="-1"><p class="kicker">喻世明言 · 卷八</p><h2>吴保安弃家赎友</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E7%94%9F%E6%AD%BB%E4%B9%8B%E4%BA%A4">生死之交</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%B5%8E%E4%BF%98">赎俘</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%8A%A5%E6%81%A9">报恩</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%A4%AB%E5%A6%BB%E7%A6%BB%E6%95%A3">夫妻离散</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%8D%90%E8%B4%A4">荐贤</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-08">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC08%E5%8D%B7&amp;oldid=1566575" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-08">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>郭仲翔随李蒙南征，接到素未谋面的同乡吴保安来信，当即荐他入幕。不料唐军中伏，仲翔被俘，赎价一千匹绢。保安替他奔走长安，却得知郭相已死。他离家经商十年，凑得七百匹绢。妻子张氏带儿寻夫，遇上新任都督杨安居，安居又借出官绢四百匹。保安先赎仲翔，两个朋友这才头一回见面。</p><p>多年后仲翔到彭山寻访恩人，保安夫妇已病故六年。仲翔忍着脚上钉伤复发的疼痛，亲背两人遗骨返乡安葬，与他们的儿子吴天祐守墓三年。他给天祐授经、娶亲、分家财，又上疏让官。朝廷另授天祐岚谷县尉，仲翔仍任岚州长史。后人建双义祠祭祀郭、吴二人。</p></section><p class="note">第5、14、21段保留贡禹弹冠、李广数奇、解骖赎人等典故的意思。第13段“旗薹”作旗台，第32段“岳阳金”所指未详。第31段所缺“三分之一”为人物约说，七百匹加四百匹，多出百匹另作使费。第39段叙年、奏表所称“故乡”和正文各照原说。第43段诗作“平阳”，第6、44、50段作“武阳”。第45段“守幕”据受吊情境译作守灵。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-08-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>古人結交惟結心，今人結交惟結面。結心可以同死生，結面那堪共貧賤？九衢鞍馬日紛紜，追攀送謁無晨昏。座中慷慨出妻子，酒邊拜舞猶弟兄。一關微利已交惡，況復大難肯相親？君不見，當年羊、左稱死友，至今史傳高其人。</p></div><div class="modern"><h4>白话 · 1</h4><p>古人交朋友，交的是心。今人交朋友，交的只是一张脸。心交的朋友能同生共死，面子上的朋友，哪能跟你一起受穷受苦？
+大路上天天车马纷纷，攀交情、迎来送往、登门拜访，从早忙到晚。席间爽快地请出妻儿相见，喝着酒又是下拜又是起舞，亲如兄弟。一牵扯到丁点利益，交情就坏了，何况遇上大难，还肯亲近你吗？
+你看当年羊角哀、左伯桃，号称生死之交，到今天史传里还推崇他们的为人。</p></div></div><div class="pair" id="ysmy-08-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這篇詞名為《結交行》，是嘆末世人心險薄，結交最難。平時酒杯往來，如兄若弟；一遇虱大的事，纔有些利害相關，便爾我不相顧了。真個是：</p></div><div class="modern"><h4>白话 · 2</h4><p>这首歌叫《结交行》，感叹的是世道衰微，人心险恶浇薄，交朋友最难。平时你敬我一杯，我敬你一杯，像亲兄弟似的。碰上虱子那么大的一点事，只要牵涉丁点利害，你就不管我，我也不管你了。真是这么回事。</p></div></div><div class="pair" id="ysmy-08-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>酒肉弟兄千個有，落難之中無一人。</p></div><div class="modern"><h4>白话 · 3</h4><p>酒肉兄弟能有一千个，等你落难时，一个也不见。</p></div></div><div class="pair" id="ysmy-08-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>還有朝兄弟，暮仇敵，纔放下酒杯，出門便彎弓相向的。所以陶淵明欲息交，嵇叔夜欲絕交，劉孝標又做下《廣絕交論》，都是感慨世情，故為忿激之譚耳。如今我說的兩個朋友，卻是從無一面的。只因一點意氣上相許，後來患難之中，死生相救，這纔算做心交至友。正是：</p></div><div class="modern"><h4>白话 · 4</h4><p>还真有早上是兄弟，晚上成仇敌的，酒杯才放下，一出门就拉开弓互相瞄准。所以陶渊明想断了跟人来往的念头，嵇叔夜要跟人绝交，刘孝标又写了一篇《广绝交论》，都是有感于世态人情，才说出这些愤激的话来。今天我要讲的这两个朋友，起先竟连一面也没见过。只因彼此意气相投，认定了对方，后来身处患难，竟能生死相救。这样的朋友，才算得上交心的至交。正是这么两句。</p></div></div><div class="pair" id="ysmy-08-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>說來貢禹冠塵動，道破荊卿劍氣寒。</p></div><div class="modern"><h4>白话 · 5</h4><p>谈起这段交情，能震落贡禹帽上的灰尘，说到动人处，连荆轲的剑也要泛起寒光。</p></div></div><div class="pair" id="ysmy-08-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>話說大唐開元年間，宰相代國公郭震，字元振，河北武陽人氏。有侄兒郭仲翔，才兼文武，一生豪俠尚氣，不拘繩墨，因此沒人舉薦。他父親見他年長無成，寫了一封書，教他到京參見伯父，求個出身之地。元振謂曰：「大丈夫不能掇巍科，登上第，致身青雲；亦當如班超、傅介子，立功異域，以博富貴。若但借門第為階梯，所就豈能遠大乎？」仲翔唯唯。</p></div><div class="modern"><h4>白话 · 6</h4><p>话说大唐开元年间，宰相代国公郭震，字元振，河北武阳人。他有个侄子郭仲翔，文武双全，一向为人豪爽，好打抱不平，凡事不肯受规矩约束，所以没人举荐他。父亲见他年纪不小了还没什么成就，写了一封信，叫他到京城去见伯父，求个出头的门路。
+郭元振对他说，“男子汉就算不能在科场上夺得好名次，高中及第，平步青云，也该像班超、傅介子那样，到异域去立功，挣一份富贵。单拿自家门第当台阶，能有多大出息？”仲翔连声称是。</p></div></div><div class="pair" id="ysmy-08-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>適邊報到京：南中洞蠻作亂。原來武則天娘娘革命之日，要買囑人心歸順，只這九溪十八洞蠻夷，每年一小犒賞，三年一大犒賞。到玄宗皇帝登極，把這犒賞常規都裁革了。為此群蠻一時造反，侵擾州縣。朝廷差李蒙為姚州都督，調兵進討。李蒙領了聖旨，臨行之際，特往相府辭別，因而請教。郭元振曰：「昔諸葛武侯七擒孟獲，但服其心，不服其力。將軍宜以慎重行之，必當制勝。舍侄郭仲翔，頗有才幹，今遣與將軍同行。俟破賊立功，庶可附驥尾以成名耳。」即呼仲翔出，與李蒙相見。李蒙見仲翔一表非俗，又且當朝宰相之侄，親口囑托，怎敢推委。即署仲翔為行軍判官之職。仲翔別了伯父，跟隨李蒙起程。</p></div><div class="modern"><h4>白话 · 7</h4><p>正好边关有军报送到京城，南方各洞的部族反了。原来武则天改朝换代时，为了收买人心，叫大家归顺，单是这九溪十八洞的各族人，每年就有一次小赏，三年有一次大赏。到玄宗皇帝即位，把这些例行的赏赐全都裁撤了。因此各部族一齐起兵，侵扰州县。
+朝廷派李蒙做姚州都督，调兵征讨。李蒙领了圣旨，临走前特地到相府辞行，顺便请教用兵的事。郭元振说，“当初诸葛武侯七擒孟获，图的是叫他心服，光靠武力压服他可不行。将军这次出征，只要行事谨慎，一定可以取胜。我有个侄子郭仲翔，颇有点才干，如今派他跟将军一道去。等将军破敌立功，他跟在骏马尾后跑一程，也好借光成名。”说罢就叫出仲翔来跟李蒙相见。李蒙见仲翔仪表不凡，又是当朝宰相的侄子，宰相亲口托付，怎敢推辞？当即委派仲翔做行军判官。仲翔辞别伯父，跟着李蒙上路。</p></div></div><div class="pair" id="ysmy-08-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>行至劍南地方，有同鄉一人，姓吳，名保安，字永固，見任東川遂州方義尉。雖與仲翔從未識面，然素知其為人義氣深重、肯扶持濟拔人的。乃修書一封，特遣人馳送於仲翔。仲翔拆書讀之，書曰：</p></div><div class="modern"><h4>白话 · 8</h4><p>走到剑南一带，有个同乡，姓吴，名保安，字永固，正在东川遂州做方义县的县尉。他虽然从没见过仲翔，向来就知道这个人最重义气，肯扶助人、提拔人。于是写了一封信，专门派人快马送到仲翔那里。仲翔拆开一看，信上这样写。</p></div></div><div class="pair" id="ysmy-08-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>「吳保安不肖，幸與足下生同鄉里，雖缺展拜，而慕仰有日。以足下大才，輔李將軍以平小寇，成功在旦夕耳。保安力學多年，僅官一尉；僻在劍外，鄉關夢絕。況此官已滿，後任難期，恐厄選曹之格限也。稔聞足下分憂急難、有古人風。今大軍征進，正在用人之際。倘垂念鄉曲，錄及細微，使保安得執鞭從事，樹尺寸於幕府，足下丘山之恩，敢忘銜結？」</p></div><div class="modern"><h4>白话 · 9</h4><p>“吴保安不才，有幸与您生在同乡。虽然没能当面拜见，心里仰慕您已经很久了。凭您的大才，辅佐李将军去平定这点小小的变乱，眼看就能成功。我苦读多年，只做了一个县尉，远在剑门关外这偏僻地方，连做梦也回不到家乡。况且这任官已经做满，下一任还不知得等到哪一天，只怕要给选官衙门的资格限制卡住了。
+“久闻您肯替人分忧，急人之难，有古人的风范。眼下大军出征，正是用人的时候。倘若您念着同乡之情，把我这样微不足道的人也收在身边，让我有机会跟着您执鞭效劳，在军幕中立下些微功绩，您这份山一般重的恩情，我生死都要报答，怎敢忘记？”</p></div></div><div class="pair" id="ysmy-08-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>仲翔玩其書意，嘆曰：「此人與我素昧平生，而驟以緩急相委，乃深知我者。大丈夫遇知己而不能與之出力，寧不負愧乎？」遂向李蒙誇獎吳保安之才，乞徵來軍中效用。李都督聽了，便行下文帖到遂州去，要取方義尉吳保安為管記。</p></div><div class="modern"><h4>白话 · 10</h4><p>仲翔反复琢磨信里的意思，感叹道，“这个人跟我素不相识，一下子就肯把自己的难处托付给我，真是个深知我心的人。男子汉遇上知己却不能替他出力，能不惭愧吗？”便去向李蒙夸赞吴保安的才干，请求把他召到军中效力。李都督听罢，立刻发下公文送往遂州，要调方义县尉吴保安到军中做管记，掌管文书。</p></div></div><div class="pair" id="ysmy-08-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>纔打發差人起身，探馬報：「蠻賊猖獗，逼近內地。」李都督傳令：「星夜趲行。」來到姚州，正遇著蠻兵搶擄財物，不做准備，被大軍一掩，都四散亂竄，不成隊伍，殺得他大敗全輸。李都督恃勇，招引大軍，乘勢追逐五十里。天晚下寨，郭仲翔諫曰：「蠻人貪詐無比，今兵敗遠遁，將軍之威已立矣！宜班師回州，遣人宣播威德，招使內附；不可深入其地，恐墮詐謀之中。」李蒙大喝曰：「群蠻今已喪膽，不乘此機掃清溪洞，更待何時？汝勿多言，看我破賊！」</p></div><div class="modern"><h4>白话 · 11</h4><p>送公文的差人刚动身，侦察的骑兵就来报告，“敌军来势猖獗，已经逼近内地。”李都督传令，“日夜兼程，赶快进军！”来到姚州，正碰上各洞的兵丁在劫掠财物，毫无防备，叫大军突然一冲，立刻四散奔逃，乱得不成队伍，吃了场大败仗。李都督仗着自己勇猛，招呼大军乘势追了五十里。
+天黑扎营时，郭仲翔劝道，“对方又贪心又狡诈。如今他们兵败远逃，将军的威势已经立住了。该收兵回州，派人宣扬朝廷的威德，招他们归附。千万别深入他们的地盘，只怕会中了诡计。”李蒙大喝，“这帮人已经吓破了胆，不趁这个机会扫平各溪各洞，还等什么时候？你少说话，看我破敌！”</p></div></div><div class="pair" id="ysmy-08-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>次日，拔寨都起。行了數日，直到烏蠻界上。只見萬山疊翠，草木蒙茸，正不知那一條是去路。李蒙心中大疑，傳令：「暫退平衍處屯扎。」一面尋覓土人，訪問路徑。忽然山谷之中，金鼓之聲四起，蠻兵瀰山遍野而來。洞主姓蒙，名細奴邏，手執木弓藥矢，百發百中。驅率各洞蠻酋穿林渡嶺，分明似鳥飛獸奔，全不費力。唐兵陷於伏中，又且路生力倦，如何抵敵？李都督雖然驍勇，奈英雄無用武之地，手下爪牙看看將盡，嘆曰：「悔不聽郭判官之言，乃為犬羊所侮！」拔出靴中短刀，自刺其喉而死。全軍皆沒於蠻中。後人有詩云：</p></div><div class="modern"><h4>白话 · 12</h4><p>第二天，大军拔营出发。走了几天，一直来到乌蛮地界。放眼望去，重重叠叠的青山，密密层层的草木，哪里看得出该走哪条路。李蒙心里大起疑虑，传令道，“暂且退到平坦开阔的地方扎营。”一面找当地人来打听路径。忽然，山谷里四面响起锣鼓声，各洞人马漫山遍野杀了过来。洞主姓蒙，名细奴逻，手持木弓毒箭，百发百中。他率领各洞头领穿林越岭，简直像飞鸟走兽一般，毫不费力。
+唐兵陷进埋伏，又不熟路，体力也乏了，怎么抵挡得住？李都督虽然骁勇，奈何英雄无用武之地，眼看手下得力的人快死光了，叹道，“悔不该不听郭判官的话，落到叫这群犬羊欺侮的地步！”抽出靴中的短刀，往自己喉头一刺，死了。全军都葬送在各洞人马手里。后人有诗写道。</p></div></div><div class="pair" id="ysmy-08-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>馬援銅柱標千古，諸葛旗薹鎮九溪。</p></div><div class="modern"><h4>白话 · 13</h4><p>马援立下的铜柱，千古留名，诸葛亮的旗台，威镇九溪。</p></div></div><div class="pair" id="ysmy-08-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>何事唐師皆覆沒？將軍姓李數偏奇。</p></div><div class="modern"><h4>白话 · 14</h4><p>唐军为什么全军覆没？怪只怪那位将军姓李，命运偏偏坎坷。</p></div></div><div class="pair" id="ysmy-08-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>又有一詩，專咎李都督不聽郭仲翔之言，以自取敗。詩云：</p></div><div class="modern"><h4>白话 · 15</h4><p>另有一首诗，专门责怪李都督不听郭仲翔的话，自取失败。诗里说。</p></div></div><div class="pair" id="ysmy-08-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>不是將軍數獨奇，懸軍深入總堪危。</p></div><div class="modern"><h4>白话 · 16</h4><p>哪里是这位将军偏巧命不好？孤军深入敌境，什么时候都危险。</p></div></div><div class="pair" id="ysmy-08-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>當時若聽還師策，總有群蠻誰敢窺？</p></div><div class="modern"><h4>白话 · 17</h4><p>当初要是听了撤军的计策，哪怕各洞人马再多，谁敢来窥伺？</p></div></div><div class="pair" id="ysmy-08-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>其時，郭仲翔也被擄去。細奴邏見他丰神不凡，叩問之，方知是郭元振之侄，遂給與本洞頭目烏羅部下。原來南蠻從無大志，只貪圖中國財物。擄掠得漢人，都分給與各洞頭目。功多的，分得多；功少的，分得少。其分得人口，不問賢愚，只如奴僕一般，供他驅使，斫柴割草，飼馬牧羊。若是人口多的，又可轉相買賣。漢人到此，十個九個只願死，不願生。卻又有蠻人看守，求死不得，有恁般苦楚！這一陣廝殺，擄得漢人甚多。</p><p>其中多有有職位的，蠻酋一一審出，許他寄信到中國去，要他親戚來贖，獲其厚利。你想被擄的人，那一個不思想還鄉的？一聞此事，不論富家貧家，都寄信到家鄉來了。就是各人家屬，十分沒法處置的，只得罷了；若還有親有眷，挪移補湊得來，那一家不想借貸去取贖？那蠻酋忍心貪利，隨你孤身窮漢，也要勒取好絹三十疋，方准贖回；若上一等的，憑他索詐。烏羅聞知郭仲翔是當朝宰相之侄，高其贖價，索絹一千疋。</p></div><div class="modern"><h4>白话 · 18</h4><p>当时郭仲翔也被俘了。细奴逻见他气度不凡，一盘问，方知是郭元振的侄子，便把他分到本洞头目乌罗手下。说书人说，南方各洞的人向来没什么大志，只贪图中原的财物。掳到汉人，就分给各洞的头目，功劳大分得多，功劳小分得少。分来的人，不管聪明愚笨，一律当奴仆使唤，砍柴割草，喂马放羊。手里人多的，还可以转手买卖。汉人到了这里，十个里有九个宁愿死也不想活。偏又有人看守，想死也死不成，竟有这等苦楚！</p><p>
+这一仗俘获的汉人很多，其中不少有官职在身。各洞首领一一审问出来，准许他们捎信回中原，叫亲戚来赎，好从中捞一大笔钱。你想，被俘的人哪个不盼着回乡？一听这话，不管家里是富是穷，都捎了信回去。做家属的，实在走投无路，也只好罢了。只要还有亲友能帮着东挪西凑，哪家不想借钱把人赎回来？那些头领狠心贪财，哪怕是个孤身穷汉，也得勒索三十匹好绢才准赎回。身份高一等的，更是由着他们漫天要价。乌罗听说郭仲翔是当朝宰相的侄子，特意抬高赎价，开口就要一千匹绢。</p></div></div><div class="pair" id="ysmy-08-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>仲翔想道：「若要千絹，除非伯父處可辦。只是關山迢遞，怎得寄個信去？」忽然想著：「吳保安是我知己，我與他從未會面，只為見他數行之字，便力薦於李都督，召為管記。我之用情，他必諒之。幸他行遲，不與此難，此際多應已到姚州。誠央他附信於長安，豈不便乎？」乃修成一書，逕致保安。書中具道苦情及烏羅索價詳細：「倘永固不見遺棄，傳語伯父，早來見贖，尚可生還。不然，生為俘囚，死為蠻鬼，永固其忍之乎？」永固者，保安之字也。書後附一詩云：</p></div><div class="modern"><h4>白话 · 19</h4><p>仲翔想，“要凑一千匹绢，只有伯父那里办得到。可是隔着这么远的关山，怎么能捎封信去呢？”忽然想起，“吴保安是我的知己。我跟他从没见过面，只看了他写的几行字，就极力向李都督举荐，召他来做管记。我这番心意，他一定体会得到。幸亏他动身迟，没遇上这场灾难，这会儿多半已经到了姚州。要是能托他把信转送长安，岂不方便？”
+于是写好一封信，直接寄给保安。信里详细说了自己吃的苦和乌罗索要的赎价，又说，“倘若永固肯顾念我，捎个口信给我伯父，叫他早些来赎我，我还能活着回去。否则，活着做俘虏，死了做异乡鬼，永固，你忍心吗？”永固就是保安的字。信后还附了一首诗。</p></div></div><div class="pair" id="ysmy-08-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>「箕子為奴仍異域，蘇卿受困在初年。</p></div><div class="modern"><h4>白话 · 20</h4><p>“我像箕子沦为奴隶，还流落异域，又像早年出使就遭困的苏武。</p></div></div><div class="pair" id="ysmy-08-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>知君義氣深相憫，願脫征驂學古賢。」</p></div><div class="modern"><h4>白话 · 21</h4><p>知道你重义气，一定深深怜惜我，愿你效法古代的贤人，解下拉车的马来赎我。”</p></div></div><div class="pair" id="ysmy-08-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>仲翔修書已畢，恰好有個姚州解糧官，被贖放回。仲翔乘便就將此書付之。眼盼盼看著他人去了，自己不能奮飛，萬箭攢心，不覺淚如雨下。正是：</p></div><div class="modern"><h4>白话 · 22</h4><p>仲翔写完信，正巧有个姚州押运军粮的官员被家人赎了，放他回去。仲翔就趁便把信托给他。眼巴巴看人家走了，自己却不能振翅飞去，心里像万箭齐射，眼泪不由得像雨一样落下来。正是这么两句。</p></div></div><div class="pair" id="ysmy-08-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>眼看他鳥高飛去，身在籠中怎出頭？</p></div><div class="modern"><h4>白话 · 23</h4><p>眼睁睁看着别的鸟向高处飞去，自己关在笼中，怎么出得了头？</p></div></div><div class="pair" id="ysmy-08-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>不題郭仲翔蠻中之事。</p></div><div class="modern"><h4>白话 · 24</h4><p>暂且不提郭仲翔在各洞的遭遇。</p></div></div><div class="pair" id="ysmy-08-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>且說吳保安奉了李都督文帖，已知郭仲翔所薦。留妻房張氏和那新生下未周歲的孩兒在遂州住下，一主一僕飛身上路，趕來姚州赴任。聞知李都督陣亡消息，吃了一驚。尚未知仲翔生死下落，不免留神打探。恰好解糧官從蠻地放回，帶得有仲翔書信。吳保安拆開看了，好生淒慘。便寫回書一紙，書中許他取贖，留在解糧官處，囑他覷便寄到蠻中，以慰仲翔之心。忙整行囊，便望長安進發。這姚州到長安三千餘里，東川正是個順路。保安逕不回家，直到京都，求見郭元振相公。誰知一月前元振已薨，家小都扶柩而回了。</p></div><div class="modern"><h4>白话 · 25</h4><p>却说吴保安接到李都督的公文，已经知道是郭仲翔举荐了他。他把妻子张氏和尚未满周岁的孩子留在遂州，主仆二人飞快上路，赶往姚州赴任。听说李都督阵亡，大吃一惊。还不知道仲翔的下落，是死是活，便处处留心打听。正好那个运粮官获释回来，带来了仲翔的信。吴保安拆开一看，心里好生难过，便写了封回信，答应替他办赎身的事。把信留在运粮官那里，嘱咐他一有机会就送进各洞去，好宽一宽仲翔的心。
+他自己赶紧打点行李，直奔长安。姚州到长安三千多里，正好顺路经过东川。保安连家也没回，一直赶到京城，求见宰相郭元振。谁知一个月前元振已经去世，家里人都护送着灵柩回乡了。</p></div></div><div class="pair" id="ysmy-08-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>吳保安大失所望，盤纏罄盡，只得將僕、馬賣去，將來使用。復身回到遂州，見了妻兒，放聲大哭。張氏問其緣故。保安將郭仲翔失陷南中之事，說了一遍：「如今要去贖他，爭奈自家無力，使他在窮鄉懸望，我心何安？」說罷又哭。張氏勸止之，曰：「常言『巧媳婦煮不得沒米粥』，你如今力不從心，只索付之無奈了。」保安搖首曰：「吾向者偶寄尺書，即蒙郭君垂情薦拔；今彼在死生之際，以性命托我，我何忍負之？</p><p>不得郭回，誓不獨生也！」於是傾家所有，估計來只值得絹二百疋。遂撇了妻兒，欲出外為商。又怕蠻中不時有信寄來，只在姚州左近營運。朝馳暮走，東趁西奔；身穿破衣，口吃粗糲。雖一錢一粟，不敢妄費，都積來為買絹之用。得一望十，得十望百，滿了百疋，就寄放姚州府庫。眠裏夢裏只想著「郭仲翔」三字，連妻子都忘記了。整整的在外過了十個年頭，剛剛的湊得七百疋絹，還未足千疋之數。正是：</p></div><div class="modern"><h4>白话 · 26</h4><p>吴保安大失所望。盘缠花光了，只得把仆人和马都卖掉，拿卖来的钱用。回到遂州，一见妻儿，放声大哭。张氏问他缘故。保安把郭仲翔陷在南方的事讲了一遍，说，“如今要去赎他，无奈自己没有这个力量。让他在那穷乡僻壤眼巴巴地等着，我心里怎么安得下来？”说完又哭。张氏劝住他说，“常言道，再能干的媳妇，没有米也煮不出粥来。你如今心有余而力不足，也只好认了。”
+保安摇头说，“当初我不过偶然寄去一封短信，郭兄就肯这么上心，举荐提拔我。</p><p>如今他到了生死关头，把性命托付给我，我怎么忍心辜负他？赎不回郭兄，我发誓不独自活下去！”于是把家里值钱的东西全凑在一起，估算下来，只值二百匹绢。便撇下妻儿，打算出门做买卖。又怕那边随时有信捎来，只在姚州附近经营。
+他从早跑到晚，东奔西走，身上穿破衣，嘴里吃粗粮，一文钱、一粒米都不敢随便糟蹋，全攒起来买绢。有了一匹盼十匹，有了十匹盼一百匹，凑足一百匹就寄存在姚州府库里。</p><p>睡着做梦，想的也只有“郭仲翔”三个字，连妻儿都忘了。在外头整整过了十年，才刚凑到七百匹绢，离一千匹还差得远。正是这么两句。</p></div></div><div class="pair" id="ysmy-08-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>離家千里逐錐刀，只為相知意氣饒。</p></div><div class="modern"><h4>白话 · 27</h4><p>离家千里，一分一厘地挣钱，只因为对知己有一片深厚情义。</p></div></div><div class="pair" id="ysmy-08-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>十載未償蠻洞債，不知何日慰心交？</p></div><div class="modern"><h4>白话 · 28</h4><p>十年还凑不齐各洞要的赎金，哪一天才能叫知心朋友放下心来？</p></div></div><div class="pair" id="ysmy-08-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>話分兩頭。卻說吳保安妻張氏，同那幼年孩子，孤孤悽悽的住在遂州。初時還有人看縣尉面上，小意兒周濟他。一連幾年未通音耗，就沒人理他了。家中又無積蓄，捱到十年之外，衣單食缺，萬難存濟，只得並迭幾件破傢火，變賣盤纏，領了十一歲的孩兒，親自問路，欲往姚州尋取丈夫吳保安。夜宿朝行，一日只走得三四十里。比到得戎州界上，盤費已盡，計無所出。欲待求乞前去，又含羞不慣。思量薄命，不如死休；看了十一歲的孩兒，又割捨不下。</p><p>左思右想，看看天晚，坐在烏蒙山下，放聲大哭，驚動了過往的官人。那官人姓楊，名安居，新任姚州都督，正頂著李蒙的缺。從長安馳驛到任，打從烏蒙山下經過，聽得哭聲哀切，又是個婦人，停了車馬，召而問之。張氏手攙著十一歲的孩兒，上前哭訴曰：「妾乃遂州方義尉吳保安之妻，此孩兒即妾之子也。妾夫因友人郭仲翔陷沒蠻中，欲營求千疋絹往贖，棄妾母子，久住姚州，十年不通音信。妾貧苦無依，親往尋取。</p><p>糧盡路長，是以悲泣耳。」安居暗暗嘆異道：「此人真義士！恨我無緣識之。」乃謂張氏曰：「夫人休憂。下官忝任姚州都督，一到彼郡，即差人尋訪尊夫。夫人行李之費，都在下官身上。請到前途館驛中，當與夫人設處。」張氏收淚拜謝。雖然如此，心下尚懷惶惑。楊都督車馬如飛去了。張氏母子相扶，一步步捱到驛前。楊都督早已吩咐驛官伺候，問了來歷，請到空房飯食安置。次日五鼓，楊都督起馬先行。驛官傳楊都督之命，將十千錢贈為路費；又備下一輛車兒，差人夫送到姚州普淜驛中居住。張氏心中感激不盡。正是：</p></div><div class="modern"><h4>白话 · 29</h4><p>话分两头。却说吴保安的妻子张氏，带着年幼的孩子，孤苦冷清地住在遂州。起初还有人看在县尉的面上，多少周济她一点。接连几年没听到保安的消息，也就没人再管她了。家里又没积蓄，熬了十个年头，缺衣少食，实在过不下去，只得把几件破家当收拾起来，卖了换成盘缠，领着十一岁的儿子，一路问路，要到姚州去找丈夫吴保安。
+晚上歇下，天亮就走，一天也只能走三四十里。等走到戎州地界，盘缠全花光了，想不出一点办法。</p><p>要沿路讨饭吧，又没干过，开不了口。想想自己命苦，倒不如死了算了。看看十一岁的孩子，又舍不下。左思右想，眼见天色渐晚，坐在乌蒙山下放声大哭，惊动了一位过路的官员。
+这位官员姓杨，名安居，新任姚州都督，正是接李蒙的缺。他从长安沿驿路快马赴任，路过乌蒙山下，听见哭声凄切，又是个妇人，就停下车马，叫她来问话。张氏牵着十一岁的孩子走上前，哭诉道，“我是遂州方义县尉吴保安的妻子，这孩子是我的儿子。</p><p>我丈夫因为朋友郭仲翔被困在南方各洞，想筹一千匹绢去赎他，丢下我们母子，长住姚州，十年没通音信。我穷得没了依靠，亲自去找他。干粮吃光了，路还长得很，这才忍不住哭起来。”
+安居暗暗惊叹，“这真是个义士！只恨我没缘分认识他。”就对张氏说，“夫人不必发愁。下官刚接了姚州都督的差事，一到地方，就派人访寻尊夫。夫人路上的费用全包在下官身上。请到前面的驿馆去，我会给夫人安排好。”</p><p>张氏收泪拜谢。话虽如此，心里还有些惶恐疑惑。
+杨都督的车马飞快地去了。张氏母子互相搀着，一步步挨到驿馆门前。杨都督早已吩咐驿官等候，问明来历，请母子俩到空房吃饭歇下。第二天五更，杨都督起身上马，先走了。驿官传下杨都督的话，送了一万钱给张氏当路费，又备好一辆车，派人送他们到姚州普淜驿住下。张氏心里感激不尽。正是这么两句。</p></div></div><div class="pair" id="ysmy-08-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>好人還遇好人救，惡人自有惡人磨。</p></div><div class="modern"><h4>白话 · 30</h4><p>好人总会遇见好人搭救，恶人自有恶人来折磨。</p></div></div><div class="pair" id="ysmy-08-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>且說楊安居一到姚州，便差人四下尋訪吳保安下落。不三四日，便尋著了。安居請到都督府中，降階迎接；親執其手，登堂慰勞。因謂保安曰：「下官常聞古人有死生之交，今親見之足下矣。尊夫人同令嗣遠來相覓，見在驛舍。足下且往，暫敘十年之別。所需絹疋若干，吾當為足下圖之。」保安曰：「僕為友盡心，固其分內，奈何累及明公乎？」安居曰：「慕公之義，欲成公之志耳。」保安叩首曰：「既蒙明公高誼，僕不敢固辭。所少尚三分之一，如數即付，僕當親往蠻中，贖取吾友。然後與妻孥相見，未為晚也。」時安居初到任，乃於庫中撮借官絹四百疋，贈與保安，又贈他全副鞍馬。保安大喜，領了這四百疋絹，並庫上七百疋，共一千一百之數，騎馬直到南蠻界口，尋個熟蠻，往蠻中通話；將所餘百疋絹，盡數托他使費。只要仲翔回歸，心滿意足。正是：</p></div><div class="modern"><h4>白话 · 31</h4><p>再说杨安居一到姚州，便派人四处打听吴保安的下落。没过三四天，就找到了。安居请他到都督府来，自己走下台阶迎接，亲手拉着他登堂，慰问了一番，便对他说，“下官常听说古人有生死之交，如今亲眼在您身上看到了。尊夫人带着令郎远道来找您，现在就住在驿馆里。您先过去，叙一叙这十年的离情。还需要多少匹绢，我来替您想办法。”
+保安说，“我为朋友尽心，原是分内的事，怎么好连累大人？”</p><p>安居说，“我敬佩您的义气，只想成全您的心愿罢了。”保安叩头说，“既蒙大人仗义相助，我就不敢一味推辞了。还差大约三分之一，等数目一齐，我就亲自到各洞去，赎回我的朋友。然后再跟妻儿见面，也不算晚。”
+安居那时刚到任，便从府库里临时借出官绢四百匹，送给保安，又送他一匹配齐鞍具的马。保安大喜，领了这四百匹绢，合上库里存的七百匹，一共一千一百匹。骑马直奔南边部族的边界，找了个跟汉人相熟的当地人，托他进洞传话。多出来的一百匹绢，也全交给这人用来打点。只要仲翔能回来，他就心满意足了。正是这么两句。</p></div></div><div class="pair" id="ysmy-08-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>應時還得見，勝是岳陽金。</p></div><div class="modern"><h4>白话 · 32</h4><p>只要能及时再见朋友一面，胜过得了岳阳的黄金。</p></div></div><div class="pair" id="ysmy-08-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>卻說郭仲翔在烏羅部下，烏羅指望他重價取贖，初時好生看待，飲食不缺。過了一年有餘，不見中國人來講話，烏羅心中不悅，把他飲食都裁減了。每日一餐，著他看養戰象。仲翔打熬不過，思鄉念切，乘烏羅出外打圍，拽開腳步，望北而走。那蠻中都是險峻的山路，仲翔走了一日一夜，腳底都破了，被一般看象的蠻子，飛也似趕來，捉了回去。烏羅大怒，將他轉賣與南洞主新丁蠻為奴，離烏羅部二百里之外。</p><p>那新丁最惡，差使小不遂意，整百皮鞭，鞭得背都青腫，如此已非一次。仲翔熬不得痛苦，捉個空，又想逃走。爭奈路徑不熟，只在山凹內盤旋，又被本洞蠻子追著了，拿去獻與新丁。新丁不用了，又賣到南方一洞去，一步遠一步了。那洞主號菩薩蠻，更是利害。曉得郭仲翔屢次逃走，乃取木板兩片，各長五六尺、厚三四寸，教仲翔把兩隻腳立在板上，用鐵釘釘其腳面，直透板內，日常帶著二板行動。夜間納土洞中，洞口用厚木板門遮蓋，本洞蠻子就睡在板上看守，一毫轉動不得。兩腳被釘處，常流膿血，分明是地獄受罪一般。有詩為證：</p></div><div class="modern"><h4>白话 · 33</h4><p>再说郭仲翔在乌罗手下，乌罗指望有人出大价钱来赎，起初待他很好，吃喝也不短缺。过了一年多，不见中原有人来谈赎人的事，乌罗心里不快，削减了他的饮食，每天只给一顿饭，叫他去照管战象。仲翔熬不下去，又一心想家，趁乌罗外出打猎，撒开腿就往北逃。那一带全是险峻的山路，仲翔走了一天一夜，脚底都磨破了，被几个一同看象的人飞也似的赶来，又抓了回去。
+乌罗大怒，把他转卖给南洞主新丁蛮做奴隶，离乌罗的部落已有二百多里。</p><p>那新丁最是凶恶，交办的差事稍不合意，就是整整一百皮鞭，抽得后背又青又肿。这样的打已经挨过不止一回。仲翔吃不住这份苦，瞅个空子，又想逃走。无奈不熟悉路，只在山坳里打转，又被本洞的人追上，抓回去交给新丁。新丁不肯再用他，又把他卖到南边一个洞里。这下越去越远了。
+那洞主号称菩萨蛮，手段更厉害。知道郭仲翔逃过好几次，就找来两块木板，每块五六尺长，三四寸厚，叫仲翔两只脚各踩一块板，用铁钉从脚面钉下去，一直钉进木板。</p><p>平时带着两块板走动。到了夜里，把他关在地洞里，拿厚木板门盖住洞口，派本洞的人睡在板上看守，一点也动弹不得。两脚下钉的地方常流脓血，简直跟在地狱里受罪一样。有诗为证。</p></div></div><div class="pair" id="ysmy-08-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>身賣南蠻南更南，土牢木鎖苦難堪。</p></div><div class="modern"><h4>白话 · 34</h4><p>卖到南边，又从南边卖到更南边，土牢木锁，这份苦实在难熬。</p></div></div><div class="pair" id="ysmy-08-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>十年不達中原信，夢想心交不敢譚。</p></div><div class="modern"><h4>白话 · 35</h4><p>十年跟中原通不上音信，梦里念着知己，醒来连提也不敢提。</p></div></div><div class="pair" id="ysmy-08-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>卻說熟蠻領了吳保安言語來見烏羅，說知求贖郭仲翔之事。烏羅曉得絹足千疋，不勝之喜！便差人往南洞轉贖郭仲翔回來。南洞主新丁，又引到菩薩蠻洞中，交割了身價，將仲翔兩腳釘板，用鐵鉗取出釘來。那釘頭入肉已久，膿水乾後，如生成一般。今番重復取出，這疼痛比初釘時更自難忍，血流滿地，仲翔登時悶絕。良久方醒，寸步難移。只得用皮袋盛了，兩個蠻子扛擡著，直送到烏羅帳下。烏羅收足了絹疋，不管死活，把仲翔交付熟蠻，轉送吳保安收領。</p><p>吳保安接著，如見親骨肉一般。這兩個朋友，到今日方纔識面。未暇敘話，各睜眼看了一看，抱頭而哭，皆疑以為夢中相逢也。郭仲翔感謝吳保安，自不必說。保安見仲翔形容憔悴，半人半鬼，兩腳又動彈不得，好生淒慘！讓馬與他騎坐，自己步行隨後，同到姚州城內回復楊都督。原來楊安居曾在郭元振門下做個幕僚，與郭仲翔雖未廝認，卻有通家之誼；又且他是個正人君子，不以存亡易心。一見仲翔，不勝之喜。教他洗沐過了，將新衣與他更換，又教隨軍醫生醫他兩腳瘡口。好飲好食將息，不勾一月，平復如故。</p></div><div class="modern"><h4>白话 · 36</h4><p>那位当中人领了吴保安的话，来见乌罗，说明要赎郭仲翔的事。乌罗知道一千匹绢都齐了，喜出望外，忙派人去南洞把郭仲翔转赎回来。南洞主新丁又领着来人到菩萨蛮洞里，付清身价，拿铁钳把仲翔两脚木板上的钉子拔出来。钉头埋在肉里太久，脓水干了，像是生来就长在一块儿似的。这回重新拔出，比当初钉进去时还要疼得难忍。血流了一地，仲翔当场昏死过去。过了好久才苏醒，一步也挪不动。只得把他装在皮袋里，由两个当地人扛抬着，直送到乌罗帐下。</p><p>
+乌罗收足了绢，哪管他死活，把人交给中间人，转送到吴保安手里。吴保安接着他，跟见了自己的亲骨肉一样。这两个朋友，直到今天才头一回见面。还没顾上说一句话，两人各自睁眼看了对方一眼，就抱头痛哭，谁都疑心是在梦里相逢。郭仲翔对吴保安怎样感激，自不必说。保安见仲翔憔悴得半人半鬼，两只脚又动弹不得，心里实在难受！便把马让给他骑，自己在后面步行，一同进了姚州城，向杨都督回话。</p><p>
+原来杨安居曾在郭元振手下做过幕僚，虽没跟郭仲翔打过交道，两家却有世交的情分。何况他是个正人君子，并不因旧人身故就变了心。一见仲翔，高兴极了。叫他洗过澡，拿新衣服给他换上，又叫军医给他治两脚的伤口。好吃好喝地调养，不到一个月，就恢复如初了。</p></div></div><div class="pair" id="ysmy-08-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>且說吳保安從蠻界回來，方纔到普淜驛中與妻兒相見。初時分別，兒子尚在襁褓，如今十一歲了，光陰迅速，未免傷感於懷。楊安居為吳保安義氣上，十分敬重。他每對人誇獎，又寫書與長安貴要，稱他棄家贖友之事；又厚贈資糧，送他往京師補官。凡姚州一郡官府，見都督如此用情，無不厚贈。仲翔仍留為都督府判官。保安將眾人所贈，分一半與仲翔留下使用。仲翔再三推辭，保安那裏肯依，只得受了。吳保安謝了楊都督，同家小往長安進發。仲翔送出姚州界外，痛哭而別。保安仍留家小在遂州，單身到京，升補嘉州彭山丞之職。那嘉州仍是西蜀地方，迎接家小又方便，保安歡喜赴任去訖，不在話下。</p></div><div class="modern"><h4>白话 · 37</h4><p>吴保安从边界上回来，这才到普淜驿里跟妻儿相见。当初分手，儿子还是个裹在襁褓里的婴儿，如今都十一岁了。日子过得这样快，他心里不免伤感。杨安居因为吴保安这份义气，十分敬重他，常当着人夸他，又写信给长安的权贵要人，称赞他舍家赎友的事迹。还送了他丰厚的盘缠口粮，送他到京城去补官。姚州全郡的官员见都督这么上心，个个都送了厚礼。仲翔仍旧留下做都督府判官。
+保安把众人送的东西分出一半，留给仲翔用。仲翔再三推辞，保安哪里肯听，只好收下。吴保安谢了杨都督，带着家眷动身往长安去。仲翔一路送到姚州地界以外，两人痛哭而别。保安仍把家眷安顿在遂州，独自进京，升补了嘉州彭山县丞。嘉州还在西蜀，接家眷也方便，保安欢欢喜喜地上任去了，暂且不提。</p></div></div><div class="pair" id="ysmy-08-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>再說郭仲翔在蠻中日久，深知款曲：蠻中婦女，儘有姿色，價反在男子之下。仲翔在任三年，陸續差人到蠻洞購求年少美女，共有十人。自己教成歌舞，鮮衣美飾，特獻與楊安居伏侍，以報其德。安居笑曰：「吾重生高義，故樂成其美耳。言及相報，得無以市井見待耶？」仲翔曰：「荷明公仁德，微軀再造，特求此蠻口奉獻，以表區區。明公若見辭，仲翔死不瞑目矣！」安居見他誠懇，乃曰：「僕有幼女，最所鐘愛，勉受一小口為伴，餘則不敢如命。」仲翔把那九個美女，贈與楊都督帳下九個心腹將校，以顯楊公之德。</p></div><div class="modern"><h4>白话 · 38</h4><p>再说郭仲翔在各洞待得久，里头的情形知道得很清楚。当地女子颇有姿色，身价反倒比男子低。仲翔在任三年，陆续派人到各洞去买年轻漂亮的女子，一共买了十人。自己教会她们唱歌跳舞，给她们穿上鲜艳的衣裳，戴上漂亮的首饰，特地送给杨安居使唤，报答他的恩德。
+安居笑着说，“我敬重先生的高义，所以乐意成全这桩好事。要说到报答，岂不是把我当成做买卖的人了？”仲翔说，“多亏大人仁德，我这条命才得以重生。特意从各洞买来这些人献给您，表表我的心意。大人要是推辞不收，仲翔死也闭不上眼！”安居见他诚恳，便说，“我有个小女儿，最是心爱。勉强收下一个年纪小的给她做伴，其余实在不敢领受。”仲翔就把那九个女子分送给杨都督帐下九个心腹将校，好让人知道杨公的恩德。</p></div></div><div class="pair" id="ysmy-08-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>時朝廷正追念代國公軍功，要錄用其子侄。楊安居表奏：「故相郭震嫡侄仲翔，始進諫於李蒙，預知勝敗；繼陷身於蠻洞，備著堅貞。十年復返於故鄉，三載效勞於幕府。蔭既可敘，功亦宜酬。」於是郭仲翔得授蔚州錄事參軍。自從離家到今，共一十五年了，他父親和妻子在家聞得仲翔陷沒蠻中，杳無音信，只道身故已久。忽見親筆家書，迎接家小臨蔚州任所，舉家歡喜無限。仲翔在蔚州做官兩年，大有聲譽，陞遷代州戶曹參軍。</p></div><div class="modern"><h4>白话 · 39</h4><p>当时朝廷正追念代国公的军功，要录用他的子侄。杨安居上表奏道，“已故宰相郭震的亲侄子仲翔，起初进谏李蒙，预见了胜负，后来身陷各洞，备显坚贞。十年才得以回归故土，又在幕府效力三年。论门荫，原可以叙用，论功劳，也该给他酬报。”于是授郭仲翔蔚州录事参军。
+从离家到如今，已经整整十五年了。父亲和妻子在家里听说仲翔被俘入洞，此后音信全无，只当他早已死了。忽然接到亲笔家书，要迎接家眷去蔚州任上，全家欢喜无限。仲翔在蔚州做了两年官，很有声望，升为代州户曹参军。</p></div></div><div class="pair" id="ysmy-08-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>又經三載，父親一病而亡，仲翔扶柩回歸河北。喪葬已畢，忽然嘆曰：「吾賴吳公見贖，得有餘生。因老親在堂，方謀奉養，未暇圖報私恩。今親歿服除，豈可置恩人於度外乎？」訪知吳保安在宦所未回，乃親到嘉州彭山縣看之。</p></div><div class="modern"><h4>白话 · 40</h4><p>又过了三年，父亲一病去世，仲翔扶着灵柩回到河北。办完丧葬的事，有一天忽然叹道，“我靠吴公赎我回来，才得以活到今天。因为老父在世，一心想着奉养他，没腾出手来报答私恩。如今父亲已故，丧服也除了，怎么能把恩人丢在脑后？”打听得吴保安还在任职的地方没回来，就亲自到嘉州彭山县去看他。</p></div></div><div class="pair" id="ysmy-08-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>不期保安任滿，家貧無力赴京聽調，就便在彭山居住。六年之前，患了疫症，夫婦雙亡，葬在黃龍寺後隙地。兒子吳天祐從幼母親教訓，讀書識字，就在本縣訓蒙度日。仲翔一聞此信，悲啼不已。因制縗麻之服，腰絰執杖，步到黃龍寺內，向冢號泣，具禮祭奠。奠畢，尋吳天祐相見，即將自己衣服，脫與他穿了，呼之為弟，商議歸葬一事。乃為文以告於保安之靈，發開土堆，止存枯骨二具。仲翔痛哭不已，旁觀之人，莫不墮淚。</p><p>仲翔預制下練囊二個，裝保安夫婦骸骨。又恐失了次第，斂葬時一時難認，逐節用墨記下，裝入練囊，總貯一竹籠之內，親自背負而行。吳天祐道，是他父母的骸骨，理合他馱，來奪那竹籠。仲翔那肯放下，哭曰：「永固為我奔走十年，今我暫時為之負骨，少盡我心而已。」一路且行且哭，每到旅店，必置竹籠於上坐，將酒飯澆奠過了，然後與天祐同食。夜間亦安置竹籠停當，方敢就寢。嘉州到魏郡，凡數千里，都是步行。</p><p>他兩腳曾經釘板，雖然好了，終是血脈受傷。一連走了幾日，腳面都紫腫起來，內中作痛。看看行走不動，又立心不要別人替力，勉強捱去。有詩為證：</p></div><div class="modern"><h4>白话 · 41</h4><p>没想到保安任期满后，家里穷，没钱上京等候调任，索性就住在彭山。六年前染上瘟疫，夫妻双双去世，埋在黄龙寺后的一片空地上。儿子吴天祐从小由母亲教他读书识字，就在本县靠教孩子启蒙度日。仲翔一听这个消息，哭个不停。便做了套粗麻丧服，腰间系着麻绳，手拄丧杖，步行到黄龙寺，向着坟头号哭，备礼祭奠。
+祭过之后，找到吴天祐相见，当即脱下自己的衣服给他穿，叫他弟弟，跟他商量把父母迁回家乡安葬的事。</p><p>又写了篇祭文，禀告保安的在天之灵。打开坟堆，里面只剩下两副枯骨。仲翔痛哭不止，旁边看的人个个落泪。
+仲翔早已做好两个白绢袋，准备用来装保安夫妇的遗骨。又怕弄乱了顺序，入殓安葬时仓促间认不出来，便一节一节用墨做了记号，装进绢袋，合放在一只竹笼里，亲自背着上路。吴天祐说，这是他父母的遗骨，按理该由他背，伸手来抢竹笼。仲翔哪里肯放，哭着说，“永固为我奔走十年，如今我替他背一阵子遗骨，不过稍稍尽一点自己的心罢了。”</p><p>
+一路走一路哭。每到客店，一定把竹笼放在上座，先用酒饭浇奠过，才跟天祐一起吃饭。夜里也要把竹笼安顿稳妥，自己才敢睡下。从嘉州到魏郡，总共几千里，全靠两脚步行。他的脚当年叫人钉过木板，虽说好了，血脉终究受过伤。接连走了几天，脚面就肿得发紫，里面阵阵作痛。眼看走不动了，又立定心思不要别人替他背，只好强撑着往前挨。有诗为证。</p></div></div><div class="pair" id="ysmy-08-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>酬恩無地只奔喪，負骨徒行日夜忙。</p></div><div class="modern"><h4>白话 · 42</h4><p>没处报答大恩，只能赶来奔丧，背着遗骨徒步赶路，日夜奔忙。</p></div></div><div class="pair" id="ysmy-08-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>遙望平陽數千里，不知何日到家鄉？</p></div><div class="modern"><h4>白话 · 43</h4><p>遥望平阳，隔着几千里路，不知哪一天才能回到家乡？</p></div></div><div class="pair" id="ysmy-08-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>仲翔思想：「前路正長，如何是好？」天晚就店安宿，乃設酒飯於竹籠之前，含淚再拜，虔誠哀懇：「願吳永固夫婦顯靈，保仲翔腳患頓除，步履方便，早到武陽，經營葬事。」吳天祐也從旁再三拜禱。到次日起身，仲翔便覺兩腳輕健，直到武陽縣中，全不疼痛。此乃神天護佑吉人，不但吳保安之靈也。</p></div><div class="modern"><h4>白话 · 44</h4><p>仲翔心想，“前面的路还长得很，这可怎么办？”晚上在客店投宿，便在竹笼前摆下酒饭，含泪拜了又拜，诚心哀求，“望吴永固夫妇显灵，保佑仲翔的脚病马上好转，走路方便，早日赶到武阳，料理安葬的事。”吴天祐也在一旁再三拜祷。第二天起来，仲翔就觉得双脚轻快有力，一路走到武阳县，再也没疼过。这是上天神明保佑好人，也不单是吴保安的英灵在帮忙。</p></div></div><div class="pair" id="ysmy-08-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>再說仲翔到家，就留吳天祐同居。打掃中堂，設立吳保安夫婦神位；買辦衣衾棺槨，重新殯殮。自己戴孝，一同吳天祐守幕受弔。雇匠造墳，凡一切葬具，照依先葬父親一般。又立一道石碑，詳紀保安棄家贖友之事，使往來讀碑者，盡知其善。又同吳天祐廬墓三年。那三年中，教訓天祐經書，得他學問精通，方好出仕。三年後，要到長安補官，念吳天祐無家未娶，擇宗族中侄女有賢德者，替他納聘；割東邊宅院子，讓他居住成親；又將一半家財，分給天祐過活。正是：</p></div><div class="modern"><h4>白话 · 45</h4><p>仲翔到了家，就留吴天祐一起住。打扫正厅，设下吴保安夫妇的灵位，置办衣被棺椁，重新入殓。自己披麻戴孝，同吴天祐一起守灵，接待前来吊唁的人。又雇工匠造坟，凡是下葬用的东西，一概照先前安葬父亲的样子办。再立一块石碑，详细记下保安舍家赎友的经过，叫来往读碑的人都知道他的善行。
+仲翔又跟吴天祐一起，在墓旁搭庐守了三年。这三年当中，他教天祐读经书，要让他把学问钻研透彻，将来好出来做官。三年之后，自己要上长安补官，想到吴天祐没有自己的家，又没娶亲，就从宗族的侄女当中挑了个贤德的，替他下聘。划出东边一所宅院，让他住进去成亲，又把家财分了一半给天祐过日子。正是这么两句。</p></div></div><div class="pair" id="ysmy-08-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>昔年為友拋妻子，今日孤兒轉受恩。</p></div><div class="modern"><h4>白话 · 46</h4><p>当年为了朋友丢下妻子儿女，今天留下的孤儿反过来受了朋友的恩惠。</p></div></div><div class="pair" id="ysmy-08-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>正是投瓜還得報，善人不負善心人。</p></div><div class="modern"><h4>白话 · 47</h4><p>果然，送人一个瓜，也会得到回报。好人不会辜负好心人。</p></div></div><div class="pair" id="ysmy-08-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>仲翔起服，到京補嵐州長史，又加朝散大夫。仲翔思念保安不已，乃上疏。其略曰：</p></div><div class="modern"><h4>白话 · 48</h4><p>仲翔服丧期满，进京补了岚州长史，又加授朝散大夫。他心里一直惦念着保安，就上了一道奏疏。大意如下。</p></div></div><div class="pair" id="ysmy-08-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>「臣聞有善必勸者，固國家之典；有恩必酬者，亦匹夫之義。臣向從故姚州都督李蒙進禦蠻寇，一戰奏捷。臣謂深入非宜，尚當持重，主帥不聽，全軍覆沒。臣以中華世族，為絕域窮困。蠻賊貪利，責絹還俘。謂臣宰相之侄，索至千疋。而臣家絕萬里，無信可通。十年之中，備嘗艱苦，肌膚毀剔，靡刻不淚。牧羊有志，射雁無期。而遂州方義尉吳保安，適到姚州，與臣雖系同鄉，從無一面，徒以意氣相慕，遂謀贖臣。經營百端，撇家數載，形容憔悴，妻子饑寒。拔臣於垂死之中，賜臣以再生之路。大恩未報，遽爾淹歿。臣今幸沾朱紱，而保安子天祐食藿懸鶉，臣竊愧之。且天祐年富學深，足堪任使。願以臣官，讓之天祐。庶幾國家勸善之典，與下臣酬恩之義，一舉兩得。臣甘就退閑，沒齒無怨。謹昧死披瀝以聞。」</p></div><div class="modern"><h4>白话 · 49</h4><p>“臣听说，有善行就一定要奖励，这是国家的法度。有恩就一定要报答，这也是普通人该守的道义。当初臣跟随已故姚州都督李蒙进兵抵御南方各洞的敌军，头一仗就打了胜仗。臣认为不宜深入，还应谨慎持重，主帅不听，结果全军覆没。
+“臣出身中原世家，却陷身极远的异地，走投无路。敌人贪图财利，要用绢匹换回俘虏。因臣是宰相的侄子，开价竟到一千匹。臣家远隔万里，连个信也通不了。十年当中，臣吃尽苦头，皮肉残损，没有一刻不流泪。</p><p>虽有苏武牧羊那样坚守的志气，却盼不到有人射下大雁、得到音信的那一天。
+“恰逢遂州方义县尉吴保安到了姚州。他与臣虽是同乡，却从没见过一面。只因彼此仰慕对方的义气，他就想方设法来赎臣。百般筹措，抛家多年，自己熬得面容憔悴，妻儿也跟着受冻挨饿。他把臣从垂死的境地里救了出来，给了臣一条重生的路。大恩还没报答，他竟已离开人世。
+“臣如今有幸佩着朱红的官印绶带，保安的儿子天祐却吃的是豆叶，穿的是破衣，臣心里实在惭愧。</p><p>况且天祐年富力强，学问深厚，足以担当职任。臣愿把自己的官职让给天祐。这样，既尽了国家劝人为善的法度，也全了臣报恩的道义，一举两得。臣甘愿退职闲居，到死也没有怨言。谨冒死把这一片心意奏明陛下。”</p></div></div><div class="pair" id="ysmy-08-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>時天寶十二年也。疏入，下禮部詳議。此一事哄動了舉朝官員：「雖然保安施恩在前，也難得郭仲翔義氣，真不愧死友者矣。」禮部為此復奏，盛誇郭仲翔之品：「宜破格俯從，以勵澆俗。吳天祐可試嵐谷縣尉，仲翔原官如故。」這嵐谷縣與嵐州相鄰，使他兩個朝夕相見，以慰其情，這是禮部官的用情處。朝廷依允，仲翔領了吳天祐告身一道，謝恩出京。回到武陽縣，將告身付與天祐。備下祭奠，拜告兩家墳墓。擇了吉日，兩家宅眷，同日起程，向西京到任。</p></div><div class="modern"><h4>白话 · 50</h4><p>那年是天宝十二年。奏疏递上去，发到礼部仔细商议。这件事轰动了满朝官员，大家都说，“虽说保安施恩在先，郭仲翔这份义气也难得，真不愧是生死之交。”礼部为这事上奏回话，极力称赞郭仲翔的为人，说，“应当破格准了他的请求，好勉励世人，改变浇薄的风气。可让吴天祐试任岚谷县尉，仲翔仍留原职。”
+岚谷县跟岚州相邻，让他们两个早晚都能见面，以慰彼此的情分，这是礼部官员用心的地方。朝廷准了，仲翔领了吴天祐的任官文书，谢恩出京。回到武阳县，把文书交给天祐，备下祭品，到两家坟前拜告。选了个吉日，两家眷属同一天上路，往西京方向赴任去了。</p></div></div><div class="pair" id="ysmy-08-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>那時做一件奇事，遠近傳說，都道吳、郭交情，雖古之管、鮑，羊、左，不能及也。後來郭仲翔在嵐州，吳天祐在嵐谷縣，皆有政績，各升遷去。嵐州人追慕其事，為立「雙義祠」，祀吳保安、郭仲翔。里中凡有約誓，都在廟中禱告，香火至今不絕。有詩為證：</p></div><div class="modern"><h4>白话 · 51</h4><p>当时这桩奇事传遍远近，都说吴、郭二人的交情，就连古代的管仲、鲍叔和羊角哀、左伯桃都赶不上。后来郭仲翔在岚州，吴天祐在岚谷县，都有政绩，各自升迁去了。岚州人追念这段往事，建了一座“双义祠”，祭祀吴保安和郭仲翔。乡里人凡是立约盟誓，都到庙里祷告，香火至今不断。有诗为证。</p></div></div><div class="pair" id="ysmy-08-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>頻頻握手未為親，臨難方知意氣真。</p></div><div class="modern"><h4>白话 · 52</h4><p>见面就握手，未必真亲近，到了危难关头，才知道义气是真是假。</p></div></div><div class="pair" id="ysmy-08-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>試看郭吳真義氣，原非平日結交人。</p></div><div class="modern"><h4>白话 · 53</h4><p>且看郭、吴二人的真情义，原先竟连平日来往的朋友都算不上。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B707.html#ysmy-07">上一篇 · 羊角哀舍命全交</a> <a href="%E5%8D%B709.html#ysmy-09">下一篇 · 裴晋公义还原配</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

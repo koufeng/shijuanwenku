@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷十三 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷十三</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-13">张道陵七试赵升</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-13">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC13%E5%8D%B7&amp;oldid=1566580" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-13" tabindex="-1"><p class="kicker">喻世明言 · 卷十三</p><h2>张道陵七试赵升</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%AE%BF%E9%81%93%E6%88%90%E4%BB%99">访道成仙</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E9%99%8D%E5%A6%96">降妖</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E4%B8%83%E8%AF%95%E5%BC%9F%E5%AD%90">七试弟子</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%A4%A9%E5%B8%88%E4%BC%A0%E6%89%BF">天师传承</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-13">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC13%E5%8D%B7&amp;oldid=1566580" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-13">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>张道陵携弟子王长寻访丹经，在蜀中行医炼丹，降白虎、废人祭，又受太上老君之命驱除鬼魔。因杀鬼过多，一时不能升天，须继续修道，等齐三人一同飞升。</p><p>吴郡赵升来拜师，先后经受辱骂、美色、黄金、猛虎、绢商诬赖和照料病丐的考验。最后他跳下悬崖摘桃，又随师父纵身入谷，与王长一同得到真传。三人到巴东驱毒龙、镇神女，给百姓留下盐井。张道陵受封正一天师，带二徒白日升天，长子张衡继承道法。</p></section><p class="note">第36段“（　亞）”字形残缺，原样保留。第2段“阿癐癐”按受惊呼声译。第12段“自虎神”据前后文译作白虎神。第16段“叩罄”按“叩磬”译。第21段来人穿貂裘，第29段脱下貉裘，分别照译。第36段“（　亞）身就你”有拆字或缺字痕迹，按主动挨近解。第39段“須輿”按“须臾”译，“朱衣繹節”疑作“朱衣绛节”，暂译为穿红衣、持红色符节。第40段所记年寿与第6段出生年合算略有出入，照录原数。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-13-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>但聞白日昇天去，不見青天走下來。</p></div><div class="modern"><h4>白话 · 1</h4><p>只听说有人大白天升上天去，
+可没见谁从青天上走下来。</p></div></div><div class="pair" id="ysmy-13-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>有朝一日天破了，人家都叫阿癐癐。</p></div><div class="modern"><h4>白话 · 2</h4><p>哪一天要是天给挤破了，
+大伙儿都得吓得直喊“哎哟哟”！</p></div></div><div class="pair" id="ysmy-13-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>這四句詩乃國朝唐解元所作，是譏誚神仙之說，不足為信。此乃戲謔之語。從來混沌剖判，便立下了三教：太上老君立了道教，釋迦祖師立了佛教，孔夫子立了儒教。儒教中出聖賢，佛教中出佛菩薩，道教中出神仙。那三教中，儒教忒平常，佛教忒清苦，只有道教，學成長生不死，變化無端，最為灑落。看官！我今日說一節故事，乃是張道陵七試趙昇。那張道陵，便是龍虎山中歷代住持道教的正一天師第一代始祖，趙昇乃其徒弟。有詩為證：</p></div><div class="modern"><h4>白话 · 3</h4><p>这四句诗是本朝唐解元写的，嘲笑神仙之说不值得相信。这不过是几句玩笑话。自打混沌分开、天地初成，就有了三教，太上老君立道教，释迦祖师立佛教，孔夫子立儒教。儒教里出圣贤，佛教里出佛和菩萨，道教里出神仙。三教之中，儒教太平常，佛教太清苦，唯独道教，学成之后长生不死，变化无穷，最是逍遥自在。看官，我今天要讲一段故事，叫《张道陵七试赵升》。这张道陵，就是龙虎山上历代主持道教的正一天师的开山始祖，赵升是他的徒弟。有诗为证：</p></div></div><div class="pair" id="ysmy-13-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>剖開頑石方知玉，淘盡泥沙始見金。</p></div><div class="modern"><h4>白话 · 4</h4><p>剖开粗石，才知道里头有玉，
+淘尽泥沙，才看得见真金。</p></div></div><div class="pair" id="ysmy-13-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>不是世人仙氣少，仙人不似世人心。</p></div><div class="modern"><h4>白话 · 5</h4><p>并非世上人少了成仙的资质，
+只因仙人的心思跟凡人不同。</p></div></div><div class="pair" id="ysmy-13-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>話說張天師的始祖，諱道陵，字輔漢，沛國人氏，乃是張子房第八世孫。漢光武皇帝建武十年降生。其母夢見北斗第七星從天墜下，化為一人，身長丈餘，手中托一丸仙藥，如雞卵大，香氣襲人。其母取而吞之，醒來便覺滿腹火熱，異香滿室，經月不散，從此懷孕。到十月滿足，忽然夜半屋中光明如晝，遂生道陵。七歲時，便能解說《道德經》及河圖，讖緯之書無不通曉。年十六，博通五經。身長九尺二寸；龐眉廣顙，朱項綠睛，隆準方頤，伏犀貫頂；垂手過膝，龍蹲虎步，望之使人可畏。</p><p>舉賢良方正，入太學。一旦，喟然嘆曰：「流光如電，百年瞬息耳；縱位極人臣，何益於年命之數乎？」遂專心修煉，欲求長生不死之術。同學有一人，姓王，名長，聞道陵之言，深以為然，即拜道陵為師，願相隨名山訪道。行至豫章郡，遇一繡衣童子，問曰：「日暮道遠，二公將何之？」道陵大驚，知其非常人，乃自述訪道之意。童子曰：「世人論道，皆如捕風捉影，必得『黃帝九鼎丹法』，修煉成就，方可昇天。」於是師徒二人，拜求指示。童子口授二語，道是：</p></div><div class="modern"><h4>白话 · 6</h4><p>话说张天师一脉的始祖，名道陵，字辅汉，沛国人，是张子房的八世孙，生于汉光武帝建武十年。他母亲曾梦见北斗第七颗星从天上落下来，化作一个一丈多高的人，手里托着一丸仙药，鸡蛋大小，香气扑鼻。他母亲取来吞了，醒后只觉得满肚子滚烫，屋里异香扑鼻，整个月都没散，从此有了身孕。十月期满，有天半夜，屋子里忽然亮得像白天一样，张道陵就出世了。
+他七岁就会讲解《道德经》和《河图》，凡是讲预言、说天象、附会经义的谶纬书，没有不懂的。</p><p>十六岁已精通五经。他身高九尺二寸，眉浓额宽，脖颈红润，眼珠碧绿，鼻梁高，下巴方，额上有道隆起的骨头直通头顶。双手垂下来过了膝盖，蹲着像龙盘踞，走起路来像猛虎迈步，叫人望而生畏。他被举荐为贤良方正，进了太学。
+一天，他长叹道：“光阴快得像闪电，一百年也不过一眨眼。就算官做到人臣的顶点，对延长寿命又有什么好处？”从此专心修炼，想求长生不死的法术。同学中有个人姓王，名长，听了道陵的话，觉得大有道理，当即拜他为师，情愿跟他走遍名山寻师访道。</p><p>走到豫章郡，遇见一个穿绣衣的童子，问：“天色已晚，前路遥远，两位打算上哪儿去？”道陵一惊，知道他不是常人，就把访道的心愿说了。童子说：“世人谈论道术，个个都像捕风捉影。一定要得到黄帝九鼎炼丹的法子，修炼成功，才能升天。”师徒俩便拜倒在地，恳求指点。童子口授了两句话，说的是：</p></div></div><div class="pair" id="ysmy-13-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>左龍並右虎，其中有天府。</p></div><div class="modern"><h4>白话 · 7</h4><p>左边有龙，右边有虎，
+中间藏着上天的宝库。</p></div></div><div class="pair" id="ysmy-13-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>說罷，忽然不見。道陵記此二語，但未解其意。</p></div><div class="modern"><h4>白话 · 8</h4><p>话一说完，童子忽然不见了。道陵把这两句话记在心里，却还没明白是什么意思。</p></div></div><div class="pair" id="ysmy-13-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>一日，行至龍虎山中，不覺心動，謂王長曰：「左龍右虎，莫非此地乎？『府』者，藏也，或有秘書藏於此地。」乃登其絕頂，見一石洞，名曰壁魯洞。洞中或明或暗，委曲異常。走到盡處，有生成石門兩扇。道陵想道：「此必神仙之府。」乃與弟子王長端坐石門之外。凡七日，忽然石門洞開，其中石桌、石凳俱備；桌上無物，只有文書一卷。取而觀之，題曰《黃帝九鼎太清丹經》。道陵舉手加額，叫聲：「慚愧。」師徒二人，歡喜無限！取出丹經，晝夜觀覽，具知其法。但修煉合用藥物、爐火之費甚廣，無從措辦。道陵先年曾學得有治病符水，聞得蜀中風俗醇厚，乃同王長入蜀，結廬於鶴鳴山中；自稱真人，專用符水救人疾病。投之輒驗，來者漸廣，又多有人拜於門下，求為弟子，學他符水之法。</p></div><div class="modern"><h4>白话 · 9</h4><p>一天，师徒俩走进龙虎山。道陵忽然心头一动，对王长说：“左龙右虎，莫非就是这里？‘府’是收藏东西的地方，说不定这里藏着什么秘本。”便登上最高的山峰，发现一个石洞，名叫壁鲁洞。洞里时明时暗，曲折得出奇。走到尽头，有两扇天然生成的石门。道陵心想：“这里一定是神仙的洞府。”便跟弟子王长端端正正坐在石门外。
+一共坐了七天，忽然石门大开。里头石桌石凳样样齐全，桌上别无他物，只有一卷书。</p><p>取来一看，题着《黄帝九鼎太清丹经》。道陵举手到额前，叫了声：“好生侥幸！”师徒两人欢喜不尽。把丹经取出来，没日没夜地读，书里的法子全弄懂了。只是炼丹所需药物和炉火，花费极大，一时无从筹办。道陵早年学过用符水治病，听说蜀中民风淳朴厚道，便跟王长入蜀，在鹤鸣山中搭了间茅屋，自称真人，专用符水给人治病。一用就灵，来求治的越来越多，又有许多人投到他门下，请求收作弟子，学他用符水治病的法术。</p></div></div><div class="pair" id="ysmy-13-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>真人見人心信服，乃立為條例：所居門前有水池，凡有疾病者，皆疏記生身以來所為不善之事，不許隱瞞；真人自書懺文，投池水中，與神明共盟約，不得再犯，若復犯，身當即死。設誓畢，方以符水飲之。病愈後，出米五斗為謝。弟子輩分路行法，所得米絹數目，悉開報於神明，一毫不敢私用。由是百姓有小疾病，便以為神明譴責，自來首過；病愈後，皆羞慚改行，不敢為非。如此數年，多得錢財。乃廣市藥物，與王長居密室中，共煉「龍虎大丹」。三年丹成，服之。真人年六十餘，自服丹藥，容顏轉少，如三十歲後生模樣。從此能分形散影，常乘小舟，在東西二溪往來游戲；堂上又有一真人，誦經不輟。若賓客來訪，迎送應對；或酒杯、棋局，各各有一真人，不分真假，方知是仙家妙用。</p></div><div class="modern"><h4>白话 · 10</h4><p>真人见大伙儿心悦诚服，就订下规矩。他住处门前有个水池，凡是来治病的人，都要把自己从出生以来做过的坏事逐条记下，不许隐瞒。真人亲笔写好忏悔文，投进水池，让病人向神明立约，决不再犯，若是再犯，自己当场就死。发完誓，才给他符水喝。病好以后，拿五斗米来酬谢。弟子们分头出去行法，收到多少米和绢，全都开列清单禀报神明，丝毫不敢挪作私用。从此百姓有点小病，就以为是神明责罚，自己来认错。</p><p>病好以后，都感到惭愧，改过自新，不敢为非作歹。
+这样过了几年，积下了不少钱财，真人就大量购置药物，跟王长在一间密室里合炼“龙虎大丹”。三年丹成，他们服了下去。真人当时六十多岁，自从服了丹药，容貌重又变得年轻，像个三十岁的后生。从此能分身化影，常坐着小船，来往于东西两条溪上游玩，同时堂上还有一位真人，在不停地诵经。有客人来访，迎来送往、陪人说话的，或是举杯饮酒、对坐下棋的，各有一位真人，根本分不清哪个是真、哪个是假，这才知道神仙的本事有多奇妙。</p></div></div><div class="pair" id="ysmy-13-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>一日，有道士來言：「西城有白虎神，好飲人血，每歲，其鄉必殺人祭之。」真人心中不忍。將到祭祀之期，真人親往西城，果見鄉中百姓綁縛一人，用鼓樂導引，送於白虎神廟。真人問其緣故，所言與道士相合：「若一年缺祭，必然大興風雨，毀苗殺稼，殃及六畜，所以一方懼怕。每年用重價購求一人，赤身綁縛，送至廟中。夜半，憑神吮血享用。以此為常，官府亦不能禁。」真人曰：「汝放此人去，將我代之，何如？」</p><p>眾鄉民道：「此人因家貧無倚，情願捨身充祭；得我們五十千錢，葬父嫁妹，花費已盡。今日之死，乃其分內，你何苦自傷性命？」真人曰：「我不信有神道吃人之事，若果有此事，我自願承當，死而無怨。」眾人商量道：「他自不信，不干我事，左右是一條性命。」便依了真人言語，把綁縛那人解放了。那人得了命，拜謝而去。眾人便要來綁縛真人，真人曰：「我自情願，決不逃走，何用綁縛？」眾人依允。</p><p>真人入得廟來，只見廟中香煙繚繞，燈燭煒煌，供養著土偶神像，猙獰可畏；案桌上擺列著許多祭品。眾人叩頭，宣疏已畢，將真人閉於殿門之內，隨將封鎖。真人瞑目靜坐以待。</p></div><div class="modern"><h4>白话 · 11</h4><p>一天，有个道士来说：“西城有个白虎神，爱喝人血，当地每年都要杀个人来祭他。”真人于心不忍。快到祭祀的日子，真人亲自去西城，果然见乡民绑着一个人，前头鼓乐开道，往白虎神庙送去。真人问起缘故，乡民们说的跟道士一样：“只要有一年不祭，他准会掀起狂风暴雨，毁坏禾苗庄稼，连六畜也跟着遭殃，所以这一带的人都怕他。每年花大钱买一个人，剥光衣服绑起来，送到庙里，半夜里任凭神来吸血享用。</p><p>年年如此，连官府也禁不住。”
+真人说：“你们放了这人，让我来替他，如何？”乡民们说：“这人家穷，无依无靠，自愿舍身做祭品，已经拿了我们五万文钱，埋葬父亲，嫁了妹妹，钱全花光了。今天送死，是他答应好的，你何苦白白搭上性命？”真人说：“我不信有神灵吃人这样的事。真有这事，我自愿承当，死也没怨言。”众人商量说：“是他自己不信，跟咱们无关，反正都是一条命。”便依了真人的话，把那人解开，放了。</p><p>那人捡回一条命，拜谢而去。
+众人又要来绑真人，真人说：“我是自愿的，决不会跑，何必绑我？”众人答应了。真人走进庙里，只见香烟缭绕，灯烛辉煌，供着一尊泥塑神像，相貌狰狞吓人，供桌上摆了许多祭品。众人磕头，念完祭文，把真人关在殿门里面，随即上锁贴封。真人闭着眼睛，静坐等候。</p></div></div><div class="pair" id="ysmy-13-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>約莫更深，忽聽得一陣狂風，白虎神早到。一見真人，便來攫取。只見真人口、耳、眼、鼻中，都放出紅光，罩定了白虎神。此乃是仙丹之力。自虎神大驚，忙問：「汝何人也？」真人曰：「吾奉上帝之命，管攝四海五嶽諸神，命我分形查勘。汝何方孽畜，敢在此虐害生靈？罪業深重，天誅難免！」白虎神方欲抗辨，只見前後左右都是一般真人，紅光遍體，唬得白虎神眼縫也開不得，叩頭求哀。原來白虎神是金神，自從五丁開道，鑿破蜀山，金氣發泄，變為白虎；每每出現，生災作耗。</p><p>土人立廟，許以歲時祭享，方得安息。真人煉過金丹，養就真火，金怕火勀，自然制伏。當下真人與他立誓：不許生事害民！白虎神受戒而去。次日侵晨，眾鄉民到廟，看見真人端然不動，駭問其由。真人備言如此如此，今後更不妄害民命，有損無益。眾鄉民拜求名姓，真人曰：「我乃鶴鳴山張道陵也。」說罷，飄然而去。眾鄉民在白虎廟前，另創前殿三間，供養張真人像，從此革了人祭之事。有詩為證：</p></div><div class="modern"><h4>白话 · 12</h4><p>约莫到了深夜，忽听一阵狂风刮过，白虎神已经到了。一见真人，就扑过来要抓他。只见真人嘴里、耳朵里、眼睛里、鼻子里全都射出红光，牢牢罩住了白虎神。这是仙丹的力量。白虎神大惊，忙问：“你是什么人？”真人说：“我奉天帝之命，统管四海五岳的神灵，天帝命我分身到各处巡察。你是哪里来的畜生，敢在这里残害生灵？罪孽深重，逃不过上天的诛罚！”白虎神正想争辩，只见前后左右全是一模一样的真人，浑身红光，吓得他眼睛连条缝都睁不开，只管磕头求饶。</p><p>
+原来白虎神是五行中属金的神。自从五丁力士凿开蜀山，打通道路，山里的金气泄了出来，化作白虎，时常现身作祟，闹出灾祸。当地人立庙，答应每年用祭品供他享用，这才得了安宁。真人炼过金丹，养成了真火，金怕火克，自然就降伏了他。当下真人要他立誓，不许生事害民。白虎神受了告诫，退了下去。
+次日清早，乡民们到庙里来，见真人端坐不动，惊骇地问是怎么回事。真人把经过详细说了，叫他们今后再别无端害人性命，那样有害无益。</p><p>众乡民拜倒在地，请问姓名。真人说：“我就是鹤鸣山张道陵。”说完飘然而去。众乡民在白虎庙前另盖了三间前殿，供奉张真人的像，从此废除了用活人祭神的风俗。有诗为证：</p></div></div><div class="pair" id="ysmy-13-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>積功累行始成仙，豈止區區服食緣。</p></div><div class="modern"><h4>白话 · 13</h4><p>一点一滴积累功德，才修得成仙，
+哪里只靠服食几丸丹药的缘分？</p></div></div><div class="pair" id="ysmy-13-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>白虎神藏人祭革，活人陰德在年年。</p></div><div class="modern"><h4>白话 · 14</h4><p>白虎神销声匿迹，活人献祭也废除了，
+他救人性命的阴德，年年都在积累。</p></div></div><div class="pair" id="ysmy-13-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>那時廣漢青石山中，有大蛇為害。晝吐毒霧，行人中毒便死。真人又去剿除了那毒蛇。山中之人，方敢晝行。順帝漢安元年，正月十五夜，真人在鶴鳴山精舍獨坐，忽聞隱隱天樂之聲，從東而來，鑾佩珊珊漸近。真人出中庭瞻望，忽見東方一片紫雲，雲中有素車一乘，冉冉而下。車中端坐一神人，容若冰玉，神光照人，不可正視。車前站立一人，就是前番在豫章郡所遇的繡衣童子。童子謂真人曰：「汝休驚怖，此乃太上老君也。」真人慌忙禮拜。老君曰：「近蜀中有眾鬼魔王，枉暴生民，深可痛惜。子其為我治之，以福生靈，則子之功德無量，而名錄丹臺矣。」乃授以《正一盟威秘錄》、三清眾經九百三十卷、符錄丹灶秘訣七十二卷、雌雄劍二口、都功印一枚。又囑道：「與子刻期，千日之後，會於閬苑。」真人叩頭領訖，老君昇雲而去。</p></div><div class="modern"><h4>白话 · 15</h4><p>那时广汉青石山里有条大蛇为害，白天喷吐毒雾，过路人一中毒就死。真人又去除掉那条毒蛇，山里人才敢白天出门。汉顺帝汉安元年正月十五夜，真人独自在鹤鸣山的修道居所静坐，忽听东方隐隐传来天上的乐声，车铃佩玉叮当作响，越来越近。真人走到庭院当中仰望，忽见东方一片紫云，云里一辆白车缓缓降下。车中端坐着一位神人，容貌如冰似玉，神光耀眼，叫人不敢直视。车前站着一人，正是先前在豫章郡遇见的绣衣童子。</p><p>
+童子对真人说：“你别怕，这位就是太上老君。”真人慌忙下拜。老君说：“近来蜀中有许多恶鬼魔王，无端残害百姓，实在叫人痛心。你替我去收拾他们，给生灵造福，那就功德无量，你的名字也能登上丹台的仙册了。”说着授给他《正一盟威秘录》、三清诸经九百三十卷、符箓丹灶秘诀七十二卷、雌雄宝剑两口、都功印一枚。又嘱咐道：“我跟你约定，千日之后，在仙境阆苑相会。”真人磕头领受，老君乘云升天去了。</p></div></div><div class="pair" id="ysmy-13-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>真人從此日味秘文，按法遵修。聞知益州有八部鬼帥，各領鬼兵，動億萬數；周行人間，暴殺萬民，枉夭無數。真人奉老君誥命，佩《盟威秘錄》，往青城山，置琉璃高座。左供大道元始天尊，右置三十六部真經；立十絕靈幡，周匝法席，鳴鐘叩罄；布下龍虎神兵，欲擒鬼帥。鬼帥乃驅率眾鬼，挾兵刃矢石，來害真人。真人將左手豎起一指，那指頭變成一大朵蓮花，千葉扶疏，兵矢皆不能入。眾鬼又持火千餘炬來，欲行燒害。真人把袖一拂，其火即返燒眾鬼。眾鬼乃遙謂真人曰：「吾師自住鶴鳴山中，何為來侵奪我居處？」真人曰：「汝等殘害眾生，罪通於天。吾奉太上老君之命，是以來伐汝。汝若知罪，速避西方不毛之地，勿復行病人間，可保無事。如仍前作業，即行誅戮，不留餘種。」鬼帥不服。</p></div><div class="modern"><h4>白话 · 16</h4><p>从此真人天天研读秘文，照着经书上的法门修炼。听说益州有八部鬼帅，各自统领鬼兵，动辄数以亿万计，四处游荡，横行人间，大肆残杀百姓，无数人无辜丧命。真人奉了老君的敕命，身佩《盟威秘录》，前往青城山，设下琉璃高座，左边供奉大道元始天尊，右边摆好三十六部真经。立起十绝灵幡，围住法坛，撞钟敲磬，布下龙虎神兵，要捉拿鬼帅。
+鬼帅驱使群鬼，带着刀枪弓箭石块，来害真人。真人左手竖起一根指头，那根指头化成一大朵莲花，千层花瓣舒展开来，刀枪弓箭都穿不进去。</p><p>群鬼又举着一千多支火把来，要烧死真人。真人把衣袖一拂，火焰立刻倒卷回去，烧起群鬼来。群鬼远远地对真人说：“大师自住在鹤鸣山中，何必来抢夺我们的住处？”真人说：“你们残害众生，罪恶滔天。我奉太上老君之命，特来讨伐你们。要是知道有罪，赶快躲到西方不长草木的荒地去，别再到人间散布疾病，还可保你们无事。要是照旧作孽，立刻斩尽杀绝，一个也不留。”鬼帅不服。</p></div></div><div class="pair" id="ysmy-13-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>次日，復會六大魔王，率鬼兵百萬，安營下寨，來攻真人。真人欲服其心，乃謂曰：「試與爾各盡法力，觀其勝負。」六魔應諾。真人乃命王長積薪放火，火勢正猛，真人投身入火，火中忽生青蓮花，托真人兩足而出。六魔笑曰：「有何難哉！」把手分開火頭，㩳身便跳。兩個魔王，先跳下火的，鬚眉皆燒壞了，負痛奔回。那四個魔王，更不敢動撣。真人又投身入水，即乘黃龍而出，衣服毫不濡濕。六魔又笑道：「火其實利害！</p><p>這水打甚緊？」撲通的一聲，六魔齊跳入水，在水中連翻幾個筋斗，忙忙爬起，已自吃了一肚子淡水。真人復以身投石，石忽開裂，真人從後而出。六魔又笑道：「論我等氣力，便是山也穿得過，況於石乎？」硬挺著肩胛，捱進石去。真人誦咒一遍，六個魔王半身陷於石中，展動不得，哀號欲絕。其時八部鬼帥大怒，化為八隻弔睛老虎，張牙舞爪，來攫真人。真人搖身一變，變成獅子逐之。鬼帥再變八條大龍，欲擒獅子。</p><p>真人又變成大鵬金翅鳥，張開巨喙，欲啄龍睛。鬼帥再變五色雲霧，昏天暗地。真人變化一輪紅日，升於九霄，光輝照耀，雲霧即時流散。</p></div><div class="modern"><h4>白话 · 17</h4><p>第二天，鬼帅又会同六大魔王，率领百万鬼兵安营扎寨，前来进攻真人。真人想叫他们心服，就说：“咱们各尽法力，比个胜负试试。”六个魔王答应了。真人便吩咐王长堆起柴火点燃，正烧得旺，他纵身投入火中。火里忽然长出一朵青莲花，托着真人的双脚出来了。六魔笑道：“这有什么难！”用手拨开火头，纵身就跳。先跳下去的两个魔王，胡子眉毛都烧焦了，疼得跑了回来。其余四个魔王再也不敢动弹。</p><p>
+真人又投身水里，随即骑上一条黄龙出来，衣服一点没湿。六魔又笑道：“火确实厉害，水有什么要紧？”扑通一声，六魔一齐跳进水里，在水中接连翻了几个筋斗，慌慌张张爬起来，早已灌了一肚子凉水。真人又拿身子往石头上撞，石头忽然裂开，真人从背后穿了出来。六魔又笑道：“凭我们的力气，就是山也穿得过去，何况一块石头？”硬挺着肩膀，往石头里挤。真人念了一遍咒语，六个魔王半个身子全陷在石头里，动弹不得，哀号得死去活来。</p><p>
+这时八部鬼帅大怒，化成八只吊睛猛虎，张牙舞爪地来抓真人。真人摇身一变，变成一头狮子去追赶他们。鬼帅又变成八条巨龙，想捉住狮子。真人又化作大鹏金翅鸟，张开巨大的鸟嘴，要啄巨龙的眼睛。鬼帅再变作五色云雾，遮得天昏地暗。真人就化成一轮红日，升上九重天，光芒四射，云雾立时消散了。</p></div></div><div class="pair" id="ysmy-13-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>鬼帥變化已窮。真人乃拈取片石，望空撇去，須臾化為巨石，如一座小山相似。空中一線系住，如藕絲之細，懸罩於鬼營之上；石上又有二鼠，爭嚙那一線，岌岌欲墮。魔王和鬼帥在高處看見，恐怕滅絕了營中鬼子鬼孫，乃同聲哀告：「饒命！願往西方裟羅國居住，再不敢侵擾中土。」真人遂判令六大魔王歸於北酆，八部鬼帥竄於西域。其時魔王身離石中，和鬼帥合成一黨，兀自躊躇不去。真人知眾鬼不可善道，乃口敕神符一道，飛上層霄；須臾之間，只見風伯招風，雨師降雨，雷公興雷，電母閃電，天將神兵，各持刃兵，一時齊集，殺得群鬼形消影絕，真人方纔收了法力。謂王長曰：「蜀人今始得安寢矣。」有《西江月》為證：</p></div><div class="modern"><h4>白话 · 18</h4><p>鬼帅再也变不出新花样了。真人拈起一小块石头，朝空中一抛，转眼化作一块巨石，像一座小山。半空中只有一根细如藕丝的线系着它，悬在鬼兵大营上头。石上还有两只老鼠，争着咬那根线，眼看巨石摇摇欲坠。魔王和鬼帅从高处看见，生怕营里的鬼子鬼孙全给压死了，一齐哀求：“饶命！我们愿意搬到西方裟罗国去住，再也不敢侵扰中原了。”
+真人就判令六大魔王归到北酆鬼府，八部鬼帅远逐西域。谁知魔王的身子一脱离石头，就跟鬼帅又聚成一伙，仍旧迟疑着不肯走。真人知道这些鬼没法好言劝导，便口念敕令，发出一道神符，直飞九天。转眼间，只见风伯招风，雨师降雨，雷公打雷，电母闪电，天将神兵各持兵器，一时齐集，把群鬼杀得无影无踪，真人才收了法力。对王长说：“蜀地百姓今天起才睡得安稳了。”有首《西江月》为证：</p></div></div><div class="pair" id="ysmy-13-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>鬼帥空施伎倆，魔王枉逞英雄。誰知大道有神通，一片精神運動。水火不加寒熱，騰身陷石如空。一場風雨眾妖空，纔識仙家妙用。</p></div><div class="modern"><h4>白话 · 19</h4><p>鬼帅白白使出百般伎俩，魔王也枉自逞强称雄。
+哪知道大道自有神通，全靠一股精气随心运用。
+入水火不觉冷热，纵身穿石犹如穿过虚空。
+一场风雨扫尽群妖，这才领教了神仙法术的奇妙。</p></div></div><div class="pair" id="ysmy-13-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>真人復謂王長曰：「吾上昇之期已近，壁魯洞乃吾得道之地，不可忘本。」於是再至豫章，結廬於龍虎山中，師徒二人，潛修九還七返之功。忽一日，復聆鑾佩天樂之音，與鶴鳴山所聞無二。真人急忙整身，叩伏階前。見千乘萬騎，簇擁著老君，在雲端徘徊不下。真人再拜，老君乃命使者告曰：「子之功業，合得九真上仙。吾昔使子入蜀，但區別人鬼，以布清淨之化。子殺鬼過多，又擅興風雨，役使鬼神，陰景翳晝，殺氣穢空，殊非天道好生之意。上帝正責子過，所以吾今日不得近子也。子且退居，勤行修道。同時飛舉者，數合三人。俟數到之日，吾待子於上清八景宮中。」言訖，聖駕復去。真人乃精心懺悔，再與王長回鶴鳴山去。</p></div><div class="modern"><h4>白话 · 20</h4><p>真人又对王长说：“我升天的日子快到了。壁鲁洞是我得道的地方，不能忘本。”便再到豫章，在龙虎山中盖了间茅屋，师徒俩静心修炼九还七返的丹功。忽然有一天，又听到车铃佩玉声和天上的仙乐，跟当初在鹤鸣山听到的一模一样。真人急忙整好衣冠，伏在台阶前磕头。只见千车万马簇拥着老君，在云头盘旋，迟迟不下来。
+真人又拜了两拜，老君才派使者来传话：“凭你的功业，本该列为九真上仙。</p><p>从前我派你去蜀地，只要你把人和鬼分开，推行清静无为的教化。你却杀鬼太多，又擅自兴风作雨，驱使鬼神，弄得阴云遮住白日，杀气污了天空，太不合上天爱惜生命的本意。天帝正在责备你的过失，所以我今天不能靠近你。你暂且退回去住下，勤加修炼。到时跟你同时飞升的，按定数一共该有三人。等人数凑齐了，我在上清八景宫等你。”话一说完，老君就又乘车走了。真人诚心忏悔，跟王长回到鹤鸣山去。</p></div></div><div class="pair" id="ysmy-13-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>山中諸弟子曉得真人法力廣大，只有王長一人，私得其傳。紛紛議論，盡疑真人偏向，有吝法之心。真人曰：「爾輩俗氣未除，安能遺世？止可得吾導引房中之術，或服食草木以延壽命耳。明年正月七日午時，有一人從東方來，方面短身，貂裘錦襖，此乃真正道中之人，不弱於王長也。」諸弟子聞言，半疑不信。到來年正月初七日，當正午，真人乃謂王長曰：「汝師弟至矣，可使人如此如此。」王長領了法旨，步出山門，望東而看，果見一人來至。衣服狀貌，一如真人所言，諸弟子暗暗稱奇。王長私謂諸弟子曰：「吾師將傳法於此人，若來時，切莫與通信；更加辱罵，不容入門；彼必去矣。」諸弟子相顧，以為得計。那人到門，自稱姓趙，名昇，吳郡人氏，慕真人道法高妙，特來拜謁。諸弟子回言：「吾師出游去了，不敢擅留。」趙昇拱立伺候，眾人四散走開了。到晚，逕自閉門不納。趙昇乃露宿於門外。</p></div><div class="modern"><h4>白话 · 21</h4><p>山里众弟子知道真人法力广大，只有王长一人私下得了真传，纷纷议论，都怀疑真人偏心，舍不得把道法传给大家。真人说：“你们身上的俗气还没去掉，怎么脱得了尘世？顶多只能跟我学些吐纳导引、房中养生的法子，或者服用草木药物，延长寿命罢了。明年正月初七午时，会有个人从东方来，方脸矮个，穿着貂皮大衣、锦缎棉袄。这才是真正能入道的人，绝不比王长差。”弟子们听了，半信半疑。
+到第二年正月初七，正是中午，真人对王长说：“你师弟到了。</p><p>你可以叫人这么这么办。”王长领了师父的法旨，走出山门，朝东一看，果然有个人走来，衣着相貌跟真人说的一模一样。弟子们暗暗称奇。王长悄悄对他们说：“师父要把道法传给这个人。等他来了，千万别替他通报，再骂他几句，别让他进门，他一定就走了。”众弟子你看看我，我看看你，都觉得是条好计。
+那人来到门前，自称姓赵，名升，吴郡人，仰慕真人道法高明，特地前来拜见。众弟子回答：“师父出门云游去了，我们不敢擅自留客。”赵升拱手站在门前等候，众人各自散去。到了晚上，径直关上大门，不让他进去。赵升只好在门外露宿。</p></div></div><div class="pair" id="ysmy-13-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>次日，諸弟子開門看時，趙昇依前拱立，求見師長。諸弟子曰：「吾師甚是私刻，我等伏侍數十年，尚無絲毫秘訣傳授，想你來之何益？」趙昇曰：「傳與不傳，惟憑師長。但某遠踄而來，只願一見，以慰平生仰慕耳。」諸弟子又曰：「要見亦由你，只吾師實不在此。知他何日還山？足下休得癡等，有誤前程。」趙昇曰：「某之此來，出於積誠。若真人十日不歸，願等十日；百日不來，願等百日。」眾人見趙昇連住數日，並不轉身，愈加厭惡。</p><p>漸漸出言侮慢，以後竟把作乞兒看待，惡言辱罵。趙昇愈加和悅，全然不校。每日，只於午前往村中買一餐，吃罷，便來門前伺候。晚間，眾人不容進門，只就階前露宿，如此四十餘日。諸弟子私相議論道：「雖然辭他不去，且喜得瞞過師父，許久尚不知覺。」只見真人在法堂鳴鐘集眾，曰：「趙家弟子到此四十餘日，受辱已足了，今日可召入相見。」眾弟子大驚，纔曉得師父有前知之靈也。王長受師命，去喚趙昇進見。趙昇一見真人，涕泣交下，叩頭求為弟子。真人已知他真心求道，再欲試之，過了數日，差往田舍中看守黍苗。</p></div><div class="modern"><h4>白话 · 22</h4><p>第二天，众弟子开门一看，赵升仍旧拱手站在那里，求见师父。众弟子说：“我们师父私心重，待人又刻薄，我们服侍了他几十年，连一点儿秘诀都没传给我们。你来了能有什么好处？”赵升说：“传不传，全凭师父做主。我远道跋涉而来，只求见上一面，了却一辈子仰慕他的心愿。”众弟子又说：“你想见他也随你，只是我们师父实在不在这里，谁知道他哪天回山？你别傻等，耽误了自己的前程。”赵升说：“我这次来，出于长久积累的一片诚心。</p><p>真人十天不回，我情愿等十天，一百天不回，我也情愿等一百天。”
+众人见赵升一连待了几天，没有一点要走的意思，越发嫌恶，渐渐说话轻慢起来，后来干脆把他当叫花子，恶声恶气地辱骂。赵升态度反而越发和气，毫不计较。每天只在午前到村里买一顿饭吃，吃完就回门前等候。晚上众人不放他进门，就在台阶前露宿，这样过了四十多天。
+众弟子私下议论：“虽说赶不走他，幸喜瞒过了师父，这么久还没发觉。”</p><p>只见真人在法堂敲钟召集众人，说：“赵家弟子来了四十多天，受的屈辱已经够了，今天可以叫他进来相见了。”众弟子大吃一惊，这才知道师父有预知事情的神通。王长奉师命，去叫赵升进来。赵升一见真人，眼泪鼻涕直往下淌，磕头求收作弟子。真人已经知道他是真心求道，还想再试试他。过了几天，派他到田间的草屋去看守黍苗。</p></div></div><div class="pair" id="ysmy-13-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>趙昇奉命來到田邊，只有小小茅屋一間，四圍無倚，野獸往來極多。趙昇朝暮伺候趕逐，全不懈怠。忽一夜，月明如晝。趙昇獨坐茅屋中，只見一女子，美貌非常。走進屋來，深深道個萬福，說道：「妾乃西村農家之女，隨伴出來玩月。因往田中小解，失了伴侶，追尋不著，迷路至此。兩足走得疼痛，寸步難移，乞善士可憐，容妾一宿，感恩非淺。」趙昇正待推阻，那女子逕往他牀鋪上，倒身睡下。口內嬌啼宛轉，只稱腳痛。趙昇認是真情，沒奈何，只得容他睡了。自己另鋪些亂草，和衣倒地，睡了一夜。次日，那女子又推腳痛，故意不肯行走，撒嬌撒癡的要茶要飯。趙昇只得管顧他。那女子到說些風話，引誘趙昇。到晚來，先自脫衣上鋪，央趙昇與他扯被加衣。趙昇心如鐵石，見女子著邪，連茅屋也不進了，只在田膛邊露坐到曉。至第四日，那女子已不見了，只見牆上，題詩四句，道是：</p></div><div class="modern"><h4>白话 · 23</h4><p>赵升奉命来到田边，只见一间小小的茅屋，四面空荡荡的，时常有野兽出没。赵升早晚守着驱赶，一点也不懈怠。忽然一天夜里，月光亮得像白天。赵升独自坐在茅屋中，只见一个极美的姑娘走了进来，深深道了个万福，说：“我是西村农家的女儿，跟伙伴们出来赏月。因为到田里去小解，跟伙伴们走散了，追也追不上，迷了路走到这里。两只脚走得疼极了，一步也挪不动。求好心人可怜我，让我在这儿住一晚，我一定感激不尽。”</p><p>
+赵升正要推辞，那姑娘径自走到他床前，倒头睡下，嘴里娇声呻吟，直喊脚疼。赵升当了真，没办法，只得由她睡下。自己另铺了些乱草，穿着衣服倒在地上睡了一夜。第二天，那姑娘又推说脚疼，故意不肯走，撒娇耍赖，要茶要饭。赵升只好照料她。姑娘倒说起些轻佻话来引诱赵升。到了晚上，先自己脱衣上床，央赵升替她拉被子、加盖衣裳。赵升心肠坚如铁石，见姑娘心思不正，连茅屋也不进了，独自在田边露天坐到天亮。到了第四天，姑娘已经不见，只见墙上题着四句诗：</p></div></div><div class="pair" id="ysmy-13-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>美色人皆好，如君鐵石心。</p></div><div class="modern"><h4>白话 · 24</h4><p>天下人都爱美色，
+偏你长了一副铁石心肠。</p></div></div><div class="pair" id="ysmy-13-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>少年不作樂，辜負好光陰。</p></div><div class="modern"><h4>白话 · 25</h4><p>年纪轻轻不肯寻欢作乐，
+白白辜负这大好时光。</p></div></div><div class="pair" id="ysmy-13-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>字畫柔媚，墨跡如新。趙昇看罷，大笑道：「少年作樂，能有幾時？」便脫下鞋底，將字跡撻沒了。正是：</p></div><div class="modern"><h4>白话 · 26</h4><p>字迹柔媚，墨痕像刚写上去的。赵升看完大笑：“年轻时寻欢作乐，又能有多少时候？”说罢脱下鞋子，用鞋底把字迹拍抹干净了。正是：</p></div></div><div class="pair" id="ysmy-13-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>落花有意隨流水，流水無情戀落花。</p></div><div class="modern"><h4>白话 · 27</h4><p>落花有意跟着流水去，
+流水无心留恋那落花。</p></div></div><div class="pair" id="ysmy-13-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>光陰茬苒，不覺春去秋來。趙昇奉真人之命，擔了樵斧，去山後砍柴。偶然砍倒一株枯松，去得力大，唿喇一聲，松根迸起。趙昇將雙手拔起松根，看時，下面顯出黃燦燦的一窖金子。忽聽得空中有人云：「天賜趙昇。」趙昇想道：「我出家之人，要這黃金何用？況且無功，豈可貪天之賜？」便將山土掩覆。收拾了柴擔，覺得身子困倦，靠石而坐，少憩片時。忽然狂風大作，山凹裏跳出三隻黃斑老虎。趙昇安坐不動，那三隻虎攢著趙昇，咬他的衣服，只不傷身。趙昇全然不懼，顏色不變，謂虎曰：「我趙昇生平不作昧心之事，今棄家入道，不遠千里，來尋明師，求長生不死之路。若前世欠你宿債，今生合供你啖嚼，不敢畏避；如其不然，便可速去，休在此蒿惱人。」三虎聞言，皆弭耳低頭而去。趙昇曰：「此必山神遣來試我者。死生有命，吾何懼哉！」當日荷柴而歸，也不對同輩說知見金、逢虎之事。</p></div><div class="modern"><h4>白话 · 28</h4><p>时光荏苒，不觉春去秋来。赵升奉真人的命令，扛着砍柴的斧头，到山后打柴。恰巧砍倒一棵枯松，用的力气大，哗啦一声，连松根都翘了起来。赵升用两只手拔起松根，低头一看，底下露出一窖黄灿灿的金子。忽听空中有人说：“这是上天赐给赵升的。”赵升心想：“我一个出家人，要这些金子做什么？况且无功，怎能贪取上天的赏赐？”就拿山土盖了回去。
+他收拾好柴担，觉得身上疲倦，靠着石头坐下，想歇一会儿。</p><p>忽然狂风大作，山坳里跳出三只黄底斑纹的老虎。赵升稳稳坐着不动，三只虎围住他，咬他的衣服，却不伤他的身体。赵升毫不害怕，面不改色，对老虎说：“我赵升平生没做过亏心事，如今抛家入道，不远千里来寻明师，求一条长生不死的路。要是前世欠了你们的债，今生该给你们吃，我不敢怕死躲避。要不是这样，就赶快走，别在这里烦扰人。”
+三只老虎听了，全都垂着耳朵，低下头走了。赵升说：“这一定是山神派来试我的。生死有命，我怕什么！”当天挑着柴回去，遇见金子、碰上老虎的事，一句也没跟师兄弟们提。</p></div></div><div class="pair" id="ysmy-13-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>又一日，真人吩咐趙昇往市上買絹十匹。趙昇還值已畢，取絹而歸。行至中途，忽聞背後有人叫喊云：「劫絹賊慢走！」趙昇回頭看時，乃是賣絹主人，飛奔而來，一把扯住趙昇，說道：「絹價一些未還，如何將我絹去？好好還我，萬事全休！」趙昇也不爭辨，但念：「此絹乃吾師欲用之物，若還了他，如何回覆師父？」便脫下貉裘與絹主，准其絹價。絹主尚嫌其少，又脫錦襖與之，絹主方去。趙昇持絹獻上真人。真人問道：「你身上衣服，何處去了？」趙昇道：「偶然病熱，不曾穿得。」真人嘆曰：「不吝己財，不談人過，真難及也。」乃將布袍一件，賜與趙昇，趙昇欣然穿之。</p></div><div class="modern"><h4>白话 · 29</h4><p>又有一天，真人吩咐赵升到市上买十匹绢。赵升付清价钱，取了绢往回走。走到半路，忽听身后有人喊：“抢绢的贼，站住！”赵升回头一看，原来是卖绢的店主飞奔过来，一把拉住赵升，说：“绢钱一点儿也没付，怎么把我的绢拿走了？老老实实还给我，什么事都好说！”赵升也不争辩，只想：“这绢是师父要用的，还给了他，回去怎么向师父交代？”便脱下貉皮大衣交给店主，抵作绢价。店主还嫌少，又脱下锦缎棉袄给他，店主才走。
+赵升拿着绢交给真人。真人问：“你身上的衣服到哪儿去了？”赵升说：“碰巧身上有些发热，没穿。”真人感叹：“不吝惜自己的财物，不说别人的过错，真是难得有人比得上。”便赐给赵升一件布袍，赵升高高兴兴穿在身上。</p></div></div><div class="pair" id="ysmy-13-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>又一日，趙昇和同輩在田間收穀，忽見路旁一人，叩頭乞食，衣裳破弊，面目塵垢，身體瘡膿，臭穢可憎；兩腳皆爛，不能行走。同輩人人掩鼻，叱喝他去。趙昇心中獨懷不忍，乃扶他坐於茅屋之內，問其疾苦，將自己飯食省與他吃。又燒下一桶熱湯，替他洗滌臭穢。那人又說身上寒冷，欲求一衣。趙昇解開布袍，卸下里衣一件，與之遮寒。夜間念他無倚，親自作伴。到半夜，那人又叫呼要解，趙昇聞呼，慌忙起身扶他解手，又扶進來。日間省飯食養他，常自半饑的過了，夜間用心照管，如此十餘日，全無倦怠。那人瘡患將息漸好，忽然不辭而去。趙昇也無怨心。後人有詩贊曰：</p></div><div class="modern"><h4>白话 · 30</h4><p>又有一天，赵升跟师兄弟们在田间收谷子，忽见路旁一个人磕头讨饭，衣裳破烂，满脸尘垢，身上长疮流脓，又脏又臭，叫人厌恶，两只脚都烂了，走不了路。师兄弟们个个捂住鼻子，喝令他走开。只有赵升于心不忍，扶他到茅屋里坐下，问他哪里难受，把自己的饭省给他吃。又烧了一桶热水，替他洗掉身上腥臭的脏东西。那人又说身上冷，想讨件衣服。赵升解开布袍，脱下一件贴身衣裳给他御寒。
+晚上想到他无依无靠，又亲自陪着他。半夜里那人喊着要解手，赵升一听见，赶忙起来扶他出去方便，再把他扶进来。白天省下饭食给他吃，自己常常半饿着肚子过日子，夜里又用心照料。这样过了十多天，一点儿也没厌倦懈怠。那人身上的疮经过调养渐渐好了，忽然不辞而别。赵升也毫无怨言。后人有诗称赞道：</p></div></div><div class="pair" id="ysmy-13-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>逢人患難要施仁，望報之時亦小人。</p></div><div class="modern"><h4>白话 · 31</h4><p>遇见别人身处患难，就该施以仁爱，
+可要是指望报答，也就成了小人。</p></div></div><div class="pair" id="ysmy-13-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>不吝施仁不望報，分明天地布陽春。</p></div><div class="modern"><h4>白话 · 32</h4><p>毫不吝惜地帮助别人，又不求回报，
+分明就像天地把春天的温暖洒向万物。</p></div></div><div class="pair" id="ysmy-13-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>時值初夏，真人一日會集諸弟子，同登天柱峰絕頂。那天柱峰，在鶴鳴山之左。三面懸絕，其狀如城。真人引弟子於峰頭下視，有一株桃樹。傍生石壁，如人舒出一臂相似，下鄰不測深淵。那桃樹上結下許多桃子，紅得可愛。真人謂諸弟子曰：「有人能得此桃實，當告以至道之要。」那時諸弟子除了王長、趙昇外，共二百三十四人。皆臨巖窺瞰，莫不股戰流汗，連腳頭也站不定。略看一看，慌忙退步，惟恐墜下。</p><p>只有一人，挺然而出，乃趙昇也。對眾人曰：「吾師命我取桃，必此桃有可得之理；且聖師在此，鬼神呵護，必不使我死於深谷之中。」乃看准了桃樹之處，㩳身望下便跳。有這等異事，那一跳不歪不斜，不上不下，兩腳分開，剛剛的跨於桃樹之上。將桃實恣意採摘。遙望石壁上面，懸絕二、三丈，四旁又無攀緣，無從爬上，乃以所摘桃子，向上擲去。真人用手一一接之。擲了又摘，摘了又擲；下邊擲上邊接，把一樹桃子，摘個乾淨。真人接完桃子，自吃了一顆，王長吃了一顆，把一顆留與趙昇，恰好餘下二百三十四顆，分派諸弟子，每人一顆，不多不少。</p></div><div class="modern"><h4>白话 · 33</h4><p>这时正值初夏。一天，真人召集众弟子，一同登上天柱峰顶。天柱峰在鹤鸣山左边，三面都是悬崖绝壁，形状如同一座城池。真人领着弟子从峰顶往下看，见有棵桃树贴着石壁横长出来，像人伸出一条胳膊。底下就是深不可测的深渊。那树上结了许多桃子，红得可爱。真人对众弟子说：“谁能拿到这树上的桃子，我就把无上大道的要诀告诉他。”
+当时众弟子除王长、赵升外，共有二百三十四人。各自走到崖边探头一看，个个两腿发抖，浑身冒汗，连脚都站不稳。</p><p>只看一眼，就赶紧退了回来，生怕掉下去。只有一个人挺身而出，正是赵升。他对众人说：“师父叫我们摘桃，这桃子一定有办法摘到。况且圣师在这里，鬼神自会保佑，一定不会让我死在深谷里。”便看准桃树的位置，纵身往下一跳。
+真有这样的奇事，这一跳不偏不斜，不高不低，两腿分开，刚好骑在桃树上。他放手摘了许多桃子。抬头望望，离崖顶还隔着两三丈高的峭壁，四下里又没有能攀住的东西，没法爬上去，就把摘下的桃子往上扔。</p><p>真人伸手一一接住。扔完又摘，摘了又扔，下头扔，上头接，把一树桃子摘得干干净净。真人接完桃子，自己吃了一颗，王长吃了一颗，留给赵升一颗，正好剩下二百三十四颗，分给众弟子，每人一颗，不多不少。</p></div></div><div class="pair" id="ysmy-13-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>真人問：「諸弟子中那個有本事，引得趙昇上來？」諸弟子面面相覷，誰敢答應？真人自臨巖上，舒出一臂，接引趙昇。那臂膊忽長二、三丈，直到趙昇身邊。趙昇隨臂而上，眾弟子莫不大驚。真人將所留桃實一顆，與趙昇食畢。真人笑而言曰：「趙昇心正，能投樹上，足不蹉跌。吾今欲自試投下，若心正時，當得大桃。」眾弟子皆諫曰：「吾師雖然廣有道法，豈可自試於不測之崖乎？方纔趙昇幸賴吾師接引。</p><p>若吾師墜下，更有何人接引吾師者？萬萬不可也。」有數人牽住衣裾苦勸。惟王長、趙昇，默然無言。真人不從眾人之勸，遂向空自擲。眾人急覷桃樹上，不見真人蹤跡；看著下面，茫茫無底，又無道路可通。眼見得真人墜於深谷，不知死活存亡。諸弟子人人驚嘆，個個悲啼。趙昇對王長說道：「師猶父也，吾師自投不測之崖，吾何以自安？不若同投下去，看其下落。」於是昇、長二人，各奮身投下，剛落在真人之前。只見真人端坐於磐石之上，見昇、長墜下，大笑曰：「吾料定汝二人必來也。」這幾樁故事，小說家喚做「七試趙昇」。那見得七試？</p></div><div class="modern"><h4>白话 · 34</h4><p>真人问：“你们当中，谁有本事把赵升接上来？”众弟子面面相觑，谁敢答应？真人亲自走到崖边，伸出一条胳膊去接赵升。那条胳膊忽然长了两三丈，直伸到赵升身边。赵升顺着胳膊上来，众弟子无不大惊。真人把留的那颗桃给赵升吃了，笑着说：“赵升心正，才能跳到树上，脚下一点不差。如今我也想跳下去试试，若是心正，该能得到个大桃子。”
+众弟子都劝道：“师父道法虽然高强，怎么能往深不可测的悬崖下跳，拿自己做试验呢？</p><p>刚才赵升幸亏有师父接上来。要是师父掉下去，还有谁来接师父？万万不可！”有几个人还拉住他的衣襟苦劝。只有王长和赵升一声不吭。真人不听众人劝阻，纵身朝空中一跳。众人赶紧往桃树上看，不见真人踪影，再往下看，茫茫一片，深不见底，也没有路通下去。眼看真人掉进深谷，生死不明，众弟子惊叹不已，个个悲声痛哭。
+赵升对王长说：“师父就像父亲一样。师父自己跳下深不可测的悬崖，我怎么能安心？</p><p>不如咱们一起跳下去，看看师父落在哪里。”于是赵升、王长两人各自纵身跳下，正落在真人面前。只见真人端坐在一块大石头上，见两人落下，哈哈大笑：“我早料定你们俩一定会来！”以上这几桩故事，说书人称为“七试赵升”。是哪七次考验呢？</p></div></div><div class="pair" id="ysmy-13-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>第一試，辱罵不去。第二試，美色不動心。第三試，見金不取。第四試，見虎不懼。第五試，償絹不吝、被誣不辨。第六試，存心濟物。第七試，捨命從師。</p></div><div class="modern"><h4>白话 · 35</h4><p>第一次，受人辱骂也不离去。第二次，美色当前不动心。第三次，见到黄金也不拿。第四次，遇上老虎也不怕。第五次，赔付绢钱不吝惜，遭人诬赖也不争辩。第六次，一心救助困苦的人。第七次，舍得性命跟随师父。</p></div></div><div class="pair" id="ysmy-13-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>原來這七試，都是真人的主意。那黃金、美女、大蟲、乞丐，都是他役使精靈變化來的。賣絹主人，也是假的。這叫做將假試真。凡入道之人，先要斷除七情。那七情？喜、怒、憂、懼、愛、惡、慾。真人先前對諸弟子說過的：「汝等俗氣未除，安能遺世？」正謂此也。且說如今世俗之人，驕心傲氣，見在的師長，說話略重了些，兀自氣憤憤地。況肯為求師上，受人辱罵，著甚要緊加添四十餘日露宿之苦？</p><p>只這一件，誰人肯做？至於「色」之一字，人都在這裏頭生，在這裏頭死，那個不著迷的？列位看官們，假如你在閑居獨宿之際，偶遇個婦人，不消一分半分顏色，管請你失魂落意，求之不得；況且十分美貌，顛倒（　亞）身就你，你卻不動心？古人中，除卻柳下惠，只怕沒有第二個人了。又如今人為著幾貫錢鈔上，兄弟分顏，朋友破口。在路上拾得一文錢，卻也叫聲：「吉利！」眉花眼笑。眼見這一窖黃金，無主之物那個不起貪心？</p><p>這件又不是難得的？今人見一隻惡犬走來，心頭也唬一跳；況三個大蟲，全不怖畏，便是呂純陽祖師，捨身喂虎，也只好是這般了。再說買絹這一節，你看如今做買做賣的，討得一分便宜，兀自歡喜。平日間，冤枉他一言半字，便要賭神罰咒，那個肯重疊還價？隨他天大冤枉加來，付之不理；脫去衣裳絕無吝色；不是眼孔十二分大，怎容得人如此？又如父母生了惡疾，子孫在牀前服事，若不是足色孝順的，口中雖不說，心下未免憎嫌。</p><p>何況路旁乞食之人，那解衣推食，又算做小事了？結末來，兩遍投崖，是信得師父十分真切，雖死不悔。這七件都試過，纔見得趙昇七情上，一毫不曾粘帶，俗氣盡除，方可入道。正是：</p></div><div class="modern"><h4>白话 · 36</h4><p>原来这七次考验全是张真人的主意。那黄金、美女、老虎、乞丐，都是他驱使精灵变化出来的，卖绢的店主也是假的。这就叫拿假的来试真心。凡是想入道的人，先得断绝七情。哪七情？欢喜、愤怒、忧愁、恐惧、喜爱、厌恶、欲望。真人先前对众弟子说过：“你们身上的俗气还没去掉，怎么脱得了尘世？”说的就是这个。
+且看如今世上的人，心高气傲，连已经拜过的老师，说话稍微重一点，自己还气愤愤的。</p><p>何况为了求师，肯白受人家的辱骂，平白再添上四十多天露宿的苦头？单是这一件，谁肯干？至于“色”这个字，人人都从这里头生，又往这里头送命，谁能不着迷？诸位看官，假使你独自在家过夜，偶然遇见个女人，不用有一分半分姿色，保管你就失魂落魄，求之不得。何况是个十足的美人，反过来主动挨近你，你却能不动心？古人里除了柳下惠，只怕再找不出第二个了。
+再看如今的人，为了几贯钱，兄弟翻脸，朋友破口大骂。</p><p>路上捡着一文钱，也要说声“吉利”，笑得眉眼都开了。眼看一窖黄金摆在面前，又是无主的东西，谁能不起贪心？这件事难道不也难得？如今的人见条恶狗走过来，心里也要吓一跳。面对三只老虎竟全不害怕，就是吕纯阳祖师舍身喂虎，也不过如此。
+再说买绢这件事。你看如今做买卖的人，讨得一分便宜还要欢喜。平日里冤枉他一句半句，就要指天立誓、赌咒发愿，谁肯把价钱付上两遍？任凭人家把天大的冤屈加在他头上，他都不理会，脱下衣裳来也毫不吝惜。</p><p>要不是眼界和胸襟宽到了极点，怎么容得下人家这样对他？又好比父母生了恶病，儿孙在床前服侍，若非十足孝顺的，嘴里虽不说，心里难免嫌恶。何况是个路边讨饭的，能把自己的衣服脱给他穿，饭让给他吃，难道还算小事？
+末了，两次跳下悬崖，是真心实意信得过师父，死也不后悔。七件事都试过，才见赵升一点不受七情牵绊，俗气全都除尽，这才可以入道。正是：</p></div></div><div class="pair" id="ysmy-13-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>道意堅時塵趣少，俗情斷處法緣生。</p></div><div class="modern"><h4>白话 · 37</h4><p>求道的心越坚定，尘世的乐趣就越淡，
+世俗的情念一断，与道法的缘分便生。</p></div></div><div class="pair" id="ysmy-13-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>閒話休題。真人見昇、長二人，道心堅固，乃將生平所得秘訣，細細指授。如此三日三夜，二人盡得其妙。真人乃飛身上崖，二人從之，重歸舊舍。諸弟子相見，驚悼不已。真人一日閉目晝坐，既覺，謂王長、趙昇曰：「巴東有妖，當同往除之。」師弟三人，行至巴東，忽見十二神女笑迎於山前。真人問曰：「此地有咸泉，今在何處？」神女答曰：「前面大湫便是。近為毒龍所佔，水已濁矣。」真人遂書符一道，向空擲去。</p><p>那道符從空盤旋，忽化為大鵬金翅鳥，在湫上往來飛舞。毒龍大驚，捨湫而去，湫水遂清。十二神女各於懷中探出一玉環來獻，曰：「妾等仰慕仙真，願操箕帚。」真人受其環，將手緝之，十二環合而為一。真人將環投於井中，謂神女曰：「能得此環者，應吾夙命，吾即納之。」十二神女要取神環，爭先解衣入井。真人遂書符，投於井中，約曰：「千秋萬世，永作井神。」即時喚集居民，汲水煎煮，皆成食鹽。</p><p>囑咐：「今後煮鹽者，必祭十二神女。」那十二神女都是妖精，在一方迷惑男子，降災降禍。被真人將神符鎮壓，又安享祭祀，再不出現了。從此巴東居民，無神女之害，而有咸井之利。</p></div><div class="modern"><h4>白话 · 38</h4><p>闲话不提。真人见赵升、王长两人求道之心坚定，便把平生所得的秘诀一一细心指点。这样过了三天三夜，两人尽得其中奥妙。真人飞身上崖，两人跟着他，重新回到旧住处。众弟子见了，从先前的悲痛中回过神来，惊讶不已，久久不能平静。
+一天，真人在白天闭目静坐，醒来对王长、赵升说：“巴东有妖怪，咱们该一同去除掉它。”师徒三人走到巴东，忽见十二位神女在山前含笑相迎。真人问：“这地方有眼咸泉，现在在哪儿？”</p><p>神女答道：“前面那座大水潭就是。近来被毒龙占了，水已经浑了。”真人便画了一道符，往空中一扔。那道符在空中盘旋，忽然化作大鹏金翅鸟，在水潭上来回飞舞。毒龙大惊，弃潭而逃，潭水就清了。
+十二位神女各自从怀里取出一个玉环献给真人，说：“我们仰慕真人，情愿替您洒扫持家。”真人接过玉环，用手一合，十二个环合成了一个。真人把玉环扔进井里，对神女说：“谁能取回这只环，谁就是我命里注定的伴侣，我就娶她。”</p><p>十二位神女想取神环，争先解下衣裳跳进井里。真人当即写了一道符，投到井中，立约道：“从今以后，千秋万世，你们永远做这口井的井神。”
+他马上召集当地居民，打水上来熬煮，都煮出了食盐。真人嘱咐：“往后煮盐的人，一定要祭祀十二位神女。”原来那十二位神女全是妖精，在当地迷惑男人，降下种种灾祸。如今被真人用神符镇住，又能安享祭祀，再也不出来了。从此巴东百姓免了神女的祸害，又得了盐井的好处。</p></div></div><div class="pair" id="ysmy-13-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>真人除妖已畢，復歸鶴鳴山中。一日午時，忽見一人，黑幘，絹衣，佩劍，捧一玉函，進曰：「奉上清真符，召真人游閬苑。」須輿，有黑龍駕一紫輿，玉女二人，引真人登車，直至金闕。群仙畢集，謂真人曰：「今日可朝太上元始天尊也。」俄有二青童，朱衣繹節，前行引導。至一殿，金階玉砌，真人整衣趨進，拜舞已畢。殿上敕青童持玉冊，授真人「正一天師」之號，使以「正一盟威」之法，世世宣布，為人間天師，勸度未悟之人。又密諭以飛升之期。真人受命回山，將「盟威」、「都功」等諸品秘錄，及斬邪二劍、玉冊、玉印等物，封置一函。謂諸弟子曰：「吾沖舉有日，弟子中有能舉此函者，便為嗣法。」弟子爭先來舉，如萬斤之重，休想移動得分毫。真人乃曰：「吾去後三日，自有嫡嗣至此，世為汝師也。」</p></div><div class="modern"><h4>白话 · 39</h4><p>真人除完妖，又回到鹤鸣山。一天中午，忽见一个人头戴黑巾，身穿绢衣，腰间佩剑，捧着一只玉匣，上前说道：“奉上清仙界的符命，请真人到阆苑去。”片刻间，来了一辆黑龙拉着的紫色车子，两位玉女引真人上车，一直来到天宫金阙。群仙全都集齐，对真人说：“今天可以朝见太上元始天尊了。”不久，来了两名青童，穿着红衣，手执红色符节，在前面引路。来到一座大殿，金玉砌成台阶。真人整了整衣服，快步上前，行过朝拜大礼。</p><p>
+殿上传下敕令，命青童捧着玉册，授给真人“正一天师”的称号，叫他把“正一盟威”的道法世世代代传下去，做人间的天师，劝导度化还没觉悟的人。又悄悄告诉了他飞升的日期。真人领命回山，把“盟威”“都功”等各种秘录，连同两口斩邪宝剑、玉册、玉印等物，封装在一只匣子里。对众弟子说：“我飞升的日子就要到了。你们之中有谁举得起这个匣子，就由他继承我的道法。”弟子们争着上前去举，那匣子却像有万斤重，休想挪动分毫。真人便说：“我走后三天，自会有嫡系传人来到这里，世代做你们的老师。”</p></div></div><div class="pair" id="ysmy-13-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>至期，真人獨召王長、趙昇二人謂曰：「汝二人道力已深，數合沖舉；尚有餘丹，可分餌之。今日當隨吾上升矣。」亭午，群仙儀從畢至，天樂擁導，真人與王長、趙昇在鶴鳴山中，白日升天。諸弟子仰視雲中，良久而沒。時桓帝永壽元年九月九日事，計真人已一百二十三歲矣。真人升天後三日，長子張衡從龍虎山適至。諸弟子方悟「嫡嗣」之語，指示封函，備述真人遺命。張衡輕輕舉起，揭封開看，遂向空拜受玉冊、玉印。於是將諸品秘錄，盡心參討，斬妖縛邪，其應如響。至今子孫嗣法，世世為天師。後人論「七試趙昇」之事，有詩為證：</p></div><div class="modern"><h4>白话 · 40</h4><p>到了约定的日期，真人单独叫来王长和赵升，对他们说：“你们两人的道行已经很深，按定数该飞升了。还剩些仙丹，可以分着吃。今天就随我一起升天吧。”正午时分，群仙的仪仗随从全到了，天上的仙乐簇拥引导，真人和王长、赵升在鹤鸣山中大白天升上了天。众弟子抬头望着云中的身影，过了好久才看不见。这是汉桓帝永寿元年九月初九的事，算来真人已经一百二十三岁了。
+真人升天三天后，长子张衡恰好从龙虎山赶来。众弟子才明白“嫡系传人”说的是谁，指给他看那只封好的匣子，详细转述了真人的遗命。张衡轻轻就将匣子举了起来，揭去封条，打开一看，便朝天礼拜，领受了玉册、玉印。从此他用心钻研各种秘录，斩妖捉邪，灵验得如同有声必有回响。直到今天，张家的子孙还在继承道法，世世代代担任天师。后人谈论“七试赵升”的故事，有诗为证：</p></div></div><div class="pair" id="ysmy-13-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>世人開口說神仙，眼見何人上九天？</p></div><div class="modern"><h4>白话 · 41</h4><p>世上人开口就说神仙，
+可谁亲眼见过有人升上九重天？</p></div></div><div class="pair" id="ysmy-13-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>不是仙家盡虛妄，從來難得道心堅。</p></div><div class="modern"><h4>白话 · 42</h4><p>并非神仙的事全是虚妄，
+只因自古难得有人求道的心这样坚定。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B712.html#ysmy-12">上一篇 · 众名姬春风吊柳七</a> <a href="%E5%8D%B714.html#ysmy-14">下一篇 · 陈希夷四辞朝命</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

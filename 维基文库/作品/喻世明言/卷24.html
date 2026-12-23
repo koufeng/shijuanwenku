@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷二十四 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷二十四</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-24">杨思温燕山逢故人</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-24">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC24%E5%8D%B7&amp;oldid=1566591" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-24" tabindex="-1"><p class="kicker">喻世明言 · 卷二十四</p><h2>杨思温燕山逢故人</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E9%9D%96%E5%BA%B7%E7%A6%BB%E4%B9%B1">靖康离乱</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%85%83%E5%AE%B5%E9%81%87%E9%AC%BC">元宵遇鬼</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%BF%81%E9%AA%A8%E7%AB%8B%E8%AA%93">迁骨立誓</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%83%8C%E8%AA%93%E5%86%8D%E5%A9%9A">背誓再婚</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%B1%9F%E4%B8%8A%E7%B4%A2%E5%91%BD">江上索命</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-24">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC24%E5%8D%B7&amp;oldid=1566591" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-24">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>靖康之乱后，杨思温流寓燕山。元宵夜，他在秦楼认出随韩国夫人出行的郑意娘（后文作义娘）。她自称与丈夫韩思厚失散后沦为婢女，托思温传信。三月间，思温却见出使燕山的韩思厚在墙上题词悼亡。两人寻到荒宅，才知义娘早在盱眙遇袭时自刎身亡。</p><p>义娘的魂魄现身，韩思厚当面立誓永不再娶，才得以带她的骨匣回金陵安葬。不料思厚去道观为她超度时爱上女观主刘金坛，等她还俗后就娶她过门。义娘附身索命，思厚听从道士的话，掘墓把骨匣投入江里。</p><p>夫妻乘船游金山，船夫唱起义娘的《好事近》。风浪骤起，水中先有男子把刘金坛拖下船，又有颈缠罗帕的妇人将韩思厚拽入江心。两人双双溺死。</p></section><p class="note">第7段“岐婆”所指存疑，暂译当地婆子。第14段“挫過”读作错过。第22段“意娘”与第29段以后“義娘”指同一人，分别照录。第24段“八稜抽攘”按持械击人情节暂译八棱棍。第25段“男女”是小王自称，译作小的。第28段“顧船”读作雇船。第30段“打鬼淨淨”按园中无人译作静悄悄、空荡荡。第33段“季春望後一日”指三月十六，与第28段“三月十五日”及本段“今日”未尽相合，各随原文。第39、53段金陵葬地仍作“燕山”，照录，不与北地燕山强合。第40段“打扔”依下文服饰读作打扮。第32段“倚樓”与第56段“倚門”分别译出。第30段词题在壁，第57段回叙称在屏风，依各段保留。末诗“為主愆”暂按为君主的过失而沉江理解。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-24-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>一夜東風，不見柳梢殘雪。御樓煙暖，對鼇山綵結。簫鼓向晚，鳳輦初回宮闕。千門燈火，九衢風月。</p></div><div class="modern"><h4>白话 · 1</h4><p>一夜东风吹过，
+柳梢残雪已不见踪影。
+御楼笼在温暖的烟霭里，
+正对着彩绸扎起的鳌山灯景。
+箫鼓声中天色向晚，
+皇家的凤辇刚刚回到宫中。
+千家万户都是灯火，
+大街小巷尽是清风明月。</p></div></div><div class="pair" id="ysmy-24-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>繡閣人人，乍嬉游、困又歇。豔妝初試，把珠簾半揭。嬌羞向人，手撚玉梅低說。相逢長是，上元時節。」</p></div><div class="modern"><h4>白话 · 2</h4><p>绣楼里的美人们，
+才出去游玩了一阵，倦了又回来歇息。
+刚刚试过鲜艳的新妆，
+把珠帘轻轻掀起一半。
+对着人有几分娇羞，
+手捻玉梅花低声说：
+“咱们相逢，总是在元宵时节。”</p></div></div><div class="pair" id="ysmy-24-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>這一首詞，名《傳言玉女》，乃胡浩然先生所作。道君皇帝朝，宣和年間，元宵最盛。每年上元正月十四日，車駕幸五嶽觀凝祥池。每常駕出，有紅紗貼金燭籠二百對；元夕加以琉璃玉柱掌扇，快行客各執紅紗珠珞燈籠。至晚還內，駕入燈山，御輦院人員，輦前唱《隨竿媚》來。御輦旋轉一遭，倒行觀燈山，謂之「鵓鴿旋」，又謂「踏五花兒」，則輦官有賞賜矣。駕登宣德樓，遊人奔赴露台下。十五日，駕幸上清宮，至晚還內。上元後一日，進早膳訖，車駕登門捲簾，御座臨軒，宣百姓：先到門下者，得瞻天表。小帽紅袍獨坐，左右侍近，簾外金扇執事之人。須臾下簾，則樂作，縱萬姓遊賞。華燈寶燭，月色光輝，霏霏融融，照耀遠邇。至三鼓，樓上以小紅紗燈緣索而至半，都人皆知車駕還內。當時御制《夾鍾宮．小重山》詞，道：</p></div><div class="modern"><h4>白话 · 3</h4><p>这首词叫《传言玉女》，是胡浩然先生写的。道君皇帝宋徽宗在位，宣和年间，元宵节过得最为兴盛。每年上元节，正月十四，皇帝的车驾亲临五岳观凝祥池。平日天子出行，就有二百对红纱贴金的蜡烛灯笼。元宵节还加上琉璃玉柱掌扇，随驾快步奔走的侍从各执一盏红纱珠络灯笼。
+到了晚上回宫，车驾进入鳌山灯阵，御辇院的人员在车前一路唱着《随竿媚》。御辇打个旋儿，绕上一圈，又倒退着走，好让皇帝观赏灯山。</p><p>这套走法叫“鹁鸽旋”，也叫“踏五花儿”。表演完，抬辇的官员便能领赏。等皇帝登上宣德楼，游人争相涌到露台下。十五日，皇帝亲临上清宫，晚上回到宫里。
+元宵节后一天，用过早膳，皇帝登上宫门城楼，卷起帘子，御座临窗。传话给百姓说，先到门下的，可以瞻仰天子的容貌。只见皇帝戴着小帽，身穿红袍，独自坐在上头，左右有近臣侍奉，帘外站着捧金扇的执事人员。过一会儿放下帘子，音乐奏起，任凭万民尽情游赏。</p><p>花灯、彩烛和明月的光辉交融在一起，柔和明亮，远近全照得见。到了三更，楼上顺着绳索放下一盏红纱小灯，停在半空，京城百姓便都知道，皇帝已经回宫了。当时皇帝亲自填了一首夹钟宫调的《小重山》，词里写道：</p></div></div><div class="pair" id="ysmy-24-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>『羅綺生香嬌豔呈，金蓮開陸海，繞都城。寶輿四望翠峰青。東風急，吹下半天星。</p></div><div class="modern"><h4>白话 · 4</h4><p>“绫罗衣裳散出香气，满眼娇艳的人儿，
+金莲灯开遍大地，汇成花海，环绕京城。
+从御车上望向四周，翠绿的峰峦一片青。
+东风吹得急，
+像把半天的星星都吹了下来。</p></div></div><div class="pair" id="ysmy-24-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>萬井賀昇平。行歌花滿路，月隨人。紗籠一點御燈明。蕭韶遠，高宴在蓬瀛。』</p></div><div class="modern"><h4>白话 · 5</h4><p>千家万户庆贺太平。
+一路走，一路唱，鲜花开满路，月亮跟着人走。
+红纱笼里一点御灯亮起来。
+箫韶仙乐渐渐远去，
+蓬莱、瀛洲般的宫中，正开着盛大的宴会。”</p></div></div><div class="pair" id="ysmy-24-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>今日說一個官人，從來只在東京看這元宵；誰知時移事變，流寓在燕山看元宵。那燕山元宵卻如何：</p></div><div class="modern"><h4>白话 · 6</h4><p>今天要说一位官人，从前只在东京汴梁看这样的元宵灯节。谁知时势变迁，竟流落到燕山，在异乡过起元宵来。燕山的元宵是什么样呢？</p></div></div><div class="pair" id="ysmy-24-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>雖居北地，也重元宵。未聞鼓樂喧天，只聽胡笳聒耳。家家點起，應無陸地金蓮；處處安排，那得玉梅雪柳。小番鬢邊挑大蒜，岐婆頭上帶生蔥。漢兒誰負一張琴，女們盡敲三棒鼓。</p></div><div class="modern"><h4>白话 · 7</h4><p>虽在北方，也看重元宵。
+没听见鼓乐喧天，只听见胡笳震耳。
+家家点起灯火，哪有开遍大地的金莲？
+处处装点过节，哪找得到玉梅、雪柳的花饰？
+北地小伙子鬓边挑着大蒜，当地婆子头上戴着生葱。
+汉人中谁还背着一张琴？女人们敲的尽是三棒鼓。</p></div></div><div class="pair" id="ysmy-24-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>每年燕山市井，如東京製造，到己酉歲方成次第。當年那燕山裝那鼇山，也賞元宵，士大夫、百姓皆得觀看。這個官人，本身是肅王府使臣，在貴妃位掌牋奏；姓楊，雙名思溫，排行第五，呼為楊五官人。因靖康年間，流寓在燕山。猶幸相逢姨夫張二官人，在燕山開客店，遂寓居焉。楊思溫無可活計，每日肆前與人寫文字，得些胡亂度日。忽值元宵，見街上的人皆去看燈，姨夫也來邀思溫看燈，同去消遣旅況。思溫情緒索然，辭姨夫道：「看了東京的元宵，如何看得此間元宵？姨夫自穩便先去，思溫少刻追陪。」張二官人先去了。</p></div><div class="modern"><h4>白话 · 8</h4><p>燕山街市每年照着东京的式样制作灯景，到己酉年才渐渐像了样。这年燕山也扎起鳌山，庆赏元宵，士大夫和平民百姓都能去看。
+前面提到的那位官人，原是肃王府的属官，在贵妃宫里掌管书札奏章。姓杨，名思温，排行第五，人称杨五官人。靖康年间流落到燕山，幸好遇到姨父张二官人，正在燕山开客店，就住到了他那里。杨思温没别的办法谋生，每天在店门前替人写文书，挣几个钱勉强度日。
+忽然又逢元宵，见街上的人都去看灯，姨父也来约他一道去，排遣客居异乡的愁闷。思温一点兴致也没有，推辞说：“看过东京的元宵，哪里还看得上这儿的元宵？姨父请便，先去吧，思温过一会儿再来陪您。”张二官人便先走了。</p></div></div><div class="pair" id="ysmy-24-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>楊思溫挨到黃昏，聽得街上喧鬧，靜坐不過，只得也出門來看燕山元宵。但見：</p></div><div class="modern"><h4>白话 · 9</h4><p>杨思温挨到黄昏，听见街上一片喧闹，再也坐不住，只好也出门看看燕山的元宵。只见：</p></div></div><div class="pair" id="ysmy-24-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>蓮燈燦爛，只疑吹下半天星；士女駢闐，便是列成王母隊。一輪明月嬋娟照，半是京華流寓人。</p></div><div class="modern"><h4>白话 · 10</h4><p>莲花灯灿烂，真疑心是东风吹落了半天星斗，
+男男女女挤成一片，活像排出了王母娘娘的仪仗。
+一轮明月娟秀清亮，照着底下的人，
+有一半竟是从京城流落来的异乡客。</p></div></div><div class="pair" id="ysmy-24-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>見街上往來遊人無數。思溫行至昊天寺前，只見真金身鑄五十三參；銅打成旛竿十丈，上有金書「敕賜昊天憫忠禪寺」。思溫入寺看時，佛殿兩廊，盡皆點照。信步行到羅漢堂，乃渾金鑄成五百尊阿羅漢。入這羅漢堂，有一行者，立在佛座前化香油錢，道：「諸位看燈檀越，布施燈油之資，祝延福壽。」思溫聽其語音，類東京人，問行者道：「參頭，仙鄉何處？」行者答言：「某乃大相國寺河沙院行者，今在此間復為行者。請官人坐於凳上，閒話則個。」</p></div><div class="modern"><h4>白话 · 11</h4><p>街上游人来往不绝。思温走到昊天寺前，见那里用真金铸出了善财童子五十三参的造像，还有一根铜打的幡竿，高十丈，上面有金字写着“敕赐昊天悯忠禅寺”。进寺一看，佛殿两廊都点起了灯。他随意走到罗汉堂，里面是整整五百尊纯金铸成的阿罗汉。
+刚进罗汉堂，就见一位修行的行者站在佛座前募香油钱，口里念着：“各位看灯的施主，请布施些灯油钱，祈求添福延寿。”思温听他口音像东京人，便问：“师兄，您老家在哪儿？”行者答道：“我原来在东京大相国寺河沙院当行者，到了这里又当起行者来。请官人坐在凳子上，聊一会儿吧。”</p></div></div><div class="pair" id="ysmy-24-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>思溫坐凳上，正看來往遊人。睹一簇婦人，前遮後擁，入羅漢堂來。內中一個婦人，與思溫四目相盼。思溫睹這婦人打扮，好似東京人。但見：</p></div><div class="modern"><h4>白话 · 12</h4><p>思温坐在凳子上，正看着来往的游人。忽见一群妇女前呼后拥，走进罗汉堂。其中一个妇人，正跟思温四目相对。思温看她那身打扮，很像东京人。只见：</p></div></div><div class="pair" id="ysmy-24-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>輕盈體態，秋水精神。四珠環勝內家妝，一字冠成宮裏樣。未改宣和妝束，猶存帝裏風流。</p></div><div class="modern"><h4>白话 · 13</h4><p>身段轻盈，眼神清澈如秋水。
+四颗珍珠点缀的环形花饰，是内宫的装扮，
+一道横展的发冠，照着宫里的式样做成。
+她还穿戴着宣和年间的装束，
+依然留着旧日京城的风韵。</p></div></div><div class="pair" id="ysmy-24-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>思溫認得是故鄉之人，感慨情懷，悶悶不已，因而困倦，假寐片時。那行者叫得醒來，開眼看時，不見那婦人。楊思溫嗟呀道：「我卻待等他出來，恐有親戚在其間，相認則個，又挫過了。」對行者道：「適來入院婦女何在？」行者道：「婦女們施些錢去了。臨行道：『今夜且歸，明日再來做些功德，追薦親戚則個。』官人莫悶，明日卻來相候不妨。」思溫見說，也施些油錢。與行者相辭了，離羅漢院。遶寺尋遍，忽見僧堂壁上，留題小詞一首，名《浪淘沙》：</p></div><div class="modern"><h4>白话 · 14</h4><p>思温看出是故乡人，触动心事，闷闷不乐，渐渐困倦，便打了个盹。等行者把他叫醒，睁眼再看，那妇人已不见了。杨思温叹道：“我本想等她们出来，或许里头有我的亲戚，正好相认。偏又错过了！”便问行者：“刚才进院的那些妇女在哪儿？”
+行者说：“她们布施了些钱，走了。临走时说，‘今夜先回去，明天再来做些功德，超度亲人。’官人别发愁，明天再来等她们就是。”思温听说，也捐了些灯油钱，辞过行者，离开罗汉院。他绕着寺院找了一遍，忽见僧堂墙上题着一首小词，调名《浪淘沙》：</p></div></div><div class="pair" id="ysmy-24-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>『盡日倚危欄，觸目淒然，乘高望處是居延。忍聽樓頭吹畫角，雪滿長川。</p></div><div class="modern"><h4>白话 · 15</h4><p>“一整天靠着高高的栏杆，
+眼前景物一片凄凉，
+登高望去，尽是居延那样的塞外风光。
+怎忍听楼头又吹起彩绘的号角，
+大雪落满绵长的河川。</p></div></div><div class="pair" id="ysmy-24-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>荏苒又經年，暗想南園，與民同樂午門前。僧院猶存宣政字，不見鼇山。』</p></div><div class="modern"><h4>白话 · 16</h4><p>一晃眼又过了一年，
+暗自怀念南边的旧园林，
+怀念天子在午门前同百姓一起欢乐的日子。
+僧院里还留着‘宣政’的字样，
+却再也看不见那座鳌山。”</p></div></div><div class="pair" id="ysmy-24-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>楊思溫看罷留題，情緒不樂。歸來店中，一夜睡不著。巴到天明起來，當日無話得說。</p></div><div class="modern"><h4>白话 · 17</h4><p>杨思温看完墙上的题词，心里很不好受。回到客店，一整夜没睡着。熬到天亮，起了床，白天没什么可说的。</p></div></div><div class="pair" id="ysmy-24-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>至晚，吩咐姨夫，欲往昊天寺，尋昨夜的婦人。走到大街上，人稠物攘，正是熱鬧。正行之間，忽然起一陣雷聲。思溫恐下雨，驚而欲回。擡頭看時，只見：</p></div><div class="modern"><h4>白话 · 18</h4><p>到了晚上，他跟姨父打了声招呼，说要去昊天寺找昨晚的妇人。走上大街，行人车辆挤来挤去，正是热闹的时候。走着走着，忽然一阵雷鸣。思温怕下雨，吓得想回头。抬头一看，只见：</p></div></div><div class="pair" id="ysmy-24-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>銀漢現一輪明月，天街點萬盞華燈。寶燭燒空，香風拂地。</p></div><div class="modern"><h4>白话 · 19</h4><p>银河里现出一轮明月，
+长街上点着万盏华灯。
+宝烛把天空映得通红，
+香风贴着地面吹过。</p></div></div><div class="pair" id="ysmy-24-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>仔細看時，卻見四圍人從，擁著一輪大車，從西而來，車聲動地。跟隨番官，有數十人。但見：</p></div><div class="modern"><h4>白话 · 20</h4><p>仔细再看，却见四周一大群随从，簇拥着一辆大车，从西边过来，车轮轰鸣，震得地面都在动。随车的金国官员有几十人。只见：</p></div></div><div class="pair" id="ysmy-24-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>呵殿喧天，儀仗塞路。前面列十五對紅紗照道，燭焰爭輝；兩下擺二十柄畫桿金槍，寶光交際。香車似箭，侍從如雲。</p></div><div class="modern"><h4>白话 · 21</h4><p>前呼后喝，喊声震天，仪仗塞满了路。
+前头十五对红纱灯笼照路，烛火争辉，
+两边排着二十柄彩绘枪杆的金枪，宝光交错。
+香车快得像离弦的箭，侍从密得像天上的云。</p></div></div><div class="pair" id="ysmy-24-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>車後有侍女數人，其中有一婦女穿紫者，腰佩銀魚，手持淨巾，以帛擁項。思溫於月光之下仔細看時，好似哥哥國信所掌儀韓思厚妻，嫂嫂鄭夫人意娘。這鄭夫人，原是喬貴妃養女，嫁得韓掌儀。與思溫都是同里人，遂結拜為表兄弟，思溫呼意娘為嫂嫂。自後睽離，不復相問。著紫的婦人見思溫，四目相睹，不敢公然招呼。思溫隨從車子，到燕市秦樓住下，車盡入其中。貴人上樓去，番官人從樓下坐。原來秦樓最廣大，便以東京白樊樓一般；樓上有六十個閤兒，下面散鋪七八十副卓凳。當夜賣酒，合堂熱鬧。</p></div><div class="modern"><h4>白话 · 22</h4><p>车后跟着几个侍女，其中一个妇人身穿紫衣，腰佩银鱼符，手里拿着净巾，脖子上围着一条绸帕。思温借着月光细看，依稀是哥哥韩思厚的妻子、自己的嫂嫂郑夫人意娘。韩思厚在国信所做掌仪。郑夫人原是乔贵妃的养女，嫁给了韩掌仪。韩掌仪跟思温是同乡，两人结拜，按表兄弟相称，思温便叫意娘嫂嫂。后来离散，再没通消息。
+那紫衣妇人也看见了思温，两人眼光相遇，却不敢当街招呼。思温跟着车走，到燕山城里的秦楼前停下，车子全进了楼里。贵人上楼，金国官员和随从在楼下坐着。原来秦楼规模极大，跟东京的白樊楼差不多。楼上有六十间小阁子，楼下散摆着七八十副桌凳。这晚开张卖酒，满堂热闹。</p></div></div><div class="pair" id="ysmy-24-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>楊思溫等那貴家入酒肆，去秦樓裏面坐地，叫過賣至前。那人見了思溫便拜。思溫扶起道：「休拜。」打一認時，卻是東京白樊樓過賣陳三兒。思溫甚喜，就教三兒坐。三兒再三不敢。思溫道：「彼此都是京師人，就是他鄉遇故知，同坐不妨。」唱喏了方坐。思溫取出五兩銀子與過賣，吩咐：「收了銀子，好好供奉數品葷素酒菜上來。」與三兒一面吃酒說話。三兒道：「自丁未年至此，拘在金吾宅作奴僕。</p><p>後來鼎建秦樓，為思舊日樊樓過賣，乃日納買工錢八十，故在此做過賣。幸與官人會面。」正說話間，忽聽得一派樂聲。思溫道：「何處動樂？」三兒道：「便是適來貴人，上樓飲酒的韓國夫人宅眷。」思溫問韓國夫人事體。三兒道：「這夫人極是照顧人，常常夜間將帶宅眷來此飲酒，和養娘各坐。三兒常上樓供過伏事，常得夫人賞賜錢鈔使用。」思溫又問三兒：「適間路邊遇韓國夫人，車後宅眷叢裏，有一婦人，似我嫂嫂鄭夫人，不知是否？」</p><p>三兒道：「即要復官人，三兒每上樓供過眾宅眷時，常見夫人，又恐不是，不敢廝認。」思溫遂告三兒道：「我有件事相煩你：你如今上樓供過韓國夫人宅眷時，就尋鄭夫人。做我傳語道：『我在樓下專候夫人下來，問哥哥詳細。』」三兒應命上樓去，思溫就座上等。一時，只見三兒下樓，以指住下唇。思溫曉得京師人市語，恁地乃了事也。思溫問：「事如何？」三兒道：「上樓得見鄭夫人，說道：『五官人在下面等夫人下來，問哥哥消息。』</p><p>夫人聽得，便垂淚道：『叔叔原來也在這裏。傳與五官人，少刻便下樓，自與叔叔說話。』」思溫謝了三兒，打發酒錢，乃出秦樓門前，佇立懸望。</p></div><div class="modern"><h4>白话 · 23</h4><p>杨思温等那家贵人进了酒楼，也走进秦楼坐下，叫酒保过来。那人一见思温就下拜，思温扶起他说：“别拜。”仔细一认，却是东京白樊楼的酒保陈三儿。思温大喜，便叫三儿坐下。三儿连说不敢。思温说：“咱俩都是京城人氏，这就叫他乡遇故知。坐在一块儿有什么要紧？”三儿这才作揖坐下。
+思温拿出五两银子交给他，吩咐说：“收下银子，好好上几样荤素下酒菜来。”两人边喝酒边说话。三儿说：“我从丁未年到了这儿，就给扣在金吾府上当奴仆。</p><p>后来新造秦楼，念我原是樊楼的酒保，准我每天交八十文买工钱，才得以在这儿做酒保。幸好今天碰见了官人。”
+说话间，忽听一阵乐声。思温问：“哪儿在奏乐？”三儿说：“就是刚才上楼喝酒的那家贵人，韩国夫人带来的女眷。”思温问起韩国夫人的事。三儿说：“这位夫人很会体贴人，常在晚上带着家里的女眷来这儿喝酒，连侍女们也各有座位。我常上楼伺候，常得夫人赏钱花。”
+思温又问：“刚才我在路上碰见韩国夫人，车后的女眷中有个妇人，很像我嫂嫂郑夫人，不知道是不是？”</p><p>三儿说：“正想跟官人说呢。我每回上楼伺候那一班女眷，常看见夫人，又怕认错了，不敢相认。”思温便托他：“有件事要麻烦你。你这就上楼去伺候韩国夫人的女眷，顺便找到郑夫人，替我传句话，‘我在楼下专等着夫人下来，想细问哥哥的情形。’”三儿答应一声，上楼去了。思温坐在座位上等。
+过了一会儿，三儿走下楼来，用手指抵住下嘴唇。思温懂得京城街市上的暗号，这意思是事办成了。思温问：“怎么样？”</p><p>三儿说：“我上楼见了郑夫人，跟她说，‘五官人在下面等夫人下楼，想问问哥哥的消息。’夫人一听就落了泪，说，‘原来叔叔也在这儿。替我告诉五官人，我过一会儿就下楼，亲自跟叔叔说话。’”思温谢过三儿，结清酒钱，便出到秦楼门前，站在那里眼巴巴地等着。</p></div></div><div class="pair" id="ysmy-24-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>不多時，只見祗候人從入去。少刻，番官人從簇擁一輛車子出來。思溫候車子過，後面宅眷也出來，見紫衣佩銀魚、項纏羅帕婦女，便是嫂嫂。思溫進前，共嫂嫂敘禮畢，遂問道：「嫂嫂因何與哥哥相別在此？」鄭夫人搵淚道：「妾自靖康之冬，與兄賃舟下淮楚，將至盱眙，不幸箭穿駕手，刀中梢公。妾有樂昌破鏡之憂，汝兄被縲絏纏身之苦，為虜所掠。其酋撒八太尉相逼，我義不受辱，為其執虜至燕山。</p><p>撒八太尉恨妾不從，見妾骨瘦如柴，遂鬻妾身於祖氏之家。後知是娼戶。自思是品官妻，命官女，生如蘇小卿何榮？死如孟姜女何辱？暗抽裙帶，自縊梁間。被人得知，將妾救了。撒八太尉妻韓夫人聞而憐我，亟令救命，留我隨侍。項上瘡痕，至今未愈，是故項纏羅帕。倉皇別良人，不知安往。新得良人音耗：當時更衣遁走，今在金陵，復還舊職，至今四載，未忍重婚。妾燃香煉頂，問卜求神，望金陵之有路，脫生計以無門。</p><p>今從韓國夫人至此游宴，既為奴僕之軀，不敢久語。叔叔叮嚀，驀遇江南人，倩教傳個音信。」楊思溫欲待再問其詳，俄有番官，手持八稜抽攘，向思溫道：「我家奴婢，更夜之間，怎敢引誘？」拏起抽攘，迎臉便打。思溫一見來打，連忙急走。那番官腳行遲，趕不上。走得脫，一身冷汗。慌忙歸到姨夫客店。張二官見思溫走回喘吁吁地，問道：「做甚麼直恁慌張？」思溫將前事一一告訴。張二官見說，嗟呀不已。安排三杯與思溫嚯索。思溫想起哥哥韓忠翊，嫂嫂鄭夫人，那裏吃得酒下。</p></div><div class="modern"><h4>白话 · 24</h4><p>没多久，只见侍候的人进了楼。又过一会儿，金国官员和随从簇拥着一辆车子出来。思温等车过去，后面的女眷也出来了。看见那个穿紫衣、佩银鱼、脖子上缠着罗帕的妇人，正是嫂嫂。思温上前，跟嫂嫂见过礼，便问：“嫂嫂怎么跟哥哥分开，到了这儿？”
+郑夫人擦着眼泪说：“靖康那年冬天，我跟你哥哥雇船往淮楚去，快到盱眙，不幸撑船的人被箭射穿，掌舵的也中了刀。我们夫妻像乐昌公主那样，破镜离散。</p><p>你哥哥被绳索捆住，叫金兵掳了去。他们的首领撒八太尉逼迫我，我宁死也不肯受辱，就给他捉到燕山。撒八太尉恨我不肯顺从，又见我瘦得皮包骨头，就把我卖给了姓祖的一家。后来才知道，那是开妓院的人家。
+我心想，我是有品级的官员的妻子，又是朝廷命官的女儿。活成妓女苏小卿那样，有什么光彩？死得像孟姜女一样，又有什么耻辱？就暗中抽出裙带，在房梁上吊起来。让人发觉，救了下来。撒八太尉的妻子韩夫人听说后可怜我，急忙叫人救我性命，留下我在身边伺候。</p><p>脖子上的伤痕，到现在还没好，所以才围着一条罗帕。
+当时匆忙跟丈夫分别，不知道他去了哪里。最近才得到消息，他当年换了衣裳逃走，如今在金陵，已经恢复原来的官职。到今天四年了，他还不忍另娶。我焚香祷告，在头顶烧香发愿，又求神问卜，盼着有条路能到金陵去，可想要脱身，一点门路也没有。今天跟着韩国夫人来这里游玩饮宴，我如今是个使唤丫头，不敢多说。叔叔千万记着，万一遇上江南来的客人，托他替我捎个信去。”</p><p>
+杨思温还想再问个仔细，忽然来了个金国官员，手里握着一根八棱棍，对思温喝道：“这是我家的奴婢，夜这么深了，你怎么敢来勾引她？”举起棍子照脸就打。思温一见他打来，急忙转身跑开。那金国官员腿脚慢，追不上。思温逃了出来，吓出一身冷汗，慌忙回到姨父的客店。
+张二官人见他跑得气喘吁吁，问：“什么事慌成这样？”思温把刚才的事一一说了。张二官人听罢，叹息不止，备了三杯酒给思温压惊解闷。思温一想起哥哥韩忠翊、嫂嫂郑夫人，哪里还喝得下酒？</p></div></div><div class="pair" id="ysmy-24-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>愁悶中過了元宵，又是三月。張二官向思溫道：「我出去兩三日即歸，你與我照管店裏則個。」思溫問：「出去何幹？」張二官人道：「今兩國通和，奉使至維揚，買些貨物便回。」楊思溫見姨夫張二官出去，獨自無聊，晝長春困，散步大街至秦樓。入樓閒望一晌，乃見一過賣至前唱喏，便叫：「楊五官！」思溫看時，好生面熟，卻又不是陳三。是誰？過賣道：「男女東京寓仙酒樓過賣小王。前時陳三兒被左金吾叫去，不令出來。」思溫不見三兒在秦樓，心下越悶，胡亂買些點心吃。便問小王道：「前次上元夜韓國夫人來此飲酒，不知你識韓國夫人住處麼？」小王道：「男女也曾問他府中來，道是天王寺後。」說猶未了，思溫擡頭一看，壁上留題，墨跡未乾。仔細讀之，題道：「昌黎韓思厚舟發金陵，過黃天蕩。因感亡妻鄭氏，船中作相弔之詞，名《御階行》：</p></div><div class="modern"><h4>白话 · 25</h4><p>在愁闷里过了元宵，转眼又是三月。张二官人对思温说：“我出去两三天就回来，你替我照看一下店里。”思温问：“出去做什么？”张二官人说：“如今两国通好，有使者去维扬，我去买些货物就回来。”
+杨思温见姨父出门，独自无聊，春天日长，人又犯困，便上大街散步，一直走到秦楼。进楼闲看了一会儿，见个酒保上前作揖，开口叫道：“杨五官人！”思温一看，好生面熟，可又不是陈三儿。是谁呢？</p><p>那酒保说：“小的是东京寓仙酒楼的酒保小王。前些日子陈三儿被左金吾叫走，不许再出来了。”
+思温见不到三儿在秦楼，心里越发闷，随意买些点心吃，又问小王：“上回元宵夜，韩国夫人来这儿喝过酒，你知道韩国夫人住在哪儿吗？”小王说：“小的也曾问过她府里的人，说在天王寺后面。”
+话没说完，思温抬头一看，墙上有人题字，墨迹还没干。细读下去，上面写着：“昌黎韩思厚乘船从金陵出发，经过黄天荡，因思念亡妻郑氏，在船中填了首悼念她的词，调名《御阶行》：</p></div></div><div class="pair" id="ysmy-24-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>『合和朱粉千餘兩，捻一個，觀音樣。大都卻似兩三分，少付玲瓏五臟。等待黃昏，尋好夢底，終夜空勞攘。</p></div><div class="modern"><h4>白话 · 26</h4><p>‘调和一千多两胭脂和白粉，
+捏出一尊观音像。
+总算也跟你有两三分相像，
+只少了一副玲珑的心肠。
+苦等黄昏来临，想找一场和你相见的好梦，
+到头来整夜白白地翻来覆去。</p></div></div><div class="pair" id="ysmy-24-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>香魂媚魄知何往？料只在，船兒上。無言倚定小門兒，獨對滔滔雪浪。若將愁淚，還做水算，幾個黃天蕩？』</p></div><div class="modern"><h4>白话 · 27</h4><p>你那可爱的芳魂，不知去了哪里？
+想来只在这条船上吧。
+我默默靠着一道小门，
+独自面对滔滔翻卷的雪白江浪。
+要是把我流下的愁泪也都算作江水，
+得汇成多少个黄天荡？’”</p></div></div><div class="pair" id="ysmy-24-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>楊思溫讀罷，駭然魂不附體。「題筆正是哥哥韓思厚，恁地是嫂嫂沒了。我正月十五日秦樓親見，共我說話，道在韓國夫人宅為侍妾。今卻沒了？這事難明。」驚疑未決，遂問小王道：「墨跡未乾，題筆人何在？」小王道：「不知。如今兩國通和，奉使至此，在本道館驛安歇。適來四五人來此飲酒，遂寫於此。」說話的，錯說了！使命入國，豈有出來閒走買酒吃之理？按《夷堅志》載，那時法禁未立，奉使官聽從與外人往來。</p><p>當日是三月十五日，楊思溫問：「本道館在何處？」小王道：「在城南。」思溫還了酒錢，下樓，急去本道館，尋韓思厚。到得館道，只見蘇、許二掌儀在館門前閒看。二個都是舊日相識，認得思溫，近前唱喏，還禮畢。問道：「楊兄何來？」思溫道：「特來尋哥哥韓掌儀。」二人道：「在裏面會文字，容入去喚他出來。」二人遂入去，叫韓掌儀出到館前。思溫一見韓掌儀，連忙下拜，一悲一喜，便是『他鄉遇契友，燕山逢故人』。</p><p>思溫問思厚：「嫂嫂安樂？」思厚聽得說，兩行淚下，告訴道：「自靖康之冬，與汝嫂顧船，將下淮楚。路至盱眙，不幸箭穿篙手，刀中梢公。爾嫂嫂有樂昌破鏡之憂，兄被縲絏纏身之苦。我被虜執於野寨，夜至三鼓，以苦告得脫。然亦不知爾嫂嫂存亡。後有僕人周義，伏在草中，見爾嫂被虜撒八太尉所逼，爾嫂義不受辱，以刀自刎而死。我後奔走行在，復還舊職。」思溫問道：「此事還是哥哥目擊否？」</p><p>思厚道：「此事周義親自報我。」思溫道：「只恐不死。今歲元宵，我親見嫂嫂同韓國夫人出遊，宴於秦樓。思溫使陳三兒上樓寄信，下樓與思溫相見。所說事體，前面與哥哥一同。也說道哥哥復還舊職，到今四載，未忍重婚。」思厚聽得說，理會不下。思溫道：「容易決其死生。何不同往天王寺後韓國夫人宅前打聽，問個明白？」思厚道：「也說得是。」乃入館中，吩咐同事：「帶當直隨後。」二個同行。</p></div><div class="modern"><h4>白话 · 28</h4><p>杨思温读完，惊得魂不附体：“这分明是哥哥韩思厚的笔迹。这么说，嫂嫂死了？我正月十五在秦楼亲眼见过她，还跟我说过话，说在韩国夫人府上随身侍候。怎么如今倒死了？这事真叫人弄不明白。”
+正在惊疑不定，便问小王：“墨迹还没干，题字的人在哪儿？”小王说：“不知道。如今两国通好，奉命来出使的人到了这里，住在本道馆驿。刚才有四五个人上这儿喝酒，就写在这儿了。”
+“说书的，你这就说错了！</p><p>使节进了人家的国境，哪有出来闲逛、买酒喝的道理？”据《夷坚志》记载，那时还没立下这样的禁令，出使的官员可以自由跟外人来往。
+这天是三月十五。杨思温问：“本道馆在哪儿？”小王说：“城南。”思温付过酒钱，下楼急奔本道馆，去找韩思厚。到了驿馆门口，只见苏、许两位掌仪正在门前闲看，都是旧日相识。两人认出思温，上前作揖，相互还礼，问：“杨兄从哪儿来？”思温说：“特地来找我哥哥韩掌仪。”</p><p>两人说：“他正在里面会同别人办理文书，容我们进去叫他出来。”
+两人进去，把韩掌仪叫到了馆前。思温一见，连忙下拜，又悲又喜，正是“在异乡遇见知心朋友，在燕山重逢旧日故人”。思温问思厚：“嫂嫂好吗？”思厚一听，两行眼泪直流下来，告诉他说：“靖康那年冬天，我跟你嫂嫂雇船要往淮楚去。路过盱眙，不幸撑篙的人被箭射穿，掌舵的也中了刀。你嫂嫂遭了乐昌公主破镜离散的苦，我也尝了绳索捆身的滋味。</p><p>我被金兵抓到野外营寨，到夜里三更，苦苦哀求才得以脱身。可也不知道你嫂嫂是死是活。后来才知道，仆人周义躲在草里，亲眼见你嫂嫂受金人撒八太尉逼迫。你嫂嫂不肯受辱，拿刀抹了脖子，死了。我后来辗转逃到皇帝驻跸的地方，恢复了原职。”
+思温问：“这件事是哥哥亲眼看见的吗？”思厚说：“是周义亲口告诉我的。”思温说：“只怕她没死。今年元宵，我亲眼见嫂嫂跟韩国夫人出来游玩，在秦楼吃酒。</p><p>我托陈三儿上楼捎信，嫂嫂就下楼来见了我。她讲的事，前一半跟哥哥说的一样。还说哥哥恢复原职，至今四年，没忍心再娶。”思厚听了，怎么也想不明白。
+思温说：“要弄清是死是活，倒也容易。何不一起到天王寺后面，去韩国夫人府前打听明白？”思厚说：“这话也有理。”便进馆吩咐同事：“带上当差的，跟在我们后头。”两个人一道走了。</p></div></div><div class="pair" id="ysmy-24-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>倏忽之間，走至天王寺後。一路上悄無人跡，只見一所空宅，門生蛛網，戶積塵埃，荒草盈堦，綠苔滿地，鎖著大門。楊思溫道：「多是後門。」沿牆且行數十步，牆邊只有一家，見一個老兒在裏面打絲線。向前唱喏道：「老丈，借問韓國夫人宅那裏進去？」老兒稟性躁暴，舉止粗俗，全不采人。二人再四問他，只推不知。頃間，忽有一老嫗提著飯籃，口中喃喃埋冤，怨暢那大伯。二人遂與婆婆唱喏，婆子還個萬福，語音類東京人。</p><p>二人問：「韓國夫人宅在那裏？」婆子正待說，大伯又埋怨多口。婆子不管大伯，向二人道：「媳婦是東京人，大伯是山東抝蠻，老媳婦沒興，嫁得此畜生，全不曉事！逐日送些茶飯，嫌好道歹，且是得人憎。便做到官人問句話，就說何妨？」那大伯口中又嘵嘵的不住。婆子不管他，向二人道：「韓國夫人宅，前面鎖著空宅便是。」二人吃一驚，問：「韓夫人何在？」婆子道：「韓夫人前年化去了。他家搬移別處，韓夫人埋在花園內。</p><p>官人不信時，媳婦同去看一看，好麼？」大伯又說：「莫得入去，官府知道，引惹事端，帶累我。」婆子不采，同二人便行。路上就問：「韓國夫人宅內有鄭義娘，今在否？」婆子便道；「官人不是國信所韓掌儀，名思厚？這官人不是楊五官，名思溫麼？」二人大驚，問：「婆婆如何得知？」婆子道：「媳婦見鄭夫人說。」思厚又問：「婆婆如何認得？拙妻今在甚處？」婆婆道：「二年前時，有撒八太尉，曾於此宅安下。</p><p>其妻韓國夫人崔氏，仁慈恤物，極不可得。常喚媳婦入宅，見夫人說，撒八太尉自盱眙掠得一婦人，姓鄭，小字義娘，甚為太尉所喜。義娘誓不受辱，自刎而死。夫人憫其貞節，與火化，收骨盛匣。以後韓夫人死，因隨葬在此園內。雖死者，與活人無異。媳婦入園內去，常見鄭夫人出來。初時也有些怕，夫人道：『婆婆莫怕，不來損害婆婆，有些衷曲間告訴則個。』夫人說道是京師人，姓鄭，名義娘。幼年進入喬貴妃位做養女，後出嫁忠翊郎韓思厚。</p><p>有結義叔叔楊五官，名思溫。一一與老媳婦說。又說盱眙事跡，『丈夫見在金陵為官，我為他守節而亡。』尋常陰雨時，我多入園中，與夫人相見閒話。官人要問仔細，見了自知。」</p></div><div class="modern"><h4>白话 · 29</h4><p>不一会儿，两人走到天王寺后面。一路上静悄悄的，半个人影也没有。只见一所空宅子，门上结着蜘蛛网，屋门积满灰尘，台阶上长满荒草，遍地青苔，大门上着锁。杨思温说：“这多半是后门。”沿墙又走了几十步，墙边只一户人家，见一个老头儿正在屋里搓丝线。两人上前作揖说：“老丈，借问韩国夫人的宅子从哪儿进去？”老头儿天性暴躁，举止粗鲁，压根儿不理人。两人一问再问，他只推说不知道。</p><p>
+过了一阵，忽见一个老婆婆提着饭篮过来，嘴里嘟嘟囔囔，正埋怨那老头儿。两人赶紧向婆婆作揖，婆婆还了个万福，听口音像东京人。两人问：“韩国夫人的宅子在哪儿？”婆婆正要说，老头儿又埋怨她多嘴。婆婆不理他，对两人说：“我本是东京人，这老头儿是山东来的犟蛮子。我老婆子没福气，嫁给这么个畜生，一点儿事也不懂！天天给他送茶送饭，他还挑三拣四，真招人恨。就说两位官人来问句话，告诉人家有什么要紧？”</p><p>
+老头儿嘴里又唠叨个没完。婆婆不理他，对两人说：“韩国夫人的宅子，就是前面锁着门的那所空宅。”两人大吃一惊，又问：“韩夫人在哪儿？”婆婆说：“韩夫人前年就去世了。他家搬到别处，韩夫人埋在花园里。两位官人不信，我带你们去看看，好不好？”老头儿又说：“可别进去！官府知道了，惹出是非，连我也受牵连。”婆婆没理睬他，跟两人就走。
+路上两人又问：“韩国夫人家里有个郑义娘，如今还在不在？”</p><p>婆婆马上说：“这位官人莫非是国信所的韩掌仪，名叫思厚？这位不就是杨五官人，名叫思温？”两人大惊，问：“婆婆怎么知道的？”婆婆说：“我听郑夫人讲的。”思厚又问：“婆婆是怎么认识她的？我妻子如今在哪儿？”
+婆婆说：“两年前，撒八太尉曾在这宅子里住过。他妻子韩国夫人崔氏，心地仁慈，处处体恤人，世上难得。她常叫我进宅子。有一回听夫人说，撒八太尉从盱眙掳来一个妇人，姓郑，小名义娘，太尉很喜欢她。</p><p>义娘誓死不肯受辱，割断脖子自尽了。夫人怜惜她的贞节，替她火化，收了骨头放在匣子里。后来韩夫人去世，便把骨匣一并葬在这园子里。她虽死了，跟活人也没两样。我进园子去，常看见郑夫人出来。起初也有些害怕，夫人说，‘婆婆别怕，我不是来害你的，只是心里有些话，想找个时候跟你说说。’夫人说她是京城人，姓郑名义娘，小时候进乔贵妃宫里当养女，后来嫁给忠翊郎韩思厚。有个丈夫的结义兄弟，叫杨五官人，名叫思温。</p><p>一桩桩都跟我老婆子说了。又讲起盱眙的事，说，‘丈夫如今在金陵做官，我为他守节死了。’平常逢上阴雨天，我多半进园去，跟夫人见面聊天。官人想问仔细，见了她自然就知道了。”</p></div></div><div class="pair" id="ysmy-24-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>三人走到適來鎖著的大宅，婆婆踰牆而入，二人隨後也入裏面去。只見打鬼淨淨的一座敗落花園。三人行步間，滿地殘英芳草；尋訪婦人，全沒蹤跡。正面三間大堂，堂上有個屏風，上面山水，乃郭熙所作。思厚正看之間，忽然見壁上有數行字。思厚細看字體柔弱，全似鄭義娘夫人所作。看了大喜道：「五弟，嫂嫂只在此間。」思溫問：「如何見得？」思厚打一看，看其筆跡，乃一詞，詞名《好事近》：</p></div><div class="modern"><h4>白话 · 30</h4><p>三人走到刚才那座上了锁的大宅子前。婆婆翻墙进去，两人也跟了进去。只见一座静悄悄、空荡荡的荒废花园。三人往里走，满地落花芳草。要找那位妇人，却全无踪迹。正面三间大厅，厅上立着一扇屏风，上面的山水画是郭熙的手笔。思厚正看着，忽见墙上有几行字。仔细看那字体纤柔细弱，完全像出自妻子郑义娘的手。看了大喜：“五弟，你嫂嫂就在这儿！”思温问：“怎么知道的？”思厚指给他看，那笔迹写的是一首词，调名《好事近》：</p></div></div><div class="pair" id="ysmy-24-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>『往事與誰論？無語暗彈淚血。何處最堪憐？腸斷黃昏時節。</p></div><div class="modern"><h4>白话 · 31</h4><p>“过去的事，还能同谁谈起？
+说不出话，只暗暗弹落血泪。
+什么时候最叫人可怜？
+是那令人心碎的黄昏时节。</p></div></div><div class="pair" id="ysmy-24-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>倚樓凝望又徘徊，誰解此情切？何計可同歸雁？趁江南春色。」</p></div><div class="modern"><h4>白话 · 32</h4><p>靠在楼头凝望，又来回徘徊，
+谁能懂我这份急切的心情？
+怎样才能随归雁一起飞去，
+赶上江南明媚的春光？”</p></div></div><div class="pair" id="ysmy-24-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>後寫道：『季春望後一日作。』二人讀罷，道：「嫂嫂只今日寫來，可煞驚人！」行至側首，有一座樓，二人共婆婆扶著欄杆登樓。至樓上，又有巨屏一座，字體如前，寫著《憶良人》一篇，歌曰：</p></div><div class="modern"><h4>白话 · 33</h4><p>后面写着：“暮春三月，望日后一天作。”两人读完，说：“这词是嫂嫂今天才写的，真叫人吃惊！”往旁边走去，有一座楼，两人跟婆婆扶着栏杆走上楼去。楼上又立着一面大屏风，字迹跟先前一样，写着一篇《忆良人》。歌中写道：</p></div></div><div class="pair" id="ysmy-24-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>『孤雲落日春雲低，良人窅窅羈天涯。東風蝴蝶相交飛，對景令人益慘淒。盡日望郎郎不至，素質香肌轉憔悴。滿眼韶華似酒濃，花落庭前鳥聲碎。孤幃悄悄夜迢迢，漏盡燈殘香已銷。鞦韆院落久停戲，雙懸彩索空搖搖。眉兮眉兮春黛蹙，淚兮淚兮常滿掬。無言獨步上危樓，倚遍欄杆十二曲。荏苒流光疾似梭，滔滔逝水無迴波。良人一去不復返，紅顏欲老將如何？』</p></div><div class="modern"><h4>白话 · 34</h4><p>“一抹孤云衬着落日，春天的云层压得低，
+丈夫远在天边，不知流落在哪里。
+东风里蝴蝶成双成对，交错着飞，
+对着这景象，越发叫我心里悲凄。
+整天盼着郎君来，郎君总不来，
+一身白净芳香的肌肤日渐憔悴。
+举目尽是春光，浓得像酒，
+庭院前花瓣飘落，鸟声细碎。
+孤单的帐子里寂静无声，长夜怎么也过不完，
+更漏将尽，灯火昏残，炉里的香也烧完。
+院里的秋千好久没人玩了，
+只剩两条彩绳，空荡荡地摇晃。
+眉啊眉啊，两弯青黛紧紧皱起，
+泪啊泪啊，常常流满两手。
+默默地独自登上高楼，
+十二道曲折的栏杆，一一倚遍。
+岁月不留人，快得像穿梭，
+滔滔江水向前流去，再不回头。
+丈夫一去不再回来，
+眼看红颜要老去，我该怎么办呢？”</p></div></div><div class="pair" id="ysmy-24-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>韓思厚讀罷，以手拊壁而言：「我妻不幸為人驅虜。」正看之間，忽聽楊思溫急道：「嫂嫂來也！」思厚回頭看時，見一婦人，項擁香羅而來。思溫仔細認時，正是秦樓見的嫂嫂。那婆婆也道：「夫人來了！」三人大驚，急走下樓來尋。早轉身入後堂左廊下，趨入一閣子內去。二人驚懼。婆婆道：「既已到此，可同去閣子裏看一看。」</p></div><div class="modern"><h4>白话 · 35</h4><p>韩思厚读完，用手拍着墙说：“我妻子命苦，叫人掳了去！”正看着，忽听杨思温急声叫道：“嫂嫂来了！”思厚回头一看，见个妇人颈上围着香罗帕，正走过来。思温仔细辨认，正是秦楼见过的嫂嫂。那婆婆也说：“夫人来了！”
+三人大惊，急忙跑下楼去找。妇人早已转进后堂左侧的廊下，快步进了一间小阁子。兄弟俩又惊又怕，婆婆说：“既然到了这儿，咱们一块儿进阁子看看吧。”</p></div></div><div class="pair" id="ysmy-24-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>婆子引二人到閣前，只見關著閣子門，門上有牌面寫道：「韓國夫人影堂。」婆子推開槅子，三人入閣子中看時，卻是安排供養著一個牌位，上寫著：「亡室韓國夫人之位。」側邊有一軸畫，是義娘也；牌位上寫著：『侍妾鄭義娘之位。』面前供卓，塵埃尺滿。韓思厚看見影神上衣服容貌，與思溫元夜所見的無二，韓思厚淚下如雨。婆子道：「夫人骨匣，只在卓下。夫人常提起教媳婦看，是個黑漆匣，有兩個鍮石環兒。</p><p>每遍提起，夫人須哭一番，和我道：『我與丈夫守節喪身，死而無怨。』」思厚聽得說，乃懇婆子同揭起磚，取骨匣歸葬金陵，當得厚謝。婆婆道：「不妨。」三人同掇起供卓，揭起花磚，去掇匣子。用力掇之，不能得起，越掇越牢。思溫急止二人：「莫掇，莫掇！哥哥，須曉得嫂嫂通靈。今既取去，也要成禮。且出此間，備些祭儀，作文以白嫂嫂，取之方可。」韓思厚道：「也說得是。」三人再踰牆而去。</p><p>到打線婆婆家，令僕人張謹買下酒脯、香燭之物，就婆婆家做祭文。等至天明，一同婆婆、僕人搬挈祭物，踰牆而入。在韓國夫人影堂內，鋪排供養訖。</p></div><div class="modern"><h4>白话 · 36</h4><p>婆婆领两人走到阁前，只见阁门紧闭，门上挂块牌子，写着“韩国夫人影堂”。婆婆推开格扇，三人走进去一看，里面端端正正供着一块牌位，上写“亡室韩国夫人之位”。旁边挂着一幅画像，画的正是义娘，另有一块牌位写着“侍妾郑义娘之位”。前面供桌上，灰尘积了足有一尺厚。韩思厚见画像上人的穿戴容貌，跟思温元宵夜见的一模一样，不由泪如雨下。
+婆婆说：“夫人的骨匣就在桌下。夫人常提起来给我看，是个黑漆匣子，上头有两个黄铜环儿。</p><p>每回提起来，她总得哭一场，跟我说，‘我为了丈夫守节丢了性命，死也没有怨言。’”思厚听了，恳求婆婆帮忙揭起地砖，好把骨匣取回金陵安葬，答应一定厚谢。婆婆说：“没关系。”
+三人一同挪开供桌，揭起花砖，伸手去搬匣子。使足了力气，竟搬不起来，越搬它越像钉牢了一样。思温忙拦住两人：“别搬了，别搬了！哥哥，你得知道嫂嫂在天有灵。如今既要带她走，也得行个礼。先出了这地方，备些祭品，写篇文章，把心意禀告嫂嫂，再来搬才行。”</p><p>韩思厚说：“这话也对。”
+三人又翻墙出去。到了搓丝线那位婆婆家，叫仆人张谨去买酒、肉干、香烛等物，就在婆婆家写好祭文。等到天亮，兄弟俩同婆婆、仆人一起搬着祭品，翻墙而入。在韩国夫人的影堂里，将供品都摆设妥当。</p></div></div><div class="pair" id="ysmy-24-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>等至三更前後，香殘燭盡，杯盤零落，星宿渡河流之候，酌酒奠饗。三奠已畢，思厚當靈筵下披讀祭文。讀罷，流淚如傾，把祭文同紙錢燒化。忽然起一陣狂風，這風吹得燭有光以無光，燈欲滅而不滅，三人渾身汗顫。風過處，聽得一陣哭聲。風定燭明，三人看時，燭光之下，見一婦女，媚臉如花，香肌似玉，項纏羅帕，步蹙金蓮，斂袂向前，道聲：「叔叔萬福。」二人大驚，敘禮。韓思厚執手向前，哽咽流淚。</p><p>哭罷，鄭夫人向著思厚道：「昨者盱眙之事，我夫今已明矣。只今元夜秦樓，與叔叔相逢，不得盡訴衷曲。當時妾若貪生，必須玷辱我夫。幸而全君清德若瑾瑜，棄妾性命如土芥，至有今日生死之隔，終天之恨。」說罷，又哭一次。婆婆勸道：「休哭，且理會遷骨之事。」鄭夫人收哭而坐，三人進些飲饌，夫人略饗些氣味。思溫問：「元夜秦樓下相逢，嫂嫂為韓國夫人宅眷，車後許多人，是人是鬼？」鄭夫人道：「太平之世，人鬼相分；今日之世，人鬼相雜。</p><p>當時隨車，皆非人也。」思厚道：「賢妻為吾守節而亡，我當終身不娶，以報賢妻之德。今願遷賢妻之香骨，共歸金陵可乎？」夫人不從道：「婆婆與叔叔在此，聽奴說。今蒙賢夫念妾孤魂在此，豈不願歸從夫？然須得常常看我，庶幾此情不隔冥漠。倘若再娶，必不我顧，則不如不去為強。」三人再三力勸，夫人只是不肯，向思溫道：「叔叔豈不知你哥哥心性，我在生之時，他風流性格，能以拘管；今妾已作故人，若隨他去，憐新棄舊，必然之理。」</p><p>思溫再勸道：「嫂嫂聽思溫說，哥哥今來不比往日，感嫂嫂貞節而亡，決不再娶。今哥哥來取，安忍不隨回去？願從思溫之言。」夫人向二人道：「謝叔叔如此苦苦相勸。若我夫果不昧心，願以一言為誓，即當從命。」說罷，思厚以酒瀝地為誓：「若負前言，在路盜賊殺戮，在水巨浪覆舟。」夫人急止思厚：「且住，且住！不必如此發誓。我夫既不重娶，願叔叔為證見。」道罷，忽地又起一陣香風，香過，遂不見了夫人。</p><p>三人大驚訝，復添上燈燭，去供卓底下揭起花磚，款款掇起匣子，全不費力。收拾踰牆而出，至打縧婆婆家。次晚，以白銀三兩，謝了婆婆；又以黃金十兩，贈與思溫，思溫再辭方受。思厚別了思溫，同僕人張謹，帶骨匣歸本驛。俟月餘，方得回書，令奉使歸。思溫將酒餞別，再三叮嚀：「哥哥無忘嫂嫂之言。」</p></div><div class="modern"><h4>白话 · 37</h4><p>一直等到三更前后，香快烧完，蜡烛也快燃尽，杯盘零落，天上星斗正转过银河。两人这才斟酒祭奠。连奠三杯，思厚在灵前展开祭文诵读。读罢，泪如泉涌，把祭文连同纸钱一起烧了。忽然刮起一阵狂风，吹得烛火忽明忽暗，灯光眼看要灭，却又没灭，三人浑身冒汗发抖。风过处，传来一阵哭声。
+风停了，蜡烛又亮起来。三人一看，烛光下站着个妇人，娇美的脸像花一样，芳香的肌肤白净如玉，脖子上缠着罗帕，挪动一双小脚，拢着衣袖走上前来，行礼说：“叔叔万福。”</p><p>两人大吃一惊，赶忙还礼。韩思厚上前握住她的手，哽咽流泪。
+哭过一场，郑夫人对思厚说：“当年盱眙的事，夫君如今已经清楚了。今年元宵夜我在秦楼遇见叔叔，没能把心里的话全说出来。当时我要是贪生怕死，必定会叫夫君蒙羞。幸而保全了夫君美玉般的清白名声，我自己这条命就像泥土草芥一样扔了。以至于今天生死相隔，留下这辈子也消不了的遗恨。”说完，又哭起来。
+婆婆劝道：“先别哭，还是商量迁移遗骨的事吧。”</p><p>郑夫人收住眼泪坐下。三人奉上酒菜，夫人略微享用了一点酒食的香气。思温问：“元宵夜在秦楼下相遇，嫂嫂是韩国夫人家的女眷。那车后头跟着的许多人，究竟是人还是鬼？”郑夫人说：“太平年间，人鬼各有各的去处。如今这世道，人鬼混在一起。当时跟车的，全都不是活人。”
+思厚说：“贤妻为我守节而死，我愿终身不再娶，报答贤妻的恩德。如今想迁走贤妻的遗骨，咱们一起回金陵，好吗？”</p><p>夫人不答应，说：“婆婆和叔叔都在这儿，请听我说。难得夫君还惦记我一缕孤魂留在这里，我哪会不愿意跟夫君回去？可你得时常来看我，咱们这份情意才不至于被阴阳两界隔断。万一你再娶了妻，定会把我抛在脑后，那倒不如不去的好。”
+三人再三苦劝，夫人只是不肯，又对思温说：“叔叔，你难道不知道你哥哥的脾气？我活着时，他那爱风流的性子，我还能管束得住。如今我已经是个死人，若跟他去了，他喜新厌旧，那是一定的。”</p><p>思温又劝：“嫂嫂听我说，哥哥如今跟从前不一样了。他感念嫂嫂为他守节而死，决不再娶。今天哥哥亲自来接，嫂嫂怎忍心不跟他回去？请听思温这一回吧。”
+夫人对两人说：“多谢叔叔这样苦苦相劝。要是我丈夫果真不昧良心，肯说一句话，立个誓，我马上听命。”思厚当即把酒洒在地上，发誓说：“我若违背刚才的话，走陆路叫强盗把我杀了，走水路叫大浪打翻我的船！”夫人急忙拦住他：“快住口，快住口！</p><p>不必发这样的誓。夫君既然答应不再娶，就请叔叔做个见证。”
+话音刚落，忽然又刮起一阵香风。香气散去，夫人便不见了。三人惊讶不已，重新添上灯烛，到供桌底下揭起花砖，轻轻一搬就把匣子捧了起来，一点也不费力。收拾好东西，翻墙出来，回到编丝绦的婆婆家。第二天晚上，思厚拿出三两白银谢过婆婆，又拿十两黄金送给思温。思温再三推辞才收下。
+思厚辞别思温，跟仆人张谨带着骨匣回到自己下榻的驿馆。等了一个多月，才拿到回书，使团奉命回国。思温备酒送行，反复叮咛：“哥哥可别忘了嫂嫂说过的话。”</p></div></div><div class="pair" id="ysmy-24-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>思厚同一行人從，負夫人骨匣，出燕山豐宜門，取路而歸，月餘，方抵盱眙。思厚到驛中歇泊，忽一人唱喏便拜。思厚看時，乃是舊僕人周義，今來謝天地，在此做個驛子。遂引思厚入房，只見掛一幅影神，畫著個婦人；又有牌位兒上寫著：「亡主母鄭夫人之位。」思厚怪而問之。周義道：「夫人貞節，為官人而死。周義親見，怎的不供奉夫人？」思厚因把燕山韓夫人宅中事，從頭說與周義；取出匣子，教周義看了。周義展拜啼哭。思厚是夜與周義抵足而臥。</p></div><div class="modern"><h4>白话 · 38</h4><p>思厚同随行人员一道，背着夫人的骨匣，出了燕山丰宜门，踏上归途。走了一个多月，才到盱眙。思厚进驿馆歇脚，忽有个人上前作揖下拜。思厚一看，原来是老仆人周义。如今谢天谢地，总算在这里当上了驿卒。
+周义领思厚进屋，只见墙上挂着一幅妇人画像，又有一块牌位，写着“亡主母郑夫人之位”。思厚觉得奇怪，问他缘故。周义说：“夫人忠贞守节，为官人而死，周义亲眼所见，怎么能不供奉夫人？”思厚便把在燕山韩夫人府里发生的事，从头讲给周义听，又取出匣子给他看。周义俯身下拜，放声啼哭。当晚，思厚跟周义脚挨着脚，睡在一处。</p></div></div><div class="pair" id="ysmy-24-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>至次日天曉，周義與思厚道：「舊日二十餘口，今則惟影是伴，情願伏事官人去金陵。」思厚從其請，將帶周義歸金陵。思厚至本所，將回文呈納。周義隨著思厚，卜地於燕山之側，備禮埋葬夫人骨匣畢。思厚不勝悲感，三日一詣墳所饗祭，至暮方歸，遂令周義守墳塋。</p></div><div class="modern"><h4>白话 · 39</h4><p>第二天天亮，周义对思厚说：“从前家里有二十多口人，如今只剩个影子跟我做伴。我愿意跟到金陵去伺候官人。”思厚答应了他的请求，带周义回了金陵。回到国信所，先交上使团带回的文书。随后周义跟着思厚，在燕山旁边选好墓地，备齐礼仪，安葬了郑夫人的骨匣。思厚心中悲痛不已，每隔三天就到坟上献祭，直到天黑才回去，又叫周义留下看守坟墓。</p></div></div><div class="pair" id="ysmy-24-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>忽一日，蘇掌儀、許掌儀說：「金陵土星觀觀主劉金壇，雖是個女道士，德行清高。何不同往觀中，做些功德，追薦令政？」思厚依從。選日，同蘇、許二人到土星觀來訪劉金壇時，你說怎生打扔？但見：</p></div><div class="modern"><h4>白话 · 40</h4><p>有一天，苏、许两位掌仪说：“金陵土星观的观主刘金坛，虽是位女道士，品德操守却很清高。何不一起去观里做些功德，超度尊夫人？”思厚听从了他们的建议。挑了个日子，跟苏、许两人一道来到土星观，拜访刘金坛。你说她是怎样一身打扮？只见：</p></div></div><div class="pair" id="ysmy-24-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>頂天青巾，執象牙簡，穿白羅袍，著翡翠履。不施朱粉，分明是梅萼凝霜；淡佇精神，彷彿如蓮花出水。儀容絕世，標緻非凡。</p></div><div class="modern"><h4>白话 · 41</h4><p>头戴天青色道巾，手捧象牙笏板，身穿白罗道袍，脚踏翡翠色的鞋子。
+脸上不搽胭脂花粉，分明是梅花萼上凝了一层白霜。娴静淡雅的神情，仿佛一朵刚出水的莲花。
+举止容貌，世间少有，真是个出众的美人。</p></div></div><div class="pair" id="ysmy-24-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>思厚一見，神魂散亂，目睜口呆。敘禮畢，金壇吩咐一面安排做九幽醮，且請眾官到裏面看靈芝。三人同入去，過二清殿、翠華軒，從八卦壇房內，轉入絳綃館，原來靈芝在絳綃館。眾人去看靈芝，惟思厚獨入金壇房內閒看。但見明窗淨几，鋪陳玩物。書案上文房四寶，壓紙界方下露出些紙，信手取看時，是一幅詞，上寫著《浣溪沙》：</p></div><div class="modern"><h4>白话 · 42</h4><p>思厚一见，立时失魂落魄，瞪着眼睛，张着嘴说不出话。见过礼，金坛一面吩咐人安排给亡灵超度的九幽醮，一面请几位官人到里头看灵芝。三人一道进去，穿过二清殿、翠华轩，又从八卦坛房转进绛绡馆。原来灵芝就在绛绡馆里。
+大伙儿都去看灵芝，单是思厚自己走进金坛房里闲看。只见窗明几净，陈列着各色赏玩的物件。书桌上摆着笔墨纸砚，压纸的镇尺底下露出一点纸角。他随手抽出来一看，原来写着一首词，调名《浣溪沙》：</p></div></div><div class="pair" id="ysmy-24-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>『標緻清高不染塵，星冠雲氅紫霞裙，門掩斜陽無一事，撫瑤琴。</p></div><div class="modern"><h4>白话 · 43</h4><p>“容貌秀美，品性清高，不沾尘世的俗气，
+头戴星冠，身披云氅，穿一条紫霞般的裙子。
+斜阳西下，关起门来，身边无一件事，
+只好弹一弹玉琴。</p></div></div><div class="pair" id="ysmy-24-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>虛館幽花偏惹恨，小窗閒月最消魂，此際得教還俗去，謝天尊』</p></div><div class="modern"><h4>白话 · 44</h4><p>空荡荡的道观，幽静的花儿偏惹人愁，
+小窗前一轮悠闲的月亮，最叫人销魂。
+这时候要是能让我还俗去，
+真要谢天尊！”</p></div></div><div class="pair" id="ysmy-24-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>韓思厚初觀金壇之貌，已動私情；後觀紙上之詞，尤增愛念。乃作一詞，名《西江月》，詞道：</p></div><div class="modern"><h4>白话 · 45</h4><p>韩思厚先前见了金坛的容貌，心里已动了私情。后来读了纸上的词，越发爱慕。便也填了一首词，调名《西江月》，词中说：</p></div></div><div class="pair" id="ysmy-24-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>『玉貌何勞朱粉，江梅豈類群花？終朝隱几論黃芽，不顧花前月下。</p></div><div class="modern"><h4>白话 · 46</h4><p>“美玉般的容颜，何须胭脂花粉，
+江边的梅花，哪像普通的花？
+整天倚着几案谈论炼丹的黄芽，
+哪里顾得上花前月下。</p></div></div><div class="pair" id="ysmy-24-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>冠上星簪北斗，杖頭經掛《南華》。不知何日到仙家，曾許彩鸞同跨。』</p></div><div class="modern"><h4>白话 · 47</h4><p>道冠上插着北斗七星的簪子，
+手杖头上挂着一部《南华经》。
+不知哪一天我能来到仙家，
+可曾答应让我和你同骑一只彩鸾？”</p></div></div><div class="pair" id="ysmy-24-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>拍手高唱此詞。金壇變色焦躁說：「是何道理？欺我孤弱，亂我觀宇！」命人取轎來，「我自去見恩官，與你理會。」蘇、許二人再四勸住，金壇不允。韓思厚就懷中取出金壇所作之詞，教眾人看，說：「觀主不必焦躁，這個詞兒，是誰做的？」諕得金壇安身無地，把怒色都變做笑容，安排筵席，請眾官共坐，飲酒作樂，都不管做功德追薦之事。酒闌，二人各有其情，甚相愛慕，盡醉而散。</p></div><div class="modern"><h4>白话 · 48</h4><p>思厚拍着手高声唱起这首词。金坛脸色一变，恼怒地说：“这是什么道理？欺负我孤身弱女子，搅乱我的清静道观！”叫人把轿子抬来，说：“我亲自去见官老爷，跟你理论！”苏、许两人再三劝阻，金坛不肯罢休。
+韩思厚便从怀里取出金坛写的那首词，拿给大伙儿看，说：“观主不必生气，这首词又是谁写的？”吓得金坛恨不得找个地缝钻进去，一脸怒色全变成了笑容，吩咐摆开筵席，请众位官人一起坐下，喝酒取乐。大家把原该做功德超度亡人的事全丢到了一边。酒快喝完，两人已各自有情，彼此十分爱慕。大伙儿喝个酩酊大醉才散。</p></div></div><div class="pair" id="ysmy-24-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>這劉金壇原是東京人，丈夫是樞密院馮六承旨，因靖康年間同妻劉氏雇舟避難，來金陵。去淮水上，馮六承旨被冷箭落水身亡。其妻劉氏發願，就土星觀出家，追薦丈夫。朝野知名，差做觀主。此後韓思厚時常往來劉金壇處。</p></div><div class="modern"><h4>白话 · 49</h4><p>这刘金坛本是东京人，丈夫是枢密院的冯六承旨。靖康年间，冯六承旨跟妻子刘氏雇船避难，到金陵来。行到淮河上，冯六承旨中了一支冷箭，落水身亡。妻子刘氏便许下心愿，在土星观出家，为丈夫做法事超度。她在朝廷民间都有名声，被委派做了观主。从那以后，韩思厚常到刘金坛那里走动。</p></div></div><div class="pair" id="ysmy-24-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>忽一日，蘇、許二掌儀醵金備禮，在觀中請劉金壇、韓思厚。酒至數巡，蘇、許二人把盞，勸思厚與金壇道：「哥哥既與金壇相愛，乃是宿世因緣。今外議藉藉，不當穩便。何不還了俗，用禮通媒，娶為嫂嫂，豈不美哉！」思厚、金壇從其言。金壇以錢買人告還俗；思厚選日下定，娶歸成親。一個也不追薦丈夫，一個也不看顧墳墓。倚窗攜手，惆悵論心。</p></div><div class="modern"><h4>白话 · 50</h4><p>有一天，苏、许两位掌仪凑钱备礼，在观里请刘金坛、韩思厚喝酒。酒过几巡，两人举杯，劝思厚和金坛说：“哥哥既然跟金坛相爱，这就是前世的缘分。如今外面议论纷纷，总归不大妥当。何不让金坛还俗，请个媒人，按礼数下聘，把她娶回来做我们的嫂嫂，岂不是件美事？”
+思厚、金坛听从了他们的话。金坛花钱托人代为申请还俗，思厚挑了日子下定礼，把她娶回家成了亲。从此，一个再也不替亡夫做法事，一个也不去照看亡妻的坟。两人携手靠在窗前，互诉心中的惆怅。</p></div></div><div class="pair" id="ysmy-24-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>成親數日，看墳周義不見韓官人來上墳，自詣宅前探聽消息。見當直在門前，問道：「官人因甚這幾日不來墳上？」當直道：「官人娶了土星觀劉金壇做了孺人，無工夫上墳。」周義是北人，性直，聽說，氣忿忿地。恰好撞見思厚出來，周義唱喏畢，便著言語道：「官人，你好負義！鄭夫人為你守節喪身，你怎下得別娶孺人？」一頭罵，一頭哭夫人。韓思厚與劉金壇新婚，恐不好看，喝教當直們打出周義。周義悶悶不已，先歸墳所。當日是清明，周義去夫人墳前哭著告訴許多。是夜，睡至三更，鄭夫人叫周義道：「你韓掌儀在那裏住？」周義把思厚辜恩負義娶劉氏事，一一告訴他一番：「如今在三十六丈街住，夫人自去尋他理會。」夫人道：「我去尋他。」周義夢中驚覺，一身冷汗。</p></div><div class="modern"><h4>白话 · 51</h4><p>两人成亲几天后，守坟的周义不见韩官人来上坟，便亲自到宅门口打听。见门前有当差的，问：“官人怎么这几天不到坟上去了？”当差的说：“官人娶了土星观的刘金坛做夫人，没工夫上坟。”周义是北方人，性子直，听了气愤不已。
+恰好撞见思厚出来，周义作了个揖，张口就说：“官人，你好不讲情义！郑夫人为你守节丢了命，你怎么忍心另娶一位夫人？”一边骂，一边哭起郑夫人来。韩思厚刚跟刘金坛成婚，怕闹得难看，喝令当差的把周义打出去。周义满心愁闷，先回了坟地。这天正是清明，他到夫人坟前哭诉了好些话。
+夜里睡到三更，郑夫人叫周义：“你们韩掌仪住在哪儿？”周义把思厚忘恩负义、另娶刘氏的事一桩桩告诉了她，说：“如今住在三十六丈街，夫人自己去找他理论吧。”夫人说：“我去找他。”周义从梦里惊醒，出了一身冷汗。</p></div></div><div class="pair" id="ysmy-24-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>且說那思厚共劉氏新婚歡愛，月下置酒賞玩。正飲酒間，只見劉氏柳眉剔豎，星眼圓睜，以手捽住思厚不放，道：「你忒煞虧我，還我命來！」身是劉氏，語音是鄭夫人的聲氣。諕得思厚無計可施，道：「告賢妻饒恕。」那裏肯放。正擺撥不下，忽報蘇、許二掌儀步月而來望思厚，見劉氏捽住思厚不放。二人解脫得手，思厚急走出。與蘇、許二人商議，請笪橋鐵索觀朱法官來救治。即時遣張謹請到朱法官。法官見了劉氏道：「此冤抑不可治之，只好勸諭。」劉氏自用手打摑其口與臉上，哭著告訴法官以燕山蹤跡。又道：「望法官慈悲做主。」朱法官再三勸道：「當做功德追薦超生。如堅執不聽，冒犯天。」劉氏見說，哭謝法官：「奴奴且退。」少刻，劉氏方甦。法官書符與劉氏吃，又貼符房門上。法官辭去，當夜無事。</p></div><div class="modern"><h4>白话 · 52</h4><p>再说思厚跟刘氏新婚恩爱，在月下摆酒赏玩。正喝着酒，忽见刘氏柳眉倒竖，两眼圆睁，一把揪住思厚不放，喝道：“你亏负我太狠了！还我命来！”身子是刘氏的，嗓音却是郑夫人的。吓得思厚没了主意，只说：“求贤妻饶恕！”哪里肯放他？
+正挣脱不开，忽报苏、许两位掌仪踏着月色来看思厚。二人进来，见刘氏揪住思厚死不撒手，合力把她的手解开。思厚急忙逃出来，跟两人商量，决定请笪桥铁索观的朱法官来救治，立刻派张谨去请。</p><p>
+朱法官一见刘氏便说：“这是有冤屈在身，施法治不了，只能劝解。”只见刘氏自己抬手，往自己的嘴和脸上直打，哭着把燕山那一段经过告诉朱法官，又说：“求法官发慈悲，替我做主。”朱法官再三劝她：“自会给你做功德，超度你早日投生。要是一味固执不听，可就冒犯上天了。”刘氏听了，哭着谢过法官，说：“我暂且退去。”过了一会儿，刘氏才苏醒。朱法官画了道符给刘氏吃下，又在房门上贴了符。法官告辞走了，当晚平安无事。</p></div></div><div class="pair" id="ysmy-24-p53"><div class="original" lang="zh-Hant"><h4>原文 · 53</h4><p>次日，思厚賫香紙詣笪橋謝法官。方坐下，家中人來報說：「孺人又中惡。」思厚再告法官，同往家中救治。法官云：「若要除根好時，須將燕山墳發掘，取其骨匣，棄於長江，方可無事。」思厚只得依從所說，募土工人等，同往掘開墳墓，取出鄭夫人骨匣，到揚子江邊，拋放水中。自此，劉氏安然。恁地時，負心的無天理報應，豈有此理！</p></div><div class="modern"><h4>白话 · 53</h4><p>第二天，思厚带上香烛纸钱，到笪桥去谢朱法官。刚坐下，家里就有人来报：“夫人又中了邪！”思厚只好再求法官一起回家救治。法官说：“要想彻底治好，得把燕山那座坟挖开，取出她的骨匣，扔进长江，才能没事。”
+思厚只得照办，雇了挖土的工人，一同去掘开坟墓，取出郑夫人的骨匣，带到扬子江边，抛进水里。从此刘氏安然无恙。就这么着，负心的人竟得不到老天的报应？哪有这样的道理！</p></div></div><div class="pair" id="ysmy-24-p54"><div class="original" lang="zh-Hant"><h4>原文 · 54</h4><p>思厚負了鄭義娘，劉金壇負了馮六承旨。至紹興十一年，車駕幸錢塘，官民百姓皆從。思厚亦挈家離金陵，到於鎮江。思厚因想金山勝景，乃賃舟同妻劉氏江岸下船。行到江心，忽聽得舟人唱《好事近》詞，道是：</p></div><div class="modern"><h4>白话 · 54</h4><p>思厚辜负了郑义娘，刘金坛辜负了冯六承旨。到了绍兴十一年，皇帝移驾钱塘，官员百姓都跟随前往。思厚也带着一家离开金陵，来到镇江。思厚想起金山的好风景，便雇了条船，跟妻子刘氏来到江边上船。行到江心，忽听船夫唱起一首《好事近》：</p></div></div><div class="pair" id="ysmy-24-p55"><div class="original" lang="zh-Hant"><h4>原文 · 55</h4><p>『往事與誰論？無語暗彈淚血。何處最堪憐？腸斷黃昏時節。</p></div><div class="modern"><h4>白话 · 55</h4><p>“过去的事，还能同谁谈起？
+说不出话，只暗暗弹落血泪。
+什么时候最叫人可怜？
+是那令人心碎的黄昏时节。</p></div></div><div class="pair" id="ysmy-24-p56"><div class="original" lang="zh-Hant"><h4>原文 · 56</h4><p>倚門凝望又徘徊，誰解此情切？何計可同歸雁？趁江南春色。』</p></div><div class="modern"><h4>白话 · 56</h4><p>倚着门凝望，又来回徘徊，
+谁能懂我这份急切的心情？
+怎样才能随归雁一起飞去，
+赶上江南明媚的春光？”</p></div></div><div class="pair" id="ysmy-24-p57"><div class="original" lang="zh-Hant"><h4>原文 · 57</h4><p>思厚審聽所歌之詞，乃燕山韓國夫人鄭氏義娘題屏風者，大驚，遂問梢公：「此曲得自何人？」梢公答曰：「近有使命入國至燕山，滿城皆唱此詞。乃一打線婆婆自韓國夫人宅中屏上錄出來的。說是江南一官人渾家，姓鄭名義娘，因貞節而死，後來鄭夫人丈夫私挈其骨歸江南。此詞傳播中外。」思厚聽得說，如萬刃攢心，眼中淚下。須臾之間，忽見江中風浪俱生，煙濤並起，異魚出沒，怪獸掀波。見水上一人波心湧出，頂萬字巾，把手揪劉氏雲鬢，擲入水中。侍妾高聲叫喊：「孺人落水！」急喚思厚教救，那裏救得！俄頃，又見一婦人，項纏羅帕，雙眼圓睜，以手捽思厚，拽入波心而死。舟人欲救不能，遂惆悵而歸。歎古今負義人皆如此，乃傳之於人。詩曰：</p></div><div class="modern"><h4>白话 · 57</h4><p>思厚细听那人唱的词，正是妻子郑义娘在燕山韩国夫人府里题在屏风上的那首，不由大惊，忙问船夫：“你这支曲子是跟谁学的？”船夫答道：“近来有使臣出使金国，到了燕山，满城都唱这首词。是个搓丝线的老婆婆从韩国夫人家里的屏风上抄出来的。听说作者是江南一位官人的妻子，姓郑，名义娘，为了守节而死。后来郑夫人的丈夫私下带着她的遗骨回了江南。这首词在南北两边都传开了。”
+思厚听罢，如同万把刀扎在心头，眼泪直往下掉。</p><p>转眼间，江上风浪大作，烟雾波涛一同涌起，奇鱼忽隐忽现，怪兽掀起巨浪。只见一个人从波涛中心冒出水面，头戴万字巾，伸手一把揪住刘氏浓密的发髻，把她扔进了水里。侍妾高声叫喊：“夫人落水了！”急忙叫思厚去救，哪里救得上来？片刻之间，又见一个妇人，颈上缠着罗帕，两眼圆睁，一把揪住思厚，拖进浪心里淹死了。
+船夫想救也救不了，只得惆怅地回去。叹息古往今来辜负情义的人都落得这般下场，便把这事传给别人听。有诗说：</p></div></div><div class="pair" id="ysmy-24-p58"><div class="original" lang="zh-Hant"><h4>原文 · 58</h4><p>一負馮君罹水厄，一虧鄭氏喪深淵。宛如孝女尋屍死，不若三閭為主愆。</p></div><div class="modern"><h4>白话 · 58</h4><p>一个辜负了冯郎，遭了水难，
+一个亏待了郑氏，葬身深渊。
+看去也像孝女为寻父尸投水而死，
+却比不得三闾大夫屈原为君王的过失而沉江。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B723.html#ysmy-23">上一篇 · 张舜美灯宵得丽女</a> <a href="%E5%8D%B725.html#ysmy-25">下一篇 · 晏平仲二桃杀三士</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

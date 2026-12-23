@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷六 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷六</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-06">俞仲举题诗遇上皇</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-06">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC06%E5%8D%B7&amp;oldid=13350006" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-06" tabindex="-1"><p class="kicker">警世通言 · 卷六</p><h2>俞仲举题诗遇上皇</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E9%A2%98%E5%A3%81">题壁</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E7%A7%91%E4%B8%BE">科举</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%BE%AE%E6%9C%8D">微服</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%AF%8D%E4%BD%9C">词作</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E7%9F%A5%E9%81%87">知遇</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%A1%A3%E9%94%A6%E8%BF%98%E4%B9%A1">衣锦还乡</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-06">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC06%E5%8D%B7&amp;oldid=13350006" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-06">回本书目录</a> <a href="#contents">回本卷目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>先讲司马相如以琴传情，与卓文君开店卖酒，凭文章得到汉武帝召见。正篇写成都秀才俞良长途跋涉到临安赶考，落第后身无分文。孙婆倒贴两贯钱送他出店，他在丰乐楼吃了五两银子的酒菜，题词寻死，被酒保救下。</p><p>宋高宗退位后微服游湖，在酒楼见到题壁的《鹊桥仙》，命人寻找作者。差官又在孙婆店抄到一首同调词，追到汤团铺才找到俞良。俞良当面填词，求得衣锦还乡。孝宗记得父亲曾为李直复官一事动怒，立即授俞良成都太守，另赐路费。</p></section><p class="note">第28段有“&lt;革雨&gt;”。第一段“夋溪”“磻韓侯”疑有错字错简，分作子牙钓溪、韩信受辱两事。“徐邳”依录文。第三段“小陰”依上下文译作小姐。第十八段“門龍點額”按鱼跃龙门未成解。“解元”在茶馆、酒楼用作敬称。第二十二段写秋暮，第二十八段写落花飞絮，依各词保留。第二十七段“不注吉凶”“自割自吊”依各人说辞。第二十八段“&lt;革雨&gt;草鞋”前一合字未定，译出“草鞋”。第三十四段乡试起源依本篇说法。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-06-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>日月盈虧，星辰失度，為人豈無興衰？
+子房年幼，逃難在徐邳，伊尹曾耕莘野，子牙嘗釣夋溪。君不見磻韓侯未遇，遭胯下受驅馳，蒙正瓦窯借宿，裴度在古廟依棲。
+時來也，皆為將相，方表是男兒。</p></div><div class="modern"><h4>白话 · 1</h4><p>日月尚有盈亏，星辰也会偏离常度，人的一生岂能没有兴衰？
+张子房年轻时逃难到徐邳，伊尹曾在有莘的田野耕种，姜子牙也曾垂钓溪边。
+你没见淮阴侯韩信未得志时，被人逼着从胯下钻过，吕蒙正借宿瓦窑，裴度栖身古庙。
+时运一到，这些人都做了将相，这才显出男儿的本色。</p></div></div><div class="pair" id="jsty-06-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>漢武帝元狩二年，四川成都府一秀士，司馬長卿，雙名相如，自父母雙亡，孤身無倚，齏鹽自守。貫串百家，精通經史。雖然遊藝江湖，其實志在功名。出門之時，過城北七里許，曰昇仙橋，相如大書於橋柱上：「大丈夫不乘駟馬車，不復過此橋。」所以北抵京洛，東至齊楚，遂依梁孝王之門，與鄒陽、枚皋輩為友。不期梁王薨，相如謝病歸成都市上。臨邛縣有縣令王吉，每每使人相招。一日到彼相會，盤桓旬日。</p><p>談間，言及本處卓王孫，鉅富，有亭臺池館，華美可玩。縣令著人去說，教他接待。卓王孫資財鉅萬，僮僕數百，門闌奢侈。園中有花亭一所，名曰瑞仙，四面芳菲爛熳，真可遊息，京洛名園，皆不能過此。這卓員外喪偶不娶，慕道修真。止有一女，小字文君，年方十九，新寡在家，聰慧過人，姿態出眾，琴棋書畫，無所不通。員外一日早晨，聞說縣令友人司馬長卿乃文章巨儒，要來遊玩園池，特來拜訪。</p><p>慌忙迎接，至後花園中，瑞仙亭上。動問已畢，卓王孫置酒相待。見長卿丰姿俊雅，且是王縣令好友，甚相敬重，道：「先生去縣中安下不便，何不在敝舍權住幾日？」相如感其厚意，遂令人喚琴童攜行李來瑞仙亭安下。倏忽半月。</p></div><div class="modern"><h4>白话 · 2</h4><p>汉武帝元狩二年，四川成都府有个读书人，姓司马，名相如，字长卿。自从父母双亡，他孤身一人，无依无靠，吃着咸菜粗饭守着清贫。他读通诸子百家，精通经书史籍，虽带着一身才艺游历四方，心里想的其实是求取功名。出门时，走到城北七里左右，有座桥叫升仙桥，相如在桥柱上写了一行大字：“大丈夫要是坐不上四匹马拉的车，决不再从这桥上走过！”
+他往北走到京城、洛阳，往东走到齐楚一带，后来投到梁孝王门下，跟邹阳、枚皋等人做了朋友。</p><p>不料梁王去世，相如称病辞去，回到成都市上。临邛县令王吉一再派人来请他。有一天他去相会，一住就是十来天。闲谈中说起本地有个大富翁卓王孙，家里的亭台池馆华丽可观。县令派人去说，请他接待相如。
+卓王孙家财万贯，僮仆几百人，门庭气派奢华。园里有座花亭，名叫瑞仙亭，四面鲜花盛开，正是个游玩歇息的好地方，连京城洛阳的名园也比不上。卓员外死了妻子，没再续娶，一心慕道修真。</p><p>只有个女儿，小名文君，年方十九，刚死了丈夫，住在娘家。她聪明过人，相貌出众，琴棋书画样样精通。
+一天早晨，卓员外听说县令的朋友司马长卿是位文章大家，想游赏园池，特地前来拜访，赶忙出门迎接，把他请到后花园瑞仙亭上。问候过了，卓王孙摆酒招待。见长卿风姿俊雅，又是王县令的好友，便十分敬重，说：“先生住在县衙里恐怕不大方便，何不到寒舍来暂住几天？”相如感念他一番厚意，便叫人去唤琴童，把行李带来，在瑞仙亭住下。转眼过了半个月。</p></div></div><div class="pair" id="jsty-06-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>且說卓文君在繡房中閒坐，聞侍女春兒說：「有秀士司馬長卿相訪，員外留他在瑞仙亭安寓。此生丰姿俊雅，且善撫琴。」文君心動，乃於東牆瑣窗內竊窺視相如才貌，「日後必然大貴。但不知有妻無妻？我若得如此之丈夫，平生願足！爭奈此人簞瓢屢空，若待媒證求親，俺父親決然不肯。倘若挫過此人，再後難得。」過了兩日，女使春兒見小姐雙眉悉蹙，必有所思，乃對小姐道：「今夜三月十五日，月色光明，何不往花園中散悶則個？」小陰口中不說，心下思量：「自見了那秀才，日夜廢寢忘餐，放心不下。我今主意已定，雖然有虧婦道，是我一世前程。」收拾了些金珠首飾，分付春兒安排酒果：「今夜與你賞月散悶。」春兒打點完備，隨小姐行來。</p></div><div class="modern"><h4>白话 · 3</h4><p>再说卓文君闲坐在绣房里，听侍女春儿说：“有位读书人司马长卿来拜访，员外留他住在瑞仙亭。这位先生风姿俊雅，还弹得一手好琴。”文君动了心，便躲在东墙的雕花窗里，偷偷打量相如的才貌，心想：“这人往后一定大贵。只不知道娶了妻子没有？我要能得这么个丈夫，一辈子的心愿就足了！可惜他穷得饭都常吃不上，若等他托媒人来求亲，父亲决计不肯。要是错过了这个人，以后上哪儿再找一个？”
+过了两天，春儿见小姐两道眉毛紧锁，必有心事，就说：“今晚是三月十五，月色明亮，何不到花园里散散闷？”小姐嘴上不说，心里想：“自从见了那位秀才，我日夜吃不下饭，睡不着觉，总放不下他。如今我主意定了，虽说有亏妇道，可这关系到我一辈子的前程。”便收拾了些金珠首饰，吩咐春儿预备酒果：“今晚我跟你去赏月散闷。”春儿打点停当，跟着小姐往花园来。</p></div></div><div class="pair" id="jsty-06-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>話中且說相如久聞得文君小姐貌美聰慧，甚知音律，也有心去挑逗他。今夜月明如水，聞花陰下有行動之聲，教琴童私覷，知是小姐，乃焚香一炷，將瑤琴撫弄。文君正行數步，只聽得琴聲清亮，移步將近瑞仙亭，轉過花陰下，聽得所彈音曰：</p></div><div class="modern"><h4>白话 · 4</h4><p>再说相如早听说文君小姐貌美聪慧，很懂音律，也有心撩拨她。今夜月光如水，他听见花阴下有走动的声音，便叫琴童悄悄去看。知道是小姐来了，就点上一炷香，弹起琴来。文君刚走了几步，只听琴声清亮，慢慢走近瑞仙亭，绕到花阴下，听见他弹唱的是——</p></div></div><div class="pair" id="jsty-06-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>鳳兮鳳兮思故鄉，遨遊四海兮求其凰。
+時未遇兮無所將，何如今夕兮升斯堂？
+有豔淑女在閨房，室邇人遐在我傍。
+何緣交頸為鴛鴦，期頡頏兮共翱翔！
+鳳兮鳳兮從我棲，得託孳尾永為妃。
+交情通體心和諧，中夜相從知者誰？
+雙翼俱起翻高飛，無感我思使餘悲。</p></div><div class="modern"><h4>白话 · 5</h4><p>凤啊，凤啊，想念着故乡，遨游四海，寻觅心中的凰。
+时机未到，无人相伴，怎么偏在今夜登上了这座厅堂？
+有位美丽贤淑的姑娘住在闺房，屋子近在身旁，人却像隔着远方。
+怎样才能像鸳鸯一样交颈相依？愿与你一高一低，并肩飞翔！
+凤啊，凤啊，来跟我同栖，托身相依，繁育儿女，永做伴侣。
+两情相通，身心相合，半夜里相随而去，又有谁知？
+让我们一齐振翅，翻飞高翔，别辜负我这一片相思，叫我独自悲伤。</p></div></div><div class="pair" id="jsty-06-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>小姐聽罷，對侍女道：「秀才有心，妾亦有心。今夜既到這裏，可去與秀才相見。」遂乃行到亭邊。</p></div><div class="modern"><h4>白话 · 6</h4><p>小姐听完，对侍女说：“秀才有心，我也有心。今晚既来到这儿，不妨去跟秀才见一面。”说着就走到亭边。</p></div></div><div class="pair" id="jsty-06-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>相如月下見了文君，連忙起身迎接道：「小生夢想花容，何期光降。不及遠接，恕罪，恕罪！」文君斂衽向前道：「高賢下臨，甚缺款待。孤館寂寞，令人相念無已。」相如道：「不勞小姐掛意。小生有琴一張，自能消遣。」文君笑道：「先生不必迂闊。琴中之意，妾已備知。」相如跪下告道：「小生得見花顏，死也甘心。」文君道：「請起，妾今夜到此，與先生賞月，同飲三杯。」春兒排酒果於瑞仙亭上，文君、相如對飲。</p><p>相如細視文君，果然生得眉如翠羽，肌如白雪；振繡衣，披錦裳，濃不短，纖不長；臨溪雙洛浦，對月兩嫦娥。酒行數巡，文君令春兒收拾前去：「我便回來。」相如道：「小姐不嫌寒陋，願就枕蓆之歡。」文君笑道：「妾欲奉終身箕帚，豈在一時歡愛乎？」相如問道：「小姐計將安出？」文君道：「如今收拾了些金珠在此，不如今夜同離此間，別處居住。倘後父親想念，搬回一家完聚，豈不美哉？」當下二人同下瑞仙亭，出後園而走。卻是：</p></div><div class="modern"><h4>白话 · 7</h4><p>相如在月光下见了文君，忙起身迎接：“小生做梦都想见到小姐，想不到小姐竟亲自来了。没能远迎，恕罪，恕罪！”文君提起衣襟，上前行礼道：“先生光临寒舍，我们招待不周。想您独住亭中，孤单寂寞，叫人挂念不已。”相如说：“不劳小姐挂心。小生有张琴，自能消遣。”文君笑道：“先生不必再绕弯子。你琴里的意思，我全明白了。”相如跪下说：“小生得见小姐芳容，死也甘心。”文君说：“请起。</p><p>我今晚到这儿，是想跟先生赏月，同饮三杯。”
+春儿在瑞仙亭上摆开酒果，文君和相如相对而饮。相如细看文君，果然眉如翠鸟的羽毛，肌肤像白雪。轻抖绣衣，身披锦裳，丰润却不显矮，苗条又不显高。走到溪边，仿佛世上又多了一位洛水女神，站在月下，便有了两位嫦娥。
+酒过几巡，文君叫春儿收拾东西先走：“我就回来。”相如说：“小姐若不嫌小生寒微粗陋，愿与你共度良宵。”文君笑道：“我想的是一辈子替你操持家务，难道只图一时的欢爱吗？”</p><p>相如问：“小姐打算怎么办？”文君说：“我已收拾了些金珠带在这里，不如今夜一同离开，到别处去住。往后父亲若想念我，我们再搬回来，一家团聚，岂不很好？”两人当即携手下了瑞仙亭，从后园走了出去。正是——</p></div></div><div class="pair" id="jsty-06-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>鰲魚脫卻金鉤去，擺尾搖頭更不回。</p></div><div class="modern"><h4>白话 · 8</h4><p>大鳌脱了金钩去，摇头摆尾，再也不回头。</p></div></div><div class="pair" id="jsty-06-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>且說春兒至天明不見小姐在房，亭子上又尋不見，報與老員外得知。尋到瑞仙亭上，和相如都不見。員外道：「相如是文學之士，為此禽獸之行！小賤人，你也自幼讀書，豈不聞女子『事無擅為，行無獨出』？你不聞父命，私奔苟合，非吾女也！」欲要訟之於官，爭奈家醜不可外揚，故爾中止，「且看他有何面目相見親戚！」從此隱忍無語，亦不追尋。</p></div><div class="modern"><h4>白话 · 9</h4><p>天亮时，春儿见小姐没在房里，到亭子上也找不到，只得禀告老员外。员外找到瑞仙亭，连相如也不见了，便骂道：“相如是个读书写文章的人，竟干出这种禽兽的事来！小贱人，你也从小读书，难道没听过女子‘做事不得擅自作主，出门不得独自行动’？你不听父亲的命，私奔出去跟人结合，算不得我的女儿！”想去告官，又怕家丑外扬，只好作罢，说：“且看她以后有什么脸见亲戚！”从此忍住不提，也没派人追寻。</p></div></div><div class="pair" id="jsty-06-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>卻說相如與文君到家，相如自思囊篋罄然，難以度日，「想我渾家乃富貴之女，豈知如此寂寞！所喜者略無慍色，頗為賢達。他料想司馬長卿必有發達時分。」正愁悶間，文君至。相如道：「日與渾家商議，欲做些小營運，奈無資本。」文君道：「我首飾釵釧，儘可變賣。但我父親萬貫家財，豈不能賙濟一女？如今不若開張酒肆，妾自當壚，若父親知之，必然懊悔。」相如從其言，修造房屋，開店賣酒，文君親自當壚記帳。忽一日，卓王孫家僮有事到成都府，入肆飲酒，事有湊巧，正來到司馬長卿肆中。見當壚之婦，乃是主翁小姐，吃了一驚，慌忙走回臨邛，報與員外知道。員外滿面羞慚，不肯認女，但杜門不見賓客而已。</p></div><div class="modern"><h4>白话 · 10</h4><p>相如跟文君到了家，他一想，箱子口袋全是空的，日子难过：“我这妻子是富贵人家的女儿，哪知道还有这么冷清的日子！好在她脸上一点不高兴的神气也没有，很是贤慧通达。她料定我司马长卿总有发达的一天。”正发愁时，文君来了。相如说：“这几天一直想跟你商量，做点小买卖，苦于没有本钱。”文君说：“我的首饰钗镯，尽可以卖掉。不过我爹有万贯家财，难道连一个女儿也接济不了？依我说，咱们开家酒店，我亲自站柜台卖酒。父亲要是知道了，必然后悔。”
+相如听从她的话，修整房屋，开店卖酒，文君亲自站柜台记账。忽然有一天，卓王孙的家僮有事到成都府，走进酒店喝酒，偏巧进的就是司马长卿的店。抬头见站柜台的妇人竟是自家小姐，吓了一跳，急急忙忙赶回临邛，禀告员外。员外羞得满脸通红，仍旧不肯认女儿，只是关起门来，再不见客。</p></div></div><div class="pair" id="jsty-06-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>再說相如夫婦賣酒，約有半年。忽有天使捧著一紙詔書，問司馬相如名字。到於肆中，說道：「朝廷觀先生所作《子虛賦》，文章浩爛，超越古人。官裏歎賞，飄飄然有凌雲之志氣，恨不得與此人同時。有楊得意奏言：『此賦是臣之同裏司馬長卿所作，見在成都閒居。』天子大喜，特差小官來徵召。走馬臨朝，不許遲延。」相如收拾行裝，即時要行。文君道：「官人此行富貴，則怕忘了瑞仙亭上！」相如道：「小生受小姐大恩，方恨未報，何出此言？」文君道：「秀才們也有兩般。有那君子儒，不論貧富，志行不移；有那小人儒，貧時又一般，富時就忘了。」相如道：「小姐放心！」夫妻二人，不忍相別。臨行，文君又囑道：「此時已遂題橋志，莫負當壚滌器人！」</p></div><div class="modern"><h4>白话 · 11</h4><p>相如夫妻卖了约半年酒，忽有皇帝的使者捧着一道诏书，一路打听司马相如的名字，找到酒店里来，说：“皇上读了先生的《子虚赋》，见文章气势浩荡，文采灿烂，胜过古人。皇上赞叹欣赏，飘飘然生出直上云霄的志气，只恨不能跟写赋的人活在同一个时代。杨得意上奏说，‘这篇赋是臣的同乡司马长卿写的，他如今正闲住在成都。’天子大喜，特地派下官来征召。请您飞马入朝，不得耽搁。”
+相如收拾行装，立刻要走。</p><p>文君说：“官人这一去得了富贵，只怕就忘了瑞仙亭上的事！”相如说：“小生受了小姐的大恩，正恨还没报答，你怎么说出这种话来？”文君说：“读书人也有两种。一种是君子儒，无论贫富，志向品行都不改。还有一种小人儒，穷时是一副模样，富了就把从前忘光了。”相如说：“小姐放心！”夫妻俩都舍不得分开。临走，文君又嘱咐道：“如今你在桥柱上写下的志向已经实现了，可别辜负了那个站柜台、洗酒器的人！”</p></div></div><div class="pair" id="jsty-06-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>且不說相如同天使登程。卻說卓王孫有家僮從長安回，聽得楊得意舉薦司馬相如，蒙朝廷徵召去了，自言：「我女兒有先見之明，為見此人才貌雙全，必然顯達，所以成了親事。老夫想起來，男婚女嫁，人之大倫。我女婿不得官時，我先帶侍女春兒同往成都去望，乃是父子之情，無人笑我。若是他得了官時去看他，教人道我趨時奉勢。」次日，帶同春兒徑到成都府，尋見文君。文君見了父親，拜道：「孩兒有不孝之罪，望爹爹饒恕！」員外道：「我兒，你想殺我！從前之話，更不須提了。如今且喜朝廷徵召，正稱孩兒之心。我今日送春兒來伏侍，接你回家居住。我自差家僮往長安報與賢婿知道。」文君執意不肯。員外見女兒主意定了，乃將家財之半，分授女兒，於成都起建大宅，市買良田，僮僕三四百人。員外伴著女兒同住，等候女婿佳音。</p></div><div class="modern"><h4>白话 · 12</h4><p>相如跟着天子使者上路的事，暂且不提。却说卓王孙有个家僮从长安回来。卓王孙听说杨得意举荐了司马相如，朝廷已派人来召他去了，自己说道：“我女儿有先见之明。她看这人才貌双全，日后一定显达，这才跟他成了亲。我现在想想，男婚女嫁，原是人生的大事。趁女婿还没得官，我先带着侍女春儿到成都去看望，这算是父女之情，没人会笑话我。要是等他做了官再去看他，人家就该说我趋炎附势了。”</p><p>
+第二天带着春儿直奔成都府，找到了文君。文君见了父亲，拜倒说：“孩儿犯了不孝的罪，求爹爹饶恕！”员外说：“我儿，可想死我了！从前的话，再也不用提了。如今可喜朝廷征召女婿，正合你的心意。我今天把春儿送来服侍你，再接你回家住。我自会派家僮上长安，告诉女婿一声。”文君执意不肯。员外见女儿拿定了主意，便把一半家财分给她，在成都兴建大宅，置买良田，有了三四百名僮仆。员外陪女儿同住，等女婿的好消息。</p></div></div><div class="pair" id="jsty-06-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>再說司馬相如同天使至京師朝見，獻《上林賦》一篇。天子大喜，即拜為著作郎，待詔金馬門。近有巴蜀開通南夷諸道，用軍興法轉漕繁冗，驚擾夷民。官裏聞知大怒，召相如議論此事，令作諭巴蜀之檄。官裏道：「此一事，欲待差官，非卿不可。」乃拜相如為中郎將，持節而往，令劍金牌，先斬後奏。相如謝恩，辭天子出朝，一路馳驛而行。到彼處，勸諭巴蜀已平，蠻夷清靜，不過半月，百姓安寧，衣錦還鄉。數日之間，已達成都府，本府官員迎接。到於新宅，文君出迎。相如道：「讀書不負人，今日果遂題橋之願。」文君道：「更有一喜，你丈人先到這裏迎接。」相如連聲：「不敢，不敢！」老員外出見，相如向前施禮，彼此相謝，排筵賀喜。自此遂為成都富室。有詩為證：</p></div><div class="modern"><h4>白话 · 13</h4><p>再说司马相如跟使者进京朝见，献上一篇《上林赋》。天子大喜，立刻任命他为著作郎，在金马门等候诏命。近来巴蜀修通几条去往南方各族聚居地的道路，按战时的办法征调人力，转运粮草的差事又多又杂，惊扰了当地百姓。皇帝听说，大为生气，召相如来商议这件事，命他写一篇晓谕巴蜀的檄文。
+皇帝说：“这件事要派官员去办，非你不可。”便拜相如为中郎将，派他持符节前去，赐下令剑和金牌，准他先斩后奏。</p><p>相如谢了恩，辞别天子，出了朝堂，一路换驿马飞驰。到了地方，经过一番劝导晓谕，巴蜀平定，各族安静下来，不到半个月，百姓安居，相如便衣锦还乡。
+走了几天，到了成都府，本府官员出来迎接。到了新宅，文君迎了出来。相如说：“书到底没白读，今天总算实现了当年在桥柱上写下的心愿。”文君说：“还有一桩喜事，你岳父已经先到这里来接你了。”相如连声说：“不敢当，不敢当！”老员外出来相见，相如上前行礼，彼此道谢，摆酒庆贺。从此成了成都的富户。有诗为证——</p></div></div><div class="pair" id="jsty-06-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>夜靜瑤臺月正圓，清風淅瀝滿林巒。
+朱弦慢促相思調，不是知音不與彈。</p></div><div class="modern"><h4>白话 · 14</h4><p>夜深人静，瑶台上空一轮圆月，清风飒飒，吹遍树林山峦。
+朱红的琴弦时缓时急，弹的都是相思曲，若非眼前有知音，谁肯为她弹这一曲？</p></div></div><div class="pair" id="jsty-06-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>司馬相如本是成都府一個窮儒，只為一篇文字上投了至尊之意，一朝發跡。如今再說南宋朝一個貧士，也是成都府人，在濯錦江居住，亦因詞篇遭際，衣錦還鄉。此人姓俞名良，字仲舉，年登二十五歲，幼喪父母，娶妻張氏。這秀才日夜勤攻詩史，滿腹文章。時當春榜動，選場開，廣招天下人才，赴臨安應舉。俞良便收拾琴劍書箱，擇日起程，親朋餞送。分付渾家道：「我去求官，多則三年，少則一載。但得一官半職，即便回來。」道罷相別，跨一蹇驢而去。不則一日，行至中途，偶染一疾，忙尋客店安下，心中煩惱。不想病了半月，身邊錢物使盡，只得將驢兒賣了做盤纏。又怕誤了科場日期，只得買雙草鞋穿了，自背書囊而行。不數日，腳都打破了，鮮血淋漓，於路苦楚。心中想道：「幾時得到杭州！」看著那雙腳，作一詞以述懷抱，名《瑞鶴仙》：</p></div><div class="modern"><h4>白话 · 15</h4><p>司马相如本是成都府一个穷书生，只因一篇文章合了皇帝的心意，一朝发迹。如今再说南宋朝一个穷书生，也是成都府人，家住濯锦江边，也因写词遇到赏识他的人，衣锦还乡。
+这人姓俞名良，字仲举，二十五岁，从小失去父母，娶妻张氏。这位秀才日夜用功，钻研诗书史籍，满腹文章。正赶上春季科考发出告示，考场开放，广招天下人才，到临安应试。俞良便收拾琴剑书箱，挑了日子动身，亲朋都来饯行。</p><p>他嘱咐妻子：“我这一去求官，多则三年，少则一年。只要谋到个一官半职，立刻就回来。”说罢告别，骑上一头走不快的驴子去了。
+走了些日子，半路上忽然生了一场病，忙找客店住下，心里烦恼。不料一病半个月，身边钱物用光，只得把驴卖了做路费。又怕耽误考试日期，只好买双草鞋穿上，自己背着书袋走路。没走几天，两脚都磨破了，鲜血直流，路上受尽苦楚。心里想：“什么时候才到得了杭州啊！”看着自己这双脚，填了首《瑞鹤仙》，把心里话写了出来——</p></div></div><div class="pair" id="jsty-06-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>春闈期近也，望帝京迢遞，猶在天際。
+懊恨這雙腳底，不慣行程，如今怎免得拖泥帶水。
+痛難禁，芒鞋五耳倦行時，著意溫存，笑語甜言安慰。爭氣扶持我去，選得官來，那時賞你穿對朝靴，安排在轎兒裏。
+抬來抬去，飽餐羊肉滋味，重教細膩。
+更尋對小小腳兒，夜間伴你。</p></div><div class="modern"><h4>白话 · 16</h4><p>春试的日子快到了，望望京城，远得还在天边。
+着实恼恨这一双脚底板，没走惯长路，如今可怎么躲得过跋泥涉水？
+疼得难挨，穿着五耳草鞋走得乏了，我就特意温存些，笑着说好话安慰你们。
+争口气，撑着我走到地头，等我选上了官，到时候赏你们一双上朝穿的靴子，安安稳稳放在轿子里。
+叫人抬来抬去，羊肉的美味也让你们吃个饱，再把你们养得细皮嫩肉。
+再找一双小小的脚儿，夜里来陪伴你们。</p></div></div><div class="pair" id="jsty-06-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>不則一日，已到杭州，至貢院前橋下，有個客店，姓孫，叫做孫婆店，俞良在店中安歇了。</p></div><div class="modern"><h4>白话 · 17</h4><p>走了些日子，终于到了杭州。贡院前的桥下有家客店，店主姓孙，人称孙婆店。俞良就在店里住下了。</p></div></div><div class="pair" id="jsty-06-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>過不多幾日，俞良入選場已畢，俱各伺候掛榜。只說舉子們，元來卻有這般苦處。假如俞良八千有餘多路，來到臨安，指望一舉成名，爭奈時運未至，門龍點額，金榜無名。俞良心中好悶，眼中流淚，自尋思道：「千鄉萬里，來到此間，身邊囊篋消然，如何勾得回鄉？」不免流落杭州。每日出街，有些銀兩，只買酒吃，消愁解悶。看看窮乏，初時還有幾個相識看覷他，後面蒿惱人多了，被人憎嫌。但遇見一般秀才上店吃酒，俞良便入去投謁，每日吃兩碗餓酒，爛醉了歸店中安歇。孫婆見了，埋冤道：「秀才，你卻少了我房錢不還，每日吃得大醉，卻有錢買酒吃！」俞良也不分說。每日早間，問店小二討些湯洗了面，便出門。「長篇見宰相，短卷謁公卿」，搪得幾碗酒吃，吃得爛醉，直到昏黑，便歸客店安歇。每日如是。</p></div><div class="modern"><h4>白话 · 18</h4><p>没过几天，俞良进考场应试完毕，跟众考生一起等着放榜。说到这些赶考的读书人，原来也有这番苦处。单说俞良，赶了八千多里路到临安，指望一考成名，怎奈时运没到，像鲤鱼跳龙门没跳过去，额头反碰了一下，金榜上没有他的名字。
+俞良心中愁闷，眼里流泪，自己想道：“离乡万里，好不容易到了这里，身边箱笼口袋全空了，哪还有钱回乡？”只得流落杭州。每天上街，有点银子就买酒喝，借酒消愁。</p><p>眼看一天天穷下去，开头还有几个熟人照应他，后来烦扰人家多了，惹人厌嫌。遇见同是读书人的进店喝酒，俞良就进去拜见。每天空着肚子混上两碗酒，喝得烂醉，回客店睡觉。
+孙婆看见，埋怨道：“秀才，你欠着我的房钱不还，每天喝得大醉，倒有钱买酒喝！”俞良也不分辩。每天早上跟店小二讨点热水洗了脸，便出门去。拿长篇文章求见宰相，带短卷诗文拜访公卿，混上几碗酒，喝个烂醉，直到天黑才回店歇息。天天如此。</p></div></div><div class="pair" id="jsty-06-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>一日，俞良走到眾安橋，見個茶坊，有幾個秀才在裏面，俞良便挨身入去坐地。只見茶博士向前唱個喏，問道：「解元吃甚麼茶？」俞良口中不道，心下思量：「我早飯也不曾吃，卻來問我吃茶。身邊銅錢又無，吃了卻捉甚麼還他？」便道：「我約一個相識在這裏等，少間客至來問。」茶博士自退。俞良坐於門首，只要看一個相識過，卻又遇不著。正悶坐間，只見一個先生，手裏執著一個招兒，上面寫道「如神見」。</p><p>俞良想是個算命先生，且算一命看。則一請，請那先生入到茶坊裏坐定。俞良說了年月日時，那先生便算。茶博士見了道：「這是他等的相識來了。」便向前問道：「解元吃甚麼茶？」俞良分付：「點兩個椒花來。」二人吃罷。先生道：「解元好個造物！即目三日之內，有分遇大貴人發跡，貴不可言。」俞良聽說，自想：「我這等模樣，幾時能勾發跡？眼下茶錢也沒得還。」便做個意頭，抽身起道：「先生，我若真個發跡時，卻得相謝。」</p><p>便起身走。茶博士道：「解元，茶錢！」俞良道：「我只借坐一坐，你卻來問我茶，我那得錢還？先生說我早晚發跡，等我好了，一發還你。」掉了便走。先生道：「解元，命錢未還。」俞良道：「先生得罪，等我發跡，一發相謝。」先生道：「我方才出來，好不順溜！」茶博士道：「我沒興，折了兩個茶錢！」當下自散。</p></div><div class="modern"><h4>白话 · 19</h4><p>一天，俞良走到众安桥，见一家茶馆里坐着几个秀才，便也挤进去坐下。茶房上前唱了个喏，问：“解元公，喝什么茶？”俞良嘴上没答，心想：“我连早饭还没吃呢，倒来问我喝茶。身上又没铜钱，喝了拿什么付给他？”便说：“我约了个熟人，在这儿等他。待会儿客人到了，你再来问。”茶房自去忙了。俞良坐在门口，只盼看见个熟人经过，偏偏一个也碰不上。
+正闷坐着，见一个先生手拿招牌，上面写着“如神见”。</p><p>俞良猜想是个算命先生，心想不如算算命看，便招呼一声，请那先生进茶馆坐下。俞良报了出生的年月日时，先生便推算起来。茶房看见，心想：“这就是他等的熟人来了。”便上前问：“解元公，喝什么茶？”俞良吩咐：“点两碗椒花茶来。”
+两人喝完茶，先生说：“解元公好命！眼下三天之内，就有缘遇上一位大贵人，从此发迹，前程贵不可言。”俞良听了，心里想：“我这副模样，什么时候才能发迹？</p><p>眼下连茶钱都没得付。”便转了个念头，抽身站起来说：“先生，等我真发了迹，一定好好谢你。”抬脚就走。
+茶房叫道：“解元公，茶钱！”俞良说：“我只想借个地方坐坐，是你来问我喝茶的，我哪有钱给你？先生说我早晚发迹，等我有了好日子，一起还你。”掉头就走。先生叫道：“解元公，算命钱还没给呢。”俞良说：“先生，多有得罪，等我发迹，一并酬谢。”先生说：“我才出门，头一桩生意就这么不顺当！”茶房说：“算我倒霉，白赔了两碗茶钱！”当下各自散了。</p></div></div><div class="pair" id="jsty-06-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>俞良又去趕趁，吃了幾碗餓酒。直到天晚，酩酊爛醉，踉踉蹌蹌，到孫婆店中，昏迷不醒，睡倒了。孫婆見了，大罵道：「這秀才好沒道理！少了我若干房錢不肯還，每日吃得大醉。你道別人請你，終不成每日有人請你？」俞良便道：「我醉自醉，干你甚事？別人請不請，也不干你事！」孫婆道：「老娘情願折了許多時房錢，你明日便出門去。」俞良帶酒胡言漢語，便道：「你要我去，再與我五貫錢，我明日便去。」</p><p>孫婆聽說，笑將起來道：「從不曾見恁般主顧！白住了許多時店房，到還要詐錢撒潑，也不像斯文體面。」俞良聽得，罵將起來道：「我有韓信之志，你無漂母之仁。我俞某是個飽學秀才，少不得今科不中來科中，你就供養我到來科，打甚麼緊？」乘著酒興，敲臺打凳，弄假成真起來。孫婆見他撒酒風，不敢惹他，關了門，自進去了。俞良弄了半日酒，身體睏倦，跌倒在床鋪上，也睡去了。五更酒醒，想起前情，自覺慚愧，欲要不別而行，又沒個去處，正在兩難。</p></div><div class="modern"><h4>白话 · 20</h4><p>俞良又到别处找机会，空着肚子混了几碗酒。直到天晚，醉得一塌糊涂，踉踉跄跄走回孙婆店，昏头昏脑，倒下便睡。孙婆见了，大骂：“这秀才好没道理！欠了我多少房钱不肯还，每天喝得大醉。你说是别人请你，总不能天天有人请吧？”俞良说：“我醉我的，关你什么事？别人请不请，也不关你的事！”
+孙婆说：“老娘情愿赔了这些日子的房钱，你明天就给我走！”俞良借着酒劲胡说八道：“你要我走，再给我五贯钱，我明天就走。”</p><p>孙婆听了，倒笑出声来：“从没见过这样的客人！白住了这么多天店房，倒还要讹钱撒泼，哪像个读书人的样子。”
+俞良听见，开口骂道：“我有韩信那样的志向，你却没当年给韩信饭吃的漂母那份仁心。我俞某是个饱读诗书的秀才，这科不中，下科总要中。你就是养我到下科，又有什么要紧？”趁着酒兴，敲桌子打板凳，假闹变成了真闹。孙婆见他撒酒疯，不敢惹他，关上门，自个儿进去了。俞良闹了半天，身子乏了，一头栽在床上，也睡过去了。五更酒醒，想起昨晚的事，自觉惭愧，想不告而别，又没地方可去，正在为难。</p></div></div><div class="pair" id="jsty-06-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>卻說孫婆與兒子孫小二商議，沒奈何，只得破兩貫錢，倒去陪他個不是，央及他動身，若肯輕輕撒開，便是造化。俞良本待不受，其奈身無半文。只得忍著羞，收了這兩貫錢，作謝而去。心下想道：「臨安到成都，有八千里之遙，這兩貫錢，不勾吃幾頓飯，卻如何盤費得回去？」出了孫婆店門，在街坊上東走西走，又沒尋個相識處。走到飯後，肚裏又飢，心中又悶，身邊只有兩貫錢，買些酒食吃飽了，跳下西湖，且做個飽鬼。</p><p>當下一徑走出湧金門外西湖邊，見座高樓，上面一面大牌，硃紅大書：「豐樂樓」。只聽得笙簧繚繞，鼓樂喧天。俞良立定腳打一看時，只見門前上下首立著兩個人，頭戴方頂樣頭巾，身穿紫衫，腳下絲鞋淨襪，叉著手，看著俞良道：「請坐！」俞良見請，欣然而入。直走到樓上，揀一個臨湖傍檻的閤兒坐下。只見一個當日的酒保，便向俞良唱個喏：「覆解元，不知要打多少灑？」俞良道：「我約一個相識在此。</p><p>你可將兩雙箸放在桌上，鋪下兩隻盞，等一等來問。」酒保見說，便將酒缸、酒提、匙、箸、盞、碟，放在面前，盡是銀器。俞良口中不道，心中自言：「好富貴去處，我卻這般生受！只有兩貫錢在身邊，做甚用？」少頃，酒保又來問：「解元要多少酒打來？」俞良便道：「我那相識，眼見的不來了。你與我打兩角酒來。」酒保便應了，又問：「解元，要甚下酒？」俞良道：「隨你把來。」當下酒保只當是個好客，折莫甚新鮮果品、可口餚饌、海鮮、案酒之類，鋪排面前，般般都有。</p><p>將一個銀酒缸盛了兩角酒，安一把杓兒，酒保頻將酒蕩。俞良獨自一個，從晌午前直吃到日晡時後，面前按酒，吃得闌殘。俞良手撫雕欄，下視湖光，心中愁悶。喚將酒保來：「煩借筆硯則個。」酒保道：「解元借筆硯，莫不是要題詩賦？卻不可汙了粉壁，本店自有詩牌。若是汙了粉壁，小人今日當直，便折了這一日日事錢。」俞良道：「恁地時，取詩牌和筆硯來。」須臾之間，酒保取到詩牌筆硯，安在桌上。</p><p>俞良道：「你自退，我教你便來，不叫時休來。」當下酒保自去。俞良拽上閤門，用凳子頂住，自言道：「我只要顯名在這樓上，教後人知我。你卻教我寫在詩牌上則甚？」想起身邊只有兩貫錢，吃了許多酒食，捉甚還他？不如題了詩，推開窗，看著湖裏只一跳，做一個飽鬼。當下磨得墨濃，蘸得筆飽，拂拭一堵壁子乾淨，寫下《鵲橋仙》詞：</p></div><div class="modern"><h4>白话 · 21</h4><p>孙婆跟儿子孙小二商量，没法子，只好破费两贯钱，倒过来给他赔个不是，央求他动身。他肯轻轻松松撒手，就算走运了。俞良本不想收，怎奈身上半文钱也没有，只得忍着羞，收下这两贯钱，道谢离开。心里想：“临安到成都，足有八千里。这两贯钱，连几顿饭都不够吃，哪够一路的盘缠回去？”
+出了孙婆店门，他在街上东走西走，又没找到个相识的人家。走过了吃饭的时候，肚子又饿，心里又闷，索性想，身上只有两贯钱，买些酒菜吃个饱，跳进西湖，姑且做个饱鬼。</p><p>便径直走出涌金门，来到西湖边，见一座高楼，楼上悬着一面大匾，朱红大字写着“丰乐楼”。只听笙管声回旋不绝，鼓乐喧天。
+俞良站住脚一看，只见门口两边各站一人，戴着方顶头巾，穿紫衫，脚上丝鞋净袜，交叉着双手，望着俞良行礼说：“里面请坐！”俞良见人相请，高高兴兴进门，直上楼去，挑了间临湖靠栏杆的小阁子坐下。当天值班的酒保上前唱了个喏：“请问解元公，要打多少酒？”俞良说：“我约了个熟人在这儿见面。</p><p>你先在桌上放两双筷子，摆两只酒杯，过会儿再来问。”酒保依言，把酒缸、酒提、匙、筷、杯、碟摆在面前，一色全是银器。俞良嘴上没说，心里暗想：“好个富贵地方，我却落得这么艰难！身上只有两贯钱，顶什么用？”
+过了一会儿，酒保又来问：“解元公，打多少酒来？”俞良便说：“我那熟人看来是不会来了。你给我打两角酒吧。”酒保答应，又问：“解元公，要什么下酒？”俞良说：“随你拿来。”</p><p>酒保只当碰上一位出手大方的客人，凡是新鲜果品、可口菜肴、海鲜、下酒小菜，样样都往他面前摆。拿一只银酒缸装了两角酒，搁上一把勺子，不时替他烫酒。
+俞良独自一个，从还没到正午一直喝到傍晚，满桌下酒菜吃得杯盘狼藉。他手扶雕花栏杆，低头看着湖光，心里愁闷，叫酒保来：“劳驾借副笔砚用用。”酒保说：“解元公借笔砚，莫非要题诗作赋？千万别弄脏了白粉墙，我们店里自有题诗的牌子。</p><p>要是污了墙，小的今天当班，这一天工钱就得赔进去了。”俞良说：“既这么着，把诗牌和笔砚都拿来。”一会儿工夫，酒保拿来诗牌笔砚，摆在桌上。俞良说：“你下去吧，我叫你再来，不叫就别来。”
+酒保去了。俞良掩上阁门，拿凳子顶住，自己说道：“我就是想在这座楼上留个名，叫后人知道我。你倒叫我写在诗牌上做什么？”想起身边只有两贯钱，吃了这许多酒菜，拿什么还人家？不如题完诗，推开窗，朝湖里纵身一跳，做个饱鬼。随即把墨磨得浓浓的，笔蘸得饱饱的，擦干净一面墙，写下了一首《鹊桥仙》——</p></div></div><div class="pair" id="jsty-06-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>來時秋暮，到時春暮，歸去又還秋暮。豐樂樓上望西川，動不動八千里路。
+青山無數，白雲無數，綠水又還無數。人生七十古來稀，算恁地光陰，能來得幾度！</p></div><div class="modern"><h4>白话 · 22</h4><p>动身来时已是深秋，到了这里已是暮春，等到要回去了，又是深秋。在丰乐楼上遥望西川，一走就是八千里路。
+数不清的青山，数不清的白云，还有数不清的绿水。人活七十自古就少，照这么算，一辈子的光阴，能来得了几回！</p></div></div><div class="pair" id="jsty-06-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>題畢，去後面寫道：「錦裏秀才俞良作。」放下筆，不覺眼中流淚。自思量道：「活他做甚，不如尋個死處，免受窮苦！」當下推開檻窗，望著下面湖水，待要跳下去，爭奈去岸又遠，倘或跳下去不死，顛折了腿腳，如何是好？心生一計，解下腰間繋的舊絛，一搭搭在閤兒裏樑上，做一個活落圈。俞良嘆了一口氣，卻待把頭鑽入那圈裏去，你道好湊巧！那酒保見多時不叫他，走來閤兒前，見關著門，不敢敲，去那窗眼裏打一張，只見俞良在內，正要鑽入圈裏去，又不捨得死。</p><p>酒保吃了一驚，火急向前推開門，入到裏面，一把抱住俞良道：「解元甚做作？你自死了，須連累我店中！」聲張起來，樓下掌管、師工、酒保、打雜人等，都上樓來，一時嚷動。眾人看那俞良時，卻有八分酒，只推醉，口裏胡言亂語不住聲。酒保看那壁上時，茶盞來大小字寫了一壁，叫苦不迭：「我今朝卻不沒興，這一日事錢休了也！」──道：「解元，吃了酒，便算了錢回去。」俞良道：「做甚麼？你要便打殺了我！」</p><p>酒保道：「解元，不要尋鬧。你今日吃的酒錢，總算起來，共該五兩銀子。」俞良道：「若要我五兩銀子，你要我性命便有，那得銀子還你？我自從門前走過，你家兩個著紫衫的邀住我，請我上樓吃酒。我如今沒錢，只是死了罷。」便望窗檻外要跳，唬得酒保連忙抱住。當下眾人商議：「不知他在那裏住，忍悔氣放他去罷。不時，做出人命來，明日怎地分說？」便問俞良道：「解元，你在那裏住？」俞良道：「我住在貢院橋孫婆客店裏。</p><p>我是西川成都府有名的秀才，因科舉來此間。若我回去，路上攧在河裏水裏，明日都放不過你們。」眾人道；「若真個死了時不好。」只得忍悔氣，著兩個人送他去，有個下落，省惹官司。當下教兩個酒保，攙扶他下樓。出門迤邐上路，卻又天色晚了。兩個人一路扶著，到得孫婆店前，那客店門卻關了。酒保便把俞良放在門前，卻去敲門。裏面只道有甚客來，連忙開門。酒保見開了門，撒了手便走。俞良東倒西歪，踉踉蹌蹌，只待要攧。</p><p>孫婆討燈來一照，卻是俞良，吃了一驚，沒奈何，叫兒子孫小二扶他入房裏去睡了。孫婆便罵道：「昨日在我家蒿惱，白白裏送了他兩貫錢。說道：還鄉去，卻元來將去買酒吃！」俞良只推醉，由他罵，不敢則聲。正是人無氣勢精神減，囊少金錢應對難。</p></div><div class="modern"><h4>白话 · 23</h4><p>题完词，又在后面写上“锦里秀才俞良作”。放下笔，不觉流下泪来，心想：“还活着干什么，不如找个地方死了，免得再受穷！”当下推开栏边的窗户，望着下头的湖水，正要跳下去，又顾虑离岸还远，万一跳下去死不了，倒摔断了腿脚，怎么好？便又转了个念头，解下腰间系的旧丝带，往阁子里的梁上一搭，打了个活套。俞良叹了口气，刚要把头钻进去，你说巧不巧！
+那酒保见他半天没叫人，走到阁子前，见关着门，不敢敲，就从窗眼里往里一瞧，只见俞良正要往绳套里钻，又舍不得死。</p><p>酒保吓了一跳，赶紧上前推开门，冲进去一把抱住俞良：“解元公这是干什么？你自己死了，可要连累我们店里！”这一声喊，楼下的管事、师傅、酒保、打杂的全上楼来了，顿时吵成一片。
+众人看俞良已有八分酒意，他只管装醉，嘴里胡言乱语，一刻不停。酒保再一看墙上，茶杯口大小的字写了满满一墙，连声叫苦：“我今天真是倒霉，一天的工钱泡汤了！”便说：“解元公，酒也喝了，结了账回去吧。”</p><p>俞良说：“干什么？有本事你就打死我！”酒保说：“解元公，别闹了。您今天这顿酒钱，总共该付五两银子。”
+俞良说：“你要我出五两银子，要命倒有一条，哪有银子给你？我好好地打门前走过，是你家那两个穿紫衫的拦住我，请我上楼喝酒。如今我没钱，只有死了算了。”说着又要往窗外跳，吓得酒保赶忙抱住他。众人商量道：“也不知他住哪儿，认个倒霉，放他走吧。万一闹出人命，明天怎么说得清？”</p><p>
+便问：“解元公，您住在哪儿？”俞良说：“我住在贡院桥孙婆客店。我是西川成都府有名的秀才，来这里赶考的。我回去要是一路跌进河里，明天你们一个个都脱不了干系。”众人说：“要真死了，可不好办。”只得自认晦气，派两个人送他回去，知道他有个着落，省得吃官司。
+当下叫两个酒保扶着他下楼，出了门，慢慢上路，天也黑了。两人一路扶到孙婆店前，客店已经关门。他们把俞良放在门口，抬手敲门。</p><p>里面只当有客人到，连忙开门。酒保一见门开，撒手就跑。俞良东倒西歪，踉踉跄跄，眼看就要跌倒。孙婆要了盏灯一照，竟是俞良，吓了一跳。没办法，叫儿子孙小二扶他进房睡下。
+孙婆骂道：“昨天在我家闹，白送了他两贯钱。嘴上说回乡，原来全拿去买酒喝了！”俞良只装醉，随她骂，不敢作声。正是人没了气势，精神也就短了一截，口袋里没钱，连答句话都难。</p></div></div><div class="pair" id="jsty-06-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>話分兩頭。卻說南宋高宗天子傳位孝宗，自為了太上皇，居於德壽宮。孝宗盡事親之道，承顏順志，惟恐有違。自朝賀問安，及良辰美景父子同遊之外，上皇在德壽宮閒暇，每同內侍官到西湖遊玩。或有時恐驚擾百姓，微服潛行，以此為常。忽一日，上皇來到靈隱寺冷泉亭閒坐。怎見得冷泉亭好處？有張輿詩四句：</p></div><div class="modern"><h4>白话 · 24</h4><p>话说两头。再说南宋高宗皇帝把皇位传给孝宗，自己做了太上皇，住在德寿宫。孝宗对父亲尽心尽孝，看父亲的脸色，顺父亲的心意，只怕有一点违背。除了照常朝贺问安，遇上好日子、好景致父子同游，太上皇在德寿宫有闲时，也常带内侍到西湖游玩。有时候怕惊扰百姓，就换上便服悄悄出行，久而久之成了习惯。
+有一天，太上皇来到灵隐寺的冷泉亭闲坐。冷泉亭的好处，怎么见得？有张舆的四句诗为证——</p></div></div><div class="pair" id="jsty-06-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>朵朵峰巒擁翠華，倚雲樓閣是僧家。
+憑欄盡日無人語，濯足寒泉數落花。</p></div><div class="modern"><h4>白话 · 25</h4><p>一座座青峰簇拥着天子的仪仗，倚着云朵的楼阁，是僧人居住的地方。
+整天靠着栏杆，听不见一声人语。把脚浸在清凉的泉水里，细数漂过的落花。</p></div></div><div class="pair" id="jsty-06-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>上皇正坐觀泉，寺中住持僧獻茶。有一行者，手託茶盤，高擎下跪。上皇龍目觀看，見他相貌魁梧，且是執禮恭謹，御音問道：「朕看你不像個行者模樣，可實說是何等人？」那行者雙行流淚，拜告道：「臣姓李名直，原任南劍府太守。得罪於監司，被誣贓罪，廢為庶人，家貧無以餬口。本寺住持是臣母舅，權充行者，覓些粥食，以延微命。」上皇惻然不忍道：「待朕回宮，當與皇帝言之。」是晚回宮，恰好孝宗天子差太監到德壽宮問安，上皇就將南劍太守李直分付去了，要皇帝復其原官。</p><p>過了數日，上皇再到靈隱寺中，那行者依舊來送茶。上皇問道：「皇帝已復你的原官否？」那行者叩頭奏道：「還未。」上皇面有愧容。次日，孝宗天子恭請太上皇、皇太后，幸聚景園。上皇不言不笑，似有怨怒之意。孝宗奏道：「今日風景融和，願得聖情開悅。」上皇嘿然不答。太后道：「孩兒好意招老夫婦遊玩，沒事惱做甚麼？」上皇嘆口氣道：「樹老招風，人老招賤。朕今年老，說來的話，都沒人作準了。」</p><p>孝宗愕然，正不知為甚緣故，叩頭請罪。上皇道：「朕前日曾替南劍府太守李直說個分上，竟不作準。昨日於寺中復見其人，令我愧殺。」孝宗道：「前奉聖訓，次日即諭宰相。宰相說：『李直贓汙狼藉，難以複用。』既承聖眷，此小事，來朝便行。今日且開懷一醉。」上皇方才回嗔作喜，盡醉方休。第二日，孝宗再諭宰相，要起用李直。宰相依舊推辭，孝宗道：「此是太上主意。昨日發怒，朕無地縫可入。便是大逆謀反，也須放他。」遂盡復其原官。此事閣起不題。</p></div><div class="modern"><h4>白话 · 26</h4><p>太上皇正坐着看泉水，寺里的住持来献茶。有个在寺里服役的行者，双手托着茶盘，高高举起，跪在地上。太上皇一看，见他生得魁梧，行礼又恭敬周到，便开口问：“朕看你不像个行者，你老实说，原是什么人？”行者两行眼泪流下来，拜倒禀道：“臣姓李名直，原任南剑府太守。只因得罪了上司，被诬陷贪赃，贬做平民。家里穷，没法糊口。这寺里的住持是臣的亲舅舅，暂且在这里当个行者，讨碗粥饭，保住这条小命。”</p><p>
+太上皇听了，心中不忍，说：“等朕回宫，替你跟皇帝说一声。”当晚回宫，恰好孝宗皇帝派太监来德寿宫问安，太上皇就把南剑太守李直的事交代下去，要皇帝恢复他的原职。过了几天，太上皇又到灵隐寺，那行者照旧来送茶。太上皇问：“皇帝给你官复原职了吗？”行者磕头回奏：“还没有。”太上皇脸上露出了愧色。
+第二天，孝宗皇帝恭请太上皇、皇太后游聚景园。太上皇不说不笑，像是心里窝着气。</p><p>孝宗说：“今天天气和暖，风景又好，愿父皇开怀一乐。”太上皇沉默不答。太后说：“孩子好意请我们老两口出来玩，没来由生什么气？”太上皇叹口气：“树老了招风，人老了招人轻贱。朕如今老了，说出来的话也没人当回事了。”孝宗愣住了，摸不清是怎么回事，只得磕头请罪。
+太上皇说：“朕前几天替南剑府太守李直求了个情，竟不算数。昨天又在寺里见到他，叫我好不惭愧！”孝宗说：“那天领了父皇的训示，第二天就吩咐了宰相。</p><p>宰相说，‘李直贪赃的劣迹太多，难以重新起用。’既然父皇这样关照，这点小事，明早就办。今天且开怀喝个痛快。”太上皇这才转怒为喜，喝了个尽醉才罢。
+第二天，孝宗又吩咐宰相起用李直。宰相照旧推辞，孝宗说：“这是太上皇的意思。他昨天发起怒来，朕恨不得找个地缝钻进去。就算李直犯的是大逆谋反的罪，也得放了他。”于是让李直官复原职。这件事暂且搁下。</p></div></div><div class="pair" id="jsty-06-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>再說俞良在孫婆店借宿之夜，上皇忽得一夢，夢遊西湖之上，見毫光萬道之中，卻有兩條黑氣沖天，竦然驚覺。至次早，宣個圓夢先生來，說其備細。先生奏道：「乃是有一賢人流落此地，遊於西湖，口吐怨氣沖天，故託夢於上皇，必主朝廷得一賢人。應在今日，不注吉凶。」上皇聞之大喜，賞了圓夢先生。遂入宮中，更換衣裝，扮作文人秀才，帶幾個近侍官，都扮作斯文模樣，一同信步出城。行到豐樂樓前，正見兩個著紫衫的，又在門前邀請。</p><p>當下上皇與近侍官一同入酒肆中，走上樓去。那一日樓上閤兒恰好都有人坐滿，只有俞良夜來尋死的那閤兒關著。上皇便揭開簾兒，卻待入去，只見酒保告：「解元，不可入去，這惸兒不順溜！今日主人家便要打醋炭了。待打過醋炭，卻教客人吃酒。」上皇便問：「這閤兒如何不順溜？」酒保告：「解元，說不可盡。夜來有個秀才，是西川成都府人，因赴試不第，流落在此。獨自一個在這閤兒裏，吃了五兩銀子酒食，吃的大醉。</p><p>直至日晚，身邊無銀子還酒錢，便放無賴，尋死覓活，自割自吊。沒奈何怕惹官司，只得又賠店裏兩個人送他歸去。且是住的遠，直到貢院橋孫婆客店裏歇。因此不順溜，主家要打醋炭了，方教客人吃酒。」上皇見說道：「不妨，我們是秀才，不懼此事。」遂乃一齊坐下。上皇抬頭只見壁上茶盞來大小字寫滿，卻是一隻《鵲橋仙》詞。讀至後面寫道：「錦裏秀才俞良作」，龍顏暗喜，想道：「此人正是應夢賢士，這詞中有怨望之言。」</p><p>便問酒保：「此詞是誰所作？」酒保：「告解元，此詞便是那夜來撒賴秀才寫的。」上皇聽了，便問：「這秀才見在那裏住？」酒保道：「見在貢院橋孫婆客店裏安歇。」上皇買些酒食吃了，算了酒錢，起身回宮。一面分付內侍官，傳一道旨意，著地方官於貢院橋孫婆店中，取錦裏秀才俞良火速回奏。內侍傳將出去，只說太上聖旨，要喚俞良，卻不曾敘出緣由明白。地方官心下也只糊塗，當下奉旨飛馬到貢院橋孫婆店前，左右的一索摳住孫婆，因走得氣急，口中連喚：「俞良，俞良！」</p><p>孫婆只道被俞良所告，驚得面如土色，雙膝跪下，只是磕頭。差官道：「那婆子莫忙。官裏要西川秀才俞良，在你店中也不在？」孫婆方敢回言道：「告恩官，有卻有個俞秀才在此安下，只是今日清早起身回家鄉去了。家中兒子送去，兀自未回。臨行之時，又寫一首詞在壁上。官人如不信，下馬來看便見。」差管聽說，入店中看時，見壁上真個有隻詞，墨跡尚然新鮮，詞名也是《鵲橋仙》，道是：</p></div><div class="modern"><h4>白话 · 27</h4><p>再说俞良回孙婆店借宿那一夜，太上皇忽然做了个梦，梦见自己在西湖上游玩，万道光芒之中，有两股黑气直冲上天，吓得一下醒了。第二天一早，召来一位解梦先生，细细说了梦中情形。先生奏道：“有一位贤才流落在此，游西湖时，口中吐出的怨气冲天，所以托梦给太上皇。这预示朝廷一定能得到一位贤人。应验就在今天，梦里没有指明吉凶。”太上皇大喜，赏了那解梦先生。
+随即进宫换衣裳，扮成个读书人，带着几个贴身内侍，也都打扮成斯文人，一起信步走出城去。</p><p>走到丰乐楼前，正见那两个穿紫衫的又在门前招呼客人，便和内侍一同进了酒店，上楼去。那天楼上的阁子恰好全坐满了，只有俞良昨晚寻死的那间还关着门。
+太上皇掀起帘子正要进去，酒保忙说：“解元公，进不得！这间阁子不吉利。今天东家正要把醋浇在热炭上熏一熏，驱驱晦气。等熏过了，才好请客人进去喝酒。”太上皇问：“这间阁子怎么不吉利？”
+酒保说：“解元公，一言难尽。昨晚有个秀才，西川成都府人，来赶考没中，流落在这里。</p><p>他独自一人在这阁子里，吃了五两银子的酒菜，喝得大醉。到了天黑，身上没银子付账，就耍起无赖，寻死觅活，一会儿说要割伤自己，一会儿又要上吊。没法子，怕惹官司，只得再搭上店里的两个人，送他回去。他住得又远，一直住到贡院桥孙婆客店里去了。就为这个不吉利，东家说要熏过醋炭，再让客人进去喝酒。”
+太上皇听了说：“不妨，我们是读书人，不怕这些事。”便一齐坐下。太上皇抬头见墙上写满茶杯口大小的字，原来是一首《鹊桥仙》。</p><p>读到最后署着“锦里秀才俞良作”，心里暗喜，想：“这人正是应了朕那场梦的贤士，词里果然有怨气。”便问酒保：“这首词是谁作的？”酒保说：“回解元公，这词就是昨晚撒赖的秀才写的。”太上皇又问：“这秀才现在哪里住？”酒保说：“现住在贡院桥孙婆客店。”
+太上皇叫了些酒菜吃了，结过酒钱，起身回宫。随即吩咐内侍传一道旨，叫地方官到贡院桥孙婆店里去，把锦里秀才俞良带来，火速回报。</p><p>内侍传话出去，只说太上皇有旨，要召俞良，却没讲明缘故。地方官也是一头雾水，当即领旨飞马赶到贡院桥孙婆店前，手下人一把抓住孙婆，赶得上气不接下气，嘴里连喊：“俞良！俞良！”
+孙婆只当俞良把她告了，吓得面如土色，双膝跪下，直管磕头。奉差的官说：“老婆婆，别慌。宫里要找西川秀才俞良，在不在你店里？”孙婆这才敢答话：“回大人，小店倒是住过一位俞秀才，只是今天一早已经动身回老家了。</p><p>我儿子送他去，还没回来。临走时又在墙上写了一首词。官人不信，下马来看看就知道了。”差官听罢，进店一看，墙上果真有一首词，墨迹还新鲜，词牌也是《鹊桥仙》，写的是——</p></div></div><div class="pair" id="jsty-06-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>杏花紅雨，梨花白雪，羞對短亭長路。東君也解數歸程，遍地落花飛絮。
+胸中萬卷，筆頭千古，方信儒冠多誤。青霄有路不須忙，便著&lt;革雨&gt;草鞋歸去。</p></div><div class="modern"><h4>白话 · 28</h4><p>杏花落下红雨，梨花飘起白雪，我羞于面对一路上的短亭长路。春神也懂得替我数归程，撒得满地落花飞絮。
+胸中读过万卷书，笔下自许能传千古，今天才信读书人的头巾误了多少人。纵有路可上青天，也不用急着赶了，且穿上这双草鞋回家吧。</p></div></div><div class="pair" id="jsty-06-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>元來那俞良隔夜醉了，由那孫婆罵了一夜。到得五更，孫婆怕他又不去，教兒子小二清早起來，押送他出門。俞良臨去，就壁上寫了這隻詞。孫小二送去，兀自未回。</p></div><div class="modern"><h4>白话 · 29</h4><p>原来俞良头一晚喝醉了，任孙婆骂了一夜。到五更时，孙婆怕他又赖着不走，叫儿子小二一早起来，押着他出门。俞良临走就在墙上写了这首词。孙小二送他出去，还没回来。</p></div></div><div class="pair" id="jsty-06-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>差官見了此詞，便教左右抄了，飛身上馬。另將一匹空馬，也教孫婆騎坐，一直望北趕去。路上正迎見孫小二。差官教放了孫婆，將孫小二摳住，問俞良安在。孫小二戰戰兢兢道：「俞秀才為盤纏缺少，躊躕不進，見在北關門邊湯糰鋪裏坐。」當下就帶孫小二做眼，飛馬趕到北關門下。只見俞良立在那灶邊，手裏拿著一碗湯糰正吃哩，被使命叫一聲：「俞良聽聖旨。」唬得俞良大驚，連忙放下碗，走出門跪下。使命口宣上皇聖旨：「教俞良到德壽宮見駕。」俞良不知分曉，一時被眾人簇擁上馬，迤邐直到德壽宮。各人下馬，且於侍班閤子內，聽候傳宣。地方官在宮門外叩頭覆命：「俞良秀才取到了。」上皇傳旨，教俞良借紫入內。</p></div><div class="modern"><h4>白话 · 30</h4><p>差官见了词，叫左右抄下来，自己飞身上马。另有一匹空马，也叫孙婆骑上，一直往北追去。半路迎面碰上孙小二，差官叫人放了孙婆，抓住孙小二，问俞良在哪里。孙小二吓得直打哆嗦，说：“俞秀才因为路费不够，犹犹豫豫走不动，现在北关门边的汤团铺里坐着。”
+当下带上孙小二认人，飞马赶到北关门下。只见俞良站在灶边，手里端着一碗汤团，正吃着呢。使者一声喊：“俞良听圣旨！”把俞良吓了一大跳，连忙放下碗，走出店门跪下。使者口传太上皇圣旨：“叫俞良到德寿宫见驾。”俞良还没弄明白，就给众人簇拥着上了马，一路直奔德寿宫。大伙儿下马，先在候见的小阁子里等候传召。地方官在宫门外磕头复命：“秀才俞良带到了。”太上皇传旨，叫俞良暂借一身紫色官服穿戴起来，进宫相见。</p></div></div><div class="pair" id="jsty-06-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>俞良穿了紫衣軟帶，紗帽皂靴，到得金階之下，拜舞起居已畢。上皇傳旨，問俞良：「豐樂樓上所寫《鵲橋仙》詞，是卿所作？」俞良奏道：「是臣醉中之筆，不想驚動聖目。」上皇道：「卿有如此才，不遠千里而來，應舉不中，是主司之過也。卿莫有怨望之心？」俞良奏道：「窮達皆天，臣豈敢怨！」上皇曰：「以卿大才，豈不堪任一方之寄？朕今賜卿衣紫，說與皇帝，封卿大官，卿意若何？」俞良叩頭拜謝曰；「臣有何德能，敢膺聖眷如此！」上皇曰：「卿當於朕前，或詩或詞，可做一首，勝如使命所抄店中壁上之作。」俞良奏乞題目。上皇曰：「便只指卿今日遭遇朕躬為題。」俞良領旨，左右便取過文房四寶，放在俞良面前。俞良一揮而就，做了一隻詞，名《過龍門令》：</p></div><div class="modern"><h4>白话 · 31</h4><p>俞良穿紫衣，束软带，戴纱帽，蹬黑靴，来到金阶下，行过朝拜问安的大礼。太上皇传话问他：“丰乐楼上写的那首《鹊桥仙》，是你作的？”俞良奏道：“是臣喝醉写的，没想到竟让太上皇看见了。”太上皇说：“你有这样的才华，不远千里赶来，参加科考却没中，这是主考官的过失。你心里可有怨气？”俞良说：“穷困显达都由天定，臣哪敢埋怨！”
+太上皇说：“以你的大才，难道还担不起治理一方的重任？朕今天赐你穿紫袍，再跟皇帝说，封你个大官，你看怎样？”俞良磕头拜谢：“臣何德何能，敢受如此恩宠！”太上皇说：“你就在朕面前作一首诗或词，要胜过使者从客店墙上抄来的那一首。”俞良请太上皇出题。太上皇说：“就拿你今天遇到朕这件事做题目吧。”俞良领旨，左右立即取来笔墨纸砚摆在他面前。俞良一挥而就，填了一首《过龙门令》——</p></div></div><div class="pair" id="jsty-06-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>冒險過秦關，跋涉長江，崎嶇萬里到錢塘。舉不成名歸計拙，趁食街坊。
+命蹇苦難當，空有詞章，片言爭敢動吾皇。敕賜紫袍歸故里，衣錦還鄉。</p></div><div class="modern"><h4>白话 · 32</h4><p>冒险闯过秦关，跋山涉水渡过长江，万里崎岖，才来到钱塘。科考没能一举成名，回乡又想不出办法，只好在街坊间奔走求食。
+命途不顺，苦得难熬，空有满腹诗文，哪敢指望片言只语能打动吾皇！如今奉旨赐下紫袍，让我回到故里，穿着锦绣衣裳荣归家乡。</p></div></div><div class="pair" id="jsty-06-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>上皇看了，龍顏大喜，對俞良道：「卿要衣錦還鄉，朕當遂卿之志。」當下御筆親書六句；「錦裏俞良，妙有詞章。高才不遇，落魄堪傷。敕賜高官，衣錦還鄉。」分付內侍官，將這道旨意，送與皇帝，就引俞良去見駕。孝宗見了上皇聖旨，因數日前為南劍太守李直一事，險些兒觸了太上之怒，今番怎敢遲慢？想俞良是錦裏秀才，如今聖旨批賜衣錦還鄉，若用他別處地方為官，又恐拂了太上的聖意，即刻批旨：「俞良可授成都府太守，加賜白金千兩，以為路費。」次日，俞良紫袍金帶，當殿謝恩已畢。又往德壽宮，謝了上皇。將御賜銀兩備辦鞍馬僕從之類，又將百金酬謝孫婆。前呼後擁，榮歸故里，不在話下。</p></div><div class="modern"><h4>白话 · 33</h4><p>太上皇看了，满心欢喜，对俞良说：“你想衣锦还乡，朕就成全你的心愿。”当即亲笔写了六句：“锦里俞良，诗词精妙。才高不遇，落魄可伤。特赐高官，衣锦还乡。”吩咐内侍把这道旨意送给皇帝，顺便领俞良去见驾。
+孝宗看了太上皇的旨意，想起前几天为了南剑太守李直的事，险些惹得父皇大怒，这一回哪敢迟疑怠慢？心想俞良是锦里的秀才，如今圣旨上批明了赐他衣锦还乡，要是用他到别处做官，又怕违背太上皇的意思，立刻批下旨意：“授俞良为成都府太守，另赐白银一千两，作路上盘缠。”
+第二天，俞良穿着紫袍，系着金带，当殿谢恩，又去德寿宫谢过太上皇。拿御赐银两置办鞍马、雇用仆从，又拿一百两银子酬谢孙婆。一路前呼后拥，荣归故里。这些话就不细说了。</p></div></div><div class="pair" id="jsty-06-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>是日孝宗御駕親往德壽宮朝見上皇，謝其賢人之賜。上皇又對孝宗說過，傳旨遍行天下，下次秀才應舉，須要鄉試得中，然後赴京殿試。今時鄉試之例，皆因此起，流傳至今，永遠為例矣。</p></div><div class="modern"><h4>白话 · 34</h4><p>这天孝宗亲自到德寿宫朝见太上皇，谢他为朝廷送来一位贤人。太上皇又对孝宗说了自己的意思，传旨通告天下，往后秀才应考，要先在乡试里考中，才能进京参加殿试。照这故事的说法，如今乡试的规矩就是从这件事起的，一直流传到今天，定为永例。</p></div></div><div class="pair" id="jsty-06-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>昔年司馬逢楊意，今日俞良際上皇。
+若使文章皆遇主，功名遲早又何妨。</p></div><div class="modern"><h4>白话 · 35</h4><p>当年司马相如遇上杨得意，今天俞良碰到了太上皇。
+要是好文章都能遇见赏识它的君主，功名来得早些晚些，又有什么要紧？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B705.html#jsty-05">上一篇 · 吕大郎还金完骨肉</a> <a href="%E5%8D%B707.html#jsty-07">下一篇 · 陈可常端阳仙化</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

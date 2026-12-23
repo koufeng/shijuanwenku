@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无声戏 · 第五回 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>无声戏 · 第五回</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本回目录"><h2>本回目录</h2><ol><li><a href="#wsx-05">女陈平计生七出</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-05">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F05&amp;oldid=1339911" target="_blank" rel="noopener noreferrer">核对本回原文</a></div><p class="edition">清 · 李渔，号笠翁。序署伪斋主人 · 据中文维基文库《無聲戲》目录固定修订 818823，序和十二回各据分回固定修订。原文按网页正文段落收录，卷末【評】及评语另列，保留异字和疑缺符号。未逐叶校勘刻本。此处单列本书，《连城璧》本编与外编各有自己的书目。对应篇的同文沿用本库已译句，按本回重分段，异文和新增文字另译。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="wsx-05" tabindex="-1"><p class="kicker">无声戏 · 第五回</p><h2>女陈平计生七出</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E4%B9%B1%E4%B8%96%E8%87%AA%E6%95%91">乱世自救</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E6%9C%BA%E6%99%BA%E8%84%B1%E9%99%A9">机智脱险</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%A4%AB%E5%A6%BB%E5%90%88%E8%B0%8B">夫妻合谋</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%BD%93%E4%BC%97%E8%BE%A8%E7%99%BD">当众辨白</a></p><div class="links"><a href="../../index.html#read?book=b-6ff71ba3450d28&amp;chapter=wsx-05">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F05&amp;oldid=1339911" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-wsx-05">回本书目录</a> <a href="#contents">回本回目录</a></div><section class="summary"><h3>篇章简介</h3><p>流寇逼近武功县，乡人都叫作“女陈平”的耿二娘劝丈夫先逃，自己带着旧布和巴豆等敌人上门。被掳后，她佯称经期，又借巴豆让贼头无法近身。她编出藏银万两的故事，哄贼头把赃物沉在桥下，扮作乞丐跟她离营。</p><p>到了家乡，二娘让丈夫先去捞回赃物，再把贼头押到众人面前审问。贼头急于保命，亲口证实没能奸污二娘，被众人打死。后来有人把二娘的计策编成七条，说她比出了六条奇计的陈平还多了一条。</p></section><p class="note">第10、17、36段“人言”是砒霜的别名。第32段“瀉個不祝”按“泻个不住”解。第40段“水晶糙”末字疑误，据第30段“水晶棒槌”译作“水晶槌”。</p><section class="texts"><h3>原文与逐段白话</h3><a href="#wsx-05-p41">跳到总评</a><div class="pair" id="wsx-05-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詞云：女性從來似水，人情近日如丸。《春秋》責備且從寬，莫向長中索短。治世「柏舟」易矢，亂離節操難完。靛缸撈出白齊紈，縱有千金不換。</p></div><div class="modern"><h4>白话 · 1</h4><p>有首词说：
+女人的性情从来就像水，
+近来的人心也像滚珠一般，转得飞快。
+拿《春秋》要求贤人的规矩来衡量，姑且宽容些，
+别在人家的长处里硬挑出短处来。
+太平年月，容易像《柏舟》里的女子那样起誓守节，
+颠沛流离的乱世，要保全节操可就难了。
+从蓝靛染缸里捞上来一匹雪白的齐地细绢，
+就是拿千金来换，也舍不得给。</p></div></div><div class="pair" id="wsx-05-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>話說「忠孝節義」四個字，是世上人的美稱，個個都喜歡這個名色。只是奸臣口裡也說忠，逆子對人也說孝，姦夫何曾不道義，淫婦未嘗不講節，所以真假極是難辨。古云：「疾風知勁草，板蕩識忠臣。」要辨真假，除非把患難來試他一試。</p></div><div class="modern"><h4>白话 · 2</h4><p>话说“忠、孝、节、义”这四个字，都是世上用来夸人的好名声，人人都喜欢。只是奸臣嘴里也说忠，忤逆的儿子见了人也说孝。奸夫什么时候不把义气挂在嘴上？淫妇又何尝不讲贞节？所以要分辨真假，实在难得很。古人说：“刮起大风，才看得出哪棵草坚韧。天下大乱，才认得出谁是忠臣。”要辨真假，除非拿患难来试一试他。</p></div></div><div class="pair" id="wsx-05-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>只是這件東西是試不得的，譬如金銀銅錫，下爐一試，假的壞了，真的依舊剩還你；這忠孝節義將來一試，假的倒剩還你，真的一試就試殺了。我把忠孝義三件略過一邊，單說個節字。</p></div><div class="modern"><h4>白话 · 3</h4><p>只是这几样东西，偏偏试不得。譬如金银铜锡，放进炉里一试，假的给烧坏了，真的还照样剩下来还给你。这忠孝节义要是拿来一试，倒是假的剩下来还给你，真的一试就给试死了！我且把忠、孝、义三件撇在一边，单说这个“节”字。</p></div></div><div class="pair" id="wsx-05-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>明朝自流寇倡亂，闖賊乘機，以至滄桑鼎革，將近二十年，被擄的婦人車載斗量，不計其數，其間也有矢志不屈，或奪刀自刎、或延頸受誅的，這是最上一乘，千中難得遇一；還有起初勉強失身，過後深思自愧、投河自縊的，也還叫做中上；又有身隨異類、心繫故鄉、寄信還家、勸夫取贖的，雖則腆顏可恥，也還心有可原，沒奈何也把她算做中下；最可恨者，是口饜肥甘、身安羅綺、喜唱大調、怕說鄉音、甚至有良人千里來贖、對面不認原夫的，這等淫婦，才是最下一流，說來教人腐心切齒。</p><p>雖曾聽見人說，有個仗義將軍，當面斬淫婦之頭，雪前夫之恨，這樣痛快人心的事，究竟只是耳聞，不曾目見。看官，你說未亂之先，多少婦人談貞說烈，誰知放在這慾火爐中一煉，真假都驗出來了。那些假的如今都在，真的半個無存，豈不可惜。我且說個試不殺的活寶，將來做個話柄，雖不可為守節之常，卻比那忍辱報仇的還高一等。看官，你們若執了《春秋》責備賢者之法，苛求起來，就不是末世論人的忠厚之道了。</p></div><div class="modern"><h4>白话 · 4</h4><p>明朝从流寇起事，闯贼乘机而起，一直到江山变色、改朝换代，前后将近二十年。被掳去的妇人，拿车装、拿斗量也数不清。其中有发誓不肯屈服，或是夺刀自刎，或是伸长脖子让人杀的，这算最上等，一千个里也难碰见一个。还有起初受逼迫失了身，事后左思右想，心里羞愧，投河上吊的，也还称得上中上等。又有身子跟着那一伙人走，心里还挂着家乡，捎信回家，劝丈夫拿钱来赎的。虽说厚着脸皮活下来，有些可耻，想想她的心意，倒还有可原谅的地方，没法子，也算她个中下等。</p><p>最可恨的是嘴里吃惯了肥美香甜的东西，身上穿惯了绫罗绸缎，喜欢唱大调，怕开口说家乡话，甚至丈夫从千里之外来赎她，她当面不肯认原来的丈夫。这等淫妇才是最下等，说起来叫人痛心疾首，咬牙切齿。虽曾听人说，有个仗义的将军，当面砍下淫妇的脑袋，替她前夫出了这口恶气，可这样大快人心的事，到底只听人家讲过，没亲眼看见。看官，你说没闹乱的时候，多少妇人开口闭口说要做贞妇烈女，谁知道放到这座烧着欲火的炉子里一炼，真假全验出来了。</p><p>那些假的如今全在，真的连半个也没剩下，岂不可惜！我且讲一个怎么试也没给试死的活宝贝，给大家添段谈资。她的做法虽不能当作平日守节的常规，却比忍辱负重、事后报仇的还高一等。看官，你们要是咬定《春秋》那套对贤人求全责备的规矩，苛求起她来，那可就不是在衰乱年月里评论人物的厚道办法了。</p></div></div><div class="pair" id="wsx-05-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>崇禎年間，陝西西安府武功縣鄉間有個女子，因丈夫姓耿，排行第二，所以人都叫她耿二娘。生來體態端莊、丰姿綽約自不必說，卻又聰慧異常，雖然不讀一句書，不識一個字，她自有一種性裡帶來的聰明。任你區處不來的事，遇了她，她自然會見景生情，從人意想不到之處生個妙用出來，布擺將去。做的時節，人都笑她無謂，過後思之，卻是至當不易的道理。在娘家做女兒的時節，有個鄰舍在河邊釣魚，偶然把釣鉤含在口裡與人講話，不覺地吞將下去，鉤在喉內。線在手中，要扯出來，怕鉤住喉嚨；要嚥下去，怕刺壞肚腸。哭又哭不得，笑又笑不得，去與醫生商議，都說醫書上不曾載這一款，哪裡會醫？</p></div><div class="modern"><h4>白话 · 5</h4><p>崇祯年间，陕西西安府武功县乡下有个女子，因丈夫姓耿，弟兄中排行第二，所以人人都叫她耿二娘。天生的举止端庄、风姿秀美，自不必说，难得的是她还聪明得出奇。虽说没读过一句书，连一个字也不认得，可她自有一份打娘胎里带来的聪明。任凭你碰上什么处置不了的事，到了她跟前，她自会看着眼前的情形，从谁也想不到的地方生出个妙法子，安排下去。做的时候，人人笑她瞎折腾，过后想想，却是再妥当不过，换什么办法也比不上。还在娘家做姑娘的时候，有个邻居在河边钓鱼，偶然把鱼钩含在嘴里跟人说话，一不留神咽了下去，卡在喉咙里。鱼线还捏在手里，想拉出来，怕钩住喉咙。想咽下去，又怕刺破肠肚。那人哭也哭不得，笑也笑不得，跑去跟医生商量，医生都说：“医书上没记过这么一条，叫我怎么治？”</p></div></div><div class="pair" id="wsx-05-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>那人急了，到處逢人問計。二娘在家聽見，對阿兄道：「我有個法兒，你如此如此去替他扯出來。」其兄走到那家道：「有舊珠燈取一盞來。」那人即時取到。其兄將來拆開，把糯米珠一粒一粒穿在線上，往喉嚨裡面直推，推到推不去處，知道抵著鉤了，然後一手往裡面勒珠，一手往外面抽線，用力一抽，鉤扯直了從珠眼裡帶將出來，一些皮肉不損，無人不服她好計。</p></div><div class="modern"><h4>白话 · 6</h4><p>那人急了，满处逢人就问有什么办法。二娘在家听说了，便对哥哥说：“我有个法子，你这么这么去替他把钩子拉出来。”她哥哥跑到邻居家，说：“你家要有旧珠灯，拿一盏来。”那人立刻拿了来。她哥哥把珠灯拆开，将灯上糯米粒似的小珠子一颗一颗穿在鱼线上，顺着线往喉咙里直推。推到再也推不动的地方，知道是抵住鱼钩了，这才一只手往里顶紧那串珠子，一只手把鱼线往外抽。使劲一抽，鱼钩给拉直了，从珠子眼里带了出来，一点皮肉也没伤着。大家没有不佩服她主意好的。</p></div></div><div class="pair" id="wsx-05-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>到耿家做媳婦，又有個妯娌從架上拿箱下來取衣服，取了衣服依舊把箱放上架去，不想架太高，箱太重，用力一擎，手骨兜住了肩骨，箱便放上去了，兩手朝天，再放不下，略動一動，就要疼死。其夫急得沒主意，到處請良醫，問三老，總沒做理會處。其夫對二娘道：「二娘子，你是極聰明的，替我生個主意。」二娘道：「要手下來不難，只把衣服脫去，教人揉一揉就好了。只是要幾個男子立在身邊，借他陽氣蒸一蒸，筋脈才得和合。只怕她害羞不肯。」其夫道：「只要病好，哪裡顧得！」</p></div><div class="modern"><h4>白话 · 7</h4><p>嫁到耿家做了媳妇，又有一位妯娌，从架子上搬下箱子取衣裳。取完衣裳，照旧把箱子往架子上放。不料架子太高，箱子太重，使劲往上一举，胳膊上的骨头跟肩头的骨头卡住了。箱子倒是搁上去了，两手却直朝着天，再也放不下来，稍微动一动，就疼得要死。她丈夫急得没了主意，四处请好大夫，问德高望重的长者，总没个办法。便来对二娘说：“二娘子，你是最聪明的，替我想个主意吧。”二娘说：“要叫她把手放下来不难，只用脱了衣服，叫人给她揉一揉就好了。不过得有几个男人站在她身边，借他们的阳气来蒸一蒸，筋脉才能调和。只怕她害羞，不肯。”她丈夫说：“只要能治好，哪里还顾得上这个！”</p></div></div><div class="pair" id="wsx-05-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>就把叔伯兄弟都請來周圍立住，把她上身衣服脫得精光，用力揉了一會，只不見好。又去問二娘，二娘道：「四肢原是通連的，單揉手骨也沒用，須把下身也脫了，再揉一揉腿骨，包你就好。」其夫走去，替她把裙脫了，解到褲帶，其婦大叫一聲「使不得」，用力一掙，兩手不覺朝下，緊緊捏住褲腰。彼時二娘立在窗外，便走進去道：「恭喜手已好了，不消脫罷。」</p></div><div class="modern"><h4>白话 · 8</h4><p>便把堂兄堂弟们都请来，围着她站好，把她上身的衣裳脱了个精光，使劲揉了好一阵，还是不见好。再来问二娘，二娘说：“人的四肢原是相通的，光揉胳膊也不管用，得把下身的衣裳也脱了，再揉揉腿，包你马上就好。”她丈夫回去，替她脱了裙子，手才解到裤带，媳妇大叫一声：“使不得！”使足力气一挣，两只手不知不觉就下来了，紧紧抓住裤腰。二娘那时站在窗外，便走进来说：“恭喜，手已经好了！不用脱啦。”</p></div></div><div class="pair" id="wsx-05-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>原來起先那些揉四肢、借陽氣的話，都是哄她的，料她在人面前決惜廉恥，自然不顧疼痛，一掙之間，手便復舊，這叫做「醫者意也」。眾人都大笑道：「好計，好計！」從此替她進個徽號，叫做女陳平。但凡村中有疑難的事，就來問計。二娘與二郎，夫妻甚是恩愛，雖然家道貧窮，她慣會做無米之炊，績麻拈草，盡過得去。</p></div><div class="modern"><h4>白话 · 9</h4><p>原来，先前那些揉四肢、借阳气的话，全是哄她的。二娘料她当着众人的面，必定要顾惜羞耻，自然连疼也顾不上了。这么一挣，两只手就能恢复原样。这就叫“医者，意也”，治病全在会动脑筋。大家都笑道：“好计！好计！”从此给她上了个美号，叫作“女陈平”。但凡村里有什么疑难事，都来找她讨主意。二娘跟二郎夫妻俩情分好得很。虽说家境穷，她惯会做那没米下锅的饭，靠着搓麻纺线、捻草编织，日子倒也过得去。</p></div></div><div class="pair" id="wsx-05-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>忽然流賊反來，東蹂西躪，男要殺戮，女要姦淫，生得醜的，淫欲過了，倒還丟下；略有幾分姿色的，就要帶去。一日來到武功相近地方，各家婦女都向二娘問計。二娘道：「這是千百年的一劫，豈是人謀算得脫的？」各婦回去，都號啕痛哭，與丈夫永訣。也有尋剃刀的，也有買人言的，帶在身邊，都說等賊一到，即尋自盡，決不玷污清白之身。耿二郎對妻子道：「我和你死別生離，只在這一刻了。」二娘道：「事到如今，也沒奈何。我若被他擄去，決不忍恥偷生，也決不輕身就死。</p></div><div class="modern"><h4>白话 · 10</h4><p>忽然流寇造反，四处蹂躏，逢男的就杀，见女的就奸淫。生得丑的，发泄完了兽欲，倒还丢在原地。只要稍有几分姿色，就要掳了去。一天，这伙人到了武功县附近，各家的女人都来问二娘有何妙计。二娘说：“这是千百年才碰上一回的大劫难，哪里是人想个法子就躲得过去的？”众妇人回到家里，都放声大哭，跟丈夫永诀。有的找剃刀，有的买砒霜，带在身边，都说等贼人一到，立刻自尽，决不让这清白的身子受玷污。耿二郎对妻子说：“我跟你是死别还是生离，就在这一刻了。”二娘说：“事到如今，也是没法子。我若被他们掳去，决不肯忍着羞辱苟且偷生，也决不肯轻易把命送掉。</p></div></div><div class="pair" id="wsx-05-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>須盡我生平的力量，竭我胸中的智巧去做了看。若萬不能脫身，方才上這條路；倘有一線生機，我決逃回來，與你團聚。賊若一到，你自去逃生，切不可顧戀著我，做了兩敗俱傷。我若去後，你料想無銀取贖，也不必趕來尋我，只在家中死等就是。」</p></div><div class="modern"><h4>白话 · 11</h4><p>“我得使出平生的力气，用尽心里的聪明才智，干一回试试。实在没有办法脱身，才走那条死路。只要还有一线生机，我一定会逃回来，跟你团聚。贼人一到，你只管自己去逃命，千万别舍不得我，弄得两个人一齐遭殃。我去了以后，你想来也是没银子赎我的，不必赶来找我，只管守在家里，等多久都要等下去。”</p></div></div><div class="pair" id="wsx-05-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>說完，出了幾點眼淚，走到牀頭邊摸了幾塊破布放在袖中；又取十個銅錢，教二郎到生藥鋪中去買巴豆。二郎道：「要它何用？」二娘道：「你莫管，我自有用處。」二郎走出門，眾人都攔住問道：「今正作何料理？」二郎把妻子的話敘述了一遍，又道：「他尋幾塊破布帶在身邊，又教我去買巴豆，不知何用？」眾人都猜她意思不出。二郎買了巴豆回來，二娘敲去了殼，取肉縫在衣帶之中，催二郎遠避，自己反梳頭勻面，豔妝以待。</p></div><div class="modern"><h4>白话 · 12</h4><p>说完，掉了几滴眼泪，走到床头摸出几块破布，塞在袖子里。又拿出十个铜钱，叫二郎到药材铺去买巴豆。二郎说：“买它做什么？”二娘说：“你别管，我自有用处。”二郎出了门，众人都拦着他问：“你们眼下打算怎么办？”二郎把妻子说的话讲了一遍，又说：“她找了几块破布带在身上，又叫我去买巴豆，也不知道做什么用。”大家谁也猜不透她的意思。二郎买了巴豆回来，二娘敲掉外壳，取出豆仁，缝进衣带里，催二郎赶快躲远些。她自己倒梳起头来，匀匀地敷上脂粉，打扮得漂漂亮亮，等着贼人上门。</p></div></div><div class="pair" id="wsx-05-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>不多時，流賊的前鋒到了。眾兵看見二娘，你扯我曳。只見一個流賊走來，標標緻致，年紀不上三十來歲，眾兵見了，各各走開。二娘知道是個頭目，雙膝跪下道：「將爺求你收我做了婢妾罷。」那賊頭慌忙扶起道：「我擄過多少婦人，不曾見你這般顏色。你若肯隨我，我就與你做結髮夫妻，豈止婢妾？只是一件，後面還有大似我的頭目來，見你這等標緻，他又要奪去，哪裡有得到我？」二娘道：「不妨，待我把頭髮弄蓬鬆了，面上搽些鍋煤，他見了我的醜態，自然不要了。」</p><p>賊頭摟住連拍道：「初見這等有情，後來做夫妻，還不知怎麼樣疼熱？」二娘妝扮完了，大隊已到。總頭查點各營婦女，二娘掩飾過了。賊頭放下心，把二娘鎖在一間空房，又往外面擄了四五個來，都是二娘的鄰舍，交與二娘道：「這幾個做你的丫鬟使婢。」到晚教眾婦煮飯燒湯，賊頭與二娘吃了晚飯，洗了腳手，二娘歡歡喜喜脫了衣服，先上牀睡，賊頭見了二娘雪白的肌膚，好像：饞貓遇著肥鼠，餓鷹見了嫩雞。</p></div><div class="modern"><h4>白话 · 13</h4><p>没多大一会儿，流贼的先头人马就到了。那些兵一见二娘，便你拉我扯地抢起来。只见一个贼人走了过来，生得眉清目秀，年纪还不到三十，众兵见了他，纷纷让开。二娘知道是个头目，双膝一跪，说：“将爷，求您收我做个婢妾吧。”那贼头连忙扶起她来，说：“我掳过多少女人，还没见过你这样漂亮的。你要肯跟我，我就跟你做结发夫妻，岂止是婢妾？只有一桩，后面还有比我大的头领要来，见了你这般模样，又要把你夺去，哪里还轮得到我？”</p><p>二娘说：“没关系，等我把头发弄得乱蓬蓬的，脸上抹些锅底灰，他见我那副丑样子，自然就不要了。”贼头搂住她，连连拍着她说：“头一回见面就这么有情有意，往后做了夫妻，还不知要怎么亲热疼我呢！”二娘刚扮好丑，大队人马已到。总头领查点各营的妇女，二娘蒙混过了关。贼头放下心，把二娘锁在一间空房里，又出去掳了四五个女人来，都是二娘的邻居，交给二娘说：“这几个就给你当丫鬟使唤。”</p><p>到晚上，叫众妇人煮饭烧热水。贼头跟二娘吃过晚饭，洗了手脚，二娘欢欢喜喜脱了衣服，先上床躺下了。贼头一见二娘雪白的肌肤，恰似：
+馋猫碰见了肥老鼠，
+饿鹰瞧见了嫩小鸡。</p></div></div><div class="pair" id="wsx-05-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>自家的衣服也等不得解開，根根衣帶都扯斷，身子還不曾上肚，那翹然一物已到了穴邊，用力一抵，誰想抵著一塊破布。</p></div><div class="modern"><h4>白话 · 14</h4><p>他连自己衣服上的带子都等不及解，一根根全扯断了，身子还没压到二娘肚子上，那直挺挺的东西已经到了她下身，往里一顶，谁知竟顶着一块破布。</p></div></div><div class="pair" id="wsx-05-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>賊頭道：「這是什麼東西？」二娘從從容容道：「不瞞你說，我今日恰好遇著經期，月水來了。」賊頭不信，拿起破布一聞，果然爛血腥氣。二娘道：「婦人帶經行房，定要生病。你若不要我做夫妻，我也禁你不得；你若果有此意，將來還要生兒育女，權且等我兩夜。況且眼前替身又多，何必定要把我的性命來取樂。」賊頭道：「也說得是，我且去同她們睡。」二娘又摟住道：「我見你這等年少風流，心上愛你不過。只是身不自由。你與她們做完了事，還來與我同睡，皮肉靠一靠也是甘心的。」賊頭道：「自然。」他聽見二娘這幾句肉麻的話，平日官府招不降的心，被她招降了；閻王勾不去的魂，被她勾去了。</p></div><div class="modern"><h4>白话 · 15</h4><p>贼头说：“这是什么东西？”二娘不慌不忙地说：“不瞒你说，今天偏巧赶上我的经期，月事来了。”贼头不信，拿起那块破布一闻，果然有股陈血的腥气。二娘说：“女人来月事的时候行房，准要落下病。你要是不打算跟我做长久夫妻，我也拦不住你。要真有这份心，往后还得跟我生儿育女，姑且等我两个晚上吧。况且眼前有这么多人可以替我，何苦非拿我的命来取乐？”贼头说：“这话也有道理，我先去跟她们睡。”二娘又一把搂住他说：“我看你这么年轻风流，心里爱你爱得不得了，只是身子不由自己做主。你跟她们办完了事，还得回来跟我睡。就是身子挨着身子，我也心满意足了。”贼头说：“那当然。”听了二娘这几句肉麻话，平日官府招降不了的那颗心，叫她招降了，阎王爷勾不走的那条魂，也叫她勾走了。</p></div></div><div class="pair" id="wsx-05-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>勉強爬將過去，心上好不難丟。</p></div><div class="modern"><h4>白话 · 16</h4><p>他好容易才爬到那边去，心里真是舍不得放开她。</p></div></div><div class="pair" id="wsx-05-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>看官，你說二娘的月經為什麼這等來得湊巧？原來這是她初出茅廬的第一計。預先帶破布，正是為此。那破布是一向行經用的，所以帶血腥氣，掩飾過這一夜，就好相機行事了。彼時眾婦都睡在地下，賊頭放出平日打仗的手段來，一個個交鋒對壘過去，一來借眾婦權當二娘發洩他一天狂興，二來要等二娘聽見，知道他本事高強。眾婦個個歡迎，毫無推阻。預先帶的人言、剃刀，只做得個備而不用；到那爭鋒奪寵的時節，還像恨不得把人言藥死幾個，剃刀割死幾個，讓他獨自受用，才稱心的一般。二娘在牀上側耳聽聲，看賊頭說什麼話。只見他雨散雲收，歇息一會，喘氣定了，就道：「你們可有銀子藏在何處麼？可有首飾寄在誰家麼？」把眾婦逐個都問將過去。內中也有答應他有的，也有說沒有的，二娘暗中點頭道：「是了。」</p></div><div class="modern"><h4>白话 · 17</h4><p>看官，你说二娘的月事怎么来得这么巧？原来这是她初出茅庐的第一条计策。事先带着那几块破布，正是为这个。那是她平日来月事时用过的布，所以有血腥气。蒙混过这一夜，往后就好见机行事了。当时几个妇人都睡在地上。贼头拿出了平日打仗的本事，一个个交锋，一阵阵打过去。一来把这些女人权当二娘，好发泄他憋了一天的那股狂劲儿，二来也要叫二娘听听，知道他有多大本事。那几个妇人竟个个欢喜迎合，半点也不推拒。</p><p>事先带着的砒霜、剃刀，不过是备而不用。等到争起宠来，倒好像恨不得拿砒霜毒死几个，拿剃刀割死几个，好让自己一人独占着他，才称心似的。二娘在床上侧耳细听，听那贼头都说些什么。只听得他办完了事，歇了一会儿，喘匀了气，便问：“你们有没有银子藏在什么地方？有没有首饰寄放在谁家？”把几个妇人挨个儿问了一遍。里头有的回答说有，有的说没有。二娘暗暗点头，心想：“对了！”</p></div></div><div class="pair" id="wsx-05-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>賊頭依舊爬上牀來，把二娘緊緊摟住，問道：「你丈夫的本事比我何如？」二娘道：「萬不及一，不但本事不如，就是容貌也沒有你這等標緻，性子也沒有你這等溫存，我如今反因禍而得福了。只是一件，你這等一個相貌，哪裡尋不得一碗飯吃，定要在鞍馬上做這等冒險的營生？」賊頭道：「我也曉得這不是樁好事，只是如今世上銀子難得，我借此擄些金銀，夠做本錢，就要改邪歸正了。」二娘道：「這等，你以前擄的有多少了？」</p></div><div class="modern"><h4>白话 · 18</h4><p>贼头又爬上床来，把二娘紧紧搂在怀里，问：“你丈夫的本事跟我比怎么样？”二娘说：“比不上你的万分之一。何止本事不如你，论长相也没你这么俊俏，论性情也没你这么温柔体贴。我如今倒是因祸得福了。只是一件，凭你这样一副好相貌，上哪儿讨不到一碗饭吃，非要骑着马、冒着险，干这种营生？”贼头说：“我也知道这不是桩好事。只是如今世上的银子难挣，我想趁这个机会抢点金银，够做本钱，就要改邪归正了。”二娘说：“那么，你从前已经抢了多少？”</p></div></div><div class="pair" id="wsx-05-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>賊頭道：「連金珠首飾算來，也有二千餘金。若再擄得這些，有個半萬的氣候，我就和你去做老員外、財主婆了。」二娘道：「只怕你這些話是騙我的，你若果肯收心，莫說半萬，就是一萬也還你有。」賊頭聽見，心上跳了幾跳，問道：「如今在哪裡？」二娘道：「六耳不傳道，今晚眾人在此，不好說得，明夜和你商量。」賊頭只得勉強捱過一宵，第二日隨了總頭，又流到一處。預先把眾婦安插在別房，好到晚間與二娘說話。</p></div><div class="modern"><h4>白话 · 19</h4><p>贼头说：“连金子、珠宝、首饰都算上，也有两千多两银子了。再抢得这么多，凑到个五千两上下，我就跟你去做员外老爷、财主奶奶了。”二娘说：“只怕你这些话是哄我的。你要真肯收心，别说五千两，就是一万两，我也包你有。”贼头一听，心里怦怦直跳，问道：“眼下在哪儿？”二娘说：“秘事不能让第三个人听见，今晚大伙儿都在这儿，不好说。明晚再跟你商量。”贼头只好勉强熬过一夜。第二天跟着总头领，又转移到另一个地方。他早早把几个妇人安置在别的房里，好等晚上跟二娘说话。</p></div></div><div class="pair" id="wsx-05-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>才上牀就問道：「那萬金在哪裡？」二娘道：「你們男子的心腸最易改變，如今說與我做夫妻，只怕銀子到了手，又要去尋好似我的做財主婆了。你若果然肯與我白頭相守，須要發個誓，我才對你講。」</p></div><div class="modern"><h4>白话 · 20</h4><p>才上床就问：“那一万两银子在哪儿？”二娘说：“你们男人的心最容易变。眼下说要跟我做夫妻，只怕银子一到手，你又要去挑个比我还漂亮的做财主奶奶了。你要真肯跟我白头到老，得先发个誓，我才告诉你。”</p></div></div><div class="pair" id="wsx-05-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>賊頭聽見，一個筋斗就翻下牀來，對天跪下道：「我後來若有變更，死於萬刃之下。」二娘攙起道：「我實對你說，我家公公是個有名財主，死不多年，我丈夫見東反西亂，世事不好，把本錢收起，連首飾酒器共有萬金，掘一個地窖埋在土中。你去起來，我和你一世哪裡受用得盡？」賊頭道：「恐怕被人起去了。」二娘道：「只我夫妻二人知道，我的丈夫昨日又被你們殺了，是我親眼見的。如今除了我，還有哪個曉得？況又在空野之中，就是神仙也想不到。只是我自己不好去，怕人認得。你把我寄在什麼親眷人家，我對你說了那個所在，你自去起。」</p></div><div class="modern"><h4>白话 · 21</h4><p>贼头一听，一个跟头就翻下床去，对着老天跪下来说：“我往后要是变了心，叫我死在千刀万剐之下！”二娘扶他起来，说：“我跟你说实话。我公公是有名的财主，死了没几年。我丈夫见东边造反，西边闹乱，世道不好，就把做生意的本钱收了回来，连首饰和酒器在内，一共值一万两银子，挖了个地窖埋在土里。你去挖出来，咱俩一辈子哪里享用得完？”贼头说：“只怕已经叫人挖走了。”二娘说：“这件事只有我们夫妻俩知道，我丈夫昨天又被你们杀了，是我亲眼看见的。如今除了我，还有谁知道？况且埋在荒郊野外，就是神仙也想不到。只是我自己不好去，怕给人认出来。你找个亲戚家，把我寄住在那里。我告诉你地方，你自己去挖吧。”</p></div></div><div class="pair" id="wsx-05-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>賊頭道：「我們做流賊的人，有什麼親眷可以托妻寄子？況且那個所在，生生疏疏，教我從哪裡掘起？畢竟與你同去才好。」</p></div><div class="modern"><h4>白话 · 22</h4><p>贼头说：“我们这些四处流窜做强盗的人，哪儿还有什么亲戚能让我们托妻寄子？何况那地方我人生地不熟，你叫我从哪儿挖起？到底还是咱们俩一块儿去的好。”</p></div></div><div class="pair" id="wsx-05-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>二娘道：「若要同行，除非裝做叫化夫妻，一路乞丐而去，人才認不出。」賊頭道：「如此甚好。既要扮做叫化，這輜重都帶不得了，將來寄放何處？」二娘道：「我有個道理，將來捆做一包，到夜間等眾人睡靜，我和你抬去丟在深水之中，只要記著地方，待起了大窖轉來，從此經過，撈了帶去就是。」</p></div><div class="modern"><h4>白话 · 23</h4><p>二娘说：“要一道走，除非扮成一对叫花子夫妻，一路讨着饭去，别人才认不出来。”贼头说：“这么办很好。既然要扮叫花子，我这些沉重的财物可都带不得了，拿去寄放在哪儿呢？”二娘说：“我有个办法。拿来捆成一包，夜里等众人睡熟了，我跟你抬出去，扔到水深的地方。只要记牢了地点，等咱们把那一大窖银子挖出来，回程从这里经过，再捞起来带走就是了。”</p></div></div><div class="pair" id="wsx-05-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>賊頭把她摟住，「心肝乖肉」叫個不了，道她又標緻，又聰明，又有情意：「我前世不知做了多少好事，修得這樣一個好內助也夠得緊了，又得那一主大妻財。」當晚與二娘交頸而睡。料想明日經水自然乾淨，預先養精蓄銳，好奉承財主婆，這一晚竟不到眾婦身邊去睡。</p></div><div class="modern"><h4>白话 · 24</h4><p>贼头搂着她，“心肝”“乖肉”叫个没完，说她又漂亮，又聪明，又有情有义：“我上辈子不知道做了多少好事，能修来这么一个好内助，福气已经大得不得了，还能从妻子这儿得那么一大笔横财！”当晚两人脸贴着脸，搂着脖子睡了。贼头料想明天她的月事自然就干净了，预先养足精神，好来讨财主奶奶的欢心，这天夜里竟没再去跟那几个妇人睡。</p></div></div><div class="pair" id="wsx-05-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>到第三日，又隨總頭流到一處。路上恰好遇著一對叫化夫妻，賊頭把他衣服剝下，交與二娘道：「這是天賜我們的行頭了。」又問二娘道：「經水住了不曾？」二娘道：「住了。」</p></div><div class="modern"><h4>白话 · 25</h4><p>到第三天，又跟着总头领换了个地方。路上正巧碰见一对讨饭的夫妻，贼头把人家的衣裳剥了下来，交给二娘说：“这是老天爷送给咱们的行头啊！”又问二娘：“月事停了没有？”二娘说：“停了。”</p></div></div><div class="pair" id="wsx-05-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>賊頭聽見，眉歡眼笑，摩拳擦掌，巴不得到晚，好追歡取樂。</p></div><div class="modern"><h4>白话 · 26</h4><p>贼头一听，乐得眉开眼笑，摩拳擦掌，恨不得立刻天黑，好跟她寻欢作乐。</p></div></div><div class="pair" id="wsx-05-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>只見二娘到午後，忽然睡倒在牀，嬌啼婉轉，口裡不住叫痛。</p></div><div class="modern"><h4>白话 · 27</h4><p>谁知刚过午，二娘忽然往床上一倒，娇声哀哭，辗转呻吟，嘴里不停地喊疼。</p></div></div><div class="pair" id="wsx-05-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>賊頭問她哪裡不自在，二娘道：「不知什麼緣故，下身生起一個毒來，腫得碗一般大，渾身發寒發熱，好不耐煩。」賊頭道：「生在那裡？」二娘舉起纖纖玉指，指著裙帶之下。賊頭大驚道：「這是我的命門，怎麼生得毒起？」就將她羅裙揭起，繡褲扯開，把命門一看，只見：玉膚高聳，紫暈微含。深痕漲作淺痕，無門可入；兩片合成一片，有縫難開。好像蒸過三宿的饅頭，又似浸過十朝的淡菜。</p></div><div class="modern"><h4>白话 · 28</h4><p>贼头问她哪儿不舒服，二娘说：“也不知道怎么的，下身生了个毒疮，肿得有碗那么大，浑身一阵冷一阵热，难受死了。”贼头说：“长在哪儿？”二娘伸出白嫩纤细的手指，朝裙带底下一指。贼头大惊，说：“这可是我的命根子，怎么能在这儿生毒疮呢？”便掀起她的罗裙，拉开绣裤，朝那要命的地方一看，只见：
+雪白的皮肤高高肿起，隐隐泛出一圈紫色。
+深沟胀成了浅痕，找不到门进去，
+两片并成了一片，虽有条缝也分不开。
+活像蒸了三夜的馒头，又像泡了十天的淡菜干。</p></div></div><div class="pair" id="wsx-05-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>賊頭見了，好不心疼。替她揉了一會，連忙去捉醫生，討藥來敷，誰想越敷越腫。哪裡曉得這又是二娘的一計？她曉得今夜斷饒不過，預先從衣帶中取出一粒巴豆，拈出油來，向牝戶周圍一擦。原來這件東西極是利害的，好好皮膚一經了它，即時臃腫，她在家中曾見人驗過，故此買來帶在身邊。這一晚，賊頭摟住二娘同睡，對二娘道：「我狠命熬了兩宵，指望今夜和你肆意取樂，誰知又生出意外的事來，叫我怎麼熬得過？如今沒奈何，只得做個太監行房，摩靠一摩靠罷了。」說完，果然竟去摩靠起來。二娘大叫道：「疼死人，挨不得！」將汗巾隔著手，把他此物一捏。原來二娘防他此著，先把巴豆油染在汗巾上，此時一捏，已捏上此物，不上一刻，烘然發作起來。</p></div><div class="modern"><h4>白话 · 29</h4><p>贼头见了，心疼得不得了。替她揉了一会儿，赶紧出去抓了个医生来，讨了药给她敷上，哪知道越敷越肿。他哪里晓得，这又是二娘的一条计策！她知道今晚他决计饶不过自己，预先从衣带里摸出一粒巴豆，捻出油来，往自己阴部周围一抹。原来这东西厉害得很，好好的皮肤一沾上，立刻就肿。她在家时曾见人在身上试过，所以买来带在身边。这一晚，贼头搂着二娘同睡，跟她说：“我拼了命熬过两个晚上，巴望今夜跟你痛痛快快玩一场，谁知又出了意外。这叫我怎么熬得过去？如今没法子，只好学太监行房，挨着你蹭一蹭算了。”说完，果然就往她身上蹭起来。二娘大叫：“疼死人了，碰不得！”把手隔在汗巾后头，捏了一把他那东西。原来二娘早防着他这一招，预先把巴豆油沾在汗巾上，这一捏，已经抹到了他那东西上。不到一刻钟，便一阵火辣辣地发作起来。</p></div></div><div class="pair" id="wsx-05-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>賊頭道：「好古怪，連我下身也有些發寒發熱，難道靠得一靠就過了毒氣來不成？」起來點燈，把此物一照，只見腫做個水晶棒槌。從此不消二娘拒他，他自然不敢相近。二娘千方百計，只保全這件名器，不肯假人，其餘的朱唇縧舌，嫩乳酥胸，金蓮玉指，都視為土木形骸，任他含咂摩捏，只當不知，這是救根本、不救枝葉的權宜之術。</p></div><div class="modern"><h4>白话 · 30</h4><p>贼头说：“真奇怪，怎么连我下身也一阵冷一阵热的？难道才挨了一挨，就把毒气过给我了？”起来点亮灯，把那东西一照，只见已经肿得像根水晶棒槌。从此用不着二娘拒绝，他自己就不敢靠近了。二娘千方百计，只守住下身这处要紧地方，决不让人侵入。至于红唇、软舌、柔嫩的乳房和胸脯、小脚、纤指，她只当是泥木做的躯壳，任他吮吸揉捏，装作毫无知觉。这就是只救根本，顾不上枝叶的权宜之计。</p></div></div><div class="pair" id="wsx-05-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>睡到半夜，賊頭道：「此時人已睡靜，好做事了。」同二娘起來，把日間捆的包裹抬去丟在一條長橋之下。記了橋邊的地方，認了岸上的樹木，回來把叫化衣服換了，只帶幾兩散碎銀子隨身，其餘的衣服行李盡皆丟下，瞞了眾婦，連夜如飛地走。</p></div><div class="modern"><h4>白话 · 31</h4><p>睡到半夜，贼头说：“这会儿大家都睡熟了，好办事了。”便跟二娘起来，抬了白天捆好的包袱，扔在一座长桥底下。两人记住桥边的位置，认准岸上的树木，回来换上叫花子的衣裳，只带几两碎银子在身边，其余衣服行李统统丢下，瞒着那几个妇人，连夜飞奔而去。</p></div></div><div class="pair" id="wsx-05-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>走到天明，將去賊營三十里，到店中買飯吃。二娘張得賊眼不見，取一粒巴豆拈碎，攪在飯中。賊頭吃下去，不上一個時辰，腹中大瀉起來。行不上二三里路，到登了十數次東。到夜間爬起爬倒，瀉個不祝第二日吃飯，又加上半粒，好笑一個如狼似虎的賊頭，只消粒半巴豆，兩日工夫，弄得焦黃精瘦，路也走不動，話也說不出，晚間的餘事，一發不消說了。賊頭心上思量道：「婦人家跟著男子，不過圖些枕邊的快樂。</p><p>她前兩夜被經水所阻，後兩夜被腫毒所誤，如今經水住了，腫毒消了，正該把些甜頭到她，誰想我又屙起痢來。要勉強奮發，怎奈這件不爭氣的東西，再也扶它不起。」心上好生過意不去，誰知二娘正為禁止此事。自他得病之後，愈加慇懃，日間扶他走路，夜間攙他上炕，有時爬不及，瀉在席上，二娘將手替他揩抹，不露一毫厭惡的光景。賊頭流淚道：「我和你雖有夫妻之名，並無夫妻之實。我害了這等齷齪的病，你不但不憎嫌，反愈加疼熱，我死也報不得你的大恩。」二娘把好話安慰了一番。</p></div><div class="modern"><h4>白话 · 32</h4><p>走到天亮，离开贼营快有三十里了，两人进店买饭吃。二娘瞅着贼头没看见，拿一粒巴豆捻碎，拌在饭里。贼头吃下去，还不到一个时辰，就闹起大泻来。才走了不到二三里路，倒上了十几趟茅房。到了夜里，才躺下又爬起来，泻个不停。第二天吃饭，二娘又给他加了半粒。好笑这么个如狼似虎的贼头，只消一粒半巴豆，两天工夫，就给弄得脸色焦黄，浑身精瘦，路也走不动，话也说不出，晚上的那点儿事，更不用提了。</p><p>贼头心里想：“女人家跟着男人，无非图个枕头边的快活。前两夜给月事耽搁了，后两夜又让毒疮搅了。如今月事停了，肿毒消了，正该给她点甜头尝尝，哪想到我又闹起痢疾来。想勉强振作一回，偏偏这不争气的东西，怎么扶也扶不起来。”心里好生过意不去。哪里知道，二娘图的就是叫他做不成这桩事。自从他得了病，二娘待他越发殷勤，白天搀着他走路，晚上扶他上炕。有时他来不及爬起来，泻在席子上，二娘就亲手替他擦洗，脸上不露一丝嫌恶的神色。</p><p>贼头流着泪说：“我跟你虽有夫妻的名分，却还没做过真正的夫妻。我得了这样肮脏的病，你不但不嫌弃我，反倒越发疼我、体贴我。我就是死了，也报答不了你的大恩。”二娘又说了一番好话安慰他。</p></div></div><div class="pair" id="wsx-05-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>第三日行到本家相近地方，隔二三里尋一所古廟住下。吃飯時，又加一粒巴豆。賊頭瀉倒不能起身，對二娘道：「我如今元氣瀉盡，死多生少，你若有夫妻之情，去討些藥來救我，不然死在目前了。」二娘道：「我明日就去贖藥。」次日天不亮，就以贖藥為名，竟走到家裡去。耿二郎起來開門，恰好撞著妻子，真是天上掉下來的，哪裡喜歡得了？問道：「你用什麼計較逃得回來？」二娘把騙他起窖的話大概說了幾句。</p><p>二郎只曉得她騙得脫身，還不知道她原封未動。對二娘道：「既然賊子來在近處，待我去殺了他來。」二娘道：「莫慌，我還有用他的所在。你如今切不可把一人知道，星夜趕到某處橋下，深水之中有一個包裹，內中有二千多金的物事，取了回來，我自有處。」二郎依了妻子的話，寂不通風，如飛趕去。二娘果然到藥鋪討了一服參苓白朮散，拿到廟中，與賊頭吃了，肚瀉止了十分之三。將養三四日，只等起來掘窖。</p><p>二娘道：「要掘土，少不得用把鋤頭，待我到鐵匠店中去買一把來。」又以買鋤頭為名，走回家去，只見橋下的物事，二郎俱已取回。二娘道：「如今可以下手他了。只是不可急遽，須要如此如此，這般這般，不可差了一著。」說完換了衣服，坐在家中，不往廟中去了。</p></div><div class="modern"><h4>白话 · 33</h4><p>离营后的第三天，两人走到二娘家附近，隔着二三里路，找了座古庙住下。吃饭的时候，二娘又加了一粒巴豆。贼头泻得倒在地上爬不起来，对二娘说：“我如今连元气也泻光了，只怕活不成了。你要顾念夫妻情分，去讨点药来救救我，不然我这就要死了。”二娘说：“我明天就去买药。”第二天天还没亮，就借着买药的名义，径直回家去了。耿二郎起来开门，正好撞见妻子，简直就像她从天上掉下来一般，那股欢喜劲儿哪里说得尽！</p><p>他问：“你用了什么计策逃回来的？”二娘把哄骗贼头去挖银窖的话大略讲了几句。二郎只知道她靠骗术脱了身，还不知道妻子竟完好无损地回来了。便对二娘说：“既然那贼就在近处，等我去杀了他再回来。”二娘说：“别忙，我还有用得着他的地方。眼下这事你千万别让一个人知道，赶紧连夜奔到某处桥下，深水里有一个包袱，里头的东西值两千多两银子。你取了回来，我自有处置。”二郎听从妻子的话，半点风声也没漏，飞快地赶去了。</p><p>二娘果然到药铺里讨了一服参苓白术散，拿回庙里给贼头吃下去，腹泻好了三成。将养了三四天，贼头只等爬起身来去挖地窖。二娘说：“要挖土，少不了一把锄头。等我去铁匠铺买一把来。”又借买锄头的名义回到家里，只见桥底下的东西，二郎已经全取回来了。二娘说：“如今可以动手收拾他了。只是不能操之过急，须得先这么办，再那么办，一步也错不得。”把办法交代完，换了衣裳，安安稳稳坐在家里，不再往庙里去了。</p></div></div><div class="pair" id="wsx-05-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>二郎依計而行，拿了一條鐵索，約了兩個幫手，走到廟中，大喝一聲道：「賊奴！你如今走到哪裡去？」賊頭嚇得魂不附體。</p></div><div class="modern"><h4>白话 · 34</h4><p>二郎照计行事，拿了一条铁链，约了两个帮手，来到庙里，大喝一声：“贼奴才！这回我看你往哪儿跑！”贼头吓得魂都飞了。</p></div></div><div class="pair" id="wsx-05-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>二郎將鐵索鎖了，帶到一個公眾去處，把大鑼一敲，高聲喊道：「地方鄰里，三黨六親，都來看殺流賊！」眾人聽見，都走攏來。</p></div><div class="modern"><h4>白话 · 35</h4><p>二郎把贼头用铁链锁住，押到一处众人聚集的地方，敲响大锣，放开嗓门喊道：“街坊四邻，各家亲戚，都来看杀流贼啊！”众人听见，纷纷跑来围观。</p></div></div><div class="pair" id="wsx-05-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>二郎把賊頭捆了，高高吊起，手拿一條大棍，一面打一面問道：「你把我妻子擄去，姦淫得好！」賊頭道：「我擄的婦人也多，不知哪一位是你的奶奶？」二郎道：「同你來的耿二娘，就是我的妻子。」賊頭道：「她說丈夫眼見殺了，怎麼還在？這等看起來，以前的話都是騙我的了。只是一件，我擄便擄她去，同便同她來，卻與她一些相干也沒有，老爺不要錯打了人。」二郎道：「利嘴賊奴，你同她睡了十來夜，還說沒有相干，哪一個聽你？」</p><p>擎起棍子又打。賊頭道：「內中有個緣故，容我細招。」二郎道：「我沒有耳朵聽你。」眾人道：「便等他招了再打也不遲。」二郎放下棍子，眾人寂然無聲，都聽他說。賊頭道：「我起初見她生得標緻，要把她做妻子，十分愛惜她。頭一晚同她睡，見她腰下夾了一塊破布，說經水來了，那一晚我與別的婦人同睡，不曾捨得動她。第二晚又熬了一夜。到第三晚，正要和她睡，不想她要緊去處生起一個毒來，又動不得。</p><p>第四晚來到路上，她的腫毒才消，我的痢疾病又發了，一日一夜瀉上幾百次，走路說話的精神都沒有，哪裡還有氣力做那樁事？自從出營直瀉到如今，雖然同行同宿，其實水米無交。老爺若不信時，只去問你家奶奶就是。」眾人中有幾個伶俐的道：「是了是了，怪道那一日你道她帶破布、買巴豆，我說要它何用，原來為此。這等看來，果然不曾受他淫污了。」內中也有妻子被擄的，又問他道：「這等，前日擄去的婦人，可還有幾個守節的麼？」</p><p>賊頭道：「除了這一個，再要半個也沒有，內中還有帶人言、剃刀的，也拚不得死，都同我睡了。」問的人聽見，知道妻子被淫，不好說出，氣得面如土色。二郎提了棍子，從頭打起，賊頭喊道：「老爺，我有二千多兩銀子送與老爺，饒了我的命罷。」眾人道：「銀子在哪裡？」賊頭道：「在某處橋下，請去撈來就是。」二郎道：「那都是你擄掠來的，我不要這等不義之財，只與萬民除害！」起先那些問話的人，都恨這賊頭不過，齊聲道：「還是為民除害的是！」</p></div><div class="modern"><h4>白话 · 36</h4><p>二郎把贼头捆好，高高吊了起来，手里拿根大棍子，一边打一边问：“你把我妻子抢了去，奸淫得好快活啊！”贼头说：“我掳的女人多了，不知道哪一位是您家奶奶？”二郎说：“跟着你一道来的耿二娘，就是我妻子。”贼头说：“她说亲眼看见丈夫被杀了，怎么还活着？这么看来，从前那番话全是骗我的了。只有一件，我掳是掳了她去，来也是跟她一块儿来的，可我实实在在没跟她行过房。老爷别错打了人。”</p><p>二郎说：“好个伶牙俐齿的贼奴才！你跟她睡了十来个晚上，还说没发生过关系，谁信你的话？”抡起棍子又打。贼头说：“这里头有个缘故，容我细细招来。”二郎说：“我才没那个闲心听你胡扯！”众人说：“就等他招完了再打，也不迟嘛。”二郎放下棍子，众人鸦雀无声，都听他说话。贼头说：“我头一眼见她生得漂亮，就想娶她做妻子，十分爱惜她。头天晚上跟她睡，见她腰底下夹着块破布，说是月事来了。</p><p>那一晚我跟别的女人睡，没舍得动她。第二天晚上又熬了一夜。到第三天晚上，正要跟她睡，不想她要紧的地方长了个毒疮，又碰不得。第四天夜里到了路上，她的肿毒刚消，我的痢疾又发作了，一天一夜泻上好几百回，连走路说话的精神都没有，哪儿还有力气干那桩事？从出了营，一直泻到现在。虽说吃住走路都在一块儿，论那桩事，实在半点儿也没沾边。老爷要是不信，只管去问您家奶奶就是。”众人里头有几个脑子转得快的，说道：“是了，是了！</p><p>怪不得那天你说她又带破布，又买巴豆，我还说拿这些东西干吗呢，原来是为这个！这么看，她果然没受这贼的玷污。”里头也有妻子被掳去的，又问贼头：“这么说，前些天掳去的那些女人，还有几个守住了贞节的？”贼头说：“除了这一个，再也找不出半个了。里头还有随身带着砒霜、剃刀的，也舍不得拼掉一条命，全跟我睡了。”问话的人听到这里，知道自己妻子遭了奸淫，又不便说破，气得脸色像土一样。</p><p>二郎提起棍子，从头上打起。贼头大喊：“老爷！我有两千多两银子送给老爷，饶我一命吧！”众人问：“银子在哪儿？”贼头说：“在某处桥底下，请去捞起来就是。”二郎说：“那全是你抢来的，我不要这种不义之财，只想替百姓除害！”起先那几个问话的人全恨透了贼头，齐声说：“还是替百姓除害的对！”</p></div></div><div class="pair" id="wsx-05-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>不消二郎動手，你一拳，我一棒，不上一刻工夫，嗚呼哀哉尚饗了。還有幾個害貪嗔病的，想著那二千兩銀子，瞞了眾人，星夜趕去掏摸，費盡心機，只做得個水中撈月。</p></div><div class="modern"><h4>白话 · 37</h4><p>用不着二郎动手，你一拳，我一棍，不到一刻钟，便把个贼头送上西天，连祭文末尾那句“呜呼哀哉，尚飨”也可以念了。还有几个贪心作祟的，惦记着那两千两银子，瞒着众人连夜赶去水里摸。费尽心机，也不过是水底下捞月亮，一场空。</p></div></div><div class="pair" id="wsx-05-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>看官，你說二娘的這些計較奇也不奇，巧也不巧？自從出門，直到回家，那許多妙計，且不要說，只是末後一著，何等神妙！她若要把他弄死在路上，只消多費幾粒巴豆，有何難哉。</p></div><div class="modern"><h4>白话 · 38</h4><p>看官，你说二娘这些计策奇不奇，巧不巧？从她出门一直到回家，一路上那些妙计，咱们先都搁在一边不说，单是最后这一着，何等神妙！她要想让贼头死在路上，多费几粒巴豆就是了，有什么难的？</p></div></div><div class="pair" id="wsx-05-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>她偏要留他送到家中，借他的口，表明自己的心跡，所以為奇。</p></div><div class="modern"><h4>白话 · 39</h4><p>她偏要留着他的命，一直送到家门口，再借他的嘴把自己的心意和所作所为讲个明白，奇就奇在这里。</p></div></div><div class="pair" id="wsx-05-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>假如把他弄死，自己一人回來，說我不曾失身於流賊，莫說眾人不信，就是自己的丈夫，也只說她是撇清的話，哪見有靛青缸裡撈得一匹白布出來的？如今獎語出在仇人之口，人人信為實錄，這才叫做女陳平。陳平的奇計只得六出，她倒有七出。後來人把她七件事編做口號云：一出奇，出門破布當封皮；二出奇，饅頭腫毒不須醫；三出奇，純陽變做水晶糙；四出奇，一粒神丹瀉倒脾；五出奇，萬金謊騙出重圍；六出奇，藏金水底得便宜；七出奇，樑上仇人口是碑。</p></div><div class="modern"><h4>白话 · 40</h4><p>假如她把贼头弄死了，独自一人回来，说自己没让流贼占了身子，别说旁人不信，就连自己的丈夫，也只会当她是说几句撇清自己的话。谁见过从靛蓝的染缸里捞得出一匹白布来呢？如今夸她的话出自仇人的嘴，人人都信这是实情，这才配叫“女陈平”。陈平一生只出了六条奇计，她倒出了七条。后来有人把这七件事编成了几句顺口溜：
+头一奇，出门带块破布，正好当封皮。
+第二奇，毒疮肿成大馒头，不用求医。
+第三奇，堂堂男子汉，命根肿成水晶槌。
+第四奇，一粒神丹下肚，泻得脾胃撑不起。
+第五奇，谎说家藏一万两，哄他带路出重围。
+第六奇，水底藏金，到头便宜了自己。
+第七奇，仇人高高吊上梁，一张嘴就是她的功德碑。</p></div></div><div class="pair" id="wsx-05-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>【評】</p></div><div class="modern"><h4>白话 · 41</h4><p>【评】</p></div></div><div class="pair" id="wsx-05-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>從來守節之婦，俱是女中聖人。誓死不屈的，乃聖之清者也；忍辱報仇的，乃聖之任者也。耿二娘這一種，乃聖之和者也。不但叫做女陳平，還可稱為雌下惠。</p></div><div class="modern"><h4>白话 · 42</h4><p>自古以来，守得住贞节的妇人，都是女人中的圣人。誓死不肯屈服的，算是圣人中清白自守的一种。忍辱负重、伺机报仇的，算是圣人中勇担重任的一种。耿二娘这样的，就算是圣人中能随和应变、又守得住自己的那一种。除了叫她女陈平，还可以称她是女中柳下惠。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B704.html#wsx-04">上一篇 · 失千金福因祸至</a> <a href="%E5%8D%B706.html#wsx-06">下一篇 · 男孟母教合三迁</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷二 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷二</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-02">庄子休鼓盆成大道</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-02">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC02%E5%8D%B7&amp;oldid=13344555" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-02" tabindex="-1"><p class="kicker">警世通言 · 卷二</p><h2>庄子休鼓盆成大道</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%A4%AB%E5%A6%BB">夫妻</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%AF%95%E6%8E%A2">试探</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E9%81%93%E6%9C%AF">道术</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%81%87%E6%AD%BB">假死</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E9%BC%93%E7%9B%86">鼓盆</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-02">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC02%E5%8D%B7&amp;oldid=13344555" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-02">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>庄周帮一位急于改嫁的妇人扇干新坟，把扇子带回家。妻子田氏撕碎绢扇，发誓终身不改嫁。庄周病死停灵，一位自称想拜师的楚王孙前来守丧，田氏托老仆说媒，把棺木移到破屋，当晚便与王孙成亲。</p><p>王孙突然心口剧痛，老仆说要取人脑髓入药。田氏提斧劈棺，庄周却坐了起来，揭穿王孙主仆都是自己以法术变出的。田氏羞惭自尽，庄周把她放进破棺，敲盆唱歌，焚屋远游。</p></section><p class="note">第七段“稻”谐“道”，保留双关。第八段庄子师从老子、白蝶来历以及“天一生水，二生木”从本篇叙述。第十四段“歉人”据好坏对举作坏人。第十九段“北面”指弟子面北受教。第二十一段“凶器”指丧葬用的棺木。第十九段“半月”、第二十四段“二十余日”各按所在段落。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-02-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>富貴五更春夢，功名一片浮雲。眼前骨肉亦非真，恩愛翻成仇恨。
+莫把金枷套頸，休將玉鎖纏身。清心寡慾脫凡塵，快樂風光本分。</p></div><div class="modern"><h4>白话 · 1</h4><p>富贵就像五更时的一场春梦，功名不过是天边的一片浮云。眼前的骨肉之情也未必靠得住，恩爱反倒会变成仇恨。
+别把金枷往脖子上套，别把玉锁往身上缠。清心少欲，摆脱尘世的牵绊，自有一份快活的好光景。</p></div></div><div class="pair" id="jsty-02-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這首《西江月》詞，是個勸世之言，要人割斷迷情，逍遙自在。且如父子天性，兄弟手足，這是一本連枝，割不斷的。儒、釋、道三教雖殊，總抹不得「孝」「弟」二字。至於生子生孫，就是下一輩事，十分周全不得了。常言道得好：</p></div><div class="modern"><h4>白话 · 2</h4><p>这首《西江月》是劝世的话，劝人斩断痴情，落得个逍遥自在。拿父子兄弟来说，父子出于天性，兄弟亲如手足，好比一棵树上的连枝，割也割不断。儒、释、道三教各不相同，谁也抹不去孝敬父母的“孝”字和敬爱兄长的“悌”字。至于生儿育孙，那就牵涉下一辈的事了，想处处替他们打算周全，可办不到。常言说得好——</p></div></div><div class="pair" id="jsty-02-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>兒孫自有兒孫福，莫與兒孫作馬牛！</p></div><div class="modern"><h4>白话 · 3</h4><p>儿孙自有儿孙的福气，别给儿孙当牛做马！</p></div></div><div class="pair" id="jsty-02-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>若論到夫婦，雖說是紅線纏腰，赤繩繋足，到底是剜肉粘膚，可離可合。常言又說得好：</p></div><div class="modern"><h4>白话 · 4</h4><p>说到夫妻，虽说有红线缠腰、赤绳系脚的姻缘，到底像割下一块肉贴到皮肤上，合得来，也分得开。还有句俗话说得好——</p></div></div><div class="pair" id="jsty-02-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>夫妻本是同林鳥，巴到天明各自飛。</p></div><div class="modern"><h4>白话 · 5</h4><p>夫妻原是同林宿的鸟，等到天亮，各自飞走了。</p></div></div><div class="pair" id="jsty-02-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>近世人情惡薄，父子兄弟到也平常，兒孫雖是疼痛，總比不得夫婦之情。他溺的是閨中之愛，聽的是枕上之言。多少人被婦人迷惑，做出不孝不弟的事來。這斷不是高明之輩。如今說這莊生鼓盆的故事，不是唆人夫妻不睦，只要人辨出賢愚，參破真假，從第一著迷處，把這念頭放淡下來，漸漸六根清淨，道念滋生，自有受用。昔人看田夫插秧，詠詩四句，大有見解。詩曰：</p></div><div class="modern"><h4>白话 · 6</h4><p>近来人情浇薄，父子兄弟之间的情分倒也平平。儿孙虽说疼爱，总比不上夫妻情深。男人迷恋的是闺房里的恩爱，听得进的是枕头边的话。多少人受了妇人的迷惑，做出不孝敬父母、不敬爱兄长的事来。这种人谈不上有什么高见。今天讲这段庄子敲盆的故事，哪里是要挑唆夫妻失和？只盼大家能分清贤愚，看透真假，就从自己最容易着迷的地方，把这份心思看淡些。渐渐六根清净，向道的心生了出来，自己就能得着好处。从前有人看农夫插秧，吟了四句诗，很有见地。他说——</p></div></div><div class="pair" id="jsty-02-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>手把青秧插野田，低頭便見水中天。
+六根清淨方為稻，退步原來是向前。</p></div><div class="modern"><h4>白话 · 7</h4><p>手里拿着青秧苗，往田里一棵棵插，低下头就看见了水里的天。
+六根清净，这才算得了“稻”，插秧时一步步后退，原来正是向前。</p></div></div><div class="pair" id="jsty-02-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>話說周末時，有一高賢，姓莊，名周，字子休，宋國蒙邑人也。曾仕周為漆園吏。師事一個大聖人，是道教之祖，姓李，名耳，字伯陽。伯陽生而白髮，人都呼為老子。莊生常晝寢，夢為蝴蝶，栩栩然於園林花草之間，其意甚適。醒來時，尚覺臂膊如兩翅飛動，心甚異之。以後不時有此夢。莊生一日在老子座間講《易》之暇，將此夢訴之於師。卻是個大聖人，曉得三生來歷，向莊生指夙世因由。那莊生原是混沌初分時一個白蝴蝶，天一生水，二生木，木榮花茂，那白蝴蝶采百花之精，奪日月之秀，得了氣候，長生不死，翅如車輪。</p><p>後游於瑤池，偷采蟠桃花蕊，被王母娘娘位下守花的青鸞啄死。其神不散，托生於世，做了莊周。因他根器不凡，道心堅固，師事老子，學清淨無為之教。今日被老子點破了前生，如夢初醒，自覺兩腋風生，有栩栩然蝴蝶之意，把世情榮枯得喪，看做行雲流水，一絲不掛。老子知他心下大悟，把《道德》五千字的秘訣，傾囊而授。莊生嘿嘿誦習修煉，遂能分身隱形，出神變化。從此棄了漆園吏的前程，辭別老子，周遊訪道。</p><p>他雖宗清淨之教，原不絕夫婦之倫，一連娶過三遍妻房。第一妻，得疾夭亡；第二妻，有過被出；如今說的是第三妻，姓田，乃田齊族中之女。莊生游於齊國，田宗重其人品，以女妻之。那田氏比先前二妻，更有姿色，肌膚若冰雪，綽約似神仙。莊生不是好色之徒，卻也十分相敬，真個如魚似水。楚威王聞莊生之賢，遣使持黃金百鎰，文錦千端，安車駟馬，聘為上相。莊生歎道：「犧牛身被文繡，口食芻菽，見耕牛力作辛苦，自誇其榮。及其迎入太廟，刀俎在前，欲為耕牛而不可得也。」遂卻之不受。挈妻歸宋，隱於曹州之南華山。</p></div><div class="modern"><h4>白话 · 8</h4><p>话说周朝末年，有一位高人，姓庄名周，字子休，宋国蒙邑人。他曾在周朝做过管理漆园的小官，拜一位大圣人为师。这位师父就是道教的祖师，姓李名耳，字伯阳。伯阳一生下来就是白头发，人人都叫他老子。
+庄子白天常打盹，梦见自己变成蝴蝶，在园林花草间翩翩飞舞，快活极了。醒来还觉得两只胳膊像一对翅膀在扑扇，心里很觉奇怪。后来他时常做这个梦。一天，趁着老子讲《易经》的空当，庄子把梦说给师父听。</p><p>到底是大圣人，知道他三世的来历，便给他点明了前世的因缘。
+原来天地刚从混沌中分开时，庄子是一只白蝴蝶。天先生成水，再生成树木。树木繁盛，百花盛开，白蝴蝶采集百花的精华，吸取日月的灵气，渐渐有了道行，长生不死，翅膀长得有车轮那么大。后来飞到瑶池，偷采蟠桃花的花蕊，叫王母娘娘手下看花的青鸾一嘴啄死。它的精魂没散，投生到人间，就成了庄周。他天资不凡，求道的心又坚定，便拜老子为师，学那清静无为的道理。</p><p>
+今天让老子一语点破前生，他如梦初醒，只觉得两腋生风，又有了蝴蝶翩翩飞舞的感觉。人世间的盛衰得失，在他眼里就像流云流水，一丝也不挂心。老子知道他彻底悟了，就把五千字《道德经》的秘诀全传给了他。庄子默默背诵研习，下功夫修炼，竟能分身隐形，元神出窍，随意变化。从此他舍了漆园吏这条仕途，辞别老子，云游四方，寻访大道。
+他虽奉行清静的教义，夫妻之道倒还照常，先后一共娶过三位妻子。</p><p>头一位得病早死，第二位因有过错被他休了。如今要说的是第三位妻子，姓田，出身齐国田氏王族。庄子游历齐国，田家看重他的人品，把女儿嫁给了他。田氏比前两位妻子还要美貌，肌肤像冰雪一样洁白，风姿绰约，仿佛神仙。庄子对女色本来没什么嗜好，夫妻两个却十分敬爱，真个如鱼得水。
+楚威王听说庄子贤能，派使者带着一百镒黄金、一千端彩锦和四匹马拉的安车，来聘他做上相。庄子叹道：“祭祀用的牛，身上披着锦绣，嘴里吃着草料豆子，看见耕牛下死力气干活，便夸耀自己荣耀。等它被迎进太庙，眼前摆着刀和砧板，想回去做头耕牛也做不成了。”于是回绝了使者，带着妻子回到宋国，隐居在曹州的南华山。</p></div></div><div class="pair" id="jsty-02-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>一日，莊生出遊山下，見荒塚纍纍，歎道：「老少俱無辨，賢愚同所歸。人歸塚中，塚中豈能復為人乎？」嗟咨了一回。再行幾步，忽見一新墳，封土未干。一年少婦人，渾身縞素，坐於此塚之傍，手運齊紈素扇，向塚連扇不已。莊生怪而問之：「娘子，塚中所葬何人？為何舉扇扇土？必有其故。」那婦人並不起身，運扇如故，口中鶯啼燕語，說出幾句不通道理的話來。正是：</p></div><div class="modern"><h4>白话 · 9</h4><p>一天，庄子到山下游玩，看见一座挨一座的荒坟，叹道：“这里头谁老谁少，已经分辨不出，聪明人和糊涂人也都归到同一个去处。人进了坟，难道还能从坟里出来再做人吗？”感叹了一阵，又走几步，忽见一座新坟，坟上的土还没干。一位年轻妇人浑身穿着白孝，坐在坟边，手拿一把齐地白绢做的扇子，一个劲儿地冲着坟扇。庄子奇怪，问道：“娘子，坟里葬的是谁？你为什么拿扇子扇土？这中间一定有个缘故吧。”那妇人连身也没起，手上照扇不误，嘴里莺啼燕语般，说出来的却是几句全没道理的话。正是——</p></div></div><div class="pair" id="jsty-02-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>聽時笑破千人口，說出加添一段羞。</p></div><div class="modern"><h4>白话 · 10</h4><p>听的人能有一千张嘴笑破，说的人又添了一桩羞耻。</p></div></div><div class="pair" id="jsty-02-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>那婦人道：「塚中乃妾之拙夫，不幸身亡，埋骨於此。生時與妾相愛，死不能捨，遺言教妾如要改適他人，直待葬事畢後，墳土干了，方才可嫁。妾思新築之土，如何得就干，因此舉扇扇之。」莊生含笑，想道：「這婦人好性急！虧他還說生前相愛。若不相愛的，還要怎麼？」乃問道：「娘子，要這新土乾燥極易。因娘子手腕嬌軟，舉扇無力，不才願替娘子代一臂之勞。」那婦人方才起身，深深道個萬福：「多謝官人！」雙手將素白紈扇，遞與莊生。莊生行起道法，舉手照塚頂連扇數扇，水氣都盡，其土頓干。婦人笑容可掬，謝道：「有勞官人用力。」將纖手向鬢傍拔下一股銀釵，連那紈扇送莊生，權為相謝。莊生卻其銀釵，受其紈扇。婦人欣然而去。莊子心下不平，回到家中，坐於草堂，看了紈扇，口中歎出四句：「不是冤家不聚頭，冤家相聚幾時休？早知死後無情義，索把生前恩愛勾。」</p></div><div class="modern"><h4>白话 · 11</h4><p>妇人说：“坟里埋的是我丈夫。他不幸去世，葬在这里。活着时他和我相亲相爱，到死还舍不得我。临终留下话，叫我若想改嫁，得等丧事办完、坟上的土干了，才好再嫁。我想，新堆起来的土，哪能一下子就干呢？所以拿扇子来扇一扇。”
+庄子暗自好笑：“这妇人好性急！亏她还说生前相爱。要是相处得不好，又该怎么样呢？”便说：“娘子，要让这新土干透，容易得很。只因你手腕娇弱，扇起来没力气。</p><p>我倒愿意替你出把力。”妇人这才站起来，深深行了个万福：“多谢官人！”双手把白绢扇递给庄子。庄子施展道法，抬手冲着坟顶连扇几下，水气散尽，坟土立刻干透了。
+妇人满面笑容，道谢说：“劳官人费力了。”伸出纤手，从鬓边拔下一支银钗，连扇子一起送给庄子，权作谢礼。庄子谢绝了银钗，收下绢扇。妇人欢欢喜喜地走了。庄子心中愤愤不平，回到家，坐在草堂里，望着绢扇，叹出四句话来：“不是冤家不相聚，冤家聚在一起，什么时候才是个头？早知死后连点情义也没有，生前的恩爱索性一笔勾销！”</p></div></div><div class="pair" id="jsty-02-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>田氏在背後，聞得莊生嗟歎之語，上前相問。那莊生是個有道之士，夫妻之間亦稱為先生。田氏道：「先生有何事感歎？此扇從何而得？」莊生將婦人扇塚，要土干改嫁之言述了一遍。「此扇即扇土之物。因我助力，以此相贈。」田氏聽罷，忽發忿然之色，向空中把那婦人千不賢、萬不賢罵了一頓，對莊生道：「如此薄情之婦，世間少有！」莊生又道出四句：</p></div><div class="modern"><h4>白话 · 12</h4><p>田氏在背后听见庄子叹气，上前来问。庄子是个有道行的人，夫妻之间，田氏也称他先生。田氏说：“先生为什么事叹气？这把扇子是哪儿来的？”庄子把那妇人扇坟、想等土干了好改嫁的一番话说给她听，又说：“这就是她扇土用的扇子。我帮了她的忙，她便把扇子送给我了。”田氏一听，忽然满脸怒气，冲着空中把那妇人数落了千遍万遍，骂她不贤德，又对庄子说：“这么薄情的妇人，世上少有！”庄子又说了四句——</p></div></div><div class="pair" id="jsty-02-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>生前個個說恩深，死後人人欲扇墳。
+畫龍畫虎難畫骨，知人知面不知心。</p></div><div class="modern"><h4>白话 · 13</h4><p>活着时个个都说情深，死了以后人人都想扇坟。
+画龙画虎难画出骨头，认识一个人，看得见脸，看不透心。</p></div></div><div class="pair" id="jsty-02-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>田氏聞言大怒。自古道：怨廢親，怒廢禮。那田氏怒中之言，不顧體面，向莊生面上一啐，說道：「人類雖同，賢愚不等。你何得輕出此語，將天下婦道家看作一例？卻不道歉人帶累好人。你卻也不怕罪過！」莊生道：「莫要彈空說嘴。假如不幸，我莊周死後，你這般如花似玉的年紀，難道捱得過三年五載？」田氏道：「忠臣不事二君，烈女不更二夫。那見好人家婦女吃兩家茶，睡兩家床？若不幸輪到我身上，這樣沒廉恥的事，莫說三年五載，就是一世也成不得，夢兒裏也還有三分的志氣！」</p><p>莊生道：「難說！難說！」田氏口出詈語道：「有志婦人勝如男子。似你這般沒仁沒義的，死了一個，又討一個，出了一個，又納一個，只道別人也是一般見識。我們婦道家一鞍一馬，到是站得腳頭定的，怎麼肯把話與他人說，惹後世恥笑！你如今又不死，直恁枉殺了人！」就莊生手中奪過紈扇，扯得粉碎。莊生道：「不必發怒，只願得如此爭氣甚好！」自此無話。</p></div><div class="modern"><h4>白话 · 14</h4><p>田氏听得大怒。自古说，怨恨一起，亲情也顾不得，怒火一来，连礼数也忘了。田氏气头上哪还管什么体面，冲着庄子的脸啐了一口，说：“大家都是人，贤德的、愚昧的能一样吗？你怎么轻易就说出这种话，把天下的女人都看成一路人？这就叫坏人带累好人。你也不怕造孽！”
+庄子说：“别空口说大话。万一我庄周死了，你正当如花似玉的年纪，难道熬得过三年五载？”田氏说：“忠臣不侍奉两个君主，烈女不嫁两个丈夫。</p><p>哪见过好人家的女子吃两家的聘茶，睡两家的床？万一这事落到我头上，这样不知羞耻的事，别说三年五载，就是一辈子我也做不来。做梦我还要留三分志气呢！”
+庄子说：“难说！难说！”田氏开口骂道：“有志气的女人比男人还强。像你这样没情没义的，死了一个又娶一个，休了一个又讨一个，只当别人也跟你一个心思。我们女人一副鞍只配一匹马，倒还站得稳脚跟，怎么肯落人口实，叫后世的人耻笑！</p><p>你如今又没死，倒这样冤枉死人了！”说着，从庄子手里夺过绢扇，扯得粉碎。庄子说：“不用生气，只盼你真这么争气，那就好了！”从此两人不再提这事。</p></div></div><div class="pair" id="jsty-02-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>過了幾日，莊生忽然得病，日加沉重。田氏在床頭，哭哭啼啼。莊生道：「我病勢如此，永別只在早晚。可惜前日紈扇扯碎了，留得在此，好把與你扇墳！」田氏道：「先生休要多心！妾讀書知禮，從一而終，誓無二志。先生若不見信，妾願死于先生之前，以明心跡。」莊生道：「足見娘子高志，我莊某死亦瞑目。」說罷，氣就絕了。</p></div><div class="modern"><h4>白话 · 15</h4><p>过了几天，庄子忽然病倒，一天比一天沉重。田氏在床前哭哭啼啼。庄子说：“看我这病势，咱们永别就在早晚了。可惜前几天那把绢扇扯碎了，留到今天，正好给你扇坟！”田氏说：“先生别多心！我读过书，懂礼数，嫁了你就跟你一辈子，发誓绝无二心。先生要是信不过我，我情愿死在你前头，好叫你明白我的心。”庄子说：“足见娘子有志气，我庄某死也瞑目了。”话音一落，就断了气。</p></div></div><div class="pair" id="jsty-02-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>田氏撫屍大哭。少不得央及東鄰西捨，制備衣衾棺槨殯殮。田氏穿了一身素縞，真個朝朝憂悶，夜夜悲啼。每想著莊生生前恩愛，如癡如醉，寢食俱廢。山前山後莊戶，也有曉得莊生是個逃名的隱士，來弔孝的，到底不比城市熱鬧。</p></div><div class="modern"><h4>白话 · 16</h4><p>田氏抚着尸身大哭。少不得求左邻右舍帮忙，置办衣被棺椁，给庄子入殓停灵。田氏穿了一身白孝，真个白天发愁，夜里啼哭。每想起庄子生前和她的恩爱，就像丢了魂似的，饭也吃不下，觉也睡不着。山前山后的农户里，有些知道庄子是个躲避虚名的隐士，也来吊丧，到底比不上城里热闹。</p></div></div><div class="pair" id="jsty-02-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>到了第七日，忽有一少年秀士，生得面如傅粉，唇若塗朱，俊俏無雙，風流第一。穿扮的紫衣玄冠，繡帶朱履，帶著一個老蒼頭，自稱楚國王孫，向年曾與莊子休先生有約，欲拜在門下，今日特來相訪。見莊生已死，口稱：「可惜！」慌忙脫下色衣，叫蒼頭於行囊內取出素服穿了，向靈前四拜道：「莊先生，弟子無緣，不得面會侍教。願為先生執百日之喪，以盡私淑之情。」說罷，又拜四拜，灑淚而起，便請田氏相見。田氏初次推辭。王孫道：「古禮，通家朋友，妻妾都不相避，何況小子與莊先生有師弟之約。」田氏只得步出孝堂，與楚王孫相見，敘了寒溫。</p></div><div class="modern"><h4>白话 · 17</h4><p>到了第七天，忽然来了一位年轻书生，面白如敷粉，唇红如涂朱，模样俊俏，风度出众，谁也比不上。他穿着紫衣，戴着黑帽，系一条绣带，脚穿红鞋，身边跟着个老仆。他自称是楚国的王孙，往年跟庄子休先生约好，要拜在先生门下，今天特来拜访。
+见庄子已经去世，他连叫“可惜”，赶紧脱下有颜色的衣服，叫老仆从行囊里取出素服换上，到灵前拜了四拜，说：“庄先生，弟子无缘，没能当面聆听教诲。情愿为先生守丧一百天，略尽我仰慕先生、私下以先生为师的一点心意。”说完又拜四拜，流着泪站起身，请田氏出来相见。田氏开头推辞。王孙说：“按古礼，世代交好的朋友，连妻妾都不用回避，何况我和庄先生已有师徒之约。”田氏只得走出灵堂，和楚王孙见面，彼此问了好。</p></div></div><div class="pair" id="jsty-02-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>田氏一見楚王孫人才標緻，就動了憐愛之心，只恨無由廝近。楚王孫道：「先生雖死，弟子難忘思慕。欲借尊居，暫住百日，一來守先師之喪，二者先師留下有什麼著述，小子告借一觀，以領遺訓。」田氏道：「通家之誼，久住何妨。」當下治飯相款。飯罷，田氏將莊子所著《南華真經》及《老子道德》五千言，和盤托出，獻與王孫。王孫慇勤感謝。草堂中間佔了靈位，楚王孫在左邊廂安頓。田氏每日假以哭靈為由，就左邊廂，與王孫攀話。日漸情熟，眉來眼去，情不能已，楚王孫只有五分，那田氏到有十分。所喜者深山隱僻，就做差了些事，沒人傳說；所恨者新喪未久，況且女求於男，難以啟齒。</p></div><div class="modern"><h4>白话 · 18</h4><p>田氏一见楚王孙生得这样漂亮，顿时生了爱慕之心，只恨没机会跟他亲近。楚王孙说：“先生虽已去世，弟子仰慕之心难忘。想借府上暂住一百天，一来为先师守丧，二来先师若留有什么著作，想求您借给我看看，也好领受他留下的教诲。”田氏说：“咱们两家既有这样的交情，久住又何妨。”当下备饭招待。饭后，田氏把庄子写的《南华真经》和老子五千字的《道德经》全拿出来，捧给王孙。王孙连声道谢。
+草堂正中摆了灵位，楚王孙便在左厢安顿下来。田氏每天借着哭灵的名义，往左厢去找王孙搭话。两人一天天熟了，眉来眼去，情不自禁。楚王孙若有五分意思，田氏倒有十分。叫她高兴的是，深山僻静，纵然做错点事也没人传扬。叫她苦恼的是，新近才死了丈夫，又是女方去求男方，怎么开得了口？</p></div></div><div class="pair" id="jsty-02-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>又捱了幾日，約莫有半月了。那婆娘心猿意馬，按捺不住，悄地喚老蒼頭進房，賞以美酒，將好言撫慰。從容問：「你家主人曾婚配否？」老蒼頭道：「未曾婚配。」婆娘又問道：「你家主人要揀什麼樣人物才肯婚配？」老蒼頭帶醉道：「我家王孫曾有言，若得像娘子一般丰韻的，他就心滿意足。」婆娘道：「果有此話？莫非你說謊？」老蒼頭道：「老漢一把年紀，怎麼說謊？」婆娘道：「我央你老人家為媒說合，若不棄嫌，奴家情願服事你主人。」老蒼頭道：「我家主人也曾與老漢說來，道一段好姻緣，只礙師弟二字，恐惹人議論。」婆娘道：「你主人與先夫原是生前空約，沒有北面聽教的事，算不得師弟。又且山僻荒居，鄰舍罕有，誰人議論？老人家是必委曲成就，教你吃杯喜酒。」老蒼頭應允。臨去時，婆娘又喚轉來囑付道：「若是說得允時，不論早晚，便來房中回復奴家一聲，奴家在此專等。」</p></div><div class="modern"><h4>白话 · 19</h4><p>又熬了几天，算来已有半个月了。那妇人心猿意马，实在按捺不住，悄悄叫老仆进房，赏他好酒，又说了些体贴话。慢慢问道：“你家主人娶亲了没有？”老仆说：“还没有。”妇人又问：“你家主人要挑个什么模样的才肯娶呢？”老仆带着醉意说：“我家王孙说过，要是能娶个像娘子这样有风韵的，他就心满意足了。”妇人说：“真有这话？该不是你哄我吧？”老仆说：“老汉一把年纪了，怎么会说谎？”</p><p>
+妇人说：“我想央你老人家做个媒，从中说合说合。要是你主人不嫌弃，我情愿去服侍他。”老仆说：“我家主人也跟老汉提过，说是好一段姻缘，只碍着师徒这层名分，怕惹人议论。”妇人说：“你主人跟我先夫，生前不过口头有个约定，从没正式面朝北坐下，受过我丈夫的教诲，算不得师徒。再说荒山僻地，邻居都没几户，谁来议论？老人家千万费心成全这件事，到时候请你喝杯喜酒。”老仆答应了。临走时妇人又叫住他，叮嘱道：“他要是答应了，不论多早多晚，都进房来回我一声。我就在这儿专等着。”</p></div></div><div class="pair" id="jsty-02-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>老蒼頭去後，婆娘懸懸而望。孝堂邊張了數十遍，恨不能一條細繩縛了那俏後生俊腳，扯將入來，摟做一處。將及黃昏，那婆娘等得個不耐煩，黑暗裏走入孝堂，聽左邊廂聲息。忽然靈座上作響，婆娘嚇了一跳，只道亡靈出現，急急走轉內室，取燈火來照，原來是老蒼頭吃醉了，直挺挺的臥於靈座桌上。婆娘又不敢嗔責他，又不敢聲喚他，只得回房，挨更挨點，又過了一夜。</p></div><div class="modern"><h4>白话 · 20</h4><p>老仆一走，妇人就提着心盼着他回来，到灵堂旁张望了几十遍。恨不得用根细绳拴住那俊后生的脚，把他拉进来搂在怀里。眼看快到黄昏，她等得不耐烦，摸黑进了灵堂，听左厢有什么动静。忽然灵座上响了一声，吓她一跳，只当是亡魂现身，急忙跑回里屋，拿灯来一照，原来老仆喝醉了，直挺挺躺在灵前的供桌上。她又不敢怪他，又不敢叫醒他，只得回房，一更一点地又熬过一夜。</p></div></div><div class="pair" id="jsty-02-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>次日，見老蒼頭行來步去，並不來回復那話兒。婆娘心下發癢，再喚他進房，問其前事。老蒼頭道：「不成！不成」婆娘道：「為何不成？莫非不曾將昨夜這些話剖豁明白？」老蒼頭道：「老漢都說了。我家王孫也說得有理，他道：『娘子容貌，自不必言。未拜師徒，亦可不論。但有三件事未妥，不好回復得娘子。』」婆娘道：「那三件事？」老蒼頭道：「我家王孫道：『堂中見擺著個凶器，我卻與娘子行吉禮，心中何忍，且不雅相。</p><p>二來莊先生與娘子是恩愛夫妻，況且他是個有道德的名賢，我的才學萬分不及，恐被娘子輕薄。三來我家行李尚在後邊未到，空手來此，聘禮筵席之費，一無所措。為此三件，所以不成。』」婆娘道：「這三件都不必慮。凶器不是生根的，屋後還有一間破空房，喚幾個莊客抬他出去就是，這是一件了。第二件，我先夫那裏就是個有道德的名賢？當初不能正家，致有出妻之事，人稱其薄德。楚威王慕其虛名，以厚禮聘他為相，他自知才力不勝，逃走在此。</p><p>前月獨行山下，遇一寡婦，將扇扇墳，待墳土乾燥，方才嫁人。拙夫就與他調戲，奪他紈扇，替他扇土，將那把紈扇帶回，是我扯碎了。臨死時幾日還為他淘了一場氣，又什麼恩愛！你家主人青年好學，進不可量。況他乃是王孫之貴，奴家亦是田宗之女，門地相當。今日到此，姻緣天合。第三件，聘禮筵席之費，奴家做主，誰人要得聘禮？筵席也是小事。奴家更積得私房白金二十兩，贈與你主人，做一套新衣服。</p><p>你再去道達，若成就時，今夜是合婚吉日，便要成親。」老蒼頭收了二十兩銀子，回復楚王孫。楚王孫只得順從。老蒼頭回復了婆娘。
+那婆娘當時歡天喜地，把孝服除下，重勾粉面，再點朱唇，穿了一套新鮮色衣。叫蒼頭顧喚近山莊客，扛抬莊生屍柩，停於後面破屋之內，打掃草堂，準備做合婚筵席。有詩為證：</p></div><div class="modern"><h4>白话 · 21</h4><p>第二天，眼看老仆走来走去，偏不来回那句话。妇人心里直痒痒，又把他叫进房，问起先前的事。老仆说：“不成！不成！”妇人说：“为什么不成？莫非昨晚那些话，你没替我解释明白？”老仆说：“老汉都说了。我家王孙说得也有理。他说，‘娘子的相貌自然不用说，还没正式拜师，这层也可以不论。只是有三件事不妥，不好答复娘子。’”
+妇人问：“哪三件？”老仆说：“我家王孙说，‘堂上现摆着一口棺材，我却要跟娘子办喜事，于心何忍？</p><p>样子也不好看。二来，庄先生和娘子是恩爱夫妻，他又是个有德行的名贤，我的才学连他万分之一都赶不上，怕娘子瞧不起我。三来，我家的行李还落在后头没到。我空手到这里，聘礼酒席的费用全没着落。为了这三件事，所以不成。’”
+妇人说：“这三件事都用不着担心。棺材又没生根，屋后还有间空着的破房，叫几个庄户人抬出去就是了。这就解决了一件。第二件，我先夫算哪门子有德行的名贤？当初连个家都治不好，闹出了休妻的事，人家都说他薄情寡德。</p><p>楚威王仰慕他的虚名，备厚礼请他做相国，他自知没那份本事，才逃到这里来。上个月他独自下山，碰上一个寡妇拿扇子扇坟，等坟土干了好嫁人。我丈夫就跟人家调情，抢过她的绢扇，替她扇土，还把扇子带了回来，叫我给撕碎了。临死那几天，我还为他生了一场气，谈得上什么恩爱！你家主人年轻好学，前程不可限量。何况他贵为王孙，我也是田氏王族的女儿，门当户对。今天他来到这里，是天给我们配下的姻缘。</p><p>
+至于第三件，聘礼酒席的开销，我自己就做得了主，谁来要聘礼？办桌酒席也算小事。我还攒下二十两私房银子，送给你主人做套新衣。你再去传个话，要是答应，今晚就是成婚的好日子，马上就成亲。”老仆收了二十两银子，回去禀告楚王孙。楚王孙只得依从。老仆把回话带给了妇人。
+妇人当即欢天喜地，脱下孝服，脸上重新敷粉，唇上又点了胭脂，换上一身颜色鲜亮的新衣。叫老仆雇来附近山里的庄户人，把装着庄子遗体的棺材抬到后面破屋里停放，打扫草堂，准备办喜酒。有诗为证——</p></div></div><div class="pair" id="jsty-02-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>俊俏孤孀別樣嬌，王孫有意更相挑。
+一鞍一馬誰人語？今夜思將快婿招。</p></div><div class="modern"><h4>白话 · 22</h4><p>俊俏的寡妇别有一番娇态，王孙既有意，她越发要去挑逗。
+当初是谁说的一鞍一马？今夜就想着招个称心的夫婿来。</p></div></div><div class="pair" id="jsty-02-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>是夜，那婆娘收拾香房，草堂內擺得燈燭輝煌，楚王孫簪纓袍服，田氏錦襖繡裙，雙雙立於花燭之下，一對男女，如玉琢金裝，美不可說。交拜已畢，千恩萬愛的，攜手入於洞房，吃了合巹杯。正欲上床解衣就寢，忽然楚王孫眉頭雙皺，寸步難移，登時倒於地下，雙手磨胸，只叫心疼難忍。</p></div><div class="modern"><h4>白话 · 23</h4><p>当晚，妇人收拾好卧房，草堂里点得灯烛辉煌。楚王孙冠缨礼袍，田氏锦袄绣裙，一双人儿立在花烛下，像是美玉雕成、黄金装扮的，好看得说不出来。两人交拜完毕，满怀恩爱，携手走进洞房，喝了交杯酒。正要上床宽衣歇息，忽然楚王孙双眉紧皱，一步也迈不动，立刻栽倒在地，双手揉着胸口，直叫心口疼得受不了。</p></div></div><div class="pair" id="jsty-02-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>田氏心愛王孫，顧不得新婚廉恥，近前抱住，替他撫摩，問其所以。王孫痛極不語，口吐涎沫，奄奄欲絕。老蒼頭慌做一堆。田氏道：「王孫平日曾有此症候否？」老蒼頭代言：「此症平日常有。或一二年發一次，無藥可治，只有一物，用之立效。」田氏急問：「所用何物？」老蒼頭道：「太醫傳一奇方，必得生人腦髓熱酒吞之，其痛立止。平日此病舉發，老殿下奏過楚王，撥一名死囚來，縛而殺之，取其腦髓。</p><p>今山中如何可得？其命合休矣！」田氏道：「生人腦髓，必不可致。第不知死人的可用得麼？」老蒼頭道：「太醫說，凡死未滿四十九日者，其腦尚未乾枯，亦可取用。」田氏道：「吾夫死方二十餘日，何不斫棺而取之？」老蒼頭道：「只怕娘子不肯。」田氏道：「我與王孫成其夫婦，婦人以身事夫，自身尚且不惜，何有於將朽之骨乎？」即命老蒼頭伏侍王孫，自己尋了砍柴板斧，右手提斧，左手攜燈，往後邊破屋中，將燈檠放於棺蓋之上，覷定棺頭，雙手舉斧，用力劈去。</p></div><div class="modern"><h4>白话 · 24</h4><p>田氏心疼王孙，顾不上新嫁娘的羞怯，赶上前去搂着他，替他揉胸口，问他怎么回事。王孙疼得说不出话，口吐白沫，眼看就要断气。老仆慌作一团。田氏问：“王孙平常犯过这病吗？”老仆替他答道：“这病平常就有，有时一两年发作一回，什么药也治不好。只有一样东西，用了立刻见效。”
+田氏忙问：“什么东西？”老仆说：“太医传过一个奇方，得用活人的脑髓，就着热酒吞下，疼痛立刻就止住。</p><p>往常一发病，老殿下就奏明楚王，拨个死囚来，绑起来杀了，取他的脑髓。如今在山里哪能弄到？看来我家主人该没命了！”田氏说：“活人的脑髓，肯定是弄不到了。不知道死人的能不能用？”老仆说：“太医说，凡是死了不满四十九天的，脑髓还没干，也能取来用。”
+田氏说：“我丈夫才死了二十多天，何不劈开棺材，取出来用？”老仆说：“只怕娘子不肯。”田氏说：“我已经跟王孙做了夫妻。妇人把一身都交给丈夫，连我自己都舍得，还在乎一副快烂的骨头吗？”</p><p>随即叫老仆照料王孙，自己找了把劈柴的板斧，右手提斧，左手提灯，走到后头破屋里，把灯台放在棺盖上，瞄准棺材大头，双手举斧，使劲劈了下去。</p></div></div><div class="pair" id="jsty-02-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>婦人家氣力單微，如何劈得棺開？有個緣故，那莊周是達生之人，不肯厚斂，桐棺三寸，一斧就劈去了一塊木頭，再一斧去，棺蓋便裂開了。只見莊生從棺內歎口氣，推開棺蓋，挺身坐起。田氏雖然心狠，終是女流，嚇得腿軟筋麻，心頭亂跳，斧頭不覺墜地。莊生叫：「娘子扶起我來。」那婆娘不得已，只得扶莊生出棺。莊生攜燈，婆娘隨後同進房來。婆娘心知房中有楚王孫主僕二人，捏兩把汗，行一步，反退兩步。</p><p>比及到房中看時，鋪設依然燦爛，那主僕二人，闃然不見。婆娘心下雖然暗暗驚疑，卻也放下了膽，巧言抵飾，向莊生道：「奴家自你死後，日夕思念。方才聽得棺中有聲響，想古人中多有還魂之事，望你復活，所以用斧開棺。謝天謝地，果然重生！實乃奴家之萬幸也！」莊生道：「多謝娘子厚意。只是一件，娘子守孝未久，為何錦襖繡裙？」婆娘又解釋道：「開棺見喜，不敢將凶服衝動，權用錦繡，以取吉兆。」</p><p>莊生道：「罷了！還有一節，棺木何不放在正寢，卻撇在破屋之內，難道也是吉兆？」婆娘無言可答。莊生又見杯盤羅列，也不問其故，教暖酒來飲。莊生放開大量，滿飲數觥。那婆娘不達時務，指望煨熱老公，重做夫妻，緊挨著酒壺，撒嬌撒癡，甜言美語，要哄莊生上床同寢。</p></div><div class="modern"><h4>白话 · 25</h4><p>妇人家力气小，怎么劈得开棺材？这里有个缘故。庄周看透了生死，不肯厚葬，用的是三寸厚的桐木棺材。一斧下去就削掉一块木头，再一斧，棺盖就裂了。只听庄子在棺材里叹了口气，一把推开棺盖，直挺挺坐了起来。田氏心再狠，到底是个女人，吓得腿发软，浑身发麻，心怦怦乱跳，斧头不知不觉掉在地上。
+庄子喊道：“娘子，扶我起来。”妇人没办法，只得把庄子扶出棺材。庄子提了灯，她跟在后面，一同往房里走。</p><p>她心知房里有楚王孙主仆两个，手心里直冒汗，往前走一步，倒往后退两步。等到房里一看，陈设依旧光彩夺目，主仆两个却无声无息地没了踪影。
+妇人心里暗暗惊疑，胆子倒壮了，编了一番话来遮掩，向庄子说：“自从你死了，我日夜想着你。刚才听见棺材里有响动，想到古时候常有还魂的事，一心盼着你活过来，这才拿斧头开棺。谢天谢地，你果真重生了！这真是我天大的福气！”庄子说：“多谢娘子一番好意。</p><p>只是有一件，娘子才守了几天孝，怎么就穿起锦袄绣裙来？”妇人又解释说：“开棺见喜，不敢穿丧服冲了喜气，暂且穿身锦绣衣裳，讨个吉利。”庄子说：“罢了！还有一件，棺材怎么没停在正屋，倒扔在破房子里？难道这也是讨吉利？”妇人一句也答不上来。
+庄子又看见摆了一桌杯盘，也不问缘故，就叫她烫酒来喝。他放开酒量，痛饮了几大杯。妇人还看不出眼前的情势，指望把丈夫的心捂热了，好重新做夫妻。她抱着酒壶紧挨过来，撒娇卖痴，说尽甜言蜜语，想哄庄子上床同睡。</p></div></div><div class="pair" id="jsty-02-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>莊生飲得酒大醉，索紙筆寫出四句：</p></div><div class="modern"><h4>白话 · 26</h4><p>庄子喝得大醉，要来纸笔，写下四句——</p></div></div><div class="pair" id="jsty-02-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>從前了卻冤家債，你愛之時我不愛。
+若重與你做夫妻，怕你巨斧劈開天靈蓋。</p></div><div class="modern"><h4>白话 · 27</h4><p>从前欠你的冤家债早已还清，如今你来爱我，我却不爱你了。
+要是再跟你做夫妻，就怕你的大斧劈开我的天灵盖。</p></div></div><div class="pair" id="jsty-02-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>那婆娘看了這四句詩，羞慚滿面，頓口無言。莊生又寫出四句：</p></div><div class="modern"><h4>白话 · 28</h4><p>妇人看了这四句诗，羞得满脸通红，一时说不出话。庄子又写了四句——</p></div></div><div class="pair" id="jsty-02-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>夫妻百夜有何恩？見了新人忘舊人。
+甫得蓋棺遭斧劈，如何等待扇干墳！</p></div><div class="modern"><h4>白话 · 29</h4><p>做了一百夜夫妻，有什么恩情？一见新人就忘了旧人。
+我这边棺盖刚合上，那边斧头就劈来了，哪还等得到拿扇子扇干坟土的那天！</p></div></div><div class="pair" id="jsty-02-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>莊生又道：「我則教你看兩個人。」莊生用手將外面一指，婆娘回頭而看，只見楚王孫和老蒼頭踱將進來，婆娘吃了一驚。轉身不見了莊生；再回頭時，連楚王孫主僕都不見了。那裏有什麼楚王孫、老蒼頭，此皆莊生分身隱形之法也。那婆娘精神恍惚，自覺無顏，解腰間繡帶，懸樑自縊，嗚呼哀哉！這到是真死了。莊生見田氏已死，解將下來，就將劈破棺木盛放了他，把瓦盆為樂器，鼓之成韻，倚棺而作歌。歌曰：</p></div><div class="modern"><h4>白话 · 30</h4><p>庄子又说：“我让你看两个人。”把手向外一指。妇人回头看去，只见楚王孙和老仆踱了进来。她吃了一惊，转身一看，庄子不见了。再回过头来，连楚王孙主仆也都不见了。哪里有什么楚王孙和老仆，这全是庄子分身隐形的法术。
+妇人神情恍惚，觉得再没脸见人，解下腰间的绣带，挂在梁上上了吊。唉，这回可真死了！庄子见田氏已死，把她解下来，就用那口劈破的棺材盛了她的尸身，拿个瓦盆当乐器，敲出节拍，靠着棺材唱起歌来。他唱道——</p></div></div><div class="pair" id="jsty-02-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>大塊無心兮，生我與伊。我非伊夫兮，伊非我妻。偶然邂逅兮，一室同居。大限既終兮，有合有離。人之無良兮，生死情移。真情既見兮，不死何為！伊生兮揀擇去取，伊死兮還返空虛。伊吊我兮，贈我以巨斧；我吊伊兮，慰伊以歌詞。斧聲起兮我復活，歌聲發兮伊可知！噫嘻，敲碎瓦盆不再鼓，伊是何人我是誰？</p></div><div class="modern"><h4>白话 · 31</h4><p>天地无心，生下了我和她。我本来不是她的丈夫，她本来也不是我的妻子。
+偶然间相遇，才同住到一间屋里。如今寿数到头，有合也就有离。
+人一旦没了良心，生死之间，情分就变了。真情实况既然已经显露，还活着做什么！
+她活着挑挑拣拣，有取有舍，死后又回到一片空无。
+她来吊我，送给我一柄大斧。我来吊她，拿这支歌安慰她。
+斧头一响，我活了过来。如今歌声响起，她可知道！
+唉，砸碎瓦盆，从此不再敲了。她到底是什么人，我又是谁？</p></div></div><div class="pair" id="jsty-02-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>莊生歌罷，又吟詩四句：</p></div><div class="modern"><h4>白话 · 32</h4><p>庄子唱完，又吟了四句诗——</p></div></div><div class="pair" id="jsty-02-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>你死我必埋，我死你必嫁。
+我若真個死，一場大笑話！</p></div><div class="modern"><h4>白话 · 33</h4><p>你死了，我一定把你埋葬。我死了，你一定另嫁。
+我要真死了，可就成了一场大笑话！</p></div></div><div class="pair" id="jsty-02-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>莊生大笑一聲，將瓦盆打碎，取火從草堂放起，屋宇俱焚，連棺木化為灰燼。只有《道德經》、《南華經》不毀，山中有人檢取，傳流至今。莊生遨遊四方，終身不娶。或雲遇老子於函谷關，相隨而去，已得大道成仙矣。詩云：</p></div><div class="modern"><h4>白话 · 34</h4><p>庄子大笑一声，砸碎瓦盆，从草堂点起一把火，把房屋烧了个干净，连棺材也化成了灰。只有《道德经》和《南华经》没烧毁，叫山里人捡去，流传至今。庄子从此遨游四方，终身没再娶妻。又有人说，他在函谷关遇上了老子，跟老子一同走了，已经得道成仙。诗里说——</p></div></div><div class="pair" id="jsty-02-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>殺妻吳起太無知，荀令傷神亦可嗤。
+請看莊生鼓盆事，逍遙無礙是吾師。</p></div><div class="modern"><h4>白话 · 35</h4><p>吴起杀妻，实在太糊涂，荀令君为亡妻伤透了神，也叫人好笑。
+请看庄子敲盆这件事，这份逍遥自在、毫无牵挂，值得我拜他为师。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B701.html#jsty-01">上一篇 · 俞伯牙摔琴谢知音</a> <a href="%E5%8D%B703.html#jsty-03">下一篇 · 王安石三难苏学士</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

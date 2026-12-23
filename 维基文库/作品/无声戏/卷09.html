@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无声戏 · 第九回 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">世情小说</div><h1>无声戏 · 第九回</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本回目录"><h2>本回目录</h2><ol><li><a href="#wsx-09">变女为儿菩萨巧</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-09">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F09&amp;oldid=1339909" target="_blank" rel="noopener noreferrer">核对本回原文</a></div><p class="edition">清 · 李渔，号笠翁。序署伪斋主人 · 据中文维基文库《無聲戲》目录固定修订 818823，序和十二回各据分回固定修订。原文按网页正文段落收录，卷末【評】及评语另列，保留异字和疑缺符号。未逐叶校勘刻本。此处单列本书，《连城璧》本编与外编各有自己的书目。对应篇的同文沿用本库已译句，按本回重分段，异文和新增文字另译。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="wsx-09" tabindex="-1"><p class="kicker">无声戏 · 第九回</p><h2>变女为儿菩萨巧</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E7%A5%88%E6%A2%A6%E6%B1%82%E5%AD%90">祈梦求子</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E7%9B%90%E5%9C%BA%E7%81%B6%E6%88%B7">盐场灶户</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E8%B5%88%E7%81%BE%E6%96%BD%E6%B5%8E">赈灾施济</a> / <a href="../../index.html#chapters?book=b-6ff71ba3450d28&amp;theme=%E5%AE%88%E4%BF%A1%E8%BF%98%E6%84%BF">守信还愿</a></p><div class="links"><a href="../../index.html#read?book=b-6ff71ba3450d28&amp;chapter=wsx-09">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%84%A1%E8%81%B2%E6%88%B2%2F09&amp;oldid=1339909" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-wsx-09">回本书目录</a> <a href="#contents">回本回目录</a></div><p class="meta">底本有阙文</p><section class="summary"><h3>篇章简介</h3><p>盐场富户施达卿吃斋求子二十年，六十大寿那晚梦见准提菩萨，得知自己放本取利太苛，须散去七八成家产接济穷人。他改了分利规矩，烧掉欠据，一见通房丫头怀孕便舍不得再捐。孩子生下来，接生婆竟分辨不出男女。施达卿再次梦见菩萨，被点破失信，才肯放粮救荒、施棺送药。依书中所述，随着家财散出，孩子逐渐显出男孩的特征，周岁取名奇生，后来做了知县、知州，家产也重新积到万两。</p></section><p class="note">第五段“用他不荆”按前文“用它不尽”译。第十三至十九段真言、咒语保留音译。第二十七段“孤？”字义未确，据上下文译作悲从中来，“不样”按“不祥”理解。第三十三段“欲语”按“俗语”译。第四十八段“还不祝”按“还不住”读，“几？？”所缺字无据，照留问号。第四十九段“必希不信”按“必稀。不信”断读，“卑田院”依收养贫民的悲田院译。</p><section class="texts"><h3>原文与逐段白话</h3><a href="#wsx-09-p51">跳到总评</a><div class="pair" id="wsx-09-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>詩云：夢兆從來貴反詳，夢凶得吉理之常。</p></div><div class="modern"><h4>白话 · 1</h4><p>有诗说，解梦向来讲究往反面想，梦见凶事，倒常常有吉事临门。</p></div></div><div class="pair" id="wsx-09-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>卻更有時明說與，不須寤後攪思腸。</p></div><div class="modern"><h4>白话 · 2</h4><p>可有时梦里也会把话说明白，叫你醒来用不着绞尽脑汁。</p></div></div><div class="pair" id="wsx-09-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>話說世上人做夢一事，其理甚不可解，為什麼好好地睡了去，就會見張見李，與他說起話、做起事來？那做張做李的人，若說不是鬼神，渺渺茫茫之中，那裡生出這許多形象？若說果是鬼神，那夢卻盡有不驗的，為什麼鬼神這等沒正經，等人睡去就來纏擾？或是醉人以酒，或是迷人以色，或是誘人以財，或是動人以氣，不但睡時攪人的精神，還到醒時費人的思索，究竟一些效驗也沒有，這是什麼緣故？要曉得鬼神原不騙人，是人自己騙自己。夢中的人，也有是鬼神變來的，也有是自己魂魄變來的。若是鬼神變來的，善則報之以吉，惡則報之以凶。</p></div><div class="modern"><h4>白话 · 3</h4><p>说起来，世上人做梦这件事，道理实在难解。好端端地睡着了，怎么就能看见张三李四，跟他们说起话、办起事来？你说那扮张三、扮李四的要不是鬼神，恍恍惚惚之间，哪儿冒出这么些人影来？你说真是鬼神，偏偏梦又多的是不应验的。鬼神怎么这么不正经，专等人睡下就来纠缠？一会儿拿酒把人灌醉，一会儿拿美色把人迷住，一会儿拿钱财引诱人，一会儿又激得人动气。睡着的时候搅得人心神不宁，醒了还要费心去琢磨，到头来一点也不灵。这又是什么缘故？要知道，鬼神本来不骗人，是人自己骗自己。梦里见的人，有的是鬼神变的，有的是自己魂魄变的。要是鬼神变的，你行善，就报给你个吉兆，你作恶，就报给你个凶兆。</p></div></div><div class="pair" id="wsx-09-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>或者凶反報之以吉，要轉他為惡之心；吉反報之以凶，要勵他為善之志。這樣的夢，後來自然會應了。若是自己魂魄變來的，他就不論你事之邪正，理之是非，一味只要阿其所好。你若所好在酒，他就變做劉伶、杜康，攜酒來與你吃；你若所好在色，他就變做西施、毛嬙，獻色來與你淫；你若所重在財，他就變做陶朱、猗頓，送銀子來與你用；你若所重在氣，他就變做孟賁、烏獲，拿力氣來與你爭。這叫做日之所思，夜之所夢，自己騙自己的，後來哪裡會應？我如今且說一個驗也驗得巧的，一個不驗也不驗得巧的，做個開場道末，以起說夢之端。</p></div><div class="modern"><h4>白话 · 4</h4><p>有时明明要遭祸，反倒报个吉兆，好让你回心转意，别再作恶。明明要得福，反倒报个凶兆，好让你越发下决心行善。这样的梦，后来总会应验。要是自己魂魄变的，它才不管你干的事正不正当、讲的理对不对，一门心思只想投你所好。你好酒，它就变成刘伶、杜康，提着酒来陪你喝。你好色，它就变成西施、毛嫱，献上美色来跟你寻欢。你看重钱财，它就变成陶朱公、猗顿那样的大富翁，送银子来给你花。你爱斗气，它就变成孟贲、乌获那样的大力士，来跟你比个高低。这就叫白天想什么，夜里就梦见什么。自己骗自己，后来哪能应验？我如今姑且讲两个故事，一个应验得巧，一个没应验，偏也巧得很，权当戏台上末角开场说的那番话，引出今天这场说梦来。</p></div></div><div class="pair" id="wsx-09-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>當初有個皮匠，一貧徹骨，終日在家堂香火面前燒香禮拜道：「弟子窮到這個地步，一時怎麼財主得來？你就保佑我生意亨通，每日也不過替人上兩雙鞋子，打幾個鞍頭，有什麼大進益？只除非保佑我掘到一窖銀子，方才會發積。就不敢指望上萬上千，便是幾百、幾十兩的橫財也見賜一主，不枉弟子哀告之誠。」終日說來說去，只是這幾句話。忽一夜就做起夢來，有一個人問他道：「聞得你要掘窖，可是真的麼？」</p><p>皮匠道：「是真的。」那人道：「如今某處地方有一個窖在那裡，你何不去掘了來？，」皮匠道：「底下有多少數目？」那人道：「不要問數目，只還你一世用它不盡就是了。」皮匠醒來，不勝之喜，知道是家堂香火見他禱告志誠，曉得那裡有藏，教他去起的了。等得到天明，就去辦了三牲，請了紙馬，走到夢中所說的地方，祭了土地，方才動土。掘下去不上二尺，果然有一個蒲包，捆得結結實實，皮匠道：「是了，既然應了夢，決不止一包。</p><p>如今不但幾十、幾百，連上千、上萬都有了。」及至提起來，一包之下，並無他物，那包又是不重的，皮匠的高興先掃去一半了。再拿來解開一看，卻是一蒲包的豬鬃。皮匠大駭，欲待丟去，又思量道：「豬鬃是我做皮匠的本錢，怎好暴棄天物。」就拿回去穿線縫鞋，後來果然一世用他不荊這或者是因他自生妄想，魂魄要阿其所好，信口教他去起窖，偶然撞著的；又或者是神道因他聒絮得厭煩，有意設這個巧法，將來回覆他的，總不可知。這一個是不驗的巧處了，如今卻說那驗得巧的。</p></div><div class="modern"><h4>白话 · 5</h4><p>从前有个皮匠，穷得叮当响，成天在自家堂上供的神位前烧香礼拜，念叨着：“弟子穷到这分上，怎么才能一下子变成财主？就算您保佑我生意兴隆，一天也不过替人上两双鞋底，打几个马鞍，能多赚几个钱？除非保佑我挖到一窖银子，我才能发家。上万上千两不敢指望，就算几百、几十两的横财，也赏我一笔，才不辜负弟子这片苦苦哀求的诚心。”翻来覆去，成天只是这几句。
+忽然一天夜里，他做了个梦，有个人问他：“听说你想挖一窖财宝，是真的吗？”</p><p>皮匠说：“真的。”那人说：“如今某处就埋着一窖，你怎么不去挖来？”皮匠问：“底下有多少？”那人说：“别问多少，管保你一辈子也用不完就是了。”皮匠醒来，乐得不得了，认定是自家供的神灵见他祷告得诚心，知道哪里埋着宝，叫他去取了。
+等到天亮，他备齐了三牲，买了纸马，赶到梦里说的地方，先祭过土地神，这才动土。往下挖不到两尺，果然有个蒲草包，捆得严严实实。皮匠说：“对了！</p><p>既然应了梦，决不会只有一包。这下何止几十、几百两，连上千上万两都有了！”提起来一看，包底下什么也没有，手里这包又轻飘飘的，皮匠先就扫了一半兴。再解开一瞧，原来是一包猪鬃！皮匠吃了一惊，想扔了它，转念一想：“猪鬃是我这皮匠吃饭的本钱，怎么好白白糟蹋了？”便拿回去穿线缝鞋，后来果然用了一辈子也没用完。
+也许是他自己胡思乱想，魂魄要投他所好，随口指个地方叫他去挖，恰好撞上了。</p><p>也许是神灵让他唠叨烦了，有意想出这巧妙的法子来答复他。究竟怎样，谁也不知道。这一回虽没照他的心愿应验，偏也巧得很。如今再说那应验得巧的。</p></div></div><div class="pair" id="wsx-09-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>杭州西湖上有個於墳，是少保于忠肅公的祠墓。凡人到此求夢，再沒有一個不奇驗的。每到科舉年，他的祠堂竟做了個大歇店。清晨去等的才有牀，午前去的就在地下打鋪，午後去的，連屋角頭也沒得蹲身，只好在階簷底下、亂草叢中打幾個嗑睡而已。那一年有同寓的三個舉子，一齊去祈夢，分做三處宿歇。次日得了夢兆回來，各有憂懼之色，你問我不說，我問你不言。直到晚間吃夜飯，居停主人道：「列位相公各得何夢？」三人都攢眉蹙額道：「夢兆甚是不祥。」主人道：「夢凶得吉，從來之常，只要詳得好。你且說來，待我詳詳看。」</p></div><div class="modern"><h4>白话 · 6</h4><p>杭州西湖边有座于坟，是于少保于忠肃公的祠堂和坟墓。凡到这里来求梦的，就没有一个不说灵验得出奇的。每逢科考那年，祠堂简直成了大客店。一清早去等着的才有床位，快到中午去的就得打地铺，午后才去，连屋角落里也没处蹲，只好在台阶上、屋檐下、乱草丛里打几个盹罢了。那一年，住在同一家客店的三个考生一起去求梦，分在三处过夜。第二天得了梦兆回来，个个忧心忡忡，你问我，我不说，我问你，你也不吭声。直到晚上吃饭，房东问：“各位相公都做了什么梦？”三人一起皱起眉头说：“梦兆很不吉利。”房东说：“梦里见凶，醒来得吉，向来是常事，关键是得解得好。你们说来，我试着解一解。”</p></div></div><div class="pair" id="wsx-09-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>內中有一個道：「我夢見于忠肅公親手遞個象棋與我，我拿來一看，上面是個『卒』字，所以甚是憂慮。卒者死也，我今年不中也罷了，難道還要死不成？」那二人聽見，都大驚大駭起來，這個道：「我也是這個夢，一些不差。」那個又道：「我也是這個夢，一些不差。」三人愁做一堆，起先去祈夢，原是為功名；如今功名都不想，大家要求性命了。主人想了一會道：「這樣的夢，須得某道人詳，才解得出，我們一時解它不來。」</p></div><div class="modern"><h4>白话 · 7</h4><p>其中一个说：“我梦见于忠肃公亲手递给我一枚象棋子。我接过来一看，上面是个‘卒’字，所以愁得很。‘卒’就是死呀！我今年考不中也就罢了，难道还要把命送了不成？”另两个听了，都大惊失色。这个说：“我做的也是这个梦，一点不差！”那个也说：“我做的也是这个梦，一点不差！”三个人愁成了一团。当初求梦为的是功名，如今连功名也不想了，一个个只求保命。房东想了一会儿，说：“这样的梦，得请某位道人来解才解得开，我们一时半会儿还真解不了。”</p></div></div><div class="pair" id="wsx-09-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>三人都道：「那道人住在哪裡？」主人道：「就在我這對門，只有一河之隔。他平素極會詳夢，你們明日去問他，他自然有絕妙的解法。」三人道：「既在對門，何須到明日，今晚便去問他就是了。」主人道：「雖隔一河，無橋可度，兩邊路上俱有柵門，此時都已鎖了，須是明日才得相見。</p></div><div class="modern"><h4>白话 · 8</h4><p>三人忙问：“那位道人住在哪里？”房东说：“就在我家对门，只隔着一条河。他平常最会解梦，你们明天去问他，准有个绝妙的解法。”三人说：“既然就在对门，还等什么明天，今晚去问他就是了。”房东说：“虽说只隔一条河，河上却没桥，两头路上都有栅门，这时候早锁了，得等明天才见得着他。”</p></div></div><div class="pair" id="wsx-09-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>三人之中有兩個性緩的，有一個性急的，性緩的竟要等到明日了，那性急的道：「這河裡水也不深，今晚便待我涉過水去，央他詳一詳，少不得我的吉凶就是你們的禍福了，省得大家睡不著。」說完，就脫了衣服，獨自一人走過水去，敲開道人的門，把三人一樣的夢說與他詳。道人道：「這等夜靜更深，柵門鎖了，相公從哪裡過來的？」此人道：「是從河裡走過來的。」道人道：「這等，那兩位過來不曾？」</p><p>祈夢的道：「他們都不曾來。」道人大笑道：「這等，那兩位都不中，單是相公一位中了。」此人道：「同是一樣的夢，為什麼他們不中，我又會中起來？」道人道：「這個『卒』字，既是棋子上的，就要到棋子上去詳了。從來下象棋的道理，卒不過河，一過河就好了。那兩位不肯過河，自然不中；你一位走過河來，自然中了，有什麼疑得？」此人聽見，雖說他詳得有理，心上只是有些狐疑，及至掛出榜來，果然這個中了，那兩個不中。</p><p>可見但凡夢兆，都要詳得好，鬼神的聰明，不是顯而易見的，須要深心體認一番，方才揣摩得出，這樣的夢是最難詳的了；卻一般有最易詳的，明明白白，就像與人說話一般，這又是一種靈明，總則要同歸於驗而已。</p></div><div class="modern"><h4>白话 · 9</h4><p>三人里头两个慢性子，一个急性子。慢性子的打算等明天再说，急性子的却说：“这河里的水也不深，今晚就让我蹚过去，求他解一解。我的吉凶也就是你们的祸福，省得大家一晚上睡不着。”说完，脱了衣服，独自蹚过河去，敲开道人的门，把三人做的一模一样的梦说给他听，请他解说。道人问：“这么深更半夜，栅门都锁上了，相公打哪儿过来的？”他说：“从河里走过来的。”道人说：“那么，另外两位过来了没有？”</p><p>求梦的说：“他们都没来。”道人大笑道：“这么说，那两位都考不中，单单相公你一个人中了！”
+那人说：“做的明明是同一个梦，怎么他们不中，我倒能中？”道人说：“这个‘卒’字既然写在棋子上，解梦也得从棋子上想。下象棋向来有个道理，卒子就怕过不了河，一过河就好办了。那两位不肯过河，自然考不中。你一个人走过河来，自然考中了。还有什么可疑心的？”那人听了，虽说道人解得在理，心里多少还有些疑惑。</p><p>等榜一挂出来，果然他中了，那两个没中。
+可见凡是梦兆，都得解得好。鬼神的聪明，哪儿是叫人一眼就看得透的？得用心体会一番，才揣摩得出。这样的梦最难解。可也有一类最容易解的，明明白白，就跟当面说话一样，这又是鬼神的另一种灵妙。说到底，都是要应验的。</p></div></div><div class="pair" id="wsx-09-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>萬曆初年，揚州府泰州鹽場裡，有個灶戶叫做施達卿。原以燒鹽起家，後來發了財，也還不離本業，但只是發本錢與別人燒，自己坐收其利。家資雖不上半萬，每年的出息倒也有數千，這是什麼緣故？只因灶戶裡面，赤貧者多，有家業者少，鹽商怕他賴去，不肯發大本與他；達卿原是同伙的人，哪一個不熟？只見做人信實的，要銀就發，不論多寡，人都要圖他下次，再沒有一個賴他的。只是利心太重，燒出鹽來，除使用之外，他得七分，燒的只得三分。家中又有田產屋業，利上盤起利來，一日富似一日，灶戶裡邊，只有他這個財主。古語道得好：地無砂，赤土為佳。</p></div><div class="modern"><h4>白话 · 10</h4><p>万历初年，扬州府泰州盐场里有个靠煮盐为生的灶户，名叫施达卿。他原是煮盐起的家，后来发了财，仍旧没离开老本行，只是把本钱放给别人去煮，自己坐着分利。家产还不到五千两，每年倒有几千两进账。这是什么缘故？只因灶户当中一贫如洗的多，有家底的少，盐商怕他们赖账，不肯给大笔本钱。达卿原是他们的同行，哪一个不熟？看准了为人老实守信的，要银子就给，多少不论。大伙儿都指望着下回还找他拿钱，倒没一个赖他的。只是他贪利的心太重，煮出盐来，除去开销，赚的钱他拿七成，煮盐的人只得三成。家里又有田有房，利滚着利，一天比一天富。灶户里头，就出了他这么一个财主。古话说得好，地里没有好砂，红土便算上品了。</p></div></div><div class="pair" id="wsx-09-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>海邊上有這個富戶，哪一個不奉承他？夫妻兩口，享不盡素封之樂。只是一件，年近六十，尚然無子。其妻向有醋癖，五十歲以前不許他娶小，只說自己會生，誰想空心蛋也不曾生一個。直到七七四十九歲之後，天癸已絕，曉得沒指望了，才容他討幾個通房。達卿雖不能夠肆意取樂，每到經期之後，也奉了欽差，走去下幾次種。卻也古怪，那些通房在別人家就像雌雞、母鴨一般，不消家主同裳共枕，只是說話走路之間，得空偷偷摸摸，就有了胎；走到他家，就是閹過了的豬，揭過了的狗，任你翻來覆去，橫困也沒有，豎困也沒有，秋生冬熟之田，變做春夏不毛之地，達卿心上甚是憂煎。</p></div><div class="modern"><h4>白话 · 11</h4><p>海边上出了这么个富户，谁不来巴结他？夫妻俩虽没封爵，享的福跟封君一样，享也享不尽。只有一件憾事，眼看快六十岁了，还没个儿子。他老婆向来爱吃醋，五十岁以前不许他纳妾，总说自己会生，谁知连个空心蛋也没下过。直到七七四十九岁一过，月经断了，知道自己没指望了，才许他收几个通房丫头。达卿虽说不能随心所欲地取乐，可每逢丫头们月经过后，也都奉了老婆大人的旨意，去播几回种。说来也怪，通房丫头在别人家，就跟母鸡母鸭似的，用不着主人陪她同床共枕，平常说话走路的工夫，得空偷偷摸摸来上一回，就怀上了。到了他家，却成了骟过的猪、阉过的狗，任凭你翻来覆去，横着睡也没有，竖着睡也没有。原本秋天长、冬天熟的田地，变得一春一夏连根草也不长。达卿心里愁煎得很。</p></div></div><div class="pair" id="wsx-09-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>他四十歲以前聞得人說，准提菩薩感應極靈，凡有吃他的齋、持他的咒的，只不要祈保兩事，求子的只求子，求名的只求名，久而久之，自有應驗。他就發了一點虔心，志志誠誠鑄一面准提鏡，供在中堂。每到齋期，清晨起來對著鏡子，左手結了金剛拳印，右手持了念珠，第一誦淨法界真言二字道：</p></div><div class="modern"><h4>白话 · 12</h4><p>他还不到四十岁时，听人说准提菩萨极灵验，凡是为菩萨吃斋、持咒的，只要别一求就求两件事，求子的单求子，求功名的单求功名，日子一久，自然会应验。他便动了虔诚之心，恭恭敬敬地铸了一面准提镜，供在正厅里。每逢斋日，一早起来，便对着镜子，左手结成金刚拳印，右手拿着念珠，先念两个字的净法界真言。</p></div></div><div class="pair" id="wsx-09-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>唵嚂。</p></div><div class="modern"><h4>白话 · 13</h4><p>唵嚂。</p></div></div><div class="pair" id="wsx-09-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>念了二十一遍。第二誦護身真言三字道：</p></div><div class="modern"><h4>白话 · 14</h4><p>一连念上二十一遍。接着念三个字的护身真言。</p></div></div><div class="pair" id="wsx-09-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>唵嚙臨。</p></div><div class="modern"><h4>白话 · 15</h4><p>唵啮临。</p></div></div><div class="pair" id="wsx-09-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>也是二十一遍。第三誦大明真言七字道：</p></div><div class="modern"><h4>白话 · 16</h4><p>也是二十一遍。第三样念七个字的大明真言。</p></div></div><div class="pair" id="wsx-09-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>唵麼抳缽訥銘吽。</p></div><div class="modern"><h4>白话 · 17</h4><p>唵么抳钵讷铭吽。</p></div></div><div class="pair" id="wsx-09-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>一百零八遍。第四才誦准提咒二十七字道：</p></div><div class="modern"><h4>白话 · 18</h4><p>一共念一百零八遍。第四样才念二十七个字的准提咒。</p></div></div><div class="pair" id="wsx-09-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>南無颯哆喃三藐三菩提、俱胝喃、怛你也他、唵折隸主隸、准提娑婆訶。</p></div><div class="modern"><h4>白话 · 19</h4><p>南无飒哆喃三藐三菩提、俱胝喃、怛你也他、唵折隶主隶、准提娑婆诃。</p></div></div><div class="pair" id="wsx-09-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>也是一百零八遍。然後念一首偈道：</p></div><div class="modern"><h4>白话 · 20</h4><p>同样念一百零八遍。随后还要念一首偈子。</p></div></div><div class="pair" id="wsx-09-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>稽首皈依蘇悉帝，頭面頂禮七俱胝。</p></div><div class="modern"><h4>白话 · 21</h4><p>我叩头皈依苏悉帝，五体投地，礼敬七俱胝。</p></div></div><div class="pair" id="wsx-09-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>我今稱贊大准提，惟願慈悲垂加護。</p></div><div class="modern"><h4>白话 · 22</h4><p>我今天称颂大准提菩萨，只求您大发慈悲，保佑我。</p></div></div><div class="pair" id="wsx-09-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>諷誦完了，就把求子的心事禱告一番，叩首數通已畢，方才去吃飯做事。</p></div><div class="modern"><h4>白话 · 23</h4><p>念完了，再把自己求子的心愿祷告一番，连叩了好几回头，这才去吃饭做事。</p></div></div><div class="pair" id="wsx-09-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>那准提齋每月共有十日，哪十日？</p></div><div class="modern"><h4>白话 · 24</h4><p>这准提斋每个月一共要吃十天，是哪十天呢？</p></div></div><div class="pair" id="wsx-09-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>初一、初八、十四、十五、十八、廿三、廿四、廿八、廿九、三十。若還月小，就把廿七日預補了三十。又有人恐怕瑣瑣碎碎記它不清，將十個日子編做兩句話道：一八四五八，三四八九十。</p></div><div class="modern"><h4>白话 · 25</h4><p>初一、初八、十四、十五、十八、二十三、二十四、二十八、二十九、三十。碰上小月，就提前在二十七那天补上三十这一天。又有人怕日子太零碎，记不清楚，便把这十个日子编成两句口诀，叫作“一八四五八，三四八九十”。</p></div></div><div class="pair" id="wsx-09-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>只把這兩句念得爛熟，自然不會忘了。只是一件，這個准提菩薩是極會磨煉人的，偏是不吃齋的日子再撞不著酒筵；一遇了齋期，便有人情他赴席。那吃齋的人，清早起來心是清的，自然記得，偏沒人請他吃早酒；到了晚上，百事分心，十個九個都忘了，偏要撞著頭腦，遇著葷腥，自然下箸，等到忽然記起的時節，那魚肉已進了喉嚨，下了肚子，挖不出了。獨有施達卿專心致志，自四十歲上吃起，吃到六十歲，這二十年之中，再不曾忘記一次，怎奈這樁求子的心事再遂不來。</p></div><div class="modern"><h4>白话 · 26</h4><p>只要把这两句念得滚瓜烂熟，自然就忘不了。可有一样，这位准提菩萨最会磨炼人。赶上不用吃斋的日子，偏偏一次酒席也碰不上，一到斋日，就有人来请你赴宴。吃斋的人清早起来头脑清醒，自然记得，偏没人请他喝早酒。到了晚上，叫百般杂事一分心，十个倒有九个忘了，偏偏这时候酒席撞上门来，见了荤腥，自然就伸筷子。等猛地想起来，鱼呀肉呀早过了喉咙，下了肚子，抠也抠不出来了。唯独施达卿一心一意，从四十岁吃到六十岁，整整二十年，连一次也没忘过。无奈他想求个儿子，始终没能如愿。</p></div></div><div class="pair" id="wsx-09-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>那一日是他六十歲的壽誕，起來拜過天地，就對著准提鏡子哀告道：「菩薩，弟子皈依你二十年，日子也不少了；終日燒香禮拜，頭也嗑得夠了；時常苦告哀求，話也說得煩了。就是我前世的罪多孽重，今生不該有子，難道你在玉皇上帝面前，這個小小份上也講不來？如今弟子絕後也罷了，只是使二十年虔誠奉佛之人，依舊做了無祀之鬼，那些向善不誠的都要把弟子做話柄，說某人那樣志誠尚且求之不得，可見天意是挽回不來的。則是弟子一生苦行不唯無益，反開世人謗佛之端，絕大眾皈依之路，弟子來生的罪業一發重了。還求菩薩舍一舍慈悲，不必定要寧馨之子，富貴之兒，就是癡聾喑啞的下賤之坯，也賜弟子一個，度度種也是好的。」說完，不覺孤？起來竟要放聲大哭，只因是個壽日，恐怕不樣，哭出聲來，又收了進去。</p></div><div class="modern"><h4>白话 · 27</h4><p>那天是他六十大寿。他起身拜过天地，便对着准提镜哀求道：“菩萨，弟子皈依您二十年，日子也不短了。成天烧香礼拜，头也磕得够多了。三天两头苦苦哀求，话也说得叫人听烦了。就算我上辈子罪孽深重，这辈子命里不该有儿子，难道您在玉皇大帝跟前，连这么一点情也说不上？如今弟子断子绝孙也就罢了，可叫一个诚心奉佛二十年的人，到头来还是做个没人祭祀的孤魂野鬼，那些向善的心不诚的人，都要拿弟子当话柄，说某人那样虔诚尚且求不到，可见天意是挽回不了的。</p><p>那我这辈子苦苦修行，非但没半点好处，反倒开了个头，叫世人毁谤佛法，断了大伙儿皈依佛门的路。弟子下辈子的罪孽岂不更重了？还求菩萨发发慈悲，倒也不指望非得是个出众的好孩子，将来能大富大贵，就算是个痴的、聋的、哑的，生来命贱，也请赏弟子一个，哪怕只够传个种也好。”说完，不觉悲从中来，简直要放声大哭。只因是自己的寿日，怕不吉利，哭声刚出口，又咽了回去。</p></div></div><div class="pair" id="wsx-09-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>及至到晚，壽酒吃過了，賀客散去了，老夫妻睡做一牀，少不得在被窩裡也做一做生日。睡到半夜，就做起夢來，也像日間對著鏡子呼冤叫屈，日間收進去的哭聲此時又放出來了。</p></div><div class="modern"><h4>白话 · 28</h4><p>到了晚上，寿酒喝完，贺客散去，老两口睡在一张床上，免不了在被窝里也过上一回生日。睡到半夜，他就做起梦来，仍像白天那样对着镜子喊冤叫屈，白天咽下去的哭声，这会儿也放开了。</p></div></div><div class="pair" id="wsx-09-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>正哭到傷心之處，那鏡子裡竟有人說起話來道：「不要哭，不要哭，子嗣是大事，有只是有，沒有只是沒有，難道像那騙孩童的果子一般，見你哭得凶，就遞兩個與你不成？」達卿大駭，走到鏡子面前仔細一看，竟有一尊菩薩盤膝坐在裡邊。達卿道：「菩薩，方才說話的就是你麼？」菩薩道：「正是。」達卿就跪下來道：「這等，弟子的後嗣畢竟有沒有，倒求菩薩說個明白，省得弟子癡心妄想。」菩薩道：「我對你說，凡人『妻財子祿』四個字，是前生分定的，只除非高僧轉世，星宿現形，方才能夠四美俱備，其餘的凡胎俗骨，有了幾樁，定少幾樁，哪裡能夠十全？</p><p>你當初降生之前，只因貪嗔病重，討了『妻財』二字竟走，不曾提起『子祿』來，那生靈簿上不曾注得，所以今生沒有。我也再三替你挽回，怎奈上帝說你利心太重，刻薄窮民，雖有二十年好善之功，還准折不得四十載貪刻之罪，哪裡來得子來？後嗣是沒有的，不要哄你。」達卿慌起來道：「這等，請問菩薩，可還有什麼法子，懺悔得來麼？」菩薩道：「懺悔之法盡有，只怕你拚不得。」達卿道：「弟子年已六十，死在眼前，將來莫說田產屋業都是別人的，就是這幾根骨頭，還保不得在土裡土外，有什麼拚不得？」</p><p>菩薩道：「大眾的俗語說得好：『酒病還須仗酒醫。』你的罪業原是財上造來的，如今還把財去懺悔。你若拼得盡著家私拿來施捨，又不可被人騙去，務使窮民得沾實惠，你的家私十分之中散到七八分上，還你有兒子生出來。」達卿稽首道：「這等，弟子謹依法旨，只求菩薩不要失信。」菩薩道：「你不要叮囑我，只消叮囑自家。你若不失信，我也決不失信。」說完，達卿再朝鏡子一看，菩薩忽然不見了。</p></div><div class="modern"><h4>白话 · 29</h4><p>正哭到伤心处，镜子里竟有人开口了：“别哭，别哭！子嗣是件大事，有就是有，没有就是没有。难道跟拿来哄孩子的果子一样，见你哭得凶，就塞两个给你不成？”达卿吃了一惊，凑到镜子跟前仔细一看，里头竟盘腿坐着一尊菩萨。达卿问：“菩萨，刚才说话的就是您吗？”菩萨说：“正是。”达卿连忙跪下说：“那么，弟子到底有没有后代，还求菩萨明白告诉我，省得我痴心妄想。”
+菩萨说：“我告诉你，凡人命里的‘妻、财、子、禄’四个字，都是上辈子分派好了的。</p><p>除非是高僧转世、星宿下凡，才能四样福气都占全。其余的凡夫俗子，得了几样就得缺几样，哪里能够十全十美？当初你投生之前，贪心、嗔心这两样毛病太重，讨了‘妻、财’两个字就走，压根儿没提‘子、禄’。生灵簿上没给你记，所以这辈子就没有。我也一再替你求过情，无奈上帝说你太贪利，待穷人太刻薄，虽有二十年好善的功劳，还抵不了四十年贪婪刻薄的罪过，哪儿来的儿子？我不哄你，你命里是没后代的。”</p><p>
+达卿慌了，说：“那请问菩萨，还有什么法子能让我忏悔赎罪吗？”菩萨说：“法子尽有，就怕你舍不得。”达卿说：“弟子已经六十岁，眼看就要死了。到时候别说田地房屋全是人家的，就这几根骨头，还不知道能不能埋进土里呢，有什么舍不得的？”菩萨说：“大伙儿常说得好，‘喝酒落下的病，还得靠酒来医’。你的罪孽原是为了钱财造下的，如今还得拿钱财来赎。你要是豁得出去，把全副家当都拿来施舍，又能不让人骗走，务必叫穷人真得着好处，等你十成家产散到七八成，我保你生出儿子来。”</p><p>达卿叩头说：“那弟子一定遵照您的吩咐去办，只求菩萨别失信。”菩萨说：“你用不着叮嘱我，只管叮嘱你自己。只要你不失信，我也决不失信。”话音刚落，达卿再朝镜子里一看，菩萨忽然不见了。</p></div></div><div class="pair" id="wsx-09-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>正在驚疑之際，被妻子翻身礙醒，才曉得是南柯一夢。心上思量道：「我說在菩薩面前哀懇二十年，不見一些影響，難道菩薩是沒耳朵的？如今這個夢分明是直捷回音了，難道還好不信？無論夢見的是真菩薩，假菩薩，該懺悔，不該懺悔，總則我這些家當將來是沒人承受的，與其死了待眾人瓜分，不如趁我生前散去。」主意定了，次日起來就對鏡子拜道：「蒙菩薩教誨的話，弟子句句遵依，就從今日做起，菩薩請看。」</p><p>拜完了，教人去傳眾灶戶來，當面吩咐：「從今以後，燒鹽的利息要與前相反，你們得七分，我得三分。以前有些陳帳，你們不曾還清的，一概蠲免。」就尋出票約來，在准提鏡前，一火焚了。又吩咐眾人：「以後地方上凡有窮苦之人，荒月沒飯吃的，冬天沒棉襖穿的，死了沒棺材盛的，都來對我講，我察得是實，一一舍他，只不可假裝窮態來欺我；就是有什麼該砌的路，該修的橋，該起建的廟宇，只要沒人侵欺，我只管捐資修造，煩列位去傳諭一聲。」</p><p>眾人聽見，不覺歡聲震天，個個都念幾聲「阿彌陀佛」而去。不曾傳諭得三日，達卿門前就捱擠不開，不是求米救飢的，就是討衣遮寒的；不是化磚頭砌路的，就是募石板修橋的；至於募緣抄化的僧道，討飯求丐的乞兒，一發如蜂似蟻，幾十雙手還打發不開。達卿胸中也有些涇渭，緊記了菩薩吩咐不可被人騙去的話，宗宗都要自己查劾得確，方才施捨與他；那些假公濟私的領袖，一個也不容上門。</p></div><div class="modern"><h4>白话 · 30</h4><p>他正惊疑不定，被妻子翻身一碰，醒了过来，这才知道原来是一场梦。心里想：“我还说，在菩萨面前苦苦哀求了二十年，怎么一点动静也没有，难道菩萨不长耳朵？如今这个梦分明就是当面给我的答复，哪还能不信？不管梦见的是真菩萨、假菩萨，我该不该忏悔，反正这份家当将来没人继承。与其死后让众人瓜分，还不如趁着我活着的时候散了。”
+拿定主意，第二天一起来，就对着镜子拜道：“蒙菩萨教诲，弟子句句照办。</p><p>就从今天做起，请菩萨看着。”拜完，叫人去把灶户们都请来，当面告诉他们：“从今往后，煮盐分利的规矩跟从前倒过来，你们拿七成，我拿三成。从前没还清的旧账，一概免了。”当下就找出借据契约，在准提镜前一把火烧了。又吩咐大伙儿：“往后本地凡有穷苦人，青黄不接时没饭吃的，冬天没棉袄穿的，死了没棺材装的，都来告诉我。我查明属实，一一接济。只是不许装穷来骗我。就是有什么该铺的路、该修的桥、该盖的庙，只要没人从中侵吞哄骗，我只管出钱修造。</p><p>烦各位替我传个话。”
+大伙儿一听，顿时欢声震天，人人念着几声“阿弥陀佛”去了。话传出去不到三天，达卿门前就挤得水泄不通。不是来求米救饥，就是来讨衣御寒，不是为铺路化缘募砖，就是为修桥募捐石板。至于四处化缘的和尚、道士，讨饭求乞的叫花子，更是成群结队，跟蜂蚁似的，有几十双手也打发不过来。达卿心里倒也分得清是非，牢牢记着菩萨吩咐他别上当的话，件件都要亲自查个确实，才肯施舍。那些借着办善事给自己捞好处的带头人，一个也不许上门。</p></div></div><div class="pair" id="wsx-09-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>他那時節的家私，齊頭有一萬，捨得一年有餘，也就去了二千。</p></div><div class="modern"><h4>白话 · 31</h4><p>那时候他的家产正好有一万两，施舍了一年多，就花掉了两千两。</p></div></div><div class="pair" id="wsx-09-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>忽然有個通房，焦黃精瘦，生起病來，茶不要，飯不貪，只想酸甜的東西吃，達卿知道是害喜了。問她經水隔了幾時，通房道：「三個月不洗身上了。」達卿喜歡得眼閉口開，不住嘻嘻地笑。先在菩薩面前還個小小願心，許到生出的時節做四十九日水陸道場，拜酬佛力。那些勸做善事的人，聞得他有了應驗，一發踴躍前來。起先的募法還是論錢論兩的多，到此時募緣的眼睛忽然大了，多則論百，少則論十，要拿住他施捨。</p></div><div class="modern"><h4>白话 · 32</h4><p>忽然有个通房丫头脸色蜡黄，瘦成一把骨头，病了起来。茶也不要，饭也不想，只馋些又酸又甜的东西。达卿知道她是害喜了，便问她多久没来月经。那丫头说：“身上有三个月没来了。”达卿喜得眼睛眯成了缝，嘴巴合不拢，一个劲儿嘻嘻地笑。先在菩萨面前还了个小愿，又许下等孩子一落地，就做四十九天水陆道场，答谢佛恩。那些来劝他做善事的人听说有了应验，越发争先恐后地找上门来。当初募捐，多半是一钱一两地募。到了这会儿，来化缘的眼界忽然高了，多的开口就上百两，少的也要几十两，非要吃定了他，逼他捐出这笔钱不可。</p></div></div><div class="pair" id="wsx-09-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>若還少了，寧可不要，竟像達卿通房的身孕是他們做出來的一般。眾人道：「他要生兒子，畢竟有求於我。」他又道：「我有了兒子，可以無求於人。」達卿起先的善念，雖則被菩薩一激而成，卻也因自己無子，只當拿別人的東西來撒漫的。此時見通房有了身孕，心上就躊躇起來道：「明日生出來的無論是男是女，總是我的骨血，就作是個女兒，我生平只有半子，難道不留些奩產嫁她？萬一是個兒子，少不得要承家守業，東西散盡了，教他把什麼做人家？菩薩也是通情達理的，既送個兒子與我，難道教他呷風不成？況且我的家私也散去十分之二，譬如官府用刑，說打一百，打到二三十上也有饒了的，菩薩以慈悲為本，決不求全責備，我如今也要收兵了。」從此以後，就用著欲語二句：</p></div><div class="modern"><h4>白话 · 33</h4><p>少了宁可不要，简直像达卿的通房丫头怀上孩子，全是他们出的力。大伙儿想：“他要生儿子，总归有求于我。”他却想：“我有了儿子，就可以不求人了。”达卿当初的善心虽说是让菩萨给激出来的，却也因为自己没儿子，花起钱来只当是在挥霍人家的东西。如今见通房丫头有了身孕，心里就犯起了嘀咕：“将来生下来，无论男女，总是我的亲骨肉。哪怕是个女儿，我一辈子也就得了这么半个儿子，难道不给她留点儿田产做嫁妆？万一是儿子，少不得要继承家业。东西全散光了，叫他拿什么过日子？菩萨也是通情达理的，既然送个儿子给我，难道叫他喝西北风不成？况且我的家产也散出去两成了。譬如官府动刑，说要打一百板子，打到二三十下就饶了的也有。菩萨以慈悲为本，决不会逼着我一丝不差地做足。我如今也该收兵了。”从此以后，就用上了两句俗话。</p></div></div><div class="pair" id="wsx-09-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>無錢買茄子，只把老來推。</p></div><div class="modern"><h4>白话 · 34</h4><p>没钱去买茄子，偏推说茄子太老。</p></div></div><div class="pair" id="wsx-09-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>募化的要多，他偏還少，好待募化的不要，做個退兵之策。</p></div><div class="modern"><h4>白话 · 35</h4><p>来化缘的要得多，他偏偏还个小数目，好叫对方自己说不要，把这当成了退兵的计策。</p></div></div><div class="pair" id="wsx-09-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>俗語又有四句道得好：</p></div><div class="modern"><h4>白话 · 36</h4><p>还有四句俗话说得好。</p></div></div><div class="pair" id="wsx-09-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>善門難開，善門難閉。</p></div><div class="modern"><h4>白话 · 37</h4><p>行善的门难打开，打开了又难关上。</p></div></div><div class="pair" id="wsx-09-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>招之則來，推之不去。</p></div><div class="modern"><h4>白话 · 38</h4><p>一招手人就来了，往外推可推不走。</p></div></div><div class="pair" id="wsx-09-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>當初開門喜捨的時節，歡聲也震天；如今閉門不捨的時節，怨聲也震地。一時間就惹出許多謗詈之言，道他為善不終，「且看他兒子生得出，生不出？若還小產起來，或是死在肚裡，那時節只怕懊悔不及。」誰想起先祝願的話也不靈，後來詛咒之詞也不驗，等到十月滿足，一般順順溜溜生將下來。達卿立在臥房門前，聽見孩子一聲叫響，連忙問道：「是男是女？」</p></div><div class="modern"><h4>白话 · 39</h4><p>当初开门乐善好施，欢呼声震天响。如今关上门不肯施舍，怨恨声也震得地动。一下子惹来许多骂声，骂他做好事半途而废，又说：“且看他这儿子生得出来，生不出来？万一小产，或是死在肚子里，到时候只怕后悔也来不及了！”谁知当初祝福的话也不灵，后来诅咒的话也没应验。等怀足十个月，照样顺顺当当生了下来。达卿站在卧房门口，听见孩子哇的一声大哭，连忙问：“是男是女？”</p></div></div><div class="pair" id="wsx-09-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>收生婆子把小肚底下摸了一把，不見有礙手的東西，就應道：「只怕是位令愛。」達卿聽見，心上冷了一半。過了一會，婆子又喊起來道：「恭喜，只怕是位令郎。」達卿就跳起來道：「既然是男，怎麼先說是女，等我吃這一驚？」口裡不曾說得完，兩隻腳先走到菩薩面前了，嗑一個頭，叫一聲「好菩薩」，正在那邊拜謝，只見有個丫鬟如飛地趕來道：「收生婆婆請老爹說話。」達卿慌忙走去，只說產母有什麼差池，趕到門前，立住問道：「有什麼話講？」</p><p>婆子道：「請問老爹，這個孩子還是要養他起來、不養他起來？」達卿大驚道：「你說得好奇話，我六十多歲才生一子，猶如麒麟、鳳凰一般，豈有不養之理？」婆子道：「不是個兒子。」達卿道：「難道依舊是女兒不成？」婆子道：「若是女兒，我倒也勸你養起來了。」達卿道：「這話一發奇，既不是兒子，又不是女兒，是個什麼東西？」婆子道：「我收了一世生，不曾接著這樣一個孩子，我也辨不出來，你請自己進來看。」</p><p>達卿就把門簾一掀，走進房去，抱著孩子一看，只見：肚臍底下，腿胯中間，結子丁香，無其形而有其跡；含苞荳蔻，開其外而閉其中，凹不凹，凸不凸，好像個壓扁的餛飩；圓又圓，缺又缺，竟是個做成的肉餃。逃於陰陽之外，介乎男女之間。</p></div><div class="modern"><h4>白话 · 40</h4><p>接生婆往孩子小肚子底下一摸，没摸着什么碍手的东西，就应声道：“怕是位千金。”达卿一听，心先凉了半截。过了一会儿，接生婆又嚷起来：“恭喜！怕是位公子！”达卿一下子跳了起来：“既然是个男孩，怎么先说是女孩，害我吃这一惊？”嘴里话还没说完，两只脚早跑到菩萨跟前了。磕一个头，叫一声“好菩萨”。正在那儿拜谢，只见一个丫鬟飞也似的赶来说：“接生婆婆请老爷过去说话。”
+达卿只当产妇出了什么岔子，慌忙赶过去，到门口站住，问：“有什么话？”</p><p>接生婆说：“请问老爷，这孩子您到底是养，还是不养？”达卿大吃一惊，说：“你这话问得好怪！我六十多岁才得这么个儿子，跟麒麟、凤凰一般稀罕，哪有不养的道理？”接生婆说：“不是儿子。”达卿说：“难道还是个女儿不成？”接生婆说：“要是女儿，我倒还劝您养着了。”达卿说：“这话更奇了！既不是儿子，又不是女儿，是个什么东西？”接生婆说：“我接了一辈子生，没接过这么个孩子。</p><p>我也分辨不出，您自己进来瞧吧。”
+达卿一掀门帘，走进房去，抱起孩子一看，只见肚脐底下，两腿之间，像结了子的丁香，没长出那形状，倒留着点儿痕迹。又像含苞的豆蔻，外头张开，里头却合着。说凹不凹，说凸不凸，好像一只压扁的馄饨。圆也圆，缺也缺，简直是只捏成的肉饺子。跳出了阴阳两类，夹在男女之间。</p></div></div><div class="pair" id="wsx-09-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>原來是個半雌不雄的石女。達卿看了，歎一口氣，連叫幾聲「孽障」，將來遞與婆子道：「領不領隨在你們，我也不好做主意。」說完，竟出去了。達卿之妻道：「做一世人，只生得這些骨血，難道忍得淹死不成？就當不得人養，也只當放生一般，留在這邊積個陰德也是好的。」就教婆子收拾起來，一般教通房撫養。</p></div><div class="modern"><h4>白话 · 41</h4><p>原来是个似女非男、当时人叫作“石女”的孩子。达卿看了，叹了口气，连叫几声“孽障”，把孩子递给接生婆说：“养不养随你们吧，我也拿不定主意。”说完径自出去了。达卿的妻子说：“活了一辈子，就生下这么一点骨血，难道忍心淹死？就算不能当个人来养，只当是放生，把孩子留下来积点阴德也好。”便叫接生婆把孩子收拾好，照样交给通房丫头抚养。</p></div></div><div class="pair" id="wsx-09-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>卻說達卿走出房去，跑到菩薩面前，放聲大哭。哭了一場，方才訴說道：「菩薩，是你親口許我的，教我散去家私，還我一個兒子，我雖不曾盡依得你，這二、三千兩銀子也是難出手的。別人在佛殿上施一根椽，舍一個柱，就要祈保許多心事；我捨去的東西，若拿來交與銀匠，也打得幾個銀孩子出來，難道就換不得一個兒子？便是兒子捨不得，女兒也還我一名，等我招個女婿養養老也是好的。再作我今生罪深孽重，祈保不來，素性不教我生也罷了，為什麼弄出這個不陰不陽的東西，留在後面現世？」</p></div><div class="modern"><h4>白话 · 42</h4><p>再说达卿出了房门，跑到菩萨面前，放声大哭。哭了一场，才诉苦说：“菩萨，是您亲口答应我的，叫我散了家产，还我个儿子。我虽没全照您的话办，这两三千两银子也不是说拿就能拿出来的。人家给佛殿捐一根椽子、舍一根柱子，就要祈求您保佑他了却多少桩心愿。我捐出去的东西，要是拿给银匠，也能打出好几个银娃娃来，难道换不来一个儿子？就算舍不得给个儿子，好歹给我个女儿，叫我招个女婿养养老也好。再退一步，就算我这辈子罪孽太重，求不来菩萨保佑，索性不叫我生也罢了，为什么弄出这个不阴不阳的东西来，留在我身后丢人现眼？”</p></div></div><div class="pair" id="wsx-09-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>說完又哭，哭完又說，竟像定要與菩薩說個明白地一般。哭到晚間，精神倦了，昏昏地睡去。那鏡子裡面依舊像前番說起話來道：「不要哭，不要哭，我當初原與你說過的，你不失信，我也不失信。你既然將就打發我，我也將就打發你，難道捨不得一份死寶，就要換個完全活寶去不成？」達卿聽見，又跪下來道：「菩薩，果然是弟子失信，該當絕後無辭了。只是請問菩薩，可還有什麼法子懺悔得麼？」</p></div><div class="modern"><h4>白话 · 43</h4><p>说完了又哭，哭完了又说，简直非要跟菩萨把这事说清楚不可。哭到晚上，累得没了精神，昏昏沉沉睡去。那镜子里又像上回一样传出话来：“别哭，别哭。我当初就跟你说过，你不失信，我也不失信。你既然马马虎虎地打发我，我也就马马虎虎地打发你。难道你连一份没生命的财宝都舍不得，就想换个齐齐全全的活宝贝走？”达卿一听，又跪下说：“菩萨，确实是弟子失信，活该断了后代，我没话说。只是还想问问菩萨，如今还有什么法子能忏悔赎罪吗？”</p></div></div><div class="pair" id="wsx-09-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>菩薩道：「你若肯還依前話，拚著家私去施捨，我也還依前話，討個兒子來還你就是。」達卿還要替他訂個明白，不想再問就不應了，醒來又是一夢。心上思量道：「菩薩的話原說得不差，是我抽他的橋板，怎麼怪得他拔我的短梯？也罷，我這些家私依舊是沒人承受的了，不如丟在肚皮外散盡了他，且看驗不驗？」到第二日，照前番的套數，菩薩面前，重發誓願，呼集眾人，教他：「不可因我中止善心，不來勸我佈施，凡有該做的好事，不時相聞，自當領教。」眾人依舊歡呼念佛而去。</p></div><div class="modern"><h4>白话 · 44</h4><p>菩萨说：“你要是肯照先前说的，豁出家产去施舍，我也还照先前说的，给你讨个儿子来就是了。”达卿还想跟菩萨约个明白，不料再问就没人答应了。醒来一看，又是场梦。心里想：“菩萨说得一点不错。是我先抽掉了他过河的桥板，怎么好怪他撤了我脚下的梯子？也罢，我这份家当反正又没人继承了，索性把它当作身外之物，全都散光，再看灵不灵！”第二天，照着上一回的做法，先到菩萨跟前重新发誓许愿，再把大伙儿叫来，告诉他们：“别因为我半路上断了行善的念头，就不来劝我布施了。往后凡有该做的好事，随时来告诉我，我自然听各位的。”众人照旧欢呼着念着佛去了。</p></div></div><div class="pair" id="wsx-09-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>那一年，恰好遇著奇荒，十家九家絕食，達卿思量道：「古語云：『飢時一口，飽時一斗。』此時舍一分，強如往常舍十分，不可錯了機會。」就把倉中的稻子盡數發出來，賑濟飢民；又把鹽本收起來，教人到湖廣、江西買米來賑粥，一連舍了三月，全活的飢民不止上千，此時家私將去一半。心上思量道：「如今也該有些動靜了。」只管去問通房：「經水來不來，肚子大不大，可想吃什麼東西？」通房都道：「一些也不覺得。」達卿心上又有些疑惑起來道：「我舍的東西雖然不曾滿數，只是菩薩也該把個消息與我，為什麼比前倒遲鈍起來？」</p></div><div class="modern"><h4>白话 · 45</h4><p>那年恰巧碰上罕见的大饥荒，十家倒有九家断了粮。达卿想：“古话说，‘饿时给一口，抵得上饱时给一斗’。这当口舍一分，强过平日舍十分，可不能错过机会。”于是把仓里的稻谷全发出去，赈济饥民。又把放出去煮盐的本钱收了回来，派人去湖广、江西买米熬粥救荒。一连施了三个月的粥，救活的饥民不止一千，家产也快去了一半。他心想：“如今总该有点儿动静了。”一个劲儿去问通房丫头们：“月经来没来？肚子大没大？想不想吃点儿什么？”通房丫头们都说：“一点儿感觉也没有。”达卿心里又犯起疑来：“我施舍的东西虽说还没凑够数，可菩萨也该给我透点儿消息。怎么这回反倒比先前慢了？”</p></div></div><div class="pair" id="wsx-09-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>忽一日，丫鬟抱了那個石女，走到達卿面前道：「老爹抱抱孩子，我要去有事。」這孩子生了半年，達卿不曾沾手，因他是個怪物，見了就要氣悶起來。此時欲待不接，怎奈那丫鬟因小便緊急，不由家主情願，丟在懷中竟上馬桶去了。達卿把孩子仔細一看，只見眉清目秀，耳大鼻豐，盡好一個相貌。就歎口氣道：「這樣一個好孩子，只差得那一些，就兩無所用。我的罪業固然重了，你在前世作了什麼惡，就罰你做這樣一件東西？」</p><p>說完，把他抱裙揭開，看那腰下之物，不想看出一場大奇事來。你道什麼奇事？那孩子生出來的時節，小便之處男女兩件東西都是有的，只是男子的倒縮在裡面，女子的倒現在外邊，所以男不像男，女不像女；如今不知什麼緣故，女子的漸漸長平了，男子的又拖了半截出來，竟不知是幾時變過的？他母親夜間也不去摸他，日間也不去看他，此時達卿無心看見，就驚天動地叫起來道：「你們都來看奇事！」一時間，妻子通房、丫鬟使婢，都走攏來道：「什麼奇事？」達卿把孩子兩腳扒開與眾人看。眾人都大驚道：「這件東西是哪裡變出來的？好怪異！」</p></div><div class="modern"><h4>白话 · 46</h4><p>忽然有一天，丫鬟抱着那个“石女”走到达卿面前，说：“老爷抱抱孩子，我有点事要去办。”这孩子生下来半年，达卿连手也没沾过，只当是个怪物，一见就憋气。这会儿也不想接，无奈丫鬟尿急，哪管主人愿不愿意，往他怀里一塞，径自坐马桶去了。达卿低头把孩子仔细一看，只见眉清目秀，耳朵大，鼻子丰满，好一副相貌！便叹了口气说：“这么个好孩子，只差了那么一点儿，倒弄得两头都不顶用。</p><p>我的罪孽固然是重，你上辈子又做了什么坏事，罚你生成这样？”
+说完，揭开孩子的包裙，要看看腰底下那地方。不料这一看，竟看出一桩大奇事。你道什么奇事？孩子刚生下来时，撒尿的地方男女两样东西都有，只是男孩那件缩在里头，女孩那件露在外面，所以男不像男，女不像女。如今不知什么缘故，女孩那一处渐渐长平了，男孩那一件倒伸了半截出来。竟不知是什么时候变的！孩子的亲娘晚上也不去摸，白天也不去看。</p><p>这会儿叫达卿无意中看见，他便惊天动地地嚷嚷起来：“你们快来看奇事！”一时间，妻子、通房、丫鬟、使女全围了过来，问：“什么奇事？”达卿把孩子的两条腿分开给众人看。大伙儿都大吃一惊，说：“这件东西是打哪儿变出来的？真怪！”</p></div></div><div class="pair" id="wsx-09-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>達卿道：「這等看起來，分明是菩薩的神通了。想當初降生的時節，他原做個兩可的道理，試我好善之心誠與不誠，男也由得他，女也由得他，不男不女也由得他。如今見我的家私捨去一半，所以也拿一半來安慰我。這等看來，將來還不止於此。只是這一半也還是拿不穩的。我若照以前中止了善心，焉知伸得出來的縮不進去？如今沒得說，只是發狠施捨就是了。」當日率了妻子通房，到菩薩面前嗑了無數的頭，就去急急尋好事做。</p></div><div class="modern"><h4>白话 · 47</h4><p>达卿说：“这么看来，分明是菩萨显神通了。想来孩子刚出世时，他特意留了两手，好试试我行善的心诚不诚。要男要女由他，连不男不女也由他。如今见我捐出去一半家产，所以也先拿一半来安慰我。照这样看，往后还不止这些呢。可就连到手的这一半，也还没准儿。我若像上回那样半道上断了善念，谁知伸得出来的就缩不回去？如今没什么好说的，只有狠下心来施舍就是了。”当天便带着妻子和通房丫头们到菩萨面前磕了无数个头，赶紧出去找好事做。</p></div></div><div class="pair" id="wsx-09-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>不多幾時，場下瘟病大作，十個之中，醫不好兩三個。薄板棺材，從一兩一口賣起，賣到五、六兩還不祝達卿就買了幾？？木頭，叫上許多匠作，晝夜做棺材施捨。又著人到鎮江請明醫，蘇州買藥料，把醫生養在家中，施藥替人救治。醫得好的，感他續命之恩；醫不好的，銜他掩屍之德。不上數月，又捨去二三千金。再把孩子一看，不但人道又長了許多，連腎囊腎子都褪出來了。達卿一來因善事圓滿，二來因孩子變全，就往各寺敦請高僧，建七七四十九日水陸道場，酬還夙願。</p><p>功德完日，正值孩子周試之期，數百里內外受惠之人都來慶賀。以前達卿因孩子不雌不雄，難取名字，直到此時，方才拿得定是個男子，因他生得奇異，取名叫做奇生。後來易長易大，一些災難也沒有，資性又聰明，人物又俊雅，全不像灶戶人家生出來的。達卿延請明師，教他誦讀，十六歲就進學，十八歲就補廩。補廩十年，就膺了恩選，做過一任知縣，一任知州。致仕之時，家資仍以萬計。達卿當初只當不曾施捨，白白得了一個貴子，又還饒了一個封君，你道施捨的利錢重與不重？可見作福一事，是男人種子的仙方，女子受胎的秘決，只是施捨的銀子，不可使它落空，都要做些眼見的功德。</p></div><div class="modern"><h4>白话 · 48</h4><p>没过多久，盐场一带闹起了大瘟疫，十个病人里就有两三个治不好。薄木板做的棺材，从一两银子一口起价，涨到了五六两还打不住。达卿就买了几？？木头，请来许多工匠，日夜赶制棺材送人。又派人上镇江请名医，到苏州买药材，把医生供养在家里，免费送药给人治病。治好的感激他救命，治不好的也感念他肯给口棺材收尸。不到几个月，又捐出去两三千两银子。再看那孩子，阴茎又长出来一大截，连阴囊和睾丸也都降下来了。</p><p>
+达卿一来为善事做得圆满，二来为孩子终于变成了个齐全的男孩，便到各座寺院恭请高僧，做了七七四十九天水陆道场，还当初许下的愿。做完功德那天，恰好赶上孩子周岁抓周，方圆几百里内外受过他好处的人都来道贺。从前达卿因孩子男女难辨，不好取名，直到这时，才认准了是个男孩。因他生得奇异，就给他取名叫奇生。
+后来这孩子长得顺顺当当，一点灾祸也没遇上。天资聪明，长相俊秀，举止文雅，全不像灶户人家生的。</p><p>达卿请了好老师教他读书，十六岁就进学做了秀才，十八岁就补上了领公粮的廪生名额。做了十年廪生，便蒙朝廷破格选用，做过一任知县、一任知州。等他退休时，家产照旧得拿万两来算。达卿当初那些钱就跟没捐出去一样，白得了一个贵子，还额外沾了儿子的光，给自己挣了个封君。你说施舍的利钱厚不厚？可见积福这件事，正是男人求子的仙方、女人怀胎的秘诀。只是捐出去的银子，千万别叫它落了空，得拿来做些看得见成效的好事。</p></div></div><div class="pair" id="wsx-09-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>如今世上無子的人，十個九個是財上安命的，哪裡拚得施捨？究竟那些家產，終久是別人的，原與施捨一樣。他寧可到死後分贓，再不肯在生前作福，這是什麼緣故？只因有兩個主意橫在胸中，所以不肯割捨。第一個主意，說焉知我後來不生，生出來還要吃飯；不知天有生人，必有養人，哪有個施恩作福修出來的兒子會餓死的？第二個主意，說有後無後，是前生注定的，哪裡當真修得來？不知因果一事，雖未必個個都像施達卿應得這般如響，只是錢財與子息這兩件東西，大約有些相礙的。錢財多的人家，子息定少；子息多的人家，錢財必希不信但看打魚船上的窮人，卑田院中的丐婦，衣不遮身，食不充口，那兒子橫一個，豎一個，止不住只管生出來；盈千累萬的財主，妻妾滿堂，眼睛望得血出，再不見生，就生了也養不大。</p></div><div class="modern"><h4>白话 · 49</h4><p>如今世上没儿子的人，十个里有九个把钱当成了命，哪舍得拿出来？说到底，那些家产终究要归别人，跟施舍出去原也一样。偏偏宁可等死后让人分赃，也绝不肯趁活着积点福，这是什么缘故？只因心里横着两个念头，才怎么也割舍不下。头一个念头是，谁知道我往后不会生儿子？生出来还得吃饭呢！他却不知道，老天既然叫人生下来，自然也有法子养活人。哪有个靠施恩积福求来的儿子倒会饿死的？第二个念头是，有后没后，都是前世注定的，哪能靠行善修来？</p><p>他却不知道，因果报应这回事，虽未必人人都像施达卿这样，一出声就听得见回响，可钱财和子女这两样东西，大抵是有些互相妨碍的。钱财多的人家，儿女一定少。儿女多的人家，钱财一定少。不信你去瞧瞧渔船上的穷人、悲田院里讨饭的妇人，衣裳遮不住身子，饭也填不饱肚子，儿子却横一个竖一个，生个不停。家财成千上万的富翁，妻妾满堂，眼睛都快盼出血来了，就是不见生，就算生了也养不大。</p></div></div><div class="pair" id="wsx-09-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>可見銀子是妨人的東西，世上無嗣的諸公，不必論因果不因果，請多少散去些，以為容子之地。</p></div><div class="modern"><h4>白话 · 50</h4><p>可见银子这东西最会碍人的事。世上还没后代的各位先生，先别管有没有因果报应，请多少散掉一些，好给儿子腾个地方。</p></div></div><div class="pair" id="wsx-09-p51"><div class="original" lang="zh-Hant"><h4>原文 · 51</h4><p>【評】</p></div><div class="modern"><h4>白话 · 51</h4><p>【评】</p></div></div><div class="pair" id="wsx-09-p52"><div class="original" lang="zh-Hant"><h4>原文 · 52</h4><p>施達卿是個極有算計的人，前半段施捨也不妙，後半段施捨也不妙，妙在中間歇了一歇。若竟施捨到頭，明明白白生個兒子出來，就索然無味，沒有這樣好小說替他流芳百世了。如今世上為善不終之人，個個都可以流芳百世，只要替做小說的想個收場之法耳。</p></div><div class="modern"><h4>白话 · 52</h4><p>施达卿真是个精于算计的人。前半段施舍也没什么妙，后半段施舍也没什么妙，妙就妙在中间停了那么一停。他要是一路施舍到底，明明白白生个儿子出来，读着就索然无味了，哪还会有这么一篇好小说，替他留下百世美名？照此看来，如今世上做好事有头无尾的人，个个都能流芳百世，只消替写小说的人想个办法，看这故事怎么收场罢了。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B708.html#wsx-08">上一篇 · 鬼输钱活人还赌债</a> <a href="%E5%8D%B710.html#wsx-10">下一篇 · 移妻换妾鬼神奇</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

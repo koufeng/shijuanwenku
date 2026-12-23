@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>皇明诸司公案 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">公案小说</div><h1>皇明诸司公案</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本书目录"><h2>本书目录</h2><ol><li><a href="#volume-01">第一卷 · 人命类 · 9 篇</a></li><li><a href="#volume-02">第二卷 · 奸情类 · 9 篇</a></li><li><a href="#volume-03">第三卷 · 盗贼类 · 11 篇</a></li><li><a href="#volume-04">第四卷 · 诈伪类 · 11 篇</a></li><li><a href="#volume-05">第五卷 · 争占类 · 10 篇</a></li><li><a href="#volume-06">第六卷 · 雪冤类 · 9 篇</a></li></ol></nav><div class="reading"><section class="panel" id="book-intro"><h2>全书导读</h2><p>一条街的人都在猜，安其昌到底有没有杀人。巡按当街打了他三十下，回衙却叫人去听，谁说了句“冤枉”。从这个细节读卷一，再翻卷六《邹推府藏吏听言》，看看官员离席以后，堂下的人又说了些什么。</p><p class="edition">明 · 余象斗编 · 据中文维基文库《皇明諸司公案》总目及六卷固定修订，依卷中分题列案，原段落和原注随文。叙事、状词、判词及按语各依其说，互有出入处不强行统一。所涉判例、验法和议论均为作品中的记述。</p><p class="meta">六卷六类，共59案、354段，逐案收录原文、简介和现代白话。卷三题诗随第一案收录。36案有缺字或疑似脱文，含《韩大巡判白纸状》所缺两个半叶，均按现存录文译。</p><div class="links"><a href="https://zh.wikisource.org/wiki/%E7%9A%87%E6%98%8E%E8%AB%B8%E5%8F%B8%E5%85%AC%E6%A1%88" target="_blank" rel="noopener noreferrer">维基文库书页</a> <a href="https://zh.wikisource.org/w/index.php?title=%E7%9A%87%E6%98%8E%E8%AB%B8%E5%8F%B8%E5%85%AC%E6%A1%88&amp;oldid=865934" target="_blank" rel="noopener noreferrer">核对原书目录</a> <a href="../../index.html#book?book=b-b94a422aa165dd">作品详情与收藏</a></div></section><section class="panel" id="background"><h2>作者与时代</h2><h3>作者介绍</h3><p>余象斗是福建建阳书商，兼做编辑，经营双峰堂等书坊。他编的《廉明奇判公案》有了续集，这部书又名《续廉明公案》。</p><h3>时代背景</h3><p>晚明的福建书坊把官员判案按类别印成可翻检的通俗读物。并读前后两书，可以看到编者怎样沿用旧的门类，又添入不同官员审理的案例。</p><div class="links"><a href="https://zh.wikisource.org/w/index.php?title=%E7%9A%87%E6%98%8E%E8%AB%B8%E5%8F%B8%E5%85%AC%E6%A1%88&amp;oldid=865934" target="_blank" rel="noopener noreferrer">《皇明诸司公案》作品页（固定修订）</a> <a href="https://zh.wikisource.org/w/index.php?title=Author:余象斗&amp;oldid=2630827" target="_blank" rel="noopener noreferrer">余象斗小传</a></div></section><section class="panel" id="volume-01"><div class="section-head"><h2>第一卷 · 人命类</h2><a href="%E5%8D%B701.html">进入第一卷 · 人命类阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-hmzs-01-01"><h3><small>01</small><a href="%E5%8D%B701.html#hmzs-01-01">曾大巡判雪二冤</a></h3><details><summary aria-label="曾大巡判雪二冤简介">简介</summary><p>裁缝梁华成收了安其昌五两银子，答应让妻子马氏陪宿。安其昌临时失约，皮匠池源清趁夜逼迫马氏，遭拒后杀人，把头挂在屠户岳充的肉钩上。柳知府把案子列为疑案，将安其昌发回县里收监。</p><p>曾御史当街打了安其昌，又派人去听谁替他喊冤。池源清一句叹息引来追问，供出了人头的去处。仵作下井时又捞起一整副骸骨，揭开岳充四年前杀害猪贩史符的旧案。</p></details></article><article class="summary-entry" id="summary-hmzs-01-02"><h3><small>02</small><a href="%E5%8D%B701.html#hmzs-01-02">刘刑部判杀继母</a></h3><details><summary aria-label="刘刑部判杀继母简介">简介</summary><p class="meta">底本有阙文</p><p>方大年的继母陈氏持刀杀夫。大年夺刀杀死陈氏，陈氏的哥哥却说妹妹遭大年殴打，丈夫夺刀时误伤身亡。证人否认大年先打继母，程县令仍以杀母论，拟从凌迟减为斩刑。</p><p>刑部主事刘景复核案卷，认为陈氏杀夫时就断了继母的名分，方大年只应按擅杀有罪之人受杖。复审采纳了他的意见，大年免死。</p></details></article><article class="summary-entry" id="summary-hmzs-01-03"><h3><small>03</small><a href="%E5%8D%B701.html#hmzs-01-03">朱知府察非火死</a></h3><details><summary aria-label="朱知府察非火死简介">简介</summary><p class="meta">底本有阙文</p><p>申谦父子强占墓地，又不肯给钱。寇远趁夜架梯进屋，杀死申家七口，纵火后从原路逃走。乡里报称失火，朱知府却疑心七个人怎么一个都没逃出来。</p><p>朱知府查到寇家门外那架长梯，又问出两家争地的旧怨。他让惯偷饶佃假称当晚亲眼见过寇远爬梯进屋，寇远信以为真，供认先杀人再放火。朱知府判他处死，连家人一并流放。</p></details></article><article class="summary-entry" id="summary-hmzs-01-04"><h3><small>04</small><a href="%E5%8D%B701.html#hmzs-01-04">胡宪司宽宥义卜</a></h3><details><summary aria-label="胡宪司宽宥义卜简介">简介</summary><p>卜者陶训借宿，元氏杀夫后要跟他私奔。陶训得知实情，接过她递来的凶刀将她杀死。次早，雇工萧迈见到尸体，怕受连累，转身就走。知县认定他不敢喊人就是心虚，严刑逼他认下两条人命。</p><p>听说萧迈即将处死，陶训投案，平营夫妇各死在谁手里才弄清楚。萧迈获释，胡巡按也宽免了陶训擅自杀人的罪责。</p></details></article><article class="summary-entry" id="summary-hmzs-01-05"><h3><small>05</small><a href="%E5%8D%B701.html#hmzs-01-05">左按院肆赦误杀</a></h3><details><summary aria-label="左按院肆赦误杀简介">简介</summary><p>库吏文达节假称值夜，三更突然回家。妻子让私通的樊士会持刀杀夫。黑暗中樊士会砍错了人，文达节的妻子丧命。邻人只听见文达节叫门，又认出凶刀是他家的，县令便判他杀妻抵命。</p><p>临刑前，樊士会不愿让人代死，出面自首。左巡按免去他的死罪，改判流放。篇末拿此案和陶训案相比，解释两人同样自首，为什么处罚不同。</p></details></article><article class="summary-entry" id="summary-hmzs-01-06"><h3><small>06</small><a href="%E5%8D%B701.html#hmzs-01-06">孙知州判兄杀弟</a></h3><details><summary aria-label="孙知州判兄杀弟简介">简介</summary><p class="meta">底本有阙文</p><p>童士明怕弟弟童士朗分走家产，趁弟弟夜游回来开门行凶，又报官说弟弟常去嫖赌。孙知州追问同赌的人、开场的庄家，士明一个也说不出。他还竭力否认弟媳有孕，邻居却说消息正是童家传出来的。</p><p>差役从床下搜出带血的刀，士朗的朋友又出庭作证，士明终于认罪，被判死刑。知州把一半家产判给弟媳。那年冬天，她生下遗腹子，孩子长大后承继了家业。</p></details></article><article class="summary-entry" id="summary-hmzs-01-07"><h3><small>07</small><a href="%E5%8D%B701.html#hmzs-01-07">许大巡问得真尸</a></h3><details><summary aria-label="许大巡问得真尸简介">简介</summary><p class="meta">底本有阙文</p><p>王元起仗势侵害雇工李进贤的妻子方氏，又命人打断进贤的腿，害他丧命。尸体被抛进山沟，证人都收了钱。进贤的哥哥进贵连告两次，反被判诬告，将要发配到驿站服役。</p><p>许巡按分开询问三个证人，先摸清村中人家和牲口，再说有位牵花牛的妇人已经告诉了他实情。林棠信以为真，说出死者腿上捆着破簸箕。找到尸首时簸箕果然还在。王元起抵罪，动手的家人减等，方氏也得到宽免。</p></details></article><article class="summary-entry" id="summary-hmzs-01-08"><h3><small>08</small><a href="%E5%8D%B701.html#hmzs-01-08">张县令辨烧故夫</a></h3><details><summary aria-label="张县令辨烧故夫简介">简介</summary><p>霍氏嫌凌拔年老家贫，趁他睡熟把他杀死，再放火烧屋。凌拔的弟弟凌振怀疑哥哥死在起火之前。霍氏却说丈夫原已逃出，折回取衣物才丧命。</p><p>张县令让双方看两头猪在起火时一死一活，烧后口里的灰烬有何不同。再检验凌拔，见他口中无灰，便断定死后才遭焚烧。霍氏认罪，被拟判凌迟。</p></details></article><article class="summary-entry" id="summary-hmzs-01-09"><h3><small>09</small><a href="%E5%8D%B701.html#hmzs-01-09">韩廉使听妇哀惧</a></h3><details><summary aria-label="韩廉使听妇哀惧简介">简介</summary><p>中秋夜，韩廉使在万岁楼饮酒，听见附近汪氏为丈夫哭丧。哭声里透出的恐惧让他生疑，次日便派人验尸。仵作没查出伤痕和毒物，守了一夜，见大苍蝇聚在死者头上，才解开发髻，找到铁钉。</p><p>汪氏承认趁丈夫醉后杀了他，说只因受不了丈夫毒打，拒绝指认与她私通的邻人是主使。韩廉使判她极刑。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-02"><div class="section-head"><h2>第二卷 · 奸情类</h2><a href="%E5%8D%B702.html">进入第二卷 · 奸情类阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-hmzs-02-01"><h3><small>01</small><a href="%E5%8D%B702.html#hmzs-02-01">胡县令判释强奸</a></h3><details><summary aria-label="胡县令判释强奸简介">简介</summary><p>杜若佳谎称家有膏药，骗潘桂花进门，对她施暴。桂花回家说出了经过，主人刘师前去县里告状。杜若佳辩称刘师前欠赌债，故意叫婢女上门陷害自己。邻居证实听见喊声，却没看见屋里的事。</p><p>胡县令以桂花的婢女身份和他对反抗的揣测，认定不按强奸或和奸定罪，判重责、枷号示众。原判没有明说处罚落在谁身上。</p></details></article><article class="summary-entry" id="summary-hmzs-02-02"><h3><small>02</small><a href="%E5%8D%B702.html#hmzs-02-02">齐太尹判僧犯奸</a></h3><details><summary aria-label="齐太尹判僧犯奸简介">简介</summary><p>伍爱卿丧夫后想改嫁，家里却要她守满三年。她与来念经的僧人员茂私通，半年后乡人守在门外，天亮时将员茂捉住，绑去见官。</p><p>齐县令各打两人八十杖，伍爱卿由官府发卖另配人家，员茂戴枷示众，遣回原籍还俗。编者借此劝家人不必一律等守满三年再让寡妇改嫁。</p></details></article><article class="summary-entry" id="summary-hmzs-02-03"><h3><small>03</small><a href="%E5%8D%B702.html#hmzs-02-03">韩大巡判白纸状</a></h3><details><summary aria-label="韩大巡判白纸状简介">简介</summary><p class="meta">底本有阙文</p><p>甘氏探母后失踪，丈夫和弟弟互告杀人，双双被囚。韩巡按问明岔路上有座高仰寺，假意赶走门役唐华，让他剃发入寺查访。底本在这里缺了两个半叶。</p><p>韩巡按在寺中当众拿着白纸念出一篇冤魂状，借此掩护唐华。差役在唐华站着的梨树下掘得女尸，真聪、真慧认罪被诛。丈夫和弟弟获释，直到唐华重新蓄发，人们才怀疑是他报的信。</p></details></article><article class="summary-entry" id="summary-hmzs-02-04"><h3><small>04</small><a href="%E5%8D%B702.html#hmzs-02-04">陈巡按准杀奸夫</a></h3><details><summary aria-label="陈巡按准杀奸夫简介">简介</summary><p>杨宠外出时，詹升常到杨家与李氏私会。杨母从三锭调了包的银子起疑，听见媳妇房中有男人说话。杨宠逼婢女秋香道出实情，伏在床下听见詹升扬言要杀他，便在亲属冲进房时杀了詹升。李氏求饶，杨宠一度停手，在家人催逼下又杀了妻子。</p><p>詹父指控杨宠欠债杀人。陈巡按采信邻人的证词，驳回债务说，准杨宠以当场捉奸杀人免罪，又从轻处罚詹父。</p></details></article><article class="summary-entry" id="summary-hmzs-02-05"><h3><small>05</small><a href="%E5%8D%B702.html#hmzs-02-05">王尹辨猴淫寡妇</a></h3><details><summary aria-label="王尹辨猴淫寡妇简介">简介</summary><p class="meta">底本有阙文</p><p>独山州柴氏年轻丧夫，迫于两家长辈劝说，独居十年，唐家请乡老替她报请旌表。王知州登门道贺时起了疑心，先调走唐家后园的老猴，再请柴氏母女到衙门。老猴当众扑向柴氏，王知州又派人搜查后园，查出她和猴子交合、生育的隐情。柴氏奉命自尽，唐家家主被判受刑，乡老免罪。</p><p>篇末另记解家养猴的奇闻和杨家诰命夫人的临终嘱咐，借此劝人别为求个好名声，硬逼寡妇守节。</p></details></article><article class="summary-entry" id="summary-hmzs-02-06"><h3><small>06</small><a href="%E5%8D%B702.html#hmzs-02-06">颜尹判谋陷寡妇</a></h3><details><summary aria-label="颜尹判谋陷寡妇简介">简介</summary><p class="meta">底本有阙文</p><p>禄丰县无赖尧烛教男仆邹福引诱守寡的徐氏，等徐氏有孕，又拿安胎药冒充打胎药，骗走新生儿，借此勒索五十两财物。他得钱后还要娶徐氏，徐氏在迎亲当天自尽。</p><p>徐氏的哥哥徐纶和尧烛互控对方逼死徐氏。颜知县追问徐氏守寡十年后忽然肯改嫁的缘故，从媒人、婢女和男仆的口供中查明原委，判尧烛抵命，邹福按奸主母定罪，婢女桂馥责打五板。</p></details></article><article class="summary-entry" id="summary-hmzs-02-07"><h3><small>07</small><a href="%E5%8D%B702.html#hmzs-02-07">黄令判凿死佣工</a></h3><details><summary aria-label="黄令判凿死佣工简介">简介</summary><p>河池富户俞厥成不肯接济岳家，佣工连宗扣下鲍氏私送娘家的粮食，借此胁迫她与自己发生关系。连宗在酒席上说出鲍氏隐私，俞厥成回家问明原委，灌醉连宗，刺穿他的肋下，用滚水浇伤口，再谎称他中风身亡。</p><p>连宇和支秩发现死者肋下有伤，告到县里。黄知县据《洗冤录》验看，见伤处发白，没有血荫，误判是死后造伤，反将两人定罪，放过真凶。篇末指出验伤书遗漏的情形，又记下对此说的质疑。</p></details></article><article class="summary-entry" id="summary-hmzs-02-08"><h3><small>08</small><a href="%E5%8D%B702.html#hmzs-02-08">彭理刑判刺二形</a></h3><details><summary aria-label="彭理刑判刺二形简介">简介</summary><p>广州尼姑董师秀常在官宦富户家教妇女念经、做针线，尤其受寡妇欢迎。胡宗用意图强奸她，遭到拒绝，随后以她假扮尼姑、私通妇女为由告官。彭节斋先后两次命人验身，据第二次验看的结果认定董师秀身带“二形”，判她刺额、杖六十、戴枷十天，再押往摧锋军寨终身拘禁。</p></details></article><article class="summary-entry" id="summary-hmzs-02-09"><h3><small>09</small><a href="%E5%8D%B702.html#hmzs-02-09">孟院判因奸杀命</a></h3><details><summary aria-label="孟院判因奸杀命简介">简介</summary><p>丰氏回娘家时，请旧相好季仁送来一把广刀镇梦。丈夫的叔父段然闯进房间求欢，被拒后用这把刀杀了她。刀鞘上刻着季仁的姓和别号，又有季仁夫妻为丰氏争吵的传闻，朱知府便判季仁死罪。</p><p>孟巡按复审时叫季仁的哥哥暂代坐牢，让弟弟回家报丧，又让季仁扮鬼夜哭。段然烧纸时吐露杀人经过，孟巡按再安排季仁和一名妓女在堂上扮鬼，吓得段然当场招供。段然被定罪，季仁洗冤获释。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-03"><div class="section-head"><h2>第三卷 · 盗贼类</h2><a href="%E5%8D%B703.html">进入第三卷 · 盗贼类阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-hmzs-03-01"><h3><small>01</small><a href="%E5%8D%B703.html#hmzs-03-01">熊主簿捉谋人贼</a></h3><details><summary aria-label="熊主簿捉谋人贼简介">简介</summary><p class="meta">底本有阙文</p><p>博罗县四条山路上，强盗专挑有钱的外乡旅客下手。代管县印的主簿熊斌从这一点追到客店，派八名武师分作四路，扮成客商主仆，故意露出银子，另派十二名公差乔装跟随。东、北两路捉到巴提、牧济等四人，查明他们平日混在客店旁揽脚夫生意，窥探客人财物。两院命人复审，四人都拟判斩刑，此后商旅得以安行。</p></details></article><article class="summary-entry" id="summary-hmzs-03-02"><h3><small>02</small><a href="%E5%8D%B703.html#hmzs-03-02">舒佥事计捉鼠贼</a></h3><details><summary aria-label="舒佥事计捉鼠贼简介">简介</summary><p>退居建宁府的林命修房时露了藏银，工匠密汲勾结惯偷蒋承熙等人，偷走六箱共三千两银子。舒芬先放出限期严捕的风声，再到东岳庙暗访，跟踪夜里祈求逃过追捕的四人，从床前踏板下起出全部赃银。</p><p>林命起初少报失银，验过箱锁才承认实数，想送两箱银子致谢，舒芬坚辞不受。蒋承熙因屡犯拟绞，后来被押到教场试箭射死，其余三人分别定罪。</p></details></article><article class="summary-entry" id="summary-hmzs-03-03"><h3><small>03</small><a href="%E5%8D%B703.html#hmzs-03-03">顾县令判盗牛贼</a></h3><details><summary aria-label="顾县令判盗牛贼简介">简介</summary><p class="meta">底本有阙文</p><p>建康人孙严寻访佃户，在路上认出自己被盗的怀孕母牛，放牛的麻给却说牛是自家养了两年的。顾宪之让捕快陪两人到离孙家五里处放牛，任它自己走。傍晚，牛径直走进孙家的牛栏过夜，麻给只好认罪，被判按赃物价值以盗窃罪论处。</p></details></article><article class="summary-entry" id="summary-hmzs-03-04"><h3><small>04</small><a href="%E5%8D%B703.html#hmzs-03-04">柳太尹设榜捕盗</a></h3><details><summary aria-label="柳太尹设榜捕盗简介">简介</summary><p>广陵富户胡纳忠家遭三十多名蒙面强盗洗劫，无人能指认真凶。柳庆先拘审嫌疑人，再假托贼人张贴匿名帖，出榜宣布先自首者免罪。王家奴仆昝吉前来自首，辩称被迫入伙，受刑后才指认缪复、于聪。</p><p>柳庆从缪、于二人追出同党，又借众贼争辩查明昝吉也曾同谋分赃。因他自首时只图洗脱自己，柳庆不准他减罪，将众人一并拟判死刑。</p></details></article><article class="summary-entry" id="summary-hmzs-03-05"><h3><small>05</small><a href="%E5%8D%B703.html#hmzs-03-05">许太府计获全盗</a></h3><details><summary aria-label="许太府计获全盗简介">简介</summary><p>曹州省祭吏赵夔随父赴京，途经凤阳遇劫，父亲被杀，盘缠尽失。许知府明知赵夔叫不出贼名，却当众骂他滥告多人，又出榜限三日内准受牵连者申辩。贼人疑心被人告发，纷纷递状自辩。</p><p>许知府叫众人各出二两银子给赵夔作路费。赵夔从满服交出的银子里认出原物，官府顺藤摸瓜，追出同伙，追回六七成赃银。赵夔再为父亲求伸冤，众贼均被拟判死刑。</p></details></article><article class="summary-entry" id="summary-hmzs-03-06"><h3><small>06</small><a href="%E5%8D%B703.html#hmzs-03-06">吕分守知贼诈丧</a></h3><details><summary aria-label="吕分守知贼诈丧简介">简介</summary><p class="meta">底本有阙文</p><p>闻谐等人约好过江抢劫，先让十多人扮旅客分批出发，其余人扮成送葬队伍，把兵器藏在棺中。吕元膺见车夫不累，灵车却久停不走，分开讯问五名孝子，发现死者去世的时辰各说各话。开棺搜出三十二件兵器，现场却只有十五人，他据此追出对岸的同伙。三十二人因抢劫尚未动手，各打二十，拟发往驿站服徒刑。</p></details></article><article class="summary-entry" id="summary-hmzs-03-07"><h3><small>07</small><a href="%E5%8D%B703.html#hmzs-03-07">韩主簿计吐樱桃</a></h3><details><summary aria-label="韩主簿计吐樱桃简介">简介</summary><p>韩彦超收下别人送来的鲜樱桃，主吏李辅离开片刻，樱桃便被人吃光。韩彦超不愿为小事拷打工匠，又不肯让人蒙混过去，便令人在赐酒中暗放催吐的药散。漆匠张其修、张其焕兄弟吐出最多，另两名工匠也吐出少许，四人只得认错。韩彦超当堂告诫后，宽免了他们。</p></details></article><article class="summary-entry" id="summary-hmzs-03-08"><h3><small>08</small><a href="%E5%8D%B703.html#hmzs-03-08">路县尹判盗瓜</a></h3><details><summary aria-label="路县尹判盗瓜简介">简介</summary><p class="meta">底本有阙文</p><p>原武县刁启寅放任自家的猪糟蹋邻居娄以济的瓜地，娄以济趁机杀了他的猪。刁启寅怀恨，夜里锄断整园瓜苗。路伯通假借修路迎接上司，征借全村锄头，请娄以济辨认锄刃上的瓜藤苦味，查出刁启寅。刁启寅认罪，路伯通判他比照盗窃计赃，加杖免刺。</p></details></article><article class="summary-entry" id="summary-hmzs-03-09"><h3><small>09</small><a href="%E5%8D%B703.html#hmzs-03-09">唐尹判盗台盘盏</a></h3><details><summary aria-label="唐尹判盗台盘盏简介">简介</summary><p class="meta">底本有阙文</p><p>蔡应瑞设宴演戏，邻人缪夺乘乱潜伏，夜里偷走六套金盏银托盘，清早出门时被蔡家仆人京存质撞见。缪夺辩称上门借米，反说京存质挟私报复。唐知县用朱笔把器物名称写在缪夺两手上，叫他三天内护好字迹。</p><p>唐知县当着缪夺妻子胥氏的面问他“台盘盏”是否还在手上。缪夺说原来的还在，胥氏误以为丈夫招了，供出六盏五盘的下落，另一个银盘已熔掉换了米。官府追回赃物并追足损失，缪夺被判刺字、服徒刑。</p></details></article><article class="summary-entry" id="summary-hmzs-03-10"><h3><small>10</small><a href="%E5%8D%B703.html#hmzs-03-10">夏太尹判盗鸡妇</a></h3><details><summary aria-label="夏太尹判盗鸡妇简介">简介</summary><p class="meta">底本有阙文</p><p>金在衡的大公鸡被盗，夏知县传来邻近十户的三十多名妇女，让她们在堂上看了两场刑讯，再命没偷鸡的人离去。卞氏心虚，独自跪着不敢动，供出因家贫无菜奉养婆婆而偷鸡。</p><p>夏知县核实夫妻二人都没吃鸡，放走卞氏和婆婆，责打丈夫贡常十板，免去其余罪罚，也不再追赔。篇末逐一解释这样断案的用意。</p></details></article><article class="summary-entry" id="summary-hmzs-03-11"><h3><small>11</small><a href="%E5%8D%B703.html#hmzs-03-11">周县尹捕诛群奸</a></h3><details><summary aria-label="周县尹捕诛群奸简介">简介</summary><p class="meta">底本有阙文</p><p>印江县衙惠琛等八人先博取历任知县信任，待其聚财，便下毒或行刺，瓜分财物，再谎称鬼怪害人。候选吏员周元汲主动谋得这个无人愿去的职位，怀疑闹鬼是衙中人作案的幌子。</p><p>周元汲和两名家仆改睡后楼，在左右两间卧房的床前分悬蘸朱、蘸墨的湿笔。刺客脸上沾了颜色，他先出外升堂，等人聚齐才揭穿骗局，查明刺客是掀开活动的屏障进屋的。八人伏法，家产没官，妻儿流放。周元汲在印江连任九年，升为通判。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-04"><div class="section-head"><h2>第四卷 · 诈伪类</h2><a href="%E5%8D%B704.html">进入第四卷 · 诈伪类阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-hmzs-04-01"><h3><small>01</small><a href="%E5%8D%B704.html#hmzs-04-01">王县尹判诬谋逆</a></h3><details><summary aria-label="王县尹判诬谋逆简介">简介</summary><p>马夸云借不到二十两银子，便投匿名状，诬告富户王大卿招兵谋反。王家老幼全被下狱，官府却搜不出兵甲。顺天府尹王和甫从王大卿的仇家问起，借别案调来马夸云，核对亲笔供词与匿名状，查明嫁祸原委。王家获释，马夸云因诬告反坐被斩。</p></details></article><article class="summary-entry" id="summary-hmzs-04-02"><h3><small>02</small><a href="%E5%8D%B704.html#hmzs-04-02">武太府判僧藏盐</a></h3><details><summary aria-label="武太府判僧藏盐简介">简介</summary><p class="meta">底本有阙文</p><p>和尚道觉替守城兵江可汲在景氏的菜篮中藏了五斤盐。江可汲搜出盐来索要整担菜，见老妇不肯，索性押她报官邀功。河南府尹武行德问出谁动过菜担，审出守兵设局敲诈、借告发领赏的旧弊，判江可汲等去驿站服役三年，道觉受杖还俗。</p></details></article><article class="summary-entry" id="summary-hmzs-04-03"><h3><small>03</small><a href="%E5%8D%B704.html#hmzs-04-03">闻县尹妓屈盗辩</a></h3><details><summary aria-label="闻县尹妓屈盗辩简介">简介</summary><p class="meta">底本有阙文</p><p>章家办喜事，窃贼都五▉藏身新房床下，听熟了司马氏的家事。被捕后，他冒充为新娘医疮的郎中，反咬章家因药钱诬告他。老吏黄子立收了章家银子，献计让妓女代新娘出庭。贼当堂叫出新娘小名，却认错了人，只得供出真相。闻县尹责打二十下，免了刺字，也没有追究老吏收贿。</p></details></article><article class="summary-entry" id="summary-hmzs-04-04"><h3><small>04</small><a href="%E5%8D%B704.html#hmzs-04-04">商太府辨诈父丧</a></h3><details><summary aria-label="商太府辨诈父丧简介">简介</summary><p>王钦生为劝母亲断绝私情，在父亲去世多年后重新披麻戴孝。母亲听信情夫连萼的主意，让他先告儿子假报父丧，待儿子被判绞刑再去求情。太守商仲堪查明其父确已去世，指出重复服丧虽不合礼，却不属于父母在世而谎称其死，遂释放钦生。</p></details></article><article class="summary-entry" id="summary-hmzs-04-05"><h3><small>05</small><a href="%E5%8D%B704.html#hmzs-04-05">杜太府察诬母毒</a></h3><details><summary aria-label="杜太府察诬母毒简介">简介</summary><p class="meta">底本有阙文</p><p>商称不愿再受继母胡氏管束，便叫妻子司氏在元旦回敬的酒中下毒，反告继母谋害自己。刺史杜亚追问谁斟酒、谁传杯，审得司氏招供。胡氏为儿媳和继子磕头求情，杜亚停杖免死，另打主谋商称十板。胡氏只取一成家业养老，身后仍归商称，官府发照立案。</p></details></article><article class="summary-entry" id="summary-hmzs-04-06"><h3><small>06</small><a href="%E5%8D%B704.html#hmzs-04-06">裴县尹察盗猎犬</a></h3><details><summary aria-label="裴县尹察盗猎犬简介">简介</summary><p class="meta">底本有阙文</p><p>暨氏想改嫁情人终度，便装病骗丈夫步奋杀了邻居邓锡的猎犬，又故意让邓锡知道，指望借官司逼丈夫放她改嫁。县令裴均从唆使杀狗和告密的竟是同一个人看出破绽，审出奸情。步奋免罪，终度赔邓锡一两银子。暨氏与终度各受八十杖，判词又加枷号一个月。</p></details></article><article class="summary-entry" id="summary-hmzs-04-07"><h3><small>07</small><a href="%E5%8D%B704.html#hmzs-04-07">张主簿察石佛语</a></h3><details><summary aria-label="张主簿察石佛语简介">简介</summary><p>画林寺和尚醒潭等人修通地道，藏在空心石佛里答复祈祷，骗得无数香资。主簿张格从佛语平庸起疑，请县令把全寺僧人调到县里做法事，趁机查出地道。他又藏进佛腹，假托伽蓝神之口当众揭穿骗局。醒潭被拟判绞刑，醒渊、寒谷各杖一百、流放三千里。</p></details></article><article class="summary-entry" id="summary-hmzs-04-08"><h3><small>08</small><a href="%E5%8D%B704.html#hmzs-04-08">唐县令判妇盗瓜</a></h3><details><summary aria-label="唐县令判妇盗瓜简介">简介</summary><p>盛氏抱着三岁儿子路过瓜园，摘了个小瓜给孩子玩。沈阳和索赔一两银子不成，便挑着三十个瓜到县里诬告她偷瓜。唐县令先让他亲口承认盛氏没有男伴，也没带筐袋，再叫他自己抱着孩子捡瓜。他连十来个都拿不住，反被治了诬告罪。</p></details></article><article class="summary-entry" id="summary-hmzs-04-09"><h3><small>09</small><a href="%E5%8D%B704.html#hmzs-04-09">梁县尹判道认妇</a></h3><details><summary aria-label="梁县尹判道认妇简介">简介</summary><p>道士纪其功去化米时看见辛氏乳下的黑痣，因挨骂被赶，便打听她的家世，串通三个道士冒充媒邻，诬告文孔嘉拐走了自己的妻子。梁县令见了黑痣，险些把辛氏判给他。幸而又分头盘问家里的亲属，纪其功说不出与辛父同住的弟弟，当堂露了馅。县令判他远地充军，三个同伙拟处徒刑。</p></details></article><article class="summary-entry" id="summary-hmzs-04-10"><h3><small>10</small><a href="%E5%8D%B704.html#hmzs-04-10">李太尹辨假伤痕</a></h3><details><summary aria-label="李太尹辨假伤痕简介">简介</summary><p class="meta">底本有阙文</p><p>祭社聚饮时，项胜先动手打伤舒瞻，听说对方告了官，便用巴豆和榉柳叶假造伤痕，反告舒瞻一伙围殴自己。李南明见两边的帮手都没受伤，起了疑心，亲手摸出两人伤痕软硬不同，识破假伤。他命人各打项胜、项腾二十板，立下二十天保辜期限，又罚项胜一两银子给舒瞻作药费。</p></details></article><article class="summary-entry" id="summary-hmzs-04-11"><h3><small>11</small><a href="%E5%8D%B704.html#hmzs-04-11">王尚书判斩妖人</a></h3><details><summary aria-label="王尚书判斩妖人简介">简介</summary><p class="meta">底本有阙文</p><p>擅使邪术的王臣因偷盗、奸淫被张知县拟判死罪，却靠太监王敬的门路脱身。王敬又向皇帝举荐他，两人奉旨采药，沿途敲诈搜刮。王恕到苏州、松江巡抚，接到百姓和生员的控告，先将两人收监，连夜上奏。已升任巡街御史的张知县又奏明旧案，王敬被判充军，王臣在京城斩首，传首江南。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-05"><div class="section-head"><h2>第五卷 · 争占类</h2><a href="%E5%8D%B705.html">进入第五卷 · 争占类阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-hmzs-05-01"><h3><small>01</small><a href="%E5%8D%B705.html#hmzs-05-01">李太守判争儿子</a></h3><details><summary aria-label="李太守判争儿子简介">简介</summary><p>扬州勾泰的独子一郎三岁时走失，被无赖以二两银子卖给赵奉伯。次年勾泰收租时认出孩子，赵奉伯坚称是自己亲生的，还买通邻居作证。知府李崇将两人收监，七天后假传孩子死讯，见勾泰悲痛欲绝，赵奉伯只叹了几声，便判一郎归勾家。赵奉伯供出买子的经过，因抚养有劳获从轻发落。</p></details></article><article class="summary-entry" id="summary-hmzs-05-02"><h3><small>02</small><a href="%E5%8D%B705.html#hmzs-05-02">袁大尹判争子牛</a></h3><details><summary aria-label="袁大尹判争子牛简介">简介</summary><p class="meta">底本有阙文</p><p>董惟仁的母牛摔死后，小牛跟着贾怀远家的母牛和牛犊同吃同住。四个月后，董惟仁要取牛，贾怀远却说两头牛犊都是自家母牛所生。袁县令让母牛和两头小牛分开，又观察小牛受夹和获释时母子如何相认，判明其中一头归董家，打了贾怀远十板，代牧的工钱也不再给付。</p></details></article><article class="summary-entry" id="summary-hmzs-05-03"><h3><small>03</small><a href="%E5%8D%B705.html#hmzs-05-03">于县丞判争耕牛</a></h3><details><summary aria-label="于县丞判争耕牛简介">简介</summary><p class="meta">底本有阙文</p><p>任天真把一头牛交给杜近高代养收租。牛长大后，既能耕田又能生犊，杜近高先要工钱，继而谎称早已买下。两家各找证人，刺史韩伯携难下判断，转交县丞于仲文。于仲文暗派沈荐哄打柴人刺伤牛腿，得知任天真立即责骂，杜近高无动于衷，遂当堂说破案情，责打杜近高十五板，把牛判还任天真，从此以善断疑案闻名。</p></details></article><article class="summary-entry" id="summary-hmzs-05-04"><h3><small>04</small><a href="%E5%8D%B705.html#hmzs-05-04">齐大巡判易财产</a></h3><details><summary aria-label="齐大巡判易财产简介">简介</summary><p class="meta">底本有阙文</p><p>戚世美的嫡长子继礼私取藏银一万两，父亲另给庶子继祚一万两，又平分了田宅。父死后，兄弟各称对方独占遗银，买通证人，互告五年。齐贤收齐分家字据、簿册和钥匙，既然两人都说对方更富，就判两家互换全部产业。两家反悔求情，齐贤改令各罚一万两充作边费，从此才息了争讼。</p></details></article><article class="summary-entry" id="summary-hmzs-05-05"><h3><small>05</small><a href="%E5%8D%B705.html#hmzs-05-05">江县令辨故契纸</a></h3><details><summary aria-label="江县令辨故契纸简介">简介</summary><p class="meta">底本有阙文</p><p>里胥洪起涛替陈家寡妇收租，暗中哄佃户改认自己为田主。二十多年后寡妇去世，他用茶水染纸伪造卖田旧契，拒交田租。江知县指出旧案卷外黄内白，契纸却里外一样黄，揭穿假契。中间人供认洪起涛许他二十五两银子作伪证，县令判洪起涛杖刑，田归陈巽绎。</p></details></article><article class="summary-entry" id="summary-hmzs-05-06"><h3><small>06</small><a href="%E5%8D%B705.html#hmzs-05-06">彭知府判还兄产</a></h3><details><summary aria-label="彭知府判还兄产简介">简介</summary><p class="meta">底本有阙文</p><p>知县赵恺把银子交给弟弟赵怿回乡置产，赵怿却把田契写在自己名下。赵恺死后，寡妻杨氏拿不出收据，郭知州只断给她母子五百两。杨氏请弟弟跨境申诉，彭祥让劫贼当面指认赵怿参与抢劫、窝藏赃物。赵怿急于证明财产来路，交出了记有六千两寄银的账册。彭祥断还全部田产，杨氏为酬谢赵怿代买田地，也盼他照顾年幼的侄儿，便不再追讨其余一千两。</p></details></article><article class="summary-entry" id="summary-hmzs-05-07"><h3><small>07</small><a href="%E5%8D%B705.html#hmzs-05-07">邴廷尉辨老翁子</a></h3><details><summary aria-label="邴廷尉辨老翁子简介">简介</summary><p>八十五岁的尹闻善续娶俞氏，两个月后去世，俞氏随后生下一子。前妻所生的尹闲姬听丈夫张怀宾的主意，分产不成，便诬告继母私通生子。县、郡两级都无法裁决，廷尉邴梧借故事所说的怕冷、无影两种征象认定孩子是尹家亲骨肉，判家产全归幼子，尹闲姬因诬告继母被拟处绞刑。</p></details></article><article class="summary-entry" id="summary-hmzs-05-08"><h3><small>08</small><a href="%E5%8D%B705.html#hmzs-05-08">赵县令籍田舍产</a></h3><details><summary aria-label="赵县令籍田舍产简介">简介</summary><p class="meta">底本有阙文</p><p>郑穆把田契押给邻居高泳，分两天还清本息。高泳见第一天交的十万缗没有凭据，矢口否认，扣着田契要他再付。郑穆在本县和州里都没讨到公道，渡江求见赵和。赵和假借查江盗的名义，叫高泳亲笔列出家财来源。清单写明已收一百二十万缗，赵和据此判还田契，并处罚高泳。</p></details></article><article class="summary-entry" id="summary-hmzs-05-09"><h3><small>09</small><a href="%E5%8D%B705.html#hmzs-05-09">彭御史判还民田</a></h3><details><summary aria-label="彭御史判还民田简介">简介</summary><p class="meta">底本有阙文</p><p>国舅仗势要夺武强县钱文的一百亩良田，地方官反将告状的百姓责打。钱文等人告到御前，彭韶奉诏实地勘验，断还民田，并上奏说明高地、洼地在旱涝年景里能互相补足收成。朝廷采纳他的意见，因周娘娘求情，对国舅从轻处罚。</p></details></article><article class="summary-entry" id="summary-hmzs-05-10"><h3><small>10</small><a href="%E5%8D%B705.html#hmzs-05-10">曾御史判人占妻</a></h3><details><summary aria-label="曾御史判人占妻简介">简介</summary><p class="meta">底本有阙文</p><p>景前修把妾邓氏嫁卖给韩旭，在婚书末尾写诗提醒他留意。富户苗秀实与邓氏私通，串供说她是自己被拐的妾，强行抬走，又买通人证，使韩旭获罪。几年后，景前修出面交涉，苗秀实改告景前修拐人。</p><p>曾泉见两次指控相互矛盾，分开盘问邓氏和真假父母，核对年龄、姓名、婚书与诗，查明串供。邓氏被责打后判还韩旭，苗秀实加等发配充军，另赔韩旭二十两银子，作伪证的假父母、假媒人也一并受罚。</p></details></article></div><a href="#contents">回到本书目录</a></section><section class="panel" id="volume-06"><div class="section-head"><h2>第六卷 · 雪冤类</h2><a href="%E5%8D%B706.html">进入第六卷 · 雪冤类阅读</a></div><div class="summary-grid"><article class="summary-entry" id="summary-hmzs-06-01"><h3><small>01</small><a href="%E5%8D%B706.html#hmzs-06-01">邹推府藏吏听言</a></h3><details><summary aria-label="邹推府藏吏听言简介">简介</summary><p class="meta">底本有阙文</p><p>曹煌收足本息仍不肯退借据，秦制抢回撕破，两人动起手来。两天后曹煌死去，儿子曹基买通证人和仵作，把秦制还手打在肩头的一拳说成三处致命伤。秦制被拟死罪，屡次申诉，终于获准由邹应龙复审。</p><p>邹应龙把典史和书吏藏在审案厅的侧房里，自己借迎接巡按的机会离开。曹基等人私下商议补齐贿银，句句被记下。邹应龙据此破案，判曹基按诬告反坐，追缴证人与仵作的赃银，分别发配。</p></details></article><article class="summary-entry" id="summary-hmzs-06-02"><h3><small>02</small><a href="%E5%8D%B706.html#hmzs-06-02">冯大巡判路傍坟</a></h3><details><summary aria-label="冯大巡判路傍坟简介">简介</summary><p class="meta">底本有阙文</p><p>朱必流误把计握权腰包里的两个桃子当作银子，在高卓亭附近杀了他。重过路旁新坟时，朱必流在亭柱题字，夸口说除非马头生角，死者才讨得回命。巡按冯谦底见到题字，后来从漏雨打湿朱笔、红水流上案头想到“朱必流”的名字，又以“馮”字中的马和两点应了凶手的口谶。朱必流供出实情，被拟处死刑。</p></details></article><article class="summary-entry" id="summary-hmzs-06-03"><h3><small>03</small><a href="%E5%8D%B706.html#hmzs-06-03">杨驿宰禀释贫儒</a></h3><details><summary aria-label="杨驿宰禀释贫儒简介">简介</summary><p class="meta">底本有阙文</p><p>秀才韩士褒家穷送子，妻子史氏不堪饥饿自尽。妻弟把韩士褒贴在门后的自勉语当成逼死妻子的证据。韩士褒不愿受刑，听凭官府判他到阳源驿服徒刑。驿丞杨学经把他从饥饿中救醒，又禀请陈巡按复审。陈巡按当面试文，释放了他，替他恢复生员身份。</p><p>韩士褒连中举人、进士，接回儿子为亡妻守丧，报答滕家和杨学经，亲自登门化解与史家的嫌隙。他升任刑部主事，史氏得到追封，此后才续娶。</p></details></article><article class="summary-entry" id="summary-hmzs-06-04"><h3><small>04</small><a href="%E5%8D%B706.html#hmzs-06-04">赵知府梦猿洗冤</a></h3><details><summary aria-label="赵知府梦猿洗冤简介">简介</summary><p class="meta">底本有阙文</p><p>袁觉为夺雍益私藏的两箱钱，趁主人杨氏母女外出时杀了他。张宪司猜疑母女有私情，酷刑逼供，张家女儿和几名仆人相继丧命。赵知府梦见女子牵猿跪在案前，从“猿”想到袁姓，查出案发后接替雍益管账的邻人袁觉，又追回原钱和手账，使杨氏等人获释。张宪司听说赵知府与他梦境相同，惊惧发狂，七窍流血而死。</p></details></article><article class="summary-entry" id="summary-hmzs-06-05"><h3><small>05</small><a href="%E5%8D%B706.html#hmzs-06-05">王司理细叩狂妪</a></h3><details><summary aria-label="王司理细叩狂妪简介">简介</summary><p class="meta">底本有阙文</p><p>费牖去世后，妾殷氏和儿子费弘光把神志失常的正妻倪氏逐出家门。王罕从倪氏断续的诉说中听出原委，先借另一件田产官司询问费家族人费以约，再传众人对质，拆穿弘光买通堂叔、谎称嫡母已死的伪证。王罕另立费弘正、倪立本为倪氏嗣子，分给他们产业，责令奉养倪氏。两人争相尽孝，倪氏不到两年便逐渐康复。</p></details></article><article class="summary-entry" id="summary-hmzs-06-06"><h3><small>06</small><a href="%E5%8D%B706.html#hmzs-06-06">边郎中判获逃妇</a></h3><details><summary aria-label="边郎中判获逃妇简介">简介</summary><p class="meta">底本有阙文</p><p>胡宿的妻子索氏跟宗固私奔，父亲索程却指认井中的无名女尸就是女儿，告胡宿打死人命、藏匿尸体。胡宿被屈打成招。边其调集城门上的寻人帖，发现死者形貌和商人贾武失踪的婢女卢氏相合，又查明索程不肯出钱收葬。胡宿的邻居徐绍周在彰德认出了化名如花的索氏。官府押回两人，官卖索氏，拟宗固徒刑，治索程诬告罪，释放胡宿。</p></details></article><article class="summary-entry" id="summary-hmzs-06-07"><h3><small>07</small><a href="%E5%8D%B706.html#hmzs-06-07">袁主事辨非易金</a></h3><details><summary aria-label="袁主事辨非易金简介">简介</summary><p class="meta">底本有阙文</p><p>祝典、祝编在田里掘出一瓮“马蹄金”，用竹杠抬到县衙。瓮里的金锭后来全成了土块，林知县受逼承认掉包，赃金却始终找不到。袁滋让人按土块的大小铸锡锭试抬，两人连二百锭锡也抬不动，更不可能抬来三百六十锭黄金。林知县因此复职，祝典也免于诬告罪。至于众人起初为何看成金子，袁滋坦言不知。</p></details></article><article class="summary-entry" id="summary-hmzs-06-08"><h3><small>08</small><a href="%E5%8D%B706.html#hmzs-06-08">杨御史判释冤诬</a></h3><details><summary aria-label="杨御史判释冤诬简介">简介</summary><p>门达怕袁彬和李贤在皇帝面前揭露自己，买通巡逻兵诬告袁彬。御史杨暄击鼓上疏救人，反遭门达严刑逼问，逼他攀咬李贤。杨暄假意答应，诱使门达请旨会审，随即在午门当众揭破诬陷。袁彬从轻调往南京，杨暄获免。门达后来事败，皇帝改斩刑为永谪岭外，文末说百姓分裂了他的尸首。</p></details></article><article class="summary-entry" id="summary-hmzs-06-09"><h3><small>09</small><a href="%E5%8D%B706.html#hmzs-06-09">崔知府判商遗金</a></h3><details><summary aria-label="崔知府判商遗金简介">简介</summary><p class="meta">底本有阙文</p><p>章炯外出经商数年，在离家只剩一天路程的溪边丢了银子，回家后疑心同行二人偷窃，气得病危。崔恭试出章炯确实失银，便责打收监两个同伴，却还没有结案。</p><p>崔恭的内侄曹成来访，说自己在溪边拾到银子，夹带的家信上写有莱州收信人的姓名。他自称“寒生拾得”，所作诗句又与喜鹊衔来的纸条相同，恰好应了崔恭的梦。经收信人和失主分别辨认，银子归还章炯，两名同伴洗清罪名并取回赔银，章炯因妄加诬告获罪。曹成不肯收谢礼，后来成为名臣。</p></details></article></div><a href="#contents">回到本书目录</a></section></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

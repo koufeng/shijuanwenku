@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷十一 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷十一</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-11">赵伯升茶肆遇仁宗</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-11">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC11%E5%8D%B7&amp;oldid=1566578" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-11" tabindex="-1"><p class="kicker">喻世明言 · 卷十一</p><h2>赵伯升茶肆遇仁宗</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E7%A7%91%E4%B8%BE%E5%A4%B1%E6%84%8F">科举失意</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%8B%86%E5%AD%97">拆字</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%B8%9D%E7%8E%8B%E5%BE%AE%E8%A1%8C">帝王微行</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E8%A1%A3%E9%94%A6%E8%BF%98%E4%B9%A1">衣锦还乡</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-11">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC11%E5%8D%B7&amp;oldid=1566578" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-11">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>成都书生赵旭进京应试，原被选为榜首，因卷中“唯”字偏旁写错，又不能回答仁宗的拆字诘问，落榜后困居东京。仁宗梦见九轮红日，听苗太监把梦解作“旭”字，便微服寻访，在状元坊茶馆认出赵旭的题词，连掉在樊楼下的扇子也从他袖中找回。</p><p>赵旭只怪自己学问未精，并不埋怨天子。仁宗自称赵大官人，许他带信去投奔西川王制置使。到了成都接官亭，同行的虞候才宣读圣旨，原来赵旭自己就是新任西川五十四州都制置使。他衣锦还乡，迎养父母，也重新收留了逃走的仆人。</p></section><p class="note">第12、31段“簞單、去吉、吳矣、呂台”为拆字题，保留原字形。第27段“王正盛夏”按“正值盛夏”译。第28段“差歸故里”据第29段读为“羞归故里”。第35段“鳳樨”按宫阶解。第40段“籃衫”据前文译作蓝衫。第42段离成都府地界百余里，第44段再行二十五里已至成都地界，两处照原数译。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-11-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>一寸舌為安國劍，五言詩作上天梯。</p></div><div class="modern"><h4>白话 · 1</h4><p>三寸舌头能当安邦定国的宝剑，
+一首五言诗能做直上青天的梯子。</p></div></div><div class="pair" id="ysmy-11-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>青雲有路終須到，金榜無名誓不歸。</p></div><div class="modern"><h4>白话 · 2</h4><p>通往青云的路，我终究要走到头，
+金榜上没有我的名字，发誓不回家乡。</p></div></div><div class="pair" id="ysmy-11-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>話說大宋仁宗皇帝朝間，有一個秀士，姓趙，名旭，字伯升，乃是西川成都府人氏。自幼習學文章，詩、書、禮、樂一覽下筆成文，乃是個飽學的秀才。喜聞東京開選，一心要去應舉，特到堂中，稟知父母。其父趙倫，字文寶；母親劉氏，都是世代詩禮之家。見子要上京應舉，遂允其請。趙旭擇日束裝，其父贈詩一首。詩云：</p></div><div class="modern"><h4>白话 · 3</h4><p>话说大宋仁宗皇帝在位的时候，有个读书人姓赵，名旭，字伯升，西川成都府人。他从小学习写文章，《诗》《书》《礼》《乐》看过一遍，就能提笔成文，是个学问渊博的秀才。听说东京开科取士，他十分高兴，一心要去应考，特地到堂上禀告父母。他父亲赵伦，字文宝，母亲刘氏，两人都出身于世代读书守礼的人家。见儿子要上京赶考，就答应了。赵旭挑好日子，收拾行装，父亲送了他一首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>但見詩書頻入目，莫將花酒苦迷腸。來年三月桃花浪，奪取羅袍轉故鄉。</p></div><div class="modern"><h4>白话 · 4</h4><p>只盼你时时把诗书放在眼前，
+别让酒色迷乱了心肠。
+明年三月桃花水涨的时候，
+争得一身官袍，穿回故乡。</p></div></div><div class="pair" id="ysmy-11-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>其母劉氏亦叮嚀道：「願孩兒早奪魁名，不負男兒之志。」趙旭拜別了二親，遂攜琴、劍、書箱，帶一僕人，逕望東京進發。有親友一行人，送出南門之外。趙旭口占一詞，名曰《江神子》。詞曰：</p></div><div class="modern"><h4>白话 · 5</h4><p>母亲刘氏也叮嘱他：“愿我儿早日考个头名，不辜负男子汉的志向。”赵旭拜别双亲，带上琴、剑和书箱，领着一个仆人，直奔东京。一行亲友把他送出南门。赵旭当场吟成一首《江神子》，词里说：</p></div></div><div class="pair" id="ysmy-11-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>旗亭誰唱渭城詩？兩相思，怯羅衣。野渡舟橫，楊柳折殘枝。怕見蒼山千萬里，人去遠，草煙迷。芙蓉秋露洗胭脂，斷風淒，曉霜微。劍懸秋水，離別慘虹霓。剩有青衫千點淚，何日裏，滴休時。</p></div><div class="modern"><h4>白话 · 6</h4><p>是谁在酒楼上唱起了送别的《渭城曲》？
+彼此相思，身上的薄罗衣也禁不住寒意。
+野外渡口，小船横在水面，杨柳枝被送行人折了又折。
+最怕看那绵延千万里的青山，人已远去，芳草迷蒙在烟雾里。
+秋露洗过芙蓉花上胭脂般的红色，断续的风凄冷，清晨结了薄霜。
+悬着的宝剑明如秋水，离愁叫天边的彩虹也黯淡无光。
+只剩青衫上千点泪痕，哪一天眼泪才不再滴落？</p></div></div><div class="pair" id="ysmy-11-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>趙旭詞畢，作別親友，起程而行。於路饑餐渴飲，夜住曉行。不則一日，來到東京。遂入城中觀看景致。只見樓臺錦繡，人物繁華，正是龍虎風雲之地。行到狀元坊，尋個客店安歇，守待試期。入場赴選，三場文字已畢，回歸下處，專等黃榜。趙旭心中暗喜：「我必然得中也。」</p></div><div class="modern"><h4>白话 · 7</h4><p>赵旭吟完词，告别亲友，动身上路。一路上饿了吃饭，渴了喝水，天黑投宿，天亮赶路。走了些日子，来到东京。他进城游赏，只见楼台华美如锦，街市繁华，人来人往，果然是个龙虎相聚、风云际会的地方。走到状元坊，找了家客店住下，等候考期。到了日子进场应试，三场文章都做完了，便回住处专等放榜。赵旭心里暗暗高兴：“我这回一定能考中。”</p></div></div><div class="pair" id="ysmy-11-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>次日，安排早飯已罷。店對過有座茶坊，與店中朋友同會茶之間，趙旭見案上有詩牌，遂取筆，去那粉壁上，寫下詞一首。詞云：</p></div><div class="modern"><h4>白话 · 8</h4><p>第二天，吃过早饭，赵旭跟同住客店的朋友到对面一家茶馆聚会喝茶。他见桌上摆着题诗用的牌子，就拿过笔，在粉墙上写了一首词。词里说：</p></div></div><div class="pair" id="ysmy-11-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>足躡雲梯，手攀仙桂，姓名已在登科內。馬前喝道狀元來，金鞍玉勒成行隊。宴罷歸來，醉遊街市，此時方顯男兒志。修書急報鳳樓人，這回好個風流婿。</p></div><div class="modern"><h4>白话 · 9</h4><p>脚登云梯，手折月宫仙桂，我的名字已经列在登科榜上。
+马前有人喝道开路，喊着状元来了，金鞍玉辔的马排成行列。
+赴完宴回来，带着醉意游遍街市，到这时才显出男儿的志气。
+赶快写信告诉绣楼里的意中人，这一回，你可得了个风流俊俏的好女婿！</p></div></div><div class="pair" id="ysmy-11-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>寫畢，趙旭自心歡喜。至晚各歸店中，不在話下。</p></div><div class="modern"><h4>白话 · 10</h4><p>赵旭写完，自己心里很是欢喜。到了晚上，大家各自回店，不在话下。</p></div></div><div class="pair" id="ysmy-11-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>當時仁宗皇帝早朝升殿，考試官閱卷已畢，齊到朝中。仁宗皇帝問：「卿所取榜首，年例三名，今不知何處人氏？」試官便將三名文卷，呈上御前。仁宗親自觀覽。看了第一卷，龍顏微笑，對試官道：「此卷作得極好！可惜中間有一字差錯。」試官俯伏在地，拜問聖上：「未審何字差寫？」仁宗笑曰：「乃是個『唯』字。原來『口』旁，如何卻寫『厶』旁？」試官再拜叩首，奏曰：「此字皆可通用。」仁宗問道：「此人姓甚名誰？何處人氏？」拆開彌封看時，乃是四川成都府人氏，姓趙，名旭，見今在狀元坊店內安歇。仁宗著快行急宣。</p></div><div class="modern"><h4>白话 · 11</h4><p>这时仁宗皇帝早朝上殿，考官们已经阅完卷子，一齐来到朝中。仁宗问：“照往年的规矩，诸位爱卿选出排在榜首的三人，不知今年都是哪里人？”考官把前三名的试卷呈到御前，仁宗亲自过目。看完第一卷，面带微笑，对考官说：“这卷文章做得好极了！可惜里头写错了一个字。”考官趴在地上，行礼请问：“不知写错了哪个字？”仁宗笑道：“是个‘唯’字。本来是‘口’旁，怎么却写成了‘厶’旁？”考官再次磕头，奏道：“这个字两种写法可以通用。”仁宗问：“这人姓什么，叫什么？是哪里人？”拆开封住姓名的纸条一看，是四川成都府人，姓赵，名旭，现住在状元坊的客店里。仁宗命一名传旨的侍从立即去传他进宫。</p></div></div><div class="pair" id="ysmy-11-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>那時趙旭在店內蒙宣，不敢久停，隨使命直到朝中。借得藍袍槐簡，引見御前，叩首拜舞。仁宗皇帝問道：「卿乃何處人氏？」趙旭叩頭奏道：「臣是四川成都府人氏，自幼習學文藝，特赴科場，幸瞻金闕。」帝又問曰：「卿得何題目？作文字多少？內有幾字？」趙旭叩首，一一回奏，無有差錯。仁宗見此人出語如同注水，暗喜稱奇，只可惜一字差寫。上曰：「卿卷內有一字差錯。」趙旭驚惶俯伏，叩首拜問：「未審何字差寫？」仁宗云：「乃是個『唯』字。本是個『口』旁，卿如何卻寫作『厶』旁？」趙旭叩頭回奏道：「此字皆可通用。」仁宗不悅，就御案上取文房四寶，寫下八個字，遞與趙旭曰：「卿家看想，寫著『簞單、去吉、吳矣、呂台』。卿言通用，與朕拆來。」趙旭看了半晌，無言抵對。仁宗曰：「卿可暫退讀書。」趙旭羞愧出朝，回歸店中，悶悶不已。</p></div><div class="modern"><h4>白话 · 12</h4><p>那时赵旭在店里接到宣召，不敢耽搁，跟着使者直进朝廷。借了件蓝袍和一块槐木笏板，由人引到皇帝面前，磕头行了朝拜大礼。仁宗问：“你是哪里人？”赵旭磕头奏道：“臣是四川成都府人，从小学习诗文，特来参加科举，有幸亲眼见到皇宫。”皇帝又问：“你抽到什么题目？做了多少篇文章？一共有多少字？”赵旭磕了头，一一回答，毫无差错。仁宗见他说起话来像水往下泻一样流畅，心里暗喜，啧啧称奇，只可惜他写错了一个字。</p><p>
+皇帝说：“你卷子里有个字写错了。”赵旭吓得伏在地上，磕头请问：“不知写错了哪个字？”仁宗说：“是个‘唯’字。本来是‘口’旁，你怎么写成了‘厶’旁？”赵旭磕头奏道：“这个字两种写法可以通用。”仁宗不高兴了，就在御案上取过笔墨纸砚，写下八个字，递给赵旭说：“你看看，想一想，这上面写的是‘簞單、去吉、吳矣、呂台’。你说能通用，且把这几个字拆开来讲给我听。”赵旭看了半天，一句话也答不上来。仁宗说：“你姑且回去念书吧。”赵旭羞愧地退出朝廷，回到客店，闷闷不乐。</p></div></div><div class="pair" id="ysmy-11-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>眾朋友來問道：「公必然得意！」趙旭被問，言說此事，眾皆大驚。遂乃邀至茶坊，啜茶解悶。趙旭驀然見壁上前日之辭，嗟吁不已，再把文房四寶，作詞一首。詞云：</p></div><div class="modern"><h4>白话 · 13</h4><p>朋友们纷纷来问：“你这一回一定得意了吧！”赵旭被问起来，说了这件事，众人都大吃一惊，就请他到茶馆喝茶散心。赵旭猛然看见墙上前些天题的那首词，连连叹气，又拿起笔墨纸砚，作了一首词。词里说：</p></div></div><div class="pair" id="ysmy-11-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>羽翼將成，功名欲遂，姓名已稱男兒意。東君為報牡丹芳，瓊林賜與他人醉。『唯』字曾差，功名落地，天公誤我平生志。問歸來，回首望家鄉，水遠山遙，三千餘里。</p></div><div class="modern"><h4>白话 · 14</h4><p>羽翼眼看就要长成，功名眼看就要到手，登榜扬名，已经称了男子汉的心意。
+春神捎来牡丹花开的消息，琼林赐宴，醉的却是别人。
+只因写错一个“唯”字，功名就掉到了地上，老天爷耽误了我一辈子的志向。
+问我哪天回去，回头遥望故乡，山遥水远，隔着三千多里。</p></div></div><div class="pair" id="ysmy-11-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>待得出了金榜，著人看時，果然無趙旭之名。吁嗟涕泣，流落東京，羞歸故里。「再待三年，必不負我。」在下處悶悶不悅，謾題四句於壁上。詩曰：</p></div><div class="modern"><h4>白话 · 15</h4><p>等到金榜贴出来，赵旭叫人去看，果然没有自己的名字。他叹气流泪，流落东京，没脸回老家，心想：“再等三年，总不会再辜负我了。”在住处心里郁闷，随手在墙上题了四句诗：</p></div></div><div class="pair" id="ysmy-11-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>宋玉徒悲，江淹是恨，韓愈投荒，蘇秦守困。</p></div><div class="modern"><h4>白话 · 16</h4><p>我像宋玉，白白伤悲，
+又像江淹，满怀遗恨。
+像韩愈，被放逐到荒远地方，
+像苏秦，只能苦守穷困。</p></div></div><div class="pair" id="ysmy-11-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>趙旭寫罷，在店中悶倦無聊，又作詞一首，名《浣溪沙》，道：</p></div><div class="modern"><h4>白话 · 17</h4><p>赵旭写完，在店里烦闷无聊，又写了一首《浣溪沙》，词里说：</p></div></div><div class="pair" id="ysmy-11-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>秋氣天寒萬葉飄，蛩聲唧唧夜無聊，夕陽人影臥平橋。菊近秋來都爛漫，從他霜後更蕭條，夜來風雨似今朝。</p></div><div class="modern"><h4>白话 · 18</h4><p>秋气渐浓，天寒叶落，满树叶子随风飘，
+蟋蟀唧唧长鸣，夜里好生无聊，
+夕阳下，人的影子长长地横卧在平桥上。
+菊花入秋就开得灿烂，
+任凭霜后景色越发萧条，
+夜里那场风雨，跟今天早上一样。</p></div></div><div class="pair" id="ysmy-11-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>思憶家鄉，功名不就，展轉不寐，起來獨坐，又作《小重山》詞一首，道：</p></div><div class="modern"><h4>白话 · 19</h4><p>他思念家乡，又恨功名未成，翻来覆去睡不着，便起身独坐，又填了一首《小重山》，词里说：</p></div></div><div class="pair" id="ysmy-11-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>獨坐清燈夜不眠，寸腸千萬縷，兩相牽。鴛鴦秋雨傍池蓮，分飛苦，紅淚晚風前。回首雁翩翩，寫來思寄去，遠如天。安排心事待明年，愁難待，淚滴滿青氈。</p></div><div class="modern"><h4>白话 · 20</h4><p>独对一盏孤灯，彻夜无眠，
+短短一段愁肠，分出千丝万缕，两头牵挂。
+秋雨中，鸳鸯偎在池塘的荷花旁，
+分飞有多苦，晚风里流下血红的泪。
+回首只见大雁翩翩飞，
+写了信想托它寄去，路远得像在天边。
+收拾起满怀心事，留待明年，
+愁里日子难熬，眼泪滴满了青毡。</p></div></div><div class="pair" id="ysmy-11-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>自此流落東京。至秋深，僕人不肯守待，私奔回家去。趙旭孤身旅邸，又無盤纏，每日上街與人作文寫字。爭奈身上衣衫藍縷，著一領黃草布衫，被西風一吹，趙旭心中苦悶，作詞一首，詞名《鷓鴣天》，道：</p></div><div class="modern"><h4>白话 · 21</h4><p>从此他就流落在东京。到了深秋，仆人不肯再陪他苦等，偷偷跑回家去了。赵旭独自住在客店，又没了盘缠，每天上街替人写文章、抄写文字。无奈身上衣衫破烂，穿着一件黄草布衫，西风一吹，赵旭心中凄苦，作了一首《鹧鸪天》，词里说：</p></div></div><div class="pair" id="ysmy-11-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>黃草遮寒最不宜，況兼久敝色如灰，肩穿袖破花成縷，可奈金風早晚吹。纔掛體，淚沾衣，出門羞見舊相知。鄰家女子低聲問，覓與奴糊隔帛兒？</p></div><div class="modern"><h4>白话 · 22</h4><p>黄草布最不经寒，何况穿久了，旧得颜色灰暗。
+肩头磨穿，袖子破裂，布面的花纹都散成了线，怎禁得住秋风早晚吹？
+刚一披上身，眼泪就沾湿了衣裳，出门羞于见到老相识。
+邻家姑娘还低声问，能把这块布给我拿去糊隔扇吗？</p></div></div><div class="pair" id="ysmy-11-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>時值秋雨紛紛，趙旭坐在店中。店小二道：「秀才，你今如此窮窘，何不去街市上茶坊酒店中吹笛？覓討些錢物，也可度日。」趙旭聽了，心中焦躁，作詩一首。詩曰：</p></div><div class="modern"><h4>白话 · 23</h4><p>正值秋雨纷纷，赵旭坐在店里。店小二说：“秀才，你如今穷成这样，怎么不到街上茶馆酒店里吹笛子去？讨几个钱，弄点吃的，也能过日子。”赵旭听了，心里又急又恼，作了首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>旅店蕭蕭形影孤，時挑野菜作羹蔬。村夫不識調羹手，問道能吹笛也無？</p></div><div class="modern"><h4>白话 · 24</h4><p>冷清的客店里，只有自己的影子作伴，
+还得时常挖些野菜来煮汤。
+这乡下人认不出我这双能调和鼎鼐、辅佐君王的手，
+反来问我会不会吹笛子！</p></div></div><div class="pair" id="ysmy-11-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>光陰茬苒，不覺一載有餘。忽一日，仁宗皇帝在宮中，夜至三更時分，夢一金甲神人，坐駕太平車一輛，上載著九輪紅日，直至內廷。猛然驚覺，乃是南柯一夢。至來日，早朝升殿，臣僚拜舞已畢，文武散班。仁宗宣問司天臺苗太監曰：「寡人夜來得一夢，夢見一金甲神人，坐駕太平車一輛，上載九輪紅日，此夢主何吉凶？」苗太監奏曰：「此九日者，乃是個『旭』字，或是人名，或是州郡。」仁宗曰：「若是人名，朕今要見此人，如何得見？卿與寡人占一課。」原來苗太監曾遇異人，傳授諸葛馬前課，占問最靈。當下奉課，奏道：「陛下要見此人，只在今日。陛下須與臣扮作白衣秀士，私行街市，方可遇之。」仁宗依奏，卸龍衣，解玉帶，扮作白衣秀才，與苗太監一般打扮。出了朝門之外，逕往御街並各處巷陌遊行。將及半晌，見座酒樓，好不高峻！乃是有名的樊樓。有《鷓鴣天》詞為證：</p></div><div class="modern"><h4>白话 · 25</h4><p>日子一天天过去，不知不觉已过了一年多。一天夜里，仁宗皇帝在宫中睡到三更，梦见一位身穿金甲的神人驾着一辆太平车，车上载着九轮红日，直进内廷。他猛然惊醒，原来只是南柯一梦。次日早朝登殿，群臣行完朝拜大礼，文武百官散班，仁宗传来司天台的苗太监，问道：“昨夜我做了个梦，梦见一位金甲神人驾着一辆太平车，上面载着九轮红日。这梦预示什么吉凶？”苗太监奏道：“这‘九’和‘日’合起来，是个‘旭’字。</p><p>也许是人名，也许是州郡的名字。”仁宗说：“要是人名，我如今想见见这个人，怎么才能见到？你给我占一卦。”
+原来苗太监曾遇到一位奇人，传给他诸葛亮的马前课，占卦最灵。他当即奉命起卦，奏道：“陛下要见这个人，就在今天。陛下得跟臣一同扮作没做官的白衣书生，微服到街市上走一走，才能遇见。”仁宗依他所奏，脱下龙袍，解去玉带，跟苗太监一样打扮成白衣秀才。两人出了宫门，沿着御街到各处街巷游逛。走了快半晌，看见一座酒楼，好不高峻！正是有名的樊楼。有一首《鹧鸪天》为证：</p></div></div><div class="pair" id="ysmy-11-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>城中酒樓高入天，烹龍煮鳳味肥鮮。公孫下馬聞香醉，一飲不惜費萬錢。招貴客，引高賢，樓上笙歌列管絃。百般美物珍羞味，四面欄杆彩畫簷。</p></div><div class="modern"><h4>白话 · 26</h4><p>城中酒楼高耸入云，龙肝凤髓般的美味，烹煮得又肥又鲜。
+王孙公子下马，光闻香气就醉了，喝一顿酒花上万钱也不心疼。
+招来贵客，引来高人，楼上笙歌阵阵，管弦齐奏。
+珍馐美味百般俱全，四面围着栏杆，屋檐上画满彩画。</p></div></div><div class="pair" id="ysmy-11-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>仁宗皇帝與苗太監上樓飲酒，君臣二人，各分尊卑而坐。王正盛夏，天道炎熱。仁宗手執一把月樣白梨玉柄扇，倚著欄杆看街。將扇柄敲楹，不覺失手，墮扇樓下。急下去尋時，無有。仁宗教苗太監更占一課。苗太監領旨，發課罷，詳道：「此扇也只在今日重見。」二人飲酒畢，算還酒錢，下樓出街。</p></div><div class="modern"><h4>白话 · 27</h4><p>仁宗和苗太监上楼饮酒，君臣俩依照尊卑次序坐下。正是盛夏，天气炎热。仁宗手里拿着一把圆月形的玉柄白梨扇，靠着栏杆看街景。他拿扇柄轻轻敲着柱子，不料一失手，把扇子掉到楼下去了。急忙下楼去找，却找不见。仁宗叫苗太监再占一卦。苗太监领旨，起了卦，仔细推算后说：“这把扇子也会在今天重新见到。”两人喝完酒，结了酒钱，下楼走到街上。</p></div></div><div class="pair" id="ysmy-11-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>行到狀元坊，有座茶肆。仁宗道：「可吃杯茶去。」二人入茶肆坐下，忽見白壁之上，有詞二隻，句語清佳，字畫精壯，後寫：錦里秀才趙旭作。仁宗失驚道：「莫非此人便是？」苗太監便喚茶博士問道：「壁上之詞是何人寫的？」茶博士答道：「告官人，這個作詞的，他是一個不得第的秀才，差歸故里，流落在此。」苗太監又問道：「他是何處人氏？今在何處安歇？」茶博士道：「他是西川成都府人氏，見在對過狀元坊店內安歇。</p><p>專與人作文度日，等候下科開選。」仁宗想起前因，私對苗太監說道：「此人原是上科試官取中的榜首，文才儘好，只因一字差誤，朕怪他不肯認錯，遂黜而不用，不期流落於此。」便教茶博士：「去尋他來，我要求他文章。你若尋得他來，我自賞你。」茶博士走了一回，尋他不著，嘆道：「這個秀才，真個沒福，不知何處去了。」茶博士回覆道：「二位官人，尋他不見。」仁宗道：「且再坐一會，再點茶來。」</p><p>一邊吃茶，又教茶博士去尋這個秀才來。茶博士又去店中並各處酒店尋問，不見，道：「真乃窮秀才！若遇著這二位官人，也得他些資助，好無福分！」茶博士又回覆道：「尋他不見。」</p></div><div class="modern"><h4>白话 · 28</h4><p>走到状元坊，见有一家茶馆。仁宗说：“进去喝杯茶吧。”两人进茶馆坐下，忽见白墙上写着两首词，词句清新优美，笔画精到有力，后面署着“锦里秀才赵旭作”。仁宗吃了一惊，说：“莫非就是这个人？”苗太监叫来茶博士问：“墙上的词是谁写的？”茶博士答道：“告诉官人，写词的人是个落了榜的秀才，没脸回老家，流落在这里。”苗太监又问：“他是哪里人？现在住在哪儿？”茶博士说：“他是西川成都府人，现住在对面状元坊的客店里，专靠替人做文章过日子，等着下回开科。”</p><p>
+仁宗想起了前事，悄悄对苗太监说：“这人原是上届考官选中的头名，文才好得很。只因写错了一个字，我怪他不肯认错，就把他黜退了，想不到他竟流落在这里。”便吩咐茶博士：“你去找他来，我想请他写篇文章。你要能把他找来，我自有赏。”茶博士跑了一趟，没找到人，叹道：“这秀才真没福气，不知道上哪儿去了。”回来禀报：“二位官人，找不见他。”仁宗说：“咱们再坐一会儿，再点茶来。”</p><p>一边喝茶，又叫茶博士去找那秀才。茶博士又到客店和各处酒店打听，仍没找到，说：“真是个穷命秀才！要能碰上这二位官人，也能得些资助，好没福气！”又回来说：“找不着他。”</p></div></div><div class="pair" id="ysmy-11-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>二人還了茶錢，正欲起身，只見茶博士指道：「兀那趙秀才來了！」苗太監道：「在那裏？」茶博士指街上：「穿破藍衫的來者便是。」苗太監教請他來。茶博士出街，接著道：「趙秀才，我茶肆中有二位官人等著你，教我尋你，兩次不見。」趙旭慌忙走入茶坊，相見禮畢，坐於苗太監肩下，三人吃茶。問道：「壁上文詞，可是秀才所作？」趙旭答道：「學生不才，信口胡謅，甚是笑話。」仁宗問：「秀才是成都人，卻緣何在此？」趙旭答道：「因命薄下第，羞歸故里。」正說之間，趙旭於袖中撈摸。苗太監道：「秀才袖中有何物？」趙旭不答，即時袖中取出，乃是月樣玉柄白梨扇子，手捧與苗太監看時，上有新詩一首。詩道：</p></div><div class="modern"><h4>白话 · 29</h4><p>两人付了茶钱，正要起身，只见茶博士指着说：“瞧，那位赵秀才来了！”苗太监问：“在哪儿？”茶博士指着街上说：“穿件破蓝衫走过来的就是。”苗太监叫他去请。茶博士跑到街上，迎着赵旭说：“赵秀才，我茶馆里有两位官人等你，叫我去找你，找了两回都没见着。”赵旭急急走进茶馆，见面行过礼，坐在苗太监下首，三人一同喝茶。
+有人问道：“墙上这两首词，可是秀才作的？”赵旭答道：“学生没有才学，随口胡诌，让人见笑了。”仁宗问：“秀才是成都人，怎么留在这里？”赵旭答道：“只因命薄落了榜，没脸回老家。”正说话间，赵旭在袖子里摸索。苗太监问：“秀才袖子里有什么东西？”赵旭没答话，当即从袖子里掏出来，正是一把圆月形的玉柄白梨扇。他双手捧着给苗太监看，上面新题了一首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>屈曲交枝翠色蒼，困龍未際土中藏。他時若得風雲會，必作擎天白玉梁。</p></div><div class="modern"><h4>白话 · 30</h4><p>弯弯曲曲的枝条交错，满树苍翠，
+好像一条困龙没遇上时机，藏在土里。
+日后若能遇上风云际会的机会，
+一定会成为撑起青天的白玉栋梁。</p></div></div><div class="pair" id="ysmy-11-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>苗太監道：「此扇從何而得？」趙旭答道：「學生從樊樓下走過，不知樓上何人墜下此扇，偶然插於學生破藍衫袖上，就去王丞相家作松詩，起筆因書於扇上。」苗太監道：「此扇乃是此位趙大官人的，因飲酒墜於樓下。」趙旭道：「既是大官人的，即當奉還。」仁宗皇帝大喜！又問：「秀才，上科為何不第？」趙旭答言：「學生三場文字俱成，不想聖天子御覽，看得一字差寫，因此不第，流落在此。」仁宗曰：「此是今上不明。」趙旭答曰：「今上至明。」仁宗曰：「何字差寫？」趙旭曰：「是『唯』字。學生寫為『厶』旁，天子高明，說是『口』旁。學生奏說：『皆可通用』。今上御書八字：『簞單、去吉、吳矣、呂台。卿言通用，與朕拆來。』學生無言抵對，因此黜落，至今淹滯，此乃學生考究不精，自取其咎，非聖天子之過也。」</p></div><div class="modern"><h4>白话 · 31</h4><p>苗太监问：“这把扇子从哪儿得来的？”赵旭答道：“学生从樊楼底下走过，不知楼上谁掉下这把扇子，正巧插进学生这件破蓝衫的袖子里。接着到王丞相府里去作咏松诗，一提笔，就顺手写在扇子上了。”苗太监说：“这把扇子就是这位赵大官人的，喝酒时掉到楼下去了。”赵旭说：“既然是大官人的，自当奉还。”仁宗大喜，又问：“秀才上一科为什么没考中？”
+赵旭回答：“学生三场文章都做完了，不想皇上亲自过目，发现有个字写错了，所以落榜，流落在这里。”</p><p>仁宗说：“这是当今皇上不明事理。”赵旭说：“当今皇上再明白不过了。”仁宗问：“写错了哪个字？”赵旭说：“是个‘唯’字。学生写成了‘厶’旁，皇上高明，说该是‘口’旁。学生奏道，‘两种写法都能通用。’皇上亲笔写了八个字，‘簞單、去吉、吳矣、呂台’，说，‘你说能通用，且拆开来讲给我听。’学生无言以对，就这样落了榜，至今困在这里。这是学生自己钻研得不够透彻，咎由自取，哪里是皇上的过错。”</p></div></div><div class="pair" id="ysmy-11-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>仁宗問道：「秀才家居錦里，是西川了。可認得王制置麼？」趙旭答道：「學生認得王制置，王制置不認得學生。」仁宗道：「他是我外甥，我修封書，著人送你同去投他，討了名分，教你發跡如何？」趙旭倒身便拜：「若得二位官人提攜，不敢忘恩。」苗太監道：「秀才，你有緣遇著大官人抬舉，你何不作詩謝之？」趙旭應諾，作詩一首。詩曰：</p></div><div class="modern"><h4>白话 · 32</h4><p>仁宗问道：“秀才家住锦里，那就是西川了。可认得王制置使？”赵旭答道：“学生认得王制置使，王制置使却不认得学生。”仁宗说：“他是我的外甥。我写封信，派个人送你一起去投奔他，给你讨个官职，让你有个出头的机会，怎么样？”赵旭俯身就拜：“能得到二位官人提携，决不敢忘了大恩。”苗太监说：“秀才，你有缘遇见大官人赏识，何不作首诗谢他？”赵旭答应一声，作了首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>白玉隱於頑石裏，黃金埋入污泥中。今朝遇貴相提掇，如立天梯上九重。</p></div><div class="modern"><h4>白话 · 33</h4><p>白玉藏在粗石里，
+黄金埋在污泥中。
+今天遇上贵人伸手提拔，
+好像面前架起天梯，直通九重天。</p></div></div><div class="pair" id="ysmy-11-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>仁宗皇帝見詩，大喜道：「何作此詩？也未見我薦得你否。我也回詩一首。」詩曰：</p></div><div class="modern"><h4>白话 · 34</h4><p>仁宗见了诗，大喜，说：“怎么就作起这样的诗来？还不知道我能不能推荐成呢。我也回你一首诗。”诗里说：</p></div></div><div class="pair" id="ysmy-11-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>一字爭差因失第，京師流落誤佳期。與君一柬投西蜀，勝似山呼拜鳳樨。</p></div><div class="modern"><h4>白话 · 35</h4><p>一个字写错，就叫你落了榜，
+流落京城，耽误了好时光。
+给你一封书信，带到西蜀去投，
+胜过你在宫阶下拜倒，山呼万岁。</p></div></div><div class="pair" id="ysmy-11-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>趙旭得大官人詩，感恩不已。又有苗太監道：「秀才，大官人有詩與你，我豈可無一言乎？」乃贈詩一首。詩曰：</p></div><div class="modern"><h4>白话 · 36</h4><p>赵旭得了赵大官人的诗，感激不尽。苗太监又说：“秀才，大官人有诗给你，我怎么能一句话也不说？”也送了他一首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>旭臨帝闕應天文，本得名魁一字渾。今日柬投王制置，錦衣光耀趙家門。</p></div><div class="modern"><h4>白话 · 37</h4><p>赵旭来到京城，正应了天上的征兆，
+本该夺取头名，偏在一个字上犯了糊涂。
+今天拿了信去投奔王制置使，
+穿上锦衣，给赵家门庭增光。</p></div></div><div class="pair" id="ysmy-11-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>苗太監道：「秀才，你回下處去，待來日早辰，我自催促大官人，著人將書並路費，一同送你起程。」趙旭問道：「大官人第宅何處？學生好來拜謝。」苗太監道：「第宅離此甚遠，秀才不勞訪問。」趙旭就在茶坊中拜謝了，三人一同出門，作別而去。</p></div><div class="modern"><h4>白话 · 38</h4><p>苗太监说：“秀才，你回住处去吧。等明天一早，我自会催大官人派人把信和路费一起送去，送你上路。”赵旭问：“大官人的宅子在哪里？学生好去登门拜谢。”苗太监说：“宅子离这儿远得很，不劳秀才上门。”赵旭就在茶馆里拜谢了。三人一道出门，彼此告别，各自离去。</p></div></div><div class="pair" id="ysmy-11-p39"><div class="original" lang="zh-Hant"><h4>原文 · 39</h4><p>到來日，趙旭早起等待。果然昨日沒鬚的白衣秀士，引著一個虞候，擔著個衣箱包袱，只不見趙大官人來。趙旭出店來迎接，相見禮畢。苗太監道：「夜來趙大官人依著我，委此人送你起程。付一錠白銀五十兩，與你文書，　到成都府去。文書都在此人處，著你路上小心逕往。」趙旭再三稱謝，問道：「官人高姓大名？」苗太監道：「在下姓苗，名秀，就在趙大官人門下做個館賓。秀士見了王制置時，自然曉得。」趙旭道：「學生此去倘然得意，決不忘犬馬之報。」遂吟詩一首，寫於素箋，以寓謝別之意。詩曰：</p></div><div class="modern"><h4>白话 · 39</h4><p>第二天，赵旭早早起床等候。果然，昨天那位没胡子的白衣书生，带着一个叫作虞候的侍从，挑着衣箱和包袱来了，单不见赵大官人。赵旭走出客店迎接，双方见面行过礼。苗太监说：“昨晚赵大官人听了我的话，特派这人送你上路。交给你一锭五十两的白银，还有文书，让你到成都府去。文书全在这人手里，叫你路上小心，径直前往。”
+赵旭一再道谢，又问：“官人尊姓大名？”苗太监说：“我姓苗，名秀，就在赵大官人门下做个西席先生。你见到王制置使，自然就知道了。”赵旭说：“学生此去倘能如意，一定不忘效犬马之劳来报答。”随即吟诗一首，写在素笺上，表示感谢和惜别之情。诗里说：</p></div></div><div class="pair" id="ysmy-11-p40"><div class="original" lang="zh-Hant"><h4>原文 · 40</h4><p>舊年曾作登科客，今日還期暗點頭。有意去尋丞相府，無心偶會酒家樓。空中扇墜籃衫插，袖裏詩成黃閣留。多謝貴人修尺一，西川制置逕相投。</p></div><div class="modern"><h4>白话 · 40</h4><p>去年我曾是个登科在望的人，
+今天仍盼有人暗暗点头赏识。
+有意前去寻访丞相府，
+无心却在酒楼下结了奇缘。
+扇子从半空落下，插进我的蓝衫袖，
+袖中扇上题成的诗，留在了丞相府里。
+多谢贵人替我写下这封书信，
+我就径直去投奔西川的制置使。</p></div></div><div class="pair" id="ysmy-11-p41"><div class="original" lang="zh-Hant"><h4>原文 · 41</h4><p>苗太監領了詩箋，作別自回，趙旭遂將此銀鑿碎，算還了房錢，整理衣服齊備，三日後起程。</p></div><div class="modern"><h4>白话 · 41</h4><p>苗太监收下诗笺，告别回去。赵旭把那锭银子凿成碎银，结清房钱，收拾好衣物，三天后就动了身。</p></div></div><div class="pair" id="ysmy-11-p42"><div class="original" lang="zh-Hant"><h4>原文 · 42</h4><p>於路饑餐渴飲，夜住曉行，不則一日，約莫到成都府地面百餘里之外，聽得人說：「差人遠接新制置，軍民喧鬧。」趙旭聞信大驚，自想：「我特地來尋王制置，又離任去了，我直如此命薄！怎生是好？」遂吟詩一首，詩曰：</p></div><div class="modern"><h4>白话 · 42</h4><p>一路饿了吃饭，渴了喝水，夜里投宿，天亮赶路。走了些日子，离成都府地界约莫还有一百多里，听人说：“官府派人远迎新任制置使，军民们正闹得沸沸扬扬。”赵旭听见消息，大吃一惊，心想：“我特地来投奔王制置使，他又卸任走了。我怎么就这么命苦！这可怎么办？”便吟了首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p43"><div class="original" lang="zh-Hant"><h4>原文 · 43</h4><p>尺書手捧到川中，千里投人一旦空。辜負高人相汲引，家鄉雖近轉憂沖。</p></div><div class="modern"><h4>白话 · 43</h4><p>双手捧着一封信来到蜀中，
+千里投人，一朝成空。
+辜负了高人一番提携，
+家乡越近，忧愁反倒越往心头涌。</p></div></div><div class="pair" id="ysmy-11-p44"><div class="original" lang="zh-Hant"><h4>原文 · 44</h4><p>虞候道：「不須愁煩，且前進，打聽的實如何。」趙旭行一步，懶一步，再行二十五里，到了成都地面。接官亭上，官員人等喧哄，都說：「伺候新制置到任，接了三日，並無消息。」虞候道：「秀才，我與你到接官亭上看一看。」趙旭道：「不可去，我是個無倚的人。」虞候不管他說，一直將著包袱，挑著衣箱，逕到接官亭上歇下。虞候道：「眾官在此等甚？何不接新制置？」眾官失驚，問道：「不見新制置來？」虞候打開包袱，拆開文書，道：「這秀才便是新制置。」趙旭也吃了一驚。虞候又開了衣箱，取出紫袍金帶、象簡烏靴，戴上舒角幞頭，宣讀了聖旨。趙旭謝恩，叩首拜敕，授西川五十四州都制置。眾官相見，行禮已畢。趙旭著人去尋個好寺院去處暫歇，選日上任。自思前事：「我狀元到手，只為一字黜落。誰知命中該發跡，在茶肆遭遇趙大官人，原來正是仁宗皇帝。」此乃是：</p></div><div class="modern"><h4>白话 · 44</h4><p>虞候说：“别发愁，往前走走，打听清楚到底怎么回事。”赵旭走一步懒一步，又走了二十五里，到了成都地界。接官亭上，一众官员吵吵嚷嚷，都说：“等新任制置使到任，接了三天，一点消息也没有。”虞候说：“秀才，我跟你上接官亭瞧瞧去。”赵旭说：“去不得，我是个没依没靠的人。”虞候不管他说什么，带着包袱，挑着衣箱，径直到接官亭上歇下。虞候说：“各位官员在这里等什么？怎么不去接新任制置使？”</p><p>众官吃了一惊，问：“没见新任制置使来啊？”虞候打开包袱，拆开文书，说：“这位秀才就是新任制置使。”
+赵旭自己也吃了一惊。虞候又开了衣箱，取出紫袍、金带、象牙笏板和黑靴，给赵旭戴上两角平展的幞头，宣读圣旨。赵旭磕头谢恩，拜受敕命，受封为西川五十四州都制置使。众官上前见面，行过礼，赵旭派人找了座好寺院暂住，选个日子上任。回想前事，心里说道：“我本来状元已经到手，只为一个字落了榜。谁知命里该有出头这一天，在茶馆里遇见的赵大官人，原来正是仁宗皇帝！”这正是：</p></div></div><div class="pair" id="ysmy-11-p45"><div class="original" lang="zh-Hant"><h4>原文 · 45</h4><p>著意種花花不活，無心栽柳柳成陰。</p></div><div class="modern"><h4>白话 · 45</h4><p>有心种的花偏偏活不了，
+无心插的柳枝倒长成一片绿荫。</p></div></div><div class="pair" id="ysmy-11-p46"><div class="original" lang="zh-Hant"><h4>原文 · 46</h4><p>趙旭問虞候道：「前者，白衣人送我起程的，是何官宰？」虞候道：「此是司天臺苗太監，旨意吩咐，著我同來。」趙旭自道：「我有眼不識泰山也。」</p></div><div class="modern"><h4>白话 · 46</h4><p>赵旭问虞候：“先前穿着白衣来送我上路的那位，是什么官？”虞候说：“那是司天台的苗太监。皇上有旨，叫我陪你同来。”赵旭自言自语道：“我真是有眼不识泰山！”</p></div></div><div class="pair" id="ysmy-11-p47"><div class="original" lang="zh-Hant"><h4>原文 · 47</h4><p>擇日上任，駿馬雕鞍，張三檐傘蓋，前面隊伍擺列，後面官吏跟隨，威儀整肅，氣象軒昂。上任已畢，歸家拜見父母。父母驀然驚懼，合家迎接，門前車馬喧天。趙旭下馬入堂，紫袍金帶，象簡烏靴，上堂參拜父母。父母問道：「你科舉不第，流落京師，如何便得此職？又如何除授本處為官？」趙旭具言前事，父母聞知，拱手加額，感日月之光，願孩兒忠心報皇恩。趙旭作詩一首，詩曰：</p></div><div class="modern"><h4>白话 · 47</h4><p>选好日子上任，赵旭骑着骏马，坐着雕花的马鞍，头顶撑起三层檐的伞盖，前面仪仗排开，后面官吏跟随，威严整肃，气宇轩昂。上任礼毕，就回家拜见父母。父母突然听到消息，又惊又怕，全家出迎，门前车马声喧闹震天。赵旭下马进了厅堂，穿着紫袍，束着金带，手执象牙笏板，脚穿黑靴，上堂拜见父母。
+父母问：“你科举落榜，流落京城，怎么一下子得了这个官职？又怎么会派回本乡来做官？”赵旭把前后的事详细说了。父母听完，拱起双手举到额前，感激皇恩像日月一样照临，盼儿子忠心报答皇上。赵旭作了首诗。诗里说：</p></div></div><div class="pair" id="ysmy-11-p48"><div class="original" lang="zh-Hant"><h4>原文 · 48</h4><p>功名著意本掄魁，一字爭差不得歸。自恨禹門風浪急，誰知平地一聲雷！</p></div><div class="modern"><h4>白话 · 48</h4><p>一心追求功名，本想夺个头名，
+只因写错一个字，竟没脸回家。
+正恨龙门前风急浪高，跳不过去，
+谁知平地里忽然响起一声惊雷！</p></div></div><div class="pair" id="ysmy-11-p49"><div class="original" lang="zh-Hant"><h4>原文 · 49</h4><p>父母心中，不勝之喜，合家歡悅。親友齊來慶賀，做了好幾日筵席。舊時逃回之僕，不念舊惡，依還收用。思量仁宗天子恩德，自修表章一道，進謝皇恩。從此西川做官，兼管軍民。父母俱迎在衙門中奉養，所謂：「一子受皇恩，全家食天祿」。有詩為證：</p></div><div class="modern"><h4>白话 · 49</h4><p>父母喜不自胜，全家欢天喜地。亲友都来道贺，接连摆了好几天酒席。从前逃回来的那个仆人，赵旭也不计较往事，照旧收留任用。他惦念仁宗皇帝的恩德，亲自写了道奏表，呈上去谢恩。从此在西川做官，兼管军民事务，把父母都接到官署里奉养。正所谓“一个儿子受了皇恩，全家都吃上朝廷的俸禄”。有诗为证：</p></div></div><div class="pair" id="ysmy-11-p50"><div class="original" lang="zh-Hant"><h4>原文 · 50</h4><p>相如持節仍歸蜀，季子懷金又過周。衣錦還鄉從古有，何如茶肆遇宸遊？</p></div><div class="modern"><h4>白话 · 50</h4><p>司马相如奉使持节，回到蜀中，
+苏秦季子身怀黄金，又经过故国东周。
+衣锦还乡的事，自古就有，
+哪一回比得上在茶馆里遇见微服出游的天子？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B710.html#ysmy-10">上一篇 · 滕大尹鬼断家私</a> <a href="%E5%8D%B712.html#ysmy-12">下一篇 · 众名姬春风吊柳七</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

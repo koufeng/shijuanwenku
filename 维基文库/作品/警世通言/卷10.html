@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷十 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷十</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-10">钱舍人题诗燕子楼</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-10">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC10%E5%8D%B7&amp;oldid=13348958" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-10" tabindex="-1"><p class="kicker">警世通言 · 卷十</p><h2>钱舍人题诗燕子楼</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E7%87%95%E5%AD%90%E6%A5%BC">燕子楼</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%AF%97%E8%AF%8D%E5%94%B1%E5%92%8C">诗词唱和</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%AE%88%E8%8A%82">守节</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E6%A2%A6%E4%B8%AD%E7%9B%B8%E4%BC%9A">梦中相会</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%BA%AB%E5%90%8E%E5%90%8D">身后名</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-10">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC10%E5%8D%B7&amp;oldid=13348958" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-10">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>张建封为关盼盼建燕子楼。他死后，盼盼闭门独居，写诗寄给白居易，希望有人明白自己的心意。白居易和诗三首，却又在纸尾题诗讽她不肯殉死。盼盼说自己怕连累张公清名，欲跳楼时又被侍女以老母无人照料为由拦下，后来病逝。</p><p>宋代钱易出守徐州，梦见自己登上燕子楼，在屏风上题诗替盼盼抱不平。一位自称看园人女儿的女子赠诗致谢，又谢绝他的求爱。钱易惊醒，写下《蝶恋花》记梦。墨还没干，窗外已有人唱起这首词，他只来得及看见女子穿花远去。</p></section><p class="note">三处诗词前后的网页排版标签已剔除，诗词正文照录。第二段帝号、年数和官职依本篇叙述。第九段写闭门十年，第十一段诗有“二十年”，第三十一段称十余年，分别保留。第十六至二十三段前三首和诗与纸尾另一首分开处理。第二十六段“遣老母”按丢下老母译，“庚嶺”暂读为大庾岭。第三十二段“清河太守”“清楼十二”依录文。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-10-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>煙花風景眼前休，此地仍傳燕子樓。
+鴛夢肯忘三月蕙？翠顰能省一生愁。
+柘因零落難重舞，蓮為單開不併頭。
+嬌豔豈無黃壤瘞？至今人過說風流。</p></div><div class="modern"><h4>白话 · 1</h4><p>眼前繁花如烟的景色已经消歇，这里还流传着燕子楼的故事。
+梦里结伴的鸳鸯，哪肯忘记三月的香蕙？那双愁锁的翠眉，能把一生愁苦都诉尽吗？
+舞伴凋零，柘枝舞也难重新跳起，莲花孤零零开着，再结不成并蒂。
+娇艳的美人哪有不埋进黄土的一天？直到今天，人们经过这里，还讲起她当年的风流。</p></div></div><div class="pair" id="jsty-10-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>話說大唐自政治大聖大孝皇帝諡法太宗開基之後，至十二帝憲宗登位，凡一百九十三年，天下無事日久，兵甲生塵，刑具不用。時有禮部尚書張建封做官年久，恐妨賢路，遂奏乞骸骨歸田養老。憲宗曰：「卿年齒未衰，豈宜退位？果欲避冗辭繁，敕鎮青徐數郡。」建封奏曰：「臣雖菲才，既蒙聖恩，自當竭力。」遂敕建封節制武寧軍事，建封大喜。平昔愛才好客，既鎮武寧，揀選才能之士，禮置門下。後房歌姬舞妓，非知書識禮者不用。武寧有妓關盼盼，乃徐方之絕色也。但見：</p></div><div class="modern"><h4>白话 · 2</h4><p>话说大唐自从那位号称政治大圣大孝皇帝、庙号太宗的君王开创基业，到第十二位皇帝宪宗登位，一共过了一百九十三年。天下太平日久，兵器铠甲都落了灰，刑具也用不上。
+当时有位礼部尚书张建封，做官年头久了，怕挡了贤人的进身之路，便上奏请求辞官，回乡养老。宪宗说：“爱卿年纪还不算老，怎么就该退下了？果真想避开朝中繁杂的事务，朕就命你去镇守青州、徐州一带的几个郡。”张建封奏道：“臣虽才薄，既蒙陛下恩典，自当竭尽全力。”皇帝便命他统领武宁军，张建封十分高兴。
+他平日爱才好客，镇守武宁后，挑选有才能的人，恭恭敬敬请到门下。连后宅的歌女舞女，也一定要读过书、懂礼数才肯用。武宁有个歌妓叫关盼盼，是徐州一带数得上的绝色美人。只见她——</p></div></div><div class="pair" id="jsty-10-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>歌喉清亮，舞態婆娑。
+調絃成合格新聲，品竹作出塵雅韻。
+琴彈古調，棋覆新圖。
+賦詩琢句，追風雅見於篇中；
+搦管丹青，奪造化生於筆下。</p></div><div class="modern"><h4>白话 · 3</h4><p>歌喉清越明亮，舞姿轻盈婉转。
+调弄琴弦，能奏合乎音律的新曲，吹起管乐，别有超出尘俗的清雅韵味。
+弹琴能弹古人的曲调，下棋能复演新出的棋谱。
+作诗时字斟句酌，篇章里追得上《诗经》里的《风》《雅》，
+拿起笔来作画，笔底下能夺天地造化之巧。</p></div></div><div class="pair" id="jsty-10-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>建封雖聞其才色無雙，緣到任之初，未暇召於樽俎之間。忽一日，中書舍人白樂天，名居易，自長安來，宣諭兗鄆，路過徐府，乃建封之故人也。喜樂天遠來，遂置酒邀飲於公館，只見：</p></div><div class="modern"><h4>白话 · 4</h4><p>张建封虽早听说她才貌无双，因刚到任，还没空在宴席上召见她。忽然一天，中书舍人白乐天，名居易，奉命从长安去兖州、郓州传达皇帝的旨意，路过徐州。他是张建封的老朋友。建封高兴老友远道而来，便在官邸置酒相邀。只见——</p></div></div><div class="pair" id="jsty-10-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>幕卷流蘇，簾垂朱箔。
+瑞腦煙噴寶鴨，香醪光溢瓊壺。
+果劈天漿，食烹異味。
+綺羅珠翠，列兩行粉面梅妝；
+脆管繁音，奏一派新聲雅韻。
+遍地舞裀鋪蜀錦，當筵歌拍按紅牙。</p></div><div class="modern"><h4>白话 · 5</h4><p>带着流苏的帷幕卷起，朱红的帘子垂下。
+鸭形香炉里喷出龙脑香的烟雾，美玉般的酒壶里满溢着美酒的光泽。
+果子一剖开就流出甘美的浆汁，菜肴也烹得别有滋味。
+绫罗衣裳、珠翠首饰，衬着两排粉面梅花妆。
+清脆的管声，繁密的乐音，奏出一派新鲜清雅的曲调。
+舞毯用蜀锦铺了满地，席前唱歌的人按着红牙拍板。</p></div></div><div class="pair" id="jsty-10-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>當時酒至數巡，食供兩套，歌喉少歇，舞袖亦停。忽有一妓，抱胡琴立於筵前，轉袖調絃，獨奏一曲，纖手斜拈，輕敲慢按。滿座清香消酒力，一庭雅韻爽煩襟。須臾彈徹韶音，抱胡琴侍立。建封與樂天俱喜調韻清雅，視其精神舉止，但見花生丹臉，水剪雙眸，意態天然，迥出倫輩。回視其餘諸妓，粉黛如土。遂呼而問曰：「孰氏？」其妓斜抱胡琴，緩移蓮步，向前對曰：「賤妾關盼盼也。」建封喜不自勝，笑謂樂天曰：「彭門樂事，不出於此。」樂天曰：「似此佳人，名達帝都，信非虛也！」建封曰：「誠如舍人之言，何惜一詩贈之？」樂天曰：「但恐句拙，反汙麗人之美。」盼盼據卸胡琴，掩袂而言：「妾姿質醜陋，敢煩珠玉？若果不以猥賤見棄，是微軀隨雅文不朽，豈勝身後之榮哉！」樂天喜其黠慧，遂口吟一絕：</p></div><div class="modern"><h4>白话 · 6</h4><p>酒过几巡，菜已上了两轮，歌声稍歇，舞袖也停了。忽有一位歌妓，怀抱胡琴，立在席前，转过衣袖，调好弦，独自奏了一曲。纤手斜斜拈动，轻轻敲，慢慢按。满座清香消了酒意，一庭雅乐扫尽心头烦闷。不一会儿，美妙的乐曲奏完，她抱着胡琴侍立一旁。
+张建封和白乐天都喜欢这清雅的曲调，打量她的神情举止，只见红润的脸上像开了花，一双眼睛像秋水剪成，神态自然，远远超出同伴。回头再看别的歌妓，满脸脂粉顿时都像尘土。</p><p>建封便叫她来问：“你姓什么？”那歌妓斜抱胡琴，缓缓走上前来，答道：“贱妾关盼盼。”
+建封喜不自胜，笑着对白乐天说：“在徐州能享受的乐事，也就数眼前这一桩了。”乐天说：“这样的佳人，难怪名声传到京城，果然名不虚传！”建封说：“既然舍人这么说，还舍不得赠她一首诗吗？”乐天说：“只怕诗句笨拙，反倒玷污了美人。”
+盼盼放下胡琴，举袖掩面说：“妾容貌丑陋，哪敢劳您赐下珠玉般的诗句？</p><p>倘若真不嫌我身份低微，那我这微贱之人也能跟着高雅的诗篇一同流传，身后的荣耀哪里说得尽！”乐天喜欢她聪慧伶俐，随口吟了一首绝句——</p></div></div><div class="pair" id="jsty-10-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>鳳撥金鈿砌，檀槽後帶垂。
+醉嬌無氣力，風嫋牡丹枝。</p></div><div class="modern"><h4>白话 · 7</h4><p>凤形的拨子上镶着金饰，檀木琴身后垂下丝带。
+美人微醉，娇软无力，正像风里轻轻摇曳的牡丹花枝。</p></div></div><div class="pair" id="jsty-10-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>盼盼拜謝樂天曰：「賤妾之名，喜傳於後世，皆舍人所賜也。」於是賓主歡洽，盡醉而散。</p></div><div class="modern"><h4>白话 · 8</h4><p>盼盼拜谢乐天说：“我这点名声有幸能传给后世，全是舍人所赐。”于是宾主尽欢，喝到大醉才散。</p></div></div><div class="pair" id="jsty-10-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>翌日樂天車馬東去。自此建封專寵盼盼，遂於府第之側，擇佳地創建一樓，名曰「燕子樓」，使盼盼居之。建封治政之暇，輕車潛往，與盼盼宴飲；交飛玉斝，共理笙簧，璨錦相偎，鸞衾共展。綺窗唱和，指花月為題；繡閣論情，對松筠為誓。歌笑管絃，情愛方濃。不幸彩雲易散，皓月難圓，建封染病，盼盼請醫調治，服藥無效，問卜無靈，轉加沉重而死。子孫護持靈柩，歸葬北邙，獨棄盼盼於燕子樓中。香消衣被，塵滿琴箏，沉沉朱戶長扃，悄悄翠簾不卷。盼盼焚香指天誓曰：「妾婦人，無他計報尚書恩德，請落髮為尼，誦佛經資公冥福，盡此一世，誓不再嫁。」遂閉戶獨居，凡十換星霜，人無見面者。鄉黨中有好事君子，慕其才貌，憐其孤苦，暗暗通書，以窺其意。盼盼為詩以代柬答，前後積三百餘首，編綴成集，名曰《燕子樓集》，鏤板流傳於世。</p></div><div class="modern"><h4>白话 · 9</h4><p>第二天，白乐天的车马向东去了。从此建封专宠盼盼，在府第旁挑了块好地方，新建了一座楼，取名燕子楼，让盼盼住进去。建封办完公事，有了闲暇，就乘一辆轻车悄悄过去，跟盼盼饮宴。玉杯交错，共奏笙簧，身披灿烂锦缎相互依偎，一同展开绣着鸾鸟的被子。在雕花窗下，指着花和月亮作题目，吟诗唱和。在绣阁里谈情，对着松竹立誓。歌声、笑声、弦乐管乐声中，两人的情意正浓。
+不幸彩云易散，明月难圆。</p><p>建封染病，盼盼请医生来调治，吃药不见效，求神问卜也不灵，病势反倒一天比一天沉重，终于去世了。子孙扶着灵柩回北邙安葬，单单把盼盼留在燕子楼里。衣被上的香气消了，琴筝上积满灰尘，深深的红门长年锁着，翠帘静静垂着，再也不曾卷起。
+盼盼焚香指天发誓：“我一个妇道人家，没有别的办法报答尚书的恩德，愿剃发为尼，诵读佛经，为他在阴间祈福。我这一辈子，发誓决不再嫁。”从此闭门独居，整整过了十个年头，没人见过她的面。</p><p>乡里有些好事的读书人，仰慕她的才貌，怜惜她孤单辛苦，暗暗写信来试探她的心意。盼盼就作诗代替回信，前后积了三百多首，编成一部《燕子楼集》，刻板印行，流传世间。</p></div></div><div class="pair" id="jsty-10-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>忽一日，金風破暑，玉露生涼，雁字橫空，蛩聲喧草。寂寥院宇無人，靜鎖一天秋色。盼盼倚欄長嘆，獨言曰：「我作之詩，皆訴愁苦，未知他人能曉我意否？」沉吟良久，忽想翰林白公必能察我，不若賦詩寄呈樂天，訴我衷腸，必表我不負張公之德。遂作詩三絕，緘封付老蒼頭，馳赴西洛，詣白公投下。白樂天得詩，啟緘展視，其一曰：</p></div><div class="modern"><h4>白话 · 10</h4><p>一天，秋风吹散了暑气，清露送来凉意，雁阵横过天空，蟋蟀在草丛里叫得正响。冷清的院子里空无一人，静静锁着满天秋色。盼盼倚栏长叹，自言自语：“我写的诗，篇篇都在诉说愁苦，不知道别人能不能明白我的心意？”
+想了好一阵，忽然想到，翰林白先生一定能体察我的心思。何不写几首诗寄给乐天，向他诉诉衷肠，也好表明我没有辜负张公的恩德。就作了三首绝句，装好封严，交给老仆，叫他赶到西京洛阳，亲自送到白先生府上。白乐天收到诗，拆开信封，展开来读。第一首是——</p></div></div><div class="pair" id="jsty-10-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>北邙松柏鎖愁煙，燕子樓人思悄然。
+因埋冠劍歌塵散，紅袖香消二十年。</p></div><div class="modern"><h4>白话 · 11</h4><p>北邙山的松柏间锁着愁云惨雾，燕子楼里的人默默地想念。
+自从佩冠带剑的人长眠地下，歌声停了，梁尘也散了，红袖上的香气消歇，算来已有二十年。</p></div></div><div class="pair" id="jsty-10-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>其二曰：</p></div><div class="modern"><h4>白话 · 12</h4><p>第二首是——</p></div></div><div class="pair" id="jsty-10-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>適看鴻雁岳陽回，又睹玄禽送社來。
+瑤瑟玉簫無意緒，任從蛛網結成灰。</p></div><div class="modern"><h4>白话 · 13</h4><p>才看见鸿雁从岳阳飞回，又见燕子把春社送来。
+瑟也好，箫也好，我都没心思去碰，任凭蛛网结了一层又一层，落满灰尘。</p></div></div><div class="pair" id="jsty-10-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>其三曰：</p></div><div class="modern"><h4>白话 · 14</h4><p>第三首是——</p></div></div><div class="pair" id="jsty-10-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>樓上殘燈伴曉霜，獨眠人起合歡床。
+相思一夜知多少？地角天涯不是長！</p></div><div class="modern"><h4>白话 · 15</h4><p>楼上将尽的灯火伴着清晨的寒霜，独自过夜的人从合欢床上起身。
+可知道一夜的相思有多长？哪怕从天涯走到海角，也算不得长！</p></div></div><div class="pair" id="jsty-10-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>樂天看畢，歎賞良久。不意一妓女能守節操如此，豈可棄而不答？亦和三章以嘉其意，遣老蒼頭馳歸。盼盼接得，拆開視之，其一曰：</p></div><div class="modern"><h4>白话 · 16</h4><p>乐天读完，感叹赞赏了许久。想不到一位歌妓竟能这样守住节操，哪能搁在一旁不给她回信？也依原韵和了三首，嘉许她的心意，叫老仆赶紧带回去。盼盼接到，拆开来看。第一首是——</p></div></div><div class="pair" id="jsty-10-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>鈿暈羅衫色似煙，一回看著一潸然。
+自從不舞《霓裳曲》，疊在空箱得幾年？</p></div><div class="modern"><h4>白话 · 17</h4><p>缀着金花、染着晕色的罗衫，颜色淡得像烟，每拿出来看一回，就要流一回泪。
+自从你不再跳《霓裳曲》，它叠放在空箱子里，已经有多少年？</p></div></div><div class="pair" id="jsty-10-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>其二曰：</p></div><div class="modern"><h4>白话 · 18</h4><p>第二首是——</p></div></div><div class="pair" id="jsty-10-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>今朝有客洛陽回，曾到尚書冢上來。
+見說白楊堪作柱，爭教紅粉不成灰。</p></div><div class="modern"><h4>白话 · 19</h4><p>今天有个客人从洛阳回来，曾到尚书坟上去过。
+听说坟边的白杨已粗得能做柱子，又怎能叫红颜美人不化成灰呢？</p></div></div><div class="pair" id="jsty-10-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>其三曰：</p></div><div class="modern"><h4>白话 · 20</h4><p>第三首是——</p></div></div><div class="pair" id="jsty-10-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>滿簾明月滿庭霜，被冷香銷拂臥床。
+燕子樓前清夜雨，秋來只為一人長。</p></div><div class="modern"><h4>白话 · 21</h4><p>月光洒满帘子，寒霜铺满院子。被窝冰凉，香气消尽，独自拂拭那张床。
+燕子楼前，清冷的夜里落着雨，入秋以来，这长夜只对一个人显得格外漫长。</p></div></div><div class="pair" id="jsty-10-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>盼盼吟玩久之，雖獲驪珠和璧，未足比此詩之美。笑謂侍女曰：「自此之後，方表我一點真心。」正欲藏之篋中，見紙尾淡墨題小字數行，遂復展看，又有詩一首：</p></div><div class="modern"><h4>白话 · 22</h4><p>盼盼反复吟咏，细细品味了好久，觉得就算得到骊龙颔下的明珠、价值连城的和氏璧，也比不上这几首诗的美妙。她笑着对侍女说：“从今以后，我这一点真心才算有人替我表明了。”正想把诗收藏在箱子里，忽见纸尾还有淡墨写的几行小字，重新展开来看，又是一首诗——</p></div></div><div class="pair" id="jsty-10-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>黃金不惜買蛾眉，揀得如花只一枝。
+歌舞教成心力盡，一朝身死不相隨。</p></div><div class="modern"><h4>白话 · 23</h4><p>不惜黄金买美人，百般挑选才挑出这么一枝花。
+费尽心力教会她唱歌跳舞，谁知主人一死，她却不肯跟着去。</p></div></div><div class="pair" id="jsty-10-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>盼盼一見此詩，愁鎖雙眉，淚盈滿臉，悲泣哽咽，告侍女曰：「向日尚書身死，我恨不能自縊相隨，恐人言張公有隨死之妾，使尚書有好色之名，是玷公之清德也。我今苟活以度朝昏，樂天不曉，故作詩相諷。我今不死，謗語未息。」遂和韻一章云：</p></div><div class="modern"><h4>白话 · 24</h4><p>盼盼一见这首诗，双眉紧锁，泪流满面，哭得哽咽起来，对侍女说：“当年尚书去世，我恨不得上吊跟他一道去。就怕人家说张公有个跟着他殉死的妾，叫尚书担上好色的名声，玷污了他的清德。我如今勉强活着，挨过一个个早晚，乐天不懂，才写诗来讽刺我。看来我今天不死，这些毁谤的话就不会停。”便照原韵和了一首——</p></div></div><div class="pair" id="jsty-10-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>獨宿空樓斂恨眉，身如春後敗殘枝。
+舍人不解人深意，諷道泉臺不去隨。</p></div><div class="modern"><h4>白话 · 25</h4><p>独宿空楼，愁恨锁紧双眉，身子就像春去以后凋败的残枝。
+舍人不懂我心底的苦衷，倒讥讽我不肯跟到黄泉去。</p></div></div><div class="pair" id="jsty-10-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>書罷擲筆於地，掩面長吁。久之，拭淚告侍女曰：「我無計報公厚德，惟墜樓一死，以表我心。」道罷，纖手緊褰繡袂，玉肌斜靠雕欄，有心報德酬恩，無意偷生苟活，下視高樓，踴躍奮身一跳。侍女急拽衣告曰：「何事自求橫夭？」盼盼曰：「一片誠心，人不能表，不死何為？」侍女勸曰：「今損軀報德，此心雖佳，但粉骨碎身，於公何益？且遣老母，使何人侍養？」盼盼沉吟久之曰：「死既不能，惟誦佛經，祝公冥福。」自此之後，盼盼惟食素飯一盂，閉閣焚香，坐誦佛經，雖比屋未嘗見面。久之鬢雲懶掠，眉黛慵描，倦理寶瑟瑤琴，厭對鴛衾鳳枕。不施朱粉，似春歸欲謝庚嶺梅花；瘦損腰肢，如秋後消疏隋堤楊柳。每遇花辰月夕，感舊悲哀，寢食失常。不幸寢疾，伏枕月餘，遽爾不起。老母遂卜吉葬於燕子樓後。</p></div><div class="modern"><h4>白话 · 26</h4><p>写完把笔往地上一扔，捂着脸长叹。过了好一阵，擦干眼泪对侍女说：“我没有办法报答张公的深恩厚德，只有从楼上跳下去一死，表明我的心。”说罢，双手紧紧挽起绣袖，斜倚雕栏，一心要报恩答德，无意再勉强活下去。她从高楼往下一望，纵身便要跳。
+侍女急忙拉住她的衣服，说：“为什么要自己求个横死？”盼盼说：“我一片诚心，没人肯替我表白，不死还等什么？”侍女劝道：“你要舍身报恩，这份心意虽好，可纵然粉身碎骨，对张公有什么益处？</p><p>再说丢下年老的母亲，叫谁来奉养她？”盼盼想了许久，说：“既然死不得，只有诵读佛经，为张公在阴间祈福了。”
+此后盼盼只吃一钵素饭，闭上楼门，焚香静坐，诵读佛经，连隔壁邻居也没见过她的面。日子一久，云鬓懒得梳，双眉懒得画，琴瑟倦于弹弄，绣着鸳鸯凤凰的被枕，连看也不愿看。脸上不施脂粉，像春天将尽时大庾岭上快要凋谢的梅花。腰肢消瘦，像入秋以后隋堤上日渐稀疏的杨柳。每逢花开月明，想起旧事便悲伤，吃饭睡觉都失了常。不幸病倒，卧床一个多月，竟一病不起。老母亲挑了个吉日，把她葬在燕子楼后。</p></div></div><div class="pair" id="jsty-10-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>盼盼既死，不二十年間，而建封子孫，亦散蕩消索，盼盼所居燕子樓遂為官司所佔。其地近郡圃，因其形勢改作花園，為郡將遊賞之地。星霜屢改，歲月頻遷，唐運告終，五代更伯。當週顯德之末，天水真人承運而興，整頓朝綱，經營禮法。顧視而妖氛寢滅，指揮而宇宙廓清。至皇宋二葉之時，四海無犬吠之警。當時有中書舍人錢易，字希白，乃吳越王錢鏐之後裔也。文行詩詞，獨步朝野，久住紫薇，意欲一歷外任。</p><p>遂因奏事之暇，上章奏曰：「臣久據詞掖，無毫髮之功，乞一小郡，庶竭駑駘！」上曰：「青魯地腴人善，卿可出鎮彭門。」遂除希白節制武寧軍，希白得旨謝恩。下車之日，宣揚皇化，整肅條章；訪民瘼於井邑，察冤枉於囹圄；屈己待人，親耕勸農；寬仁惠愛，勸化兇頑；悉皆奉業守約，廉謹公平。聽政月餘，節屆清明。既在暇日，了無一事，因獨步東階。天氣乍暄，無可消遣，遂呼蒼頭前導，閒遊圃中。但見：</p></div><div class="modern"><h4>白话 · 27</h4><p>盼盼死后不到二十年，张建封的子孙也渐渐离散，家道衰败。盼盼住过的燕子楼便归了官府。那地方靠近州府的园圃，就顺着地势改成花园，供地方长官游玩观赏。
+年复一年，岁月流转，唐朝的国运尽了，五代相继称雄。到了后周显德末年，天水赵氏的真命天子顺应天命而兴，整顿朝纲，筹划礼法。他目光所到，祸乱渐渐平息，号令一下，天地为之一清。到了大宋第二代皇帝的时候，天下太平，连狗叫示警的事都没有。</p><p>
+当时有位中书舍人钱易，字希白，是吴越王钱镠的后人。他的文章、品行、诗词，在朝在野都首屈一指。久在中书省任职，想出去做一任地方官。便趁奏事的空当，上了一道奏章：“臣久居替皇上草拟诏书的职位，没立下丝毫功劳。求陛下赐给臣一个小郡，让臣也能尽尽这点微薄的力量！”皇帝说：“青州、鲁地一带土地肥沃，百姓良善，你可以出去镇守彭门。”便任命钱希白统领武宁军，希白领旨谢恩。</p><p>
+到任之初，他宣讲朝廷的教化，整顿规章。到市井乡里访查百姓的疾苦，进牢狱查问冤案。放低身段待人，亲自下田劝农，以宽厚仁爱感化凶横顽固的人。上下各守本业，遵行规约，办事廉洁谨慎、公平无私。
+理政一个多月，正逢清明。这天得闲，没一件公事，就独自在东边台阶上散步。天气刚暖起来，没什么消遣，便叫老仆在前头引路，到园子里闲逛。只见——</p></div></div><div class="pair" id="jsty-10-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>晴光靄靄，淑景融融，小桃綻妝臉紅深，嫩柳嫋宮腰細軟。幽亭雅榭，深藏花圃陰中；
+畫舫蘭橈，穩纜回塘岸下。
+鶯貪春光時時語，蝶弄晴光擾擾飛。</p></div><div class="modern"><h4>白话 · 28</h4><p>晴光柔和，春景和暖。小桃花绽开浓妆似的红脸，嫩柳条扭动宫女般纤细柔软的腰肢。幽静的亭台、雅致的水榭，深藏在花圃的绿阴里，
+彩绘的游船、芳木做的船桨，稳稳系在曲折的池岸下。
+黄莺贪恋春光，不时啼叫，蝴蝶在阳光里嬉戏，纷纷飞舞。</p></div></div><div class="pair" id="jsty-10-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>希白信步，深入芬芳，縱意遊賞。到紅紫叢中，忽有危樓飛檻，映遠橫空，基址孤高，規模壯麗。希白舉目仰觀，見畫棟下有牌額，上書「燕子樓」三字。希白曰：「此張建封寵盼盼之處。歲月累更，誰謂遺蹤尚在！」遂攝衣登梯，徑上樓中，但見：</p></div><div class="modern"><h4>白话 · 29</h4><p>希白信步走向花香深处，尽情游赏。走进一片姹紫嫣红中，忽然看见一座高楼，栏杆向外伸展，横空映入眼帘。楼基高高独立，整座楼宏伟壮丽。希白抬头仰望，见彩绘的栋梁下挂着一面匾额，上书“燕子楼”三个字。希白说：“这就是张建封当年宠爱盼盼的地方。过了这么多年，谁想旧日的楼还在！”便提起衣裳，登梯直上楼中。只见——</p></div></div><div class="pair" id="jsty-10-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>畫棟棲雲，雕樑聳漢，視四野如窺目下，指萬里如睹掌中。遮風翠幕高張，蔽日疏簾低下。
+移蹤但覺煙霄近，舉目方知宇宙寬。</p></div><div class="modern"><h4>白话 · 30</h4><p>白云像停在彩绘的屋脊上，雕梁高耸，直入银河。四野尽收眼底，万里山河指给人看，仿佛都在掌中。挡风的翠幕高高张开，遮日的疏帘低低垂下。
+脚步一移，只觉云霄近在身边，举目望去，才知天地如此宽广。</p></div></div><div class="pair" id="jsty-10-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>希白倚欄長嘆言曰：「昔日張公清歌對酒，妙舞邀賓，百歲既終，雲消雨散，此事自古皆然，不足感嘆。但惜盼盼本一娼妓，而能甘心就死，報建封厚遇之恩，雖烈丈夫何以加此！何事樂天詩中，猶譏其不隨建封而死？實憐守節十餘年，自潔之心，泯沒不傳。我既知本末，若緘口不為褒揚，盼盼必抱怨於地下。」即呼蒼頭磨墨，希白染毫，作古調長篇，書於素屏之上，其詞曰：</p></div><div class="modern"><h4>白话 · 31</h4><p>希白靠着栏杆长叹：“从前张公听着清歌饮酒，看着妙舞宴客。一生到了头，一切烟消云散。自古如此，也不值得感叹。只可惜盼盼本是一位歌妓，竟甘愿以死报答建封厚待她的恩情，就算刚烈的大丈夫，又怎么能胜过她！为什么乐天还要在诗里讥讽她不肯跟着建封去死？实在可怜，她守节十多年，这份洁身自好的心意却被埋没，没能传下来。我既知道事情的始末，若闭口不肯替她说句好话，盼盼在九泉之下一定会怨我。”
+当即叫老仆磨墨。希白提笔蘸墨，写了一首古体长诗，题在白屏风上。诗里说——</p></div></div><div class="pair" id="jsty-10-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>人生百歲能幾日？荏苒光陰如過隙。
+樽中有酒不成歡，身後虛名又何益？
+清河太守真奇偉，曾向春風種桃李。
+欲將心事佔韶華，無奈紅顏隨逝水。
+佳人重義不顧生，感激深恩甘一死。
+新詩寄語三百篇，貫串風騷洗沐耳。
+清樓十二橫霄漢，低下珠簾鎖雙燕。
+嬌魂媚魄不可尋，盡把闌干空倚遍！</p></div><div class="modern"><h4>白话 · 32</h4><p>人即使活到百岁，又能有多少天？光阴匆匆，如白驹掠过缝隙。
+杯中有酒还不能尽欢，身后得个虚名又有什么好处？
+清河太守真是位奇伟的人物，曾在春风里栽下桃李。
+满心想把美好的年华留住，无奈红颜跟着流水一去不返。
+佳人重情义，连性命也不顾，感念深恩，甘愿一死。
+三百篇新诗，篇篇寄托心意，贯通《诗经》《离骚》的风韵，叫人听了耳目一新。
+十二座清楼横入云汉，珠帘低低垂下，锁住一双燕子。
+美人的芳魂已经无处可寻，我把楼上栏杆一一倚遍，也只是徒劳！</p></div></div><div class="pair" id="jsty-10-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>希白題罷，朗吟數過，忽有清風襲人，異香拂面。希白大驚，此非花氣，自何而來？方疑訝間，見素屏後有步履之聲。希白即轉屏後窺之，見一女子，雲濃紺髮，月淡修眉，體欺瑞雪之容光，臉奪奇花之豔麗，金蓮步穩，束素腰輕。一見希白，嬌羞臉黛，急挽金鋪，平掩其身，雖江梅之映雪，不足比其風韻。希白驚訝，問其姓氏。此女舍金鋪，掩袂向前，敘禮而言曰：「妾乃守園老吏之女也。偶因令節，閒上層樓，忽值公相到來，妾荒急匿身於此，以蔽醜惡。</p><p>忽聞誦吊盼盼古調新詞，使妾聞之，如獲珠玉，遂潛出聽於素屏之後，因而得面臺顏。妾之行藏，盡於此矣。」希白見女子容顏秀麗，詞氣清揚，喜悅之心，不可言喻。遂以言挑之曰：「聽子議論，想必知音。我適來所作長篇，以為何如？」女曰：「妾門品雖微，酷喜吟詠，聞適來所誦篇章，錦心繡口，使九泉銜恨之心，一旦消釋。」希白又聞此語，愈加喜悅曰：「今日相逢，可謂佳人才子，還有意無？」女乃款容正色，掩袂言曰：「幸君無及於亂，以全貞潔之心。惟有詩一首，仰酬厚意。」遂於袖中取彩箋一幅上呈。希白展看其詩曰：</p></div><div class="modern"><h4>白话 · 33</h4><p>希白题完，高声吟了好几遍，忽有一阵清风吹到身上，异香扑面。他十分惊讶，这香气不像花香，是从哪儿来的？正疑惑间，忽听见白屏风后有脚步声。希白立即绕到屏后去看，只见一个女子，乌黑的头发浓如云，修长的眉毛淡如月，肌肤的光泽胜过瑞雪，脸庞的艳丽压倒奇花，小脚走得稳稳的，细腰轻盈，像束起的一匹白绢。
+她一见希白，满脸娇羞，急忙拉住金饰的门环，轻轻掩住身子。纵然是江梅映雪，也比不上这般风韵。</p><p>希白惊讶，问她姓什么。女子松开门环，举袖掩面，上前行礼说：“我是看守园子的老吏的女儿。恰逢佳节，闲来登楼，忽然遇见大人到来，一时慌张，躲在这里，免得小女子出丑。忽听您吟诵新作的古体诗，凭吊盼盼，听在我耳里，如同得了珠玉。便悄悄走出来，在白屏风后细听，才有机会见到您。我怎么来到这里，经过全说给您了。”
+希白见她容貌秀丽，说起话来声音清亮，心中的欢喜说也说不出。</p><p>便拿话试探她：“听你谈吐，想来是我的知音。你觉得我刚才作的长诗怎么样？”女子说：“我家门第虽低，却非常喜欢吟诗。方才听您吟诵，真是锦心绣口，能叫一颗在九泉之下含恨的心，一朝消尽了怨恨。”
+希白听了越发高兴，说：“今天你我相逢，可算是佳人遇上才子。你对我可有意吗？”女子收起笑容，神色庄重，举袖说：“望您不要动非分之念，好保全我一片贞洁的心。我只有一首诗，敬答您这番厚意。”便从袖里取出一幅彩笺，双手呈上。希白展开来看，诗里写道——</p></div></div><div class="pair" id="jsty-10-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>人去樓空事已深，至今惆悵樂天吟。
+非君詩法高題起，誰慰黃泉一片心</p></div><div class="modern"><h4>白话 · 34</h4><p>人去楼空，往事已过去很久，直到今天，想起乐天的诗仍觉惆怅。
+若非您用高妙的诗笔重新题起这桩事，谁来安慰我黄泉下的这一片心？</p></div></div><div class="pair" id="jsty-10-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>希白讀罷，謂女子曰：「爾既能詩，決非園吏之女，果何人也？」女曰：「君詳詩意，自知賤妾微蹤，何必苦問？」希白春心蕩漾，不能拴束，向前拽其衣裾，忽聞檻竹敲窗，驚覺，乃一枕遊仙夢，伏枕於書窗之下。但見爐煙尚嫋，花影微欹，院宇沉沉，方當日午。希白推枕而起，兀坐沉思：「夢中所見者，必關盼盼也。何顯然如是？千古所無，誠為佳夢。」反覆再三嘆曰：「此事當作一詞以記之。」遂成《蝶戀花》詞，信筆書於案上，詞曰：</p></div><div class="modern"><h4>白话 · 35</h4><p>希白读完，问女子：“你既会作这样的诗，决不会是看园小吏的女儿。究竟是什么人？”女子说：“您细看诗里的意思，自然知道我是谁，何必苦苦追问？”希白情思荡漾，控制不住，走上前去拉她的衣角。忽听栏杆边的竹子敲窗，一下惊醒了。原来他正伏在书房窗下的枕头上，做了一场游仙的梦。
+只见香炉里的烟还在袅袅升起，花影稍稍偏斜，庭院幽深，正是中午。希白推开枕头起身，独坐沉思：“梦里见到的必是关盼盼。怎么会这么清清楚楚？千古难得，真是个好梦！”回味再三，感叹道：“这件事该填首词记下来。”于是填了一首《蝶恋花》，在案头随手写下。词里说——</p></div></div><div class="pair" id="jsty-10-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>一枕閒欹春晝午，夢入華胥，邂逅飛瓊侶。嬌態翠顰愁不語，彩箋遺我新奇句。
+幾許芳心猶未訴，風竹敲窗，驚散無尋處。惆悵楚雲留不住，斷腸凝望高唐路。</p></div><div class="modern"><h4>白话 · 36</h4><p>春日正午，闲闲斜倚着枕头，梦里游入华胥仙境，邂逅了许飞琼一般的仙侣。她姿态娇美，翠眉微蹙，含愁不语，递给我一张彩笺，上面写着清新奇妙的诗句。
+不知还有多少女儿心事没来得及倾诉，风吹竹子敲上窗棂，惊散好梦，再也无处寻她。惆怅那巫山的云留不住，我望着通往高唐的路，直望得肝肠寸断。</p></div></div><div class="pair" id="jsty-10-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>墨跡未乾，忽聞窗外有人鼓掌作拍，抗聲而歌，調清韻美，聲入簾櫳。希白審聽窗外歌聲，乃適所作《蝶戀花》詞也。希白大驚曰：「我方作此詞，何人早已先能歌唱？」遂啟窗視之，見一女子翠冠珠珥，玉珮羅裙；向蒼蒼太湖石畔，隱珊珊翠竹叢中；繡鞋不動芳塵，瓊裾風飄嫋娜。希白仔細定睛看之，轉柳穿花而去。希白嘆異，不勝惆悵。後希白官至尚書，惜軍愛民，百姓贊仰，一夕無病而終，這是後話。正是：</p></div><div class="modern"><h4>白话 · 37</h4><p>墨迹还没干，忽听窗外有人拍着手打节拍，放开嗓子高歌，曲调清越，音韵优美，歌声穿过帘子和窗棂传进来。希白仔细一听，唱的竟是自己刚填的《蝶恋花》。大惊道：“我才写下这首词，谁这么快就已经会唱了？”
+推窗一看，见一个女子戴翠冠、垂珠耳环，系着玉佩，穿着罗裙，正向青苍的太湖石边走去，半隐在沙沙作响的翠竹丛中。绣鞋走过，不扬一点尘土，美丽的裙摆随风轻轻飘荡。希白定睛细看，只见她绕过柳树，穿过花丛，走远了。希白惊叹不已，满怀惆怅。后来希白官至尚书，爱惜军士，体恤百姓，深得民众称赞敬仰，有一晚无病而终。这是后话。正是——</p></div></div><div class="pair" id="jsty-10-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>一首新詞吊麗容，貞魂含笑夢相逢。
+雖為翰苑名賢事，編入稗官小史中。</p></div><div class="modern"><h4>白话 · 38</h4><p>一首新词凭吊美人，守节的芳魂含笑入梦相逢。
+虽说是翰林名士的一段经历，也把它编进这部记载逸闻的小书里。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B709.html#jsty-09">上一篇 · 李谪仙醉草吓蛮书</a> <a href="%E5%8D%B711.html#jsty-11">下一篇 · 苏知县罗衫再合</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喻世明言 · 卷十八 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>喻世明言 · 卷十八</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#ysmy-18">杨八老越国奇逢</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-18">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC18%E5%8D%B7&amp;oldid=1566585" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署绿天馆主人 · 依中文维基文库《喻世明言》总目固定修订 2334831，卷首序及各卷按独立修订收录。篇名据分卷，另保留总目异题。按网页段落编排，分列诗词、书信和判词，保留原有疑字。未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="ysmy-18" tabindex="-1"><p class="kicker">喻世明言 · 卷十八</p><h2>杨八老越国奇逢</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%B5%B7%E5%A4%96%E9%81%87%E9%9A%BE">海外遇难</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%80%AD%E5%AF%87">倭寇</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E6%97%A7%E4%BB%86%E6%95%91%E4%B8%BB">旧仆救主</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E5%85%AC%E5%A0%82%E8%AE%A4%E4%BA%B2">公堂认亲</a> / <a href="../../index.html#chapters?book=b-736f049a98bc06&amp;theme=%E9%AA%A8%E8%82%89%E5%9B%A2%E5%9C%86">骨肉团圆</a></p><div class="links"><a href="../../index.html#read?book=b-736f049a98bc06&amp;chapter=ysmy-18">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E5%96%BB%E4%B8%96%E6%98%8E%E8%A8%80%2F%E7%AC%AC18%E5%8D%B7&amp;oldid=1566585" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-ysmy-18">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>关中商人杨复小名八老，别了妻子李氏和儿子世道，到福建漳浦做生意，入赘檗家，又生一子世德。返乡途中他被倭寇掳往日本，困了十九年。再被迫随倭寇渡海时，他和十二名难友遭官军擒获，险些当作真倭寇斩首。</p><p>旧仆随童听出口音，出面作证。绍兴郡丞杨世道复审此案，母亲李氏在屏风后听出了丈夫的声音，父子相认，难友也获释。檗太守来贺，问起八老在漳浦的往事，回家请母亲辨认，才知自己正是八老的小儿子。兄弟俩同年中进士、同府为官，至此一家团圆，檗世德也恢复了杨姓。</p></section><p class="note">第8段“也命好道”语意不明，依下文暂译为好言安慰。第19段“天天可憐”按祈求老天怜悯解，“陝、閩”依原字保留。第31段“二十一年前”与第30段所说三年加十九年出入，均照录。“其妻、女姓名”据前文李氏和世道，按妻儿姓名译。第37段“到于府中”按送到府中解。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="ysmy-18-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>君不見平陽公主馬前奴，一朝富貴嫁為夫？又不見咸陽東門種瓜者，昔日封侯何在也？榮枯貴賤如轉丸，風雲變幻誠多端。達人知命總度外，傀儡場中一例看。</p></div><div class="modern"><h4>白话 · 1</h4><p>你没见平阳公主马前的奴仆，一朝富贵，公主竟嫁他做了丈夫？
+又没见咸阳东门外种瓜的那个人，从前封侯的风光，如今在哪里？
+兴衰贵贱像圆珠一样滚转，世事风云变幻，实在千头万绪。
+通达的人知道各有天命，索性全都置之度外，只当木偶戏场上的一场表演来看。</p></div></div><div class="pair" id="ysmy-18-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這篇古風，是說人窮通有命，或先富後貧，先賤後貴，如云蹤無定，瞬息改觀，不由人意想測度。且如宋朝呂蒙正秀才，未遇之時，家道艱難。三日不曾飽餐，天津橋上賒得一瓜，在橋柱上磕之，失手落於橋下。那瓜順水流去，不得到口。後來狀元及第，做到宰相地位，起造落瓜亭，以識窮時失意之事。你說做狀元、宰相的人，命運未至，一瓜也無福消受。假如落瓜之時，向人說道：『此人後來榮貴。』被人做一萬個鬼臉，啐乾了一千擔吐沫，也不為過。</p><p>那個信他？所以說：『前程如黑漆，暗中摸不出。』又如宋朝軍卒楊仁杲，為丞相丁晉公治第，夏天負土運石，汗流不止。怨歎道：「同是一般父母所生，那住房子的，何等安樂！我們替他做工的，何等吃苦！正是：『有福之人人伏侍，無福之人伏侍人。』」這裏楊仁杲口出怨聲，卻被管工官聽得了，一頓皮鞭，打得負痛吞聲。不隔數年，丁丞相得罪，貶做崖州司戶；那楊仁杲從外戚起家，官至太尉，號為皇親。朝廷就將丁丞相府第，賜與楊仁杲居住。丁丞相起夫治第，分明是替楊仁杲做個工頭。正是：</p></div><div class="modern"><h4>白话 · 2</h4><p>这首古风说的是，人一生困顿还是显达，各有命数。有人先富后穷，有人先贱后贵，像浮云一样行踪不定，一眨眼就变了样，哪由得人凭想象去猜测？就说宋朝的吕蒙正秀才，还没走运时，家境贫寒。整整三天没吃顿饱饭，在天津桥上赊来一个瓜，往桥柱上磕，失手掉到了桥底下。那瓜顺水漂走，连一口都没吃着。后来他考中了状元，一直做到宰相，特意盖了座落瓜亭，记下穷困时这件不如意的事。你说他这样一个要做状元、当宰相的人，运气没到，连个瓜也没福气享用。</p><p>假如瓜掉下去的时候，你对旁人说：“这人将来会大富大贵。”人家冲你做一万个鬼脸，啐干一千担唾沫，也不稀奇。谁肯信呢？所以说：“前程黑得像漆，暗地里摸不出个究竟。”
+又如宋朝有个兵卒杨仁杲，给丞相丁晋公盖宅子，大热天背土运石，汗流不止。他抱怨说：“同样是爹娘生的，住这房子的人多么安乐！我们替他干活的人多么辛苦！正是‘有福的人有别人伺候，没福的人去伺候别人’。”杨仁杲这边刚出口抱怨，那边就叫监工的官员听见了。</p><p>一顿皮鞭，打得他忍痛咽声。没过几年，丁丞相犯了罪，被贬去做崖州司户。杨仁杲却凭着跟皇室的姻亲关系发了迹，官至太尉，人称皇亲。朝廷就把丁丞相的宅子赐给杨仁杲居住。丁丞相征调民工盖宅子，分明是替杨仁杲当了一回工头。正是：</p></div></div><div class="pair" id="ysmy-18-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>桑田變滄海，滄海變桑田。窮通無定準，變換總由天。</p></div><div class="modern"><h4>白话 · 3</h4><p>桑田变成大海，大海又变成桑田。
+穷困显达没个定准，怎么变换全由老天。</p></div></div><div class="pair" id="ysmy-18-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>閒話休題。則今說一節故事，叫做「楊八老越國奇逢」。那故事，遠不出漢、唐，近不出二宋，乃出自胡元之世，陝西西安府地方。這西安府乃《禹貢》雍州之域，周曰王畿，秦曰關中，漢曰渭南，唐曰關內，宋曰永興，元曰安西。話說元朝至大年間，一人姓楊，名復，八月中秋節生日，小名八老，乃西安府盩厔縣人氏。妻李氏，生子才七歲，頭角秀異，天資聰敏，取名世道。夫妻兩口兒愛惜，自不必說。</p><p>一日，楊八老對李氏商議道：「我年近三旬，讀書不就，家事日漸消乏。祖上原在閩、廣為商，我欲湊些資本，買辦貨物，往漳州商販，圖幾分利息，以為贍家之資。不知娘子意下如何？」李氏道：「妾聞治家以勤儉為本，守株待兔，豈是良圖？乘此壯年，正堪跋踄。速整行李，不必遲疑也。」八老道：「雖然如此，只是子幼妻嬌，放心不下。」李氏道：「孩兒幸喜長成，妾自能教訓，但願你早去早回。」</p><p>當日商量已定，擇個吉日出行，與妻子分別。帶個小廝，叫做隨童，出門搭了船只，往東南一路進發。昔人有古風一篇，單道為商的苦處：</p></div><div class="modern"><h4>白话 · 4</h4><p>闲话不提。如今说一段故事，叫《杨八老越国奇逢》。这故事说远，远不到汉唐，说近，也不出在南北两宋，却是元朝年间陕西西安府地方的事。西安府在《禹贡》里属雍州，周朝叫王畿，秦朝叫关中，汉朝叫渭南，唐朝叫关内，宋朝叫永兴，元朝叫安西。
+话说元朝至大年间，有个人姓杨，名复，生在八月中秋节，小名八老，是西安府盩厔县人。妻子李氏，生了个儿子才七岁，打小就显得出众，天资聪敏，取名世道。</p><p>夫妻俩疼爱这个儿子，自不必说。
+一天，杨八老跟李氏商量：“我眼看快三十了，书没读出什么名堂，家里的钱财一天比一天少。祖上原在福建、两广一带做生意。我想凑点本钱，置办些货物，到漳州贩卖，赚几分利润，拿来养家。不知道娘子觉得怎么样？”李氏说：“我听说过日子以勤俭为本，守着树桩等兔子自己撞上来，哪是好办法？趁现在年轻力壮，正好出门奔走。快收拾行李，不用迟疑。”八老说：“话虽如此，只是儿子小，妻子又娇弱，我放心不下。”</p><p>李氏说：“好在孩子已经渐渐长大，我自己会教导他，只盼你早去早回。”
+当天商量定了，挑个好日子出门。八老别了妻儿，带个名叫随童的小厮，出门搭船，一路往东南去。从前有人写过一首古风，专说出门做买卖的辛苦：</p></div></div><div class="pair" id="ysmy-18-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>人生最苦為行商，拋妻棄子離家鄉。餐風宿水多勞役，披星戴月時奔忙。水路風波殊未穩，陸程雞犬驚安寢。平生豪氣頓消磨，歌不發聲酒不飲。少貲利薄多貲累，匹夫懷璧將為罪。偶然小恙臥牀幃，鄉關萬里書誰寄？一年三載不回程，夢魂顛倒妻孥驚。燈花忽報行人至，闔門相慶如更生。男兒遠遊雖得意，不如骨肉長相聚。請看江上信天翁，拙守何曾闕生計？</p></div><div class="modern"><h4>白话 · 5</h4><p>人生最苦是到处行商，撇下妻儿，远离家乡。
+顶着风吃饭，在水上过夜，辛劳不尽，披星戴月，时时奔忙。
+走水路，风浪翻腾，难得安稳，走陆路，鸡鸣狗吠又搅人好梦。
+平生的豪气一下子全消磨了，唱歌唱不出声，酒也不想喝。
+本钱少了利薄，本钱多了又是拖累，平民怀着宝玉，反会因此招祸。
+偶然生点小病，倒在床上，家乡远在万里外，托谁捎封信？
+一年三年不踏归途，妻儿睡梦里颠三倒四，也要受惊。
+灯花忽然报喜，远行的人回来了，全家欢庆，像是又活了一回。
+男人远行就算得意，也不如骨肉亲人长相聚。
+请看江上的信天翁，笨拙地守在原地，何曾缺了生计？</p></div></div><div class="pair" id="ysmy-18-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>話說楊八老行至漳浦，下在檗媽媽家，專待收買番禺貨物。原來檗媽媽無子，只有一女，年二十三歲，曾贅個女婿，相幫過活。那女婿也死了，已經周年之外，女兒守寡在家。檗媽媽看見楊八老本錢豐厚，且是志誠老實，待人一團和氣，十分歡喜。意欲將寡女招贅，以靠終身。八老初時不肯，被檗媽媽再三勸道：「楊官人，你千鄉萬里，出外為客，若沒有切己的親戚，那個知疼著熱？如今我女兒年紀又小，正好相配官人，做個『兩頭大』。</p><p>你歸家去，有娘子在家；在漳州來時，有我女兒。兩邊來往，都不寂寞，做生意也是方便順溜的。老身又不費你大錢大鈔，只是單生一女，要他嫁個好人，日後生男育女，連老身門戶都有依靠。就是你家中娘子知道時，料也不嗔怪。多少做客的，娼樓妓館，使錢撒漫，這還是本分之事。官人須從長計較，休得推阻。」八老見他說得近理，只得允了。擇日成親，入贅於檗家。夫妻和順，自此無話。不上二月，檗氏懷孕。期年之後，生下一個孩兒，合家歡喜。三朝滿月，親戚慶賀，不在話下。</p></div><div class="modern"><h4>白话 · 6</h4><p>话说杨八老到了漳浦，住在檗妈妈家，专等着收买番禺一带的货物。原来檗妈妈没有儿子，只有一个女儿，今年二十三岁，曾招过一个上门女婿，帮着撑持家计。那女婿也死了，过世已有一年多，女儿在家守寡。檗妈妈见杨八老本钱厚实，人又诚恳老实，待人一团和气，十分喜欢，就想替守寡的女儿招他入赘，好让自己的后半辈子有个依靠。
+八老起初不肯，檗妈妈再三劝道：“杨官人，你离乡万里，出门在外做客，要是没有个贴心的亲人，谁来知冷知热？</p><p>如今我女儿还年轻，正好配官人，两头都当正妻，做个‘两头大’。你回老家，有娘子在家，来漳州，有我女儿在这里。两边来往都不寂寞，做买卖也方便顺当。我又不叫你花大笔的钱，只因就这么一个女儿，想让她嫁个好人。日后生儿育女，连我这户人家也有了依靠。就是你家里的娘子知道了，料想也不会见怪。多少出门做买卖的人，在妓院里大把撒钱，相比之下，这还是桩本分事。官人得往长远想，别再推辞了。”</p><p>
+八老见她说得在理，也就答应了。选日子成了亲，入赘檗家。夫妻和顺，没什么话说。不到两个月，檗氏有了身孕。过了一年，生下个男孩，全家欢喜。出生第三天和满月时，亲戚们都来庆贺，不在话下。</p></div></div><div class="pair" id="ysmy-18-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>卻說楊八老思想故鄉妻嬌子幼，初意成親後，一年半載，便要回鄉看覷。因是懷了身孕，放心不下；以後生下孩兒，檗氏又不放他動身。光陰似箭，不覺住了三年。孩兒也兩周歲了，取名世德。雖然與世道排行，卻冒了檗氏的姓，叫做檗世德。楊八老一日對檗氏說：「暫回關中，看看妻子便來。」檗氏苦留不住，只得聽從。八老收拾貨物，打點起身。也有放下人頭帳目，與隨童分頭並日催討。</p></div><div class="modern"><h4>白话 · 7</h4><p>再说杨八老惦念家乡娇妻幼子，原打算成亲以后，过个一年半载，就回乡探望。因檗氏怀了身孕，放心不下，后来生下孩子，檗氏又不肯放他动身。光阴似箭，不知不觉住了三年。孩子也满了两周岁，取名世德。名字虽跟世道排在一起，姓却随了檗家，叫檗世德。
+一天，杨八老对檗氏说：“让我暂且回趟关中，看看妻儿就来。”檗氏苦留不住，只好答应。八老收拾货物，准备起身。还有些赊欠在外的账款，便跟随童分头连日催讨。</p></div></div><div class="pair" id="ysmy-18-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>八老為討欠帳，行至州前。只見掛下榜文，上寫道：『近奉上司明文。倭寇生發，沿海搶劫，各州、縣地方，須用心巡警，以防衝犯。一應出入，俱要盤詰。城門晚開早閉……』等語。八老讀罷，吃了一驚，想道：「我方欲動身，不想有此寇警。倘或倭寇早晚來時，閉了城門，知道何日平靜？不如趁早走路為上。」也不去討帳，逕回身轉來。只說拖欠帳目，急切難取，待再來催討未遲。聞得路上賊寇生發，貨物且不帶去；只收拾些細軟行裝，來日便要起程。檗氏不忍割捨，抱著三歲的孩兒，對丈夫說道：「我母親只為終身無靠，將奴家嫁你。幸喜有這點骨血。你不看奴家面上，須牽掛著小孩子，千萬早去早回，勿使我母子懸望。」言訖，不覺雙眼流淚。楊八老也命好道：「娘子不須掛懷，三載夫妻，恩情不淺，此去也是萬不得已。一年半載，便得相逢也。」當晚檗媽媽治杯送行。</p></div><div class="modern"><h4>白话 · 8</h4><p>八老为讨欠账，走到州衙门前，见挂着一张告示，上面写着：“近日奉上司明令，倭寇出动，沿海抢劫，各州县地方务必用心巡查警戒，防备侵袭。凡出入城门的，一概盘问。城门每日晚开早关……”等等。八老读完，大吃一惊，心想：“我正要动身，没想到碰上倭寇来犯的警报。万一早晚倭寇来了，城门一关，谁知道哪天才能太平？还是趁早走为好。”
+他连账也不讨，转身就回去了。只说欠下的钱一时难讨，等下次来再催也不迟。</p><p>又听说路上闹强盗，货物暂且不带走，只收拾些贵重轻便的东西和行装，明天就要动身。檗氏舍不得他走，抱着三岁的孩子对丈夫说：“我母亲只因下半辈子没依靠，才让我嫁给你。幸喜有了这点亲骨肉。你就算不看我的面子，也要牵挂孩子，千万早去早回，别叫我们母子悬着心盼你。”说完，不觉两眼流泪。杨八老也好言安慰道：“娘子不用挂心，三年夫妻，恩情不浅。我这趟去也是万不得已，过个一年半载，咱们就能再见了。”当天晚上檗妈妈置酒给他送行。</p></div></div><div class="pair" id="ysmy-18-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>次日清晨，楊八老起身梳洗，別了岳母和渾家，帶了隨童上路。未及兩日，在路吃了一驚。但見：</p></div><div class="modern"><h4>白话 · 9</h4><p>第二天清早，杨八老起身梳洗，告别岳母和妻子，带着随童上路。没走到两天，就在路上吓了一大跳。只见：</p></div></div><div class="pair" id="ysmy-18-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>舟車擠壓，男女奔忙。人人膽喪，盡愁海寇恁猖狂；個個心驚，只恨官兵無備禦。扶幼攜老，難禁兩腳奔波；棄子拋妻，單為一身逃命。不辨貧窮富貴，急難中總則一般；那管城市山林，藏身處只求片地。正是：寧為太平犬，莫作亂離人。</p></div><div class="modern"><h4>白话 · 10</h4><p>船挤着船，车挤着车，男男女女奔走忙乱。人人吓破了胆，都愁海寇这么猖狂，个个心惊肉跳，只恨官兵毫无防备。有的扶老携幼，两条腿实在经不起这样奔波，有的抛妻弃子，只顾自己一条命。谁还分得出穷人富人？危难当头全是一样。哪管是城镇还是山林？只求有块地方能藏身。正是，宁愿做太平年月的一条狗，也别做乱世里流离失所的人。</p></div></div><div class="pair" id="ysmy-18-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>楊八老看見鄉村百姓，紛紛攘攘，都來城中逃難，傳說倭寇一路放火殺人，官軍不能禁御。聲息至近，唬得八老魂不附體。進退兩難，思量無計，只得隨眾奔走，且到汀州城裏，再作區處。</p></div><div class="modern"><h4>白话 · 11</h4><p>杨八老看见乡村百姓乱纷纷地涌进城去逃难，都说倭寇一路放火杀人，官军拦也拦不住。听说贼兵已经离得很近，吓得八老魂不附体。进也难，退也难，想不出办法，只得跟着众人一起跑，先到汀州城里，再作打算。</p></div></div><div class="pair" id="ysmy-18-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>又走了兩個時辰，約離城三里之地，忽聽得喊聲震地。後面百姓們都號哭起來，卻是倭寇殺來了。眾人先唬得腳軟，奔跑不動。楊八老望見傍邊一座林子，向刺斜裏便走，也有許多人隨他去林叢中躲避。誰知倭寇有智，慣是四散埋伏。林子內先是一個倭子跳將出來，眾人欺他單身，正待一齊奮勇敵他。只見那倭子把海叵羅吹了一聲，吹得嗚嗚的響。四圍許多倭賊，一個個舞著長刀，跳躍而來，正不知那裏來的。有幾個粗莽漢子，平昔間有些手腳的，拚著性命，將手中器械，上前迎敵。猶如火中投雪，風裏揚塵，被倭賊一刀一個，分明砍瓜切菜一般。唬得眾人一齊下跪，口中只叫饒命。</p></div><div class="modern"><h4>白话 · 12</h4><p>又走了两个时辰，离城大约三里地，忽然听见喊声震地。后头的百姓号啕大哭起来，原来是倭寇杀来了。众人先吓得两腿发软，跑也跑不动。杨八老望见旁边有片树林，斜刺里奔了过去，也有许多人跟着他到林子里躲避。
+谁知道倭寇狡猾，惯于分散埋伏。先从林子里跳出一个倭寇，众人见他只有一个人，正要一齐鼓起勇气跟他斗。只见那倭寇吹了一声海螺，呜呜作响。四面八方许多倭寇，一个个挥舞长刀，跳跃着冲来，真不知从哪里冒出来的。有几个粗壮汉子，平时会些拳脚，拼着性命，拿起手里的兵器上前迎敌。好比往火里扔雪，在风里扬尘，叫倭寇一刀一个，砍瓜切菜一般杀了。吓得众人一齐跪下，嘴里只喊饶命。</p></div></div><div class="pair" id="ysmy-18-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>原來倭寇逢著中國之人，也不盡數殺戮。擄得婦女，恣意姦淫；弄得不耐煩了，活活的放了他去。也有有情的倭子，一般私有所贈。只是這婦女雖得了性命，一世被人笑話了。其男子但是老弱，便加殺害；若是強壯的，就把來剃了頭髮，抹上油漆，假充倭子。每遇廝殺，便推他去當頭陣。官軍只要殺得一顆首級，便好領賞。平昔百姓中禿髮瘌痢，尚然被他割頭請功；況且見在戰陣上拿住，那管真假，定然不饒的。這些剃頭的假倭子，自知左右是死，索性靠著倭勢，還有捱過幾日之理，所以一般行凶出力。那些真倭子，只等假倭攩過頭陣，自己都尾其後而出，所以官軍屢墮其計，不能取勝。昔人有詩，單道著倭寇行兵之法，詩云：</p></div><div class="modern"><h4>白话 · 13</h4><p>原来倭寇碰到中国人，也并非一概杀光。抢到妇女，任意奸污，玩腻了就留条活命放她们走。也有动了情的倭寇，私下里送些东西给她们。只是这些女人性命虽保住了，却要一辈子受人耻笑。至于男人，凡是年老体弱的，就下手杀害。遇上身强力壮的，就把他们剃了头发，抹上油漆，叫他们假扮倭寇。每到打仗，便推他们去打头阵。
+官军只要砍得一颗人头，就能领赏。平常百姓中有些秃头、长癞疮的，尚且会被官军割下脑袋来请功，何况真在战场上抓到，哪还管是真是假，必定不会饶命。这些剃了头的假倭寇知道横竖是死，索性倚仗倭寇的势力，兴许还能多活几天，所以行起凶来也一样卖力。那些真倭寇只等假倭寇挡过头一阵，自己全跟在后面杀出来，所以官军屡次中计，打不赢他们。从前有人写了首诗，专讲倭寇打仗的法子。诗里说：</p></div></div><div class="pair" id="ysmy-18-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>倭陣不喧嘩，紛紛正帶斜。螺聲飛蛺蝶，魚貫走長蛇。扇散全無影，刀來一片花。更兼真偽混，駕禍擾中華。</p></div><div class="modern"><h4>白话 · 14</h4><p>倭寇列阵悄无声息，纷纷排开，正中带斜。
+螺声一响，散开像蝴蝶纷飞，排成一列，游走如长蛇。
+扇面般散开时，转眼不见踪影，刀锋迎面扑来，闪成一片花。
+更有那真假混杂，嫁祸于人，扰乱中华。</p></div></div><div class="pair" id="ysmy-18-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>楊八老和一群百姓們，都被倭奴擒了，好似甕中之鱉，釜中之魚，沒處躲閃，只得隨順以圖苟活。隨童已不見了，正不知他生死如何。到此地位，自身管不得，何暇顧他人？莫說八老心中愁悶。且說眾倭奴在鄉村劫掠得許多金寶，心滿意足。聞得元朝大軍將到，搶了許多船隻，驅了所擄人口下船，一齊開洋，歡歡喜喜，逕回日本國去了。</p></div><div class="modern"><h4>白话 · 15</h4><p>杨八老和一群百姓都给倭寇捉住了，活像瓮里的鳖、锅里的鱼，无处可躲，只好听凭摆布，求个活命。随童早已不见了，真不知是死是活。到了这个地步，连自己都顾不上，哪有工夫管别人？先别说八老心里多么愁闷。且说众倭寇在乡间抢了许多金银财宝，心满意足。听说元朝大军就要到了，便抢来许多船只，把掳来的人赶上船，一齐出海，欢欢喜喜直奔日本国去了。</p></div></div><div class="pair" id="ysmy-18-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>原來倭奴入寇，國王多有不知者，乃是各島窮民，合伙泛海，如中國賊盜之類，彼處只如做買賣一般。其出掠亦各分部統，自稱大王之號。到回去，仍復隱諱了。劫掠得金帛，均分受用；亦有將十分中一二分，獻與本島頭目，互相容隱。如被中國人殺了，只作做買賣折本一般。所擄得壯健男子，留作奴僕使喚。剃了頭，赤了兩腳，與本國一般模樣；給與刀仗，教他跳戰之法。中國人懼怕，不敢不從。過了一年半載，水土習服，學起倭話來，竟與真倭無異了。</p></div><div class="modern"><h4>白话 · 16</h4><p>原来倭寇出海抢劫，他们的国王多半并不知情。都是各岛上的穷人结伙出海，就像中国的盗贼一样，在他们那里却只当是做买卖。出去抢劫时，各自分队，有人统领，自称大王。等回去了，仍旧隐瞒不提。抢来的金银绸缎，大家平分了享用。也有把其中一两成献给本岛头目的，彼此包庇隐瞒。若是有人被中国人杀了，只当做买卖亏了本。
+抢到的壮年男子，留下来当奴仆使唤。剃了头，光着两只脚，跟本国人一样打扮，又发给刀棒，教他们跳跃作战的法子。中国人害怕，不敢不听从。过个一年半载，习惯了当地的水土，又学会说日本话，竟跟真倭寇没什么分别了。</p></div></div><div class="pair" id="ysmy-18-p17"><div class="original" lang="zh-Hant"><h4>原文 · 17</h4><p>光陰似箭，這楊八老在日本國，不覺住了一十九年。每夜私自對天拜禱：「願神明護佑我楊復再轉家鄉，重會妻子。」如此寒暑無間。有詩為證：</p></div><div class="modern"><h4>白话 · 17</h4><p>光阴似箭，杨八老在日本国不知不觉住了十九年。每天夜里，他都暗暗对天礼拜祷告：“求神明保佑我杨复能再回家乡，重新跟妻儿团聚。”不论寒冬酷暑，从没间断。有诗为证：</p></div></div><div class="pair" id="ysmy-18-p18"><div class="original" lang="zh-Hant"><h4>原文 · 18</h4><p>異國飄零十九年，鄉關魂夢已茫然。蘇卿困虜旄俱脫，洪皓留金雪滿顛。彼為中朝甘守節，我成俘虜獲何愆？首丘無計傷心切，夜夜虔誠禱上天。</p></div><div class="modern"><h4>白话 · 18</h4><p>异国漂泊十九年，梦里的故乡已经模糊遥远。
+苏武困在匈奴，节杖上的旄毛全已脱落，洪皓滞留金国，头上也白发如雪。
+他们是为中原朝廷甘心守节，我成了俘虏，又犯了什么罪愆？
+连死后把头朝着故乡安葬也做不到，伤心到了极点，只能夜夜虔诚祷告上天。</p></div></div><div class="pair" id="ysmy-18-p19"><div class="original" lang="zh-Hant"><h4>原文 · 19</h4><p>話說元泰定年間，日本國年歲荒歉，眾倭糾夥，又來入寇，也帶楊八老同行。八老心中一則以喜，一則以憂。所喜者，乘此機會，到得中國；陝西、福建二處，俱有親屬，皇天護祐，萬一有骨肉重逢之日，再得團圓，也未可知。所憂者，此身全是倭奴形像，便是自家照著鏡子，也吃一驚，他人如何認得？況且刀鎗無情，此去多凶少吉，枉送了性命。只是一說，寧作故鄉之鬼，不願為夷國之人。天天可憐，這番飄洋，只願在陝、閩兩處便好；若在他方，也是枉然。</p></div><div class="modern"><h4>白话 · 19</h4><p>话说元朝泰定年间，日本闹饥荒，倭寇又纠集人手，来中国抢掠，也把杨八老带在队里。八老心里又喜又忧。喜的是，趁这个机会回到中国，陕西、福建两处都有亲人，要是老天保佑，万一还能骨肉相逢，重享团圆，也未可知。忧的是，自己如今活脱脱一副倭寇模样，连自己照镜子都吓一跳，别人怎么认得出来？况且刀枪无情，这一去凶多吉少，白白送了性命。可又想，宁肯回故乡做鬼，也不愿留在异国做人。只求老天可怜，这一回渡海，能到陕西、福建这两个地方就好，要是落到别处，还是白费。</p></div></div><div class="pair" id="ysmy-18-p20"><div class="original" lang="zh-Hant"><h4>原文 · 20</h4><p>原來倭寇飄洋，也有個天數，聽憑風勢：若是北風，便犯廣東一路；若是東風，便犯福建一路；若是東北風，便犯溫州一路；若是東南風，便犯淮揚一路。此時二月天氣，眾倭登船離岸，正值東北風大盛，一連數日，吹個不住，逕飄向溫州一路而來。那時元朝承平日久，沿海備禦俱疏，就有幾只船，幾百老弱軍士，都不堪拒戰，望風逃走。眾倭公然登岸，少不得放火殺人。楊八老雖然心中不願，也不免隨行逐隊。</p><p>這一番，自二月至八月，官軍連敗了數陣，搶了幾個市鎮。轉掠寧紹，又到餘杭，其凶暴不可盡述。各府、州、縣寫了告急表章，申奏朝廷。旨下兵部，差平江路普花元帥領兵征剿。這普花元帥足智多謀，又手下多有精兵良將，奉命剋日興師，大刀闊斧，殺奔浙江路上來。前哨打探：倭寇占住清水閘為穴。普花元帥約會浙中兵馬，水陸並進。那倭寇平素輕視官軍，不以為意。誰知普花元帥手下，有十個統軍，都有萬夫不當之勇。</p><p>軍中多帶火器，四面埋伏，一等倭賊戰酣之際，埋伏都起，火器一齊發作，殺得他走頭沒路，大敗虧輸。斬首千餘級，活捉二百餘人。其搶船逃命者，又被水路官兵截殺，也多有落水死者。普花元帥得勝，賞了三軍。猶恐餘倭未盡，遣兵四下搜獲。真個是：</p></div><div class="modern"><h4>白话 · 20</h4><p>原来倭寇漂洋过海，也有个天数，全随风势。要是北风，就去侵扰广东一带，东风就去福建一带，东北风就去温州一带，东南风就去淮安、扬州一带。这时是二月，倭寇登船离岸，正赶上东北风大作，接连几天刮个不停，径直把他们吹到了温州一带。那时候元朝太平日久，沿海防务全都松懈，就算有几条船、几百名老弱士兵，也没法抵挡，望风而逃。倭寇公然登岸，免不了放火杀人。杨八老心里虽不愿意，也只得跟着队伍走。</p><p>
+这一回，从二月到八月，官军接连败了几阵，倭寇抢了几个市镇，转去宁波、绍兴一带劫掠，又到了余杭，凶残暴虐的事说也说不尽。各府、州、县写了告急奏章，报到朝廷。皇帝下旨兵部，派平江路普花元帅领兵征剿。普花元帅足智多谋，手下又多有精兵良将，接到命令，定下日期出兵，大刀阔斧地直奔浙江杀来。
+前哨探听得倭寇占了清水闸当作巢穴。普花元帅约齐浙江兵马，水陆并进。倭寇向来看轻官军，根本不当回事。</p><p>哪知道普花元帅手下有十位统军将领，个个都有万夫不当之勇。军中带了许多火器，在四面埋伏好，只等倭寇打到最激烈的时候，伏兵尽起，火器齐发，杀得他们走投无路，一败涂地。斩下一千多颗首级，活捉二百多人。那些抢船逃命的，又遭水军拦截追杀，落水淹死的也不少。普花元帅得胜，犒赏三军，还怕有漏网的倭寇，又派兵到处搜捕。真个是：</p></div></div><div class="pair" id="ysmy-18-p21"><div class="original" lang="zh-Hant"><h4>原文 · 21</h4><p>饒伊凶暴如狼虎，惡貫盈時定受殃。</p></div><div class="modern"><h4>白话 · 21</h4><p>任你凶残得像豺狼猛虎，
+作恶到了头，也一定要遭殃。</p></div></div><div class="pair" id="ysmy-18-p22"><div class="original" lang="zh-Hant"><h4>原文 · 22</h4><p>話分兩頭。卻說清水閘上有順濟廟，其神姓馮，名俊，錢塘人氏。年十六歲時，夢見玉帝遣天神傳命，割開其腹，換去五臟六腑，醒來猶覺腹痛。從幼失學，未曾知書，自此忽然開悟，無書不曉，下筆成文；又能預知將來禍福之事。忽一日，臥於家中，叫喚不起，良久方醒。自言適在東海龍王處赴宴，被他勸酒過醉。家人不信，及嘔吐出來都是海錯異味，目所未睹，方知真實。到三十六歲，忽對人說：「玉帝命我為江濤之神，三日後，必當赴任。」</p><p>至期，無疾而終。是日，江中波濤大作，行舟將覆，忽見朱旛皁蓋，白馬紅纓，簇擁一神，現形雲端間，口中叱咤之聲。俄頃，波恬浪息。問之土人，其形貌乃馮俊也。於是就其所居，立廟祠之，賜名順濟廟。紹定年間，累封英烈王之號。其神大有靈應。倭寇占住清水閘時，楊八老私向廟中祈禱，問筶得個大吉之兆，心中暗喜。與先年一般向被擄去的共十三人約會，大兵到時，出首投降；又怕官軍不分真假，拿去請功，狐疑不決。</p></div><div class="modern"><h4>白话 · 22</h4><p>话分两头。再说清水闸上有座顺济庙，庙里的神姓冯，名俊，是钱塘人。十六岁时，冯俊梦见玉帝派天神来传令，剖开他的肚子，换去五脏六腑，醒后还觉得肚子疼。他从小没机会上学，不曾读书，从此忽然开了窍，什么书都懂，提笔就能写文章，还能预知将来的祸福。一天，他躺在家里，怎么叫也叫不醒，过了好久才醒过来。自己说刚才去东海龙王那里赴宴，叫龙王劝酒劝得太醉了。家人不信，等他呕吐出来，全是眼睛从来没见过的珍奇海味，这才信了。</p><p>
+到了三十六岁，忽然对人说：“玉帝任命我做掌管江涛的神，三天以后一定要去上任。”到了日子，无病而终。当天江上风浪大作，来往的船眼看要翻，忽见红旗黑伞，白马上系着红缨，簇拥着一位神灵在云间现身，只听得他大声呵斥。片刻之间，江面就风平浪静了。问当地人，都说那副相貌正是冯俊。人们就在他原先的住处立庙祭祀，朝廷赐名顺济庙。绍定年间，接连加封，封到英烈王。这位神十分灵验。</p><p>
+倭寇占住清水闸时，杨八老私下进庙祈祷，掷筊问卜，得了个大吉的兆头，心里暗喜。他跟当年一道被掳来的人商量，连他共十三人，约好官军大队一到，就主动出面投降。又怕官军真假不分，抓去请功，因此迟疑不决。</p></div></div><div class="pair" id="ysmy-18-p23"><div class="original" lang="zh-Hant"><h4>原文 · 23</h4><p>到這八月二十八日，倭寇大敗。楊八老與十二個人，俱潛躲在順濟廟中，不敢出頭。正在兩難，急聽得廟外喊聲大舉，乃是老王千戶，名喚王國雄，引著官軍入來搜廟。一十三人盡被活捉，捆縛做一團兒，吊在廊下。眾人口稱冤枉，都說不是真倭，那里睬他。此時天色已晚，老王千戶權就廟中歇宿，打點明早解官請功。事有湊巧，老王千戶帶個貼身伏侍的家人，叫做王興，夜間起來出恭，聞得廊下哀號之聲，其中有一個像關中聲音，好生奇異。</p><p>悄地點個燈去，打一看，看到楊八老面貌，有些疑惑。問道：「你們既說不是真倭，是那里人氏？如何入了倭賊夥內，又是一般形貌？」楊八老訴道：「眾人都是閩中百姓，只我是安西府盩厔縣人。十九年前在漳浦做客，被倭寇擄去，髡頭跣足，受了萬般辛苦。眾人是同時被難的。今番來到此地，便想要自行出首。奈形狀怪異，不遇個相識之人，恐不相信，因此狐疑不決。幸天兵得勝，倭賊敗亡，我等指望重見天日，不期老將軍不行細審，一概捆弔；明日解到軍門，性命不保。」</p><p>說罷，眾人都哭起來。王興忙搖手道：「不可高聲啼哭，恐驚醒了老將軍，反為不美。則你這安西府漢子，姓甚名誰？」楊八老道：「我姓楊，名復，小名八老。長官也帶些關中語音，莫非同郡人麼？」王興聽說，吃了一驚：「原來你就是我舊主人！可記得隨童麼？小人就是。」楊八老道：「怎不記得！只是鬚眉非舊，端的對面不相認了。自當初在閩中分散，如何卻在此處？」王興道：「且莫細談。明早老將軍起身發解時，我站在旁邊，你只看著我，喚我名字起來，小人自來與你分解。」說罷，提了燈自去了。眾人都向八老問其緣故，八老略說一二，莫不歡喜。正是：</p></div><div class="modern"><h4>白话 · 23</h4><p>到了八月二十八，倭寇大败。杨八老和那十二个人全躲进顺济庙，不敢露头。正在进退两难，忽听庙外喊声大起，原来是位老千户，名叫王国雄，带着官军进来搜庙。十三个人全被活捉，捆成一团，吊在廊下。众人嘴里直喊冤枉，都说自己不是真倭寇，谁理他们？这时天已晚了，老王千户暂时在庙里歇宿，准备明早押送上官请功。
+事有凑巧，老王千户带了个贴身伺候的家仆，叫王兴。夜间起来解手，听到廊下有哀号声，其中一个人的口音像是关中人，心里很是奇怪。</p><p>悄悄点了盏灯过去照，照到杨八老的脸，心里有点疑惑，就问：“你们既说不是真倭寇，是哪里人？怎么入了倭寇一伙，连模样都一样？”
+杨八老诉说道：“大伙儿全是福建百姓，只有我是安西府盩厔县人。十九年前在漳浦做买卖，给倭寇掳去，剃光头、赤着脚，受尽千辛万苦。这些人都是一同遭难的。这回来这里，本想主动出面投降，无奈模样古怪，又碰不上一个认识的人，怕别人不信，所以一直犹豫不定。</p><p>幸亏朝廷大军得胜，倭寇败亡，我们指望能重见天日，不料老将军不细审问，一概捆起来吊着。明天一押到元帅那里，命就保不住了。”说完，众人全哭了起来。
+王兴急忙摆手说：“别大声哭，要是惊醒了老将军，反倒不好。你这位安西府的汉子，姓什么，叫什么？”杨八老说：“我姓杨，名复，小名八老。长官说话也带点关中口音，莫非是同乡？”王兴一听，大吃一惊：“原来你就是我从前的主人！还记得随童吗？</p><p>小人就是了。”杨八老说：“怎么不记得！只是眉毛胡子都跟从前不同，当面也真认不出了。当初在福建失散以后，你怎么会到了这里？”
+王兴说：“先别细谈。明早老将军动身押人上路时，我站在旁边，你只管看着我，叫出我的名字，小人自然会来替你分说。”说完，提着灯自己走了。众人都问八老怎么回事，八老略说了几句，大伙儿无不欢喜。正是：</p></div></div><div class="pair" id="ysmy-18-p24"><div class="original" lang="zh-Hant"><h4>原文 · 24</h4><p>死中得活困災退，絕處逢生遇救來</p></div><div class="modern"><h4>白话 · 24</h4><p>死里得活，灾难消退，
+绝路逢生，遇上了救命人。</p></div></div><div class="pair" id="ysmy-18-p25"><div class="original" lang="zh-Hant"><h4>原文 · 25</h4><p>原來隨童跟著楊八老之時，纔一十九歲，如今又加十九年，是三十八歲人了，急切如何認得？當先與主人分散，躲在茅廁中，僥倖不曾被倭賊所掠。那時老王千戶還是百戶之職，在彼領兵，偶然遇見，見他伶俐，問其來歷，收在身邊伏侍。就便許他訪問主人消息，誰知杳無音信。後來老王百戶有功，升了千戶，改調浙中地方做官。隨童改名王興，做了身邊一個得力的家人。也是楊八老命不當盡，祿不當終，否極泰來，天教他主僕相逢。</p></div><div class="modern"><h4>白话 · 25</h4><p>原来随童当年跟着杨八老时才十九岁，如今又过十九年，已是三十八岁的人了，仓促间怎么认得出来？当初他和主人失散，躲进茅厕，侥幸没被倭寇抓走。那时老王千户还只是个百户，在当地领兵，偶然碰上随童，见他机灵，问明来历，就留在身边伺候。也答应让他去打听主人的消息，谁知找来找去，音信全无。后来王百户立了功，升为千户，调到浙江做官。随童改名王兴，做了他身边一个得力的家仆。也是杨八老命不该绝，福分还没享完，坏运到了头就要转好，老天让他们主仆相逢。</p></div></div><div class="pair" id="ysmy-18-p26"><div class="original" lang="zh-Hant"><h4>原文 · 26</h4><p>閒話休題。卻說老王千戶次早點齊人眾，解下一十三名倭犯，要解往軍門請功。正待起身，忽見倭犯中一人，看定王興，高聲叫道：「隨童，我是你舊主人，可來救我！」王興假意認了一認，兩下抱頭而哭。因事體年遠，老王千戶也忘其所以了。忙喚王興，問其緣故。王興一一訴說：「此乃小人十九年前失散之主人也。彼時尋覓不見，不意被倭賊擄去。小人看他面貌有些相似，正在疑惑，誰想他到認得小人，喚起小人的舊名。望恩主辨其冤情，釋放我舊主人，小人便死在階前，瞑目無怨。」說罷，放聲大哭。眾倭犯都一齊聲冤起來，各道家鄉姓氏，情節相似。老王千戶道：「既有此冤情，我也不敢自專，解在帥府，教他自行分辨。」王興道：「求恩主將小人一齊解去，好做對證。」老王千戶起初不允，被王興哀求不過，只得允了。</p></div><div class="modern"><h4>白话 · 26</h4><p>闲话不提。再说老王千户第二天一早点齐人手，把吊着的十三名倭犯解下来，要押到元帅那里请功。正要动身，忽见倭犯中有个人直望着王兴，高声喊：“随童，我是你从前的主人，快来救我！”王兴装着仔细辨认了一番，两人抱头大哭。事情隔得太久，老王千户也忘了当初的情形，忙叫王兴来问是怎么回事。
+王兴一五一十诉说道：“这是小人十九年前失散的主人。当时找来找去找不着，没想到给倭寇掳去了。</p><p>小人看他相貌有点像，正在疑惑，没想到他倒认出了小人，喊出小人的旧名字。求恩主查明他的冤情，放了我从前的主人，小人就是死在阶前，也能闭眼，没有一句怨言。”说完放声大哭。
+一班倭犯也都齐声喊冤，各自报上家乡姓名，说的情形差不多。老王千户说：“既有这样的冤情，我也不敢擅自做主。押到帅府，让他们自己申辩。”王兴说：“求恩主把小人也一同押去，好当面对证。”老王千户起初不许，经不住王兴苦苦哀求，只好答应。</p></div></div><div class="pair" id="ysmy-18-p27"><div class="original" lang="zh-Hant"><h4>原文 · 27</h4><p>當日，將一十三名倭犯，連王興解到帥府。普花元帥道：「既是倭犯，便行斬首。」那一十三名倭犯，一個個高聲叫冤起來，內中王興也叫冤枉。王國雄便跪下去，將王興所言事情，稟了一遍。普花元帥准信，就教王國雄押著一干倭犯，並王興發到紹興郡丞楊世道處，審明回報。</p></div><div class="modern"><h4>白话 · 27</h4><p>当天，把十三名倭犯连王兴一同押到帅府。普花元帅说：“既然是倭犯，就拉去斩首。”十三名倭犯一个个高声喊冤，王兴也夹在里头喊冤枉。王国雄便跪下，把王兴说的事情禀报一遍。普花元帅信了，就叫王国雄把这批倭犯和王兴一同押到绍兴郡丞杨世道那里，审明后回报。</p></div></div><div class="pair" id="ysmy-18-p28"><div class="original" lang="zh-Hant"><h4>原文 · 28</h4><p>故元時節，郡丞即如今通判之職，卻只下太守一肩，與太守同理府事，最有權柄。那日，郡丞楊公升廳理事，甚是齊整。怎見得？有詩為證：</p></div><div class="modern"><h4>白话 · 28</h4><p>从前元朝的郡丞，相当于如今的通判，官职只比太守低一级，跟太守共同管理一府的事务，很有权力。这天郡丞杨大人升堂办事，公堂上十分齐整。怎么见得？有诗为证：</p></div></div><div class="pair" id="ysmy-18-p29"><div class="original" lang="zh-Hant"><h4>原文 · 29</h4><p>吏書站立如泥塑，軍卒分開似木雕。隨你凶人奸似鬼，公庭刑法不相饒。</p></div><div class="modern"><h4>白话 · 29</h4><p>书吏肃立不动，活像泥塑，
+军士分列两旁，仿佛木雕。
+任你再凶再奸，狡猾得像鬼，
+到了公堂，刑法也不饶你。</p></div></div><div class="pair" id="ysmy-18-p30"><div class="original" lang="zh-Hant"><h4>原文 · 30</h4><p>老王千戶奉帥府之命，親押一十三名倭犯，到楊郡丞廳前。相見已畢，備言來歷。楊公送出廳門，復歸公座。先是王興開口訴冤，那一班倭犯哀聲動地。楊公問了王興口詞，先喚楊八老來審。楊八老將姓名、家鄉備細說了。楊郡丞問道：「既是盩厔縣人，你妻族何姓？有子無子？」楊八老道：「妻族東村李氏，止生一子，取名世道。小人到漳浦為商之時，孩兒年方七歲。在漳浦住了三年，就陷身倭國，經今又十九年。自從離家之後，音耗不通，妻子不知死亡。若是孩兒扶養得長大，算來該二十九歲了。老爺不信時，移文到盩厔縣中，將三黨親族姓名，一一對驗，小人之冤可白矣。」再問王興，所言皆同。眾人又齊聲叫冤。楊公一一細審，都是閩中百姓，同時被擄的。楊公沉吟半晌，喝道：「權且收監，待行文本處，查明來歷，方好釋放。」</p></div><div class="modern"><h4>白话 · 30</h4><p>老王千户奉帅府之命，亲自押着十三名倭犯到杨郡丞厅前。见面行礼后，详细说明来意。杨公送他出了厅门，回到公座。先是王兴开口诉冤，那一群倭犯也哭喊得响声震地。杨公问了王兴的口供，先叫杨八老来审。杨八老把姓名、家乡一一说清。
+杨郡丞问：“既是盩厔县人，你妻子娘家姓什么？有没有儿子？”杨八老说：“妻子是东村李家的人，只生了一个儿子，取名世道。小人到漳浦经商时，孩子才七岁。</p><p>在漳浦住了三年，就陷在日本，如今又过了十九年。自从离家以后，音信不通，妻儿不知道是死是活。要是孩子养大了，算来该二十九岁了。老爷要是不信，请发公文到盩厔县，把我父族、母族、妻族三边亲属的姓名一一核对，小人的冤情就能洗清了。”
+再问王兴，说的全都一样。众人又一齐喊冤。杨公挨个儿细审，都是福建百姓，当年一同被掳去的。杨公沉吟了好一阵，喝道：“暂且都收押进监牢，等发文到各自原籍，查明来历，才好放人。”</p></div></div><div class="pair" id="ysmy-18-p31"><div class="original" lang="zh-Hant"><h4>原文 · 31</h4><p>當下散堂，回衙見了母親楊老夫人，口稱怪事不絕。老夫人問道：「孩兒，今日問何公事？口稱怪異，何也？」楊公道：「有王千戶解到倭犯一十三名，說起來，都是我中國百姓，被倭奴擄去的，是個假倭，不是真倭。內中一人，姓楊，名復，乃關中盩厔縣人氏。他說二十一年前，別妻李氏，往漳浦經商。三年之後，遭倭寇作亂，擄他到倭國去了。與妻臨別之時，有兒年方七歲，到今算該二十九歲了。母親常說孩兒七歲時，父親往漳州為商，一去不回。</p><p>他家鄉、姓名正與父親相同，其妻、女姓名，又分毫不異，孩兒今年正二十九歲，世上不信有此相合之事。況且王千戶有個家人王興，一口認定是他舊主。那王興說舊名『隨童』，在漳浦亂軍分散，又與我爺舊僕同名。所以稱怪。」老夫人也不覺稱道：「怪事，怪事！世上相同的事也頗有，不信件件皆合，事有可疑！你明日再行弔審，我在屏後竊聽，是非頃刻可決。」</p></div><div class="modern"><h4>白话 · 31</h4><p>当下退了堂，回后衙见到母亲杨老夫人，杨公嘴里连说怪事。老夫人问：“孩儿，今天审了什么案子？怎么直说奇怪？”杨公说：“王千户押来十三名倭犯，听他们说，全是咱们中国的百姓，让倭寇掳了去，都是假倭寇，没有一个是真的。其中一人姓杨，名复，是关中盩厔县人。他说二十一年前告别妻子李氏，去漳浦经商，三年后遇上倭寇作乱，被掳到日本去了。跟妻子临别时，有个儿子才七岁，到如今算来该二十九岁了。</p><p>
+“母亲常说，孩儿七岁时父亲去漳州做买卖，一去不回。这个人的家乡姓名，正跟父亲相同，他说的妻儿姓名也分毫不差，孩儿今年正是二十九岁，不信世上竟有这么多巧合。况且王千户有个家仆叫王兴，一口咬定这人就是他从前的主人。那王兴说自己旧名‘随童’，在漳浦乱军中跟主人失散，又跟我爹从前的仆人同名。所以我才说奇怪。”
+老夫人也不由得连声说：“怪事，怪事！世上相同的事倒也不少，可哪能件件都合得上？这里有蹊跷。你明天再提人上来审一遍，我在屏风后头悄悄听着，是与不是，一会儿就能见分晓。”</p></div></div><div class="pair" id="ysmy-18-p32"><div class="original" lang="zh-Hant"><h4>原文 · 32</h4><p>楊世道領命，次日，重喚取一十三名倭犯，再行細鞫，其言與昨無二。老夫人在屏後大叫道：「楊世道我兒！不須再問，則這個盩厔縣人，正是你父親！那王興端的是隨童了。」驚得郡丞楊世道手腳不迭，一跌跌下公座來，抱了楊八老，放聲大哭。請歸後堂，王興也隨進來。當下母子夫妻三口，抱頭而哭，分明是夢裏相逢一般，則這隨童也哭做一堆。哭了一個不耐煩，方才拜見父親。隨童也來磕頭，認舊時主人、主母。</p><p>楊八老對兒子道：「我在倭國，夜夜對天禱告，只願再轉家鄉，重會妻子。今日皇天可憐，果遂所願。且喜孩兒榮貴，萬千之喜。只是那一十二人，都是閩中百姓，與我同時被擄的，實出無奈。吾兒速與昭雪，不可偏枯，使他怨望。」楊世道領了父親言語，便把一十二人盡行開放，又各贈回鄉路費三兩。眾人謝恩不盡。一面吩咐書吏寫下文書，申覆帥府；一面安排做慶賀筵席。衙內整備香湯，伏侍八老沐浴過了，通身換了新衣，頂冠束帶。楊世道娶得夫人張氏，出來拜見公公。一門骨肉團圓，歡喜無限。</p></div><div class="modern"><h4>白话 · 32</h4><p>杨世道听了母亲的话，第二天又提来十三名倭犯，仔细审问，口供跟昨天一模一样。老夫人在屏风后面大声喊道：“杨世道，我儿！不用再问了，这个盩厔县人正是你父亲！那个王兴也的确就是随童！”
+惊得郡丞杨世道手忙脚乱，一跤跌下公座，抱住杨八老，放声大哭。忙请父亲回到后堂，王兴也跟着进来。母子夫妻三口人当下抱头痛哭，简直像在梦里相逢一样。随童也跟他们哭作一团。哭了好一阵，哭够了，杨世道才正式拜见父亲。</p><p>随童也来磕头，认回从前的主人、主母。
+杨八老对儿子说：“我在日本，夜夜向天祷告，只愿能回到家乡，重见妻儿。今天老天可怜，果真如愿。又见孩儿荣华显贵，更是欢喜万分。只是那十二个人，都是福建百姓，跟我同时被掳去的，实在出于无奈。我儿赶快替他们洗清冤情，别厚此薄彼，叫他们心怀怨恨。”
+杨世道照父亲的话，把十二个人全放了，每人又送了三两银子做回乡路费。众人道谢不尽。</p><p>他一面吩咐书吏起草公文，回复帅府，一面安排庆贺的筵席。衙内备下香汤，服侍八老洗了澡，浑身上下换上新衣，戴好帽子，束上腰带。杨世道娶的夫人张氏也出来拜见公公。一家骨肉团圆，欢喜无比。</p></div></div><div class="pair" id="ysmy-18-p33"><div class="original" lang="zh-Hant"><h4>原文 · 33</h4><p>這一事鬧遍了紹興府前。本府檗太守聽說楊郡丞認了父親，備下羊酒，特往稱賀，定要請楊太公相見。楊復只得出來，見了檗公，敘禮已畢，分賓而坐。檗太守欣羨不已。楊郡丞置酒留款。飲酒中間，檗太守問楊太公：「何由久客閩中，以致此禍？」楊八老答道：「初意一年半載，便欲還鄉。何期下在檗家，他家適有寡女，年二十三歲，正欲招夫幫家過活。老夫入贅彼家，以此淹留三載。」檗公問道：「在彼三年，曾有生育否？」</p><p>八老答道：「因是檗家懷孕，生下一兒，兩不相捨；不然，也回去久矣。」檗公又問道：「所生令郎可曾取名？」八老不知太守姓名，便隨口應道：「因是本縣小兒取名世道，那檗氏所生就取名檗世德，要見兩姓兄弟之意。算來檗氏所生之子，今年也該二十二歲了，不知他母子存亡下落。」說罷，下淚如雨。檗太守也不盡歡，又飲了數杯，作別回去。與母親檗老夫人說知：「如此如此，他說在漳浦所娶檗家，與母親同姓，年庚不差。莫非此人就是我父親？」檗老夫人道：「你明日備個筵席，請他赴宴。待我屏後窺之，便見端的。」</p></div><div class="modern"><h4>白话 · 33</h4><p>这件事在绍兴府衙一带传得沸沸扬扬。本府檗太守听说杨郡丞认回了父亲，特意备了羊和酒上门道贺，一定要请杨太公出来相见。杨复只得出来，跟檗公见了面，彼此行完礼，分宾主坐下。檗太守又高兴又羡慕，杨郡丞摆酒留他吃饭。
+喝酒间，檗太守问杨太公：“您怎么会在福建做客那么久，以致遭了这场祸？”杨八老答：“起初只打算过个一年半载就回家。哪想到住在檗家，她家正好有个守寡的女儿，二十三岁，正想招个丈夫帮着过日子。</p><p>老夫入赘她家，这才耽搁了三年。”檗公问：“在那里三年，可曾生养过孩子？”八老说：“就因为檗氏有了身孕，生下个儿子，彼此舍不得分开。要不然，早就回去了。”
+檗公又问：“生下的那位公子取名字了没有？”八老不知道太守的姓名，随口答道：“因为老家县里那个儿子取名世道，檗氏生的就取名檗世德，叫人看得出他们姓虽不同，却是兄弟。算来檗氏生的儿子今年也该二十二岁了，还不知母子俩是死是活，流落到哪里了。”</p><p>说完泪如雨下。
+檗太守也没了喝酒的兴致，又喝了几杯，告辞回去。把这番经过原原本本告诉母亲檗老夫人，说：“他说他在漳浦娶的檗家女子，跟母亲同姓，年纪也不差。莫非这人就是我父亲？”檗老夫人说：“你明天备桌酒席，请他来赴宴。等我在屏风后头悄悄看一看，就知道究竟了。”</p></div></div><div class="pair" id="ysmy-18-p34"><div class="original" lang="zh-Hant"><h4>原文 · 34</h4><p>次日，楊八老具個通家名帖，來答拜檗公，檗公也置酒留款。檗老夫人在屏後偷看。那時八老衣冠濟楚，又不似先前倭賊樣子，一發容易認了。檗老夫人聽不多幾句言語，便大叫道：「我兒檗世德，快請你父親進衙相見！」楊八老出自意外，倒吃了一驚。檗太守慌忙跪下道：「孩兒不識親顏，乞恕不孝之罪。」請到私衙，與檗老夫人相見。抱頭而哭，與楊郡丞衙中無異。</p></div><div class="modern"><h4>白话 · 34</h4><p>第二天，杨八老写了张以通家之交自称的名帖，回拜檗公，檗公也摆酒留他吃饭。檗老夫人在屏风后头偷看。这时八老衣冠整齐，再没有先前那副倭寇模样，越发容易认了。檗老夫人没听几句话，就大声叫道：“我儿檗世德，快请你父亲进后衙相见！”
+杨八老万万没想到，倒吓了一跳。檗太守急忙跪下说：“孩儿不认得父亲的面容，求您饶恕孩儿不孝的罪过。”便把八老请进后衙，跟檗老夫人相见。一家人抱头痛哭，情景跟杨郡丞衙中一模一样。</p></div></div><div class="pair" id="ysmy-18-p35"><div class="original" lang="zh-Hant"><h4>原文 · 35</h4><p>正敘話間，楊郡丞遣隨童到太守衙中，迎接父親。聽說太守也認了父親，隨童大驚，撞入私衙，見了檗老夫人，磕頭相見。檗老夫人問起，方知就是隨童。此時隨童纔敘出失散之後，遇到王百戶始末根由。闔門歡喜無限。檗太守娶妻蔣氏，也來拜見公公。檗公命重整筵席，請楊郡丞到來，備細說明。一守一丞，到此方認做的親兄弟。當日連楊衙小夫人張氏都請過來，做個「合家歡」筵席。這一場歡喜非小，分明是：</p></div><div class="modern"><h4>白话 · 35</h4><p>正在叙话，杨郡丞派随童来太守衙里接父亲。听说太守也认了父亲，随童大吃一惊，直闯进后衙，见了檗老夫人，磕头行礼。檗老夫人问起来，才知道他就是随童。这时随童才把失散以后遇见王百户的来龙去脉细说了一遍。全家欢喜不尽。檗太守娶的妻子蒋氏也来拜见公公。
+檗公吩咐重摆筵席，请杨郡丞过来，把详情告诉他。一位太守，一位郡丞，到这时候才认出是亲兄弟。当天连杨衙的少夫人张氏也一同请过来，办了一席“合家欢”。这一场欢喜非同小可，真好比：</p></div></div><div class="pair" id="ysmy-18-p36"><div class="original" lang="zh-Hant"><h4>原文 · 36</h4><p>苦盡生甘，否極遇泰。豐城之劍再合，合浦之珠復回。高年學究，忽然及第連科；乞食貧兒，驀地發財掘藏。寡婦得夫花發蕊，孤兒遇父草行根。喜勝他鄉遇故知，歡如久旱逢甘雨。兩葉浮萍歸大海，人生何處不相逢。</p></div><div class="modern"><h4>白话 · 36</h4><p>苦尽回甘，坏运到了头，好运跟着来。像丰城的两柄宝剑重新合在一起，合浦失去的珍珠又回来了。像上了年纪的穷书生，忽然接连几科都考中，又像讨饭的穷孩子，猛然挖到宝藏发了财。寡妇重得丈夫，好比花又吐蕊，孤儿重遇父亲，好比草又生根。这份喜超过他乡遇见老朋友，这份欢好似久旱逢上及时雨。两片浮萍都漂进了大海，人生在世，哪里不能重逢呢？</p></div></div><div class="pair" id="ysmy-18-p37"><div class="original" lang="zh-Hant"><h4>原文 · 37</h4><p>楊八老在日本國受了一十九年辛苦，誰知前妻李氏所生孩兒楊世道，後妻檗氏所生孩兒檗世德，長大成人，中同年進士，又同選在紹興一郡為官。今日天遣相逢，在枷鎖中脫出性命，就認了兩位夫人，兩個貴子，真是古今罕有！第三日，闔郡官員盡知奇事，都來賀喜。老王千戶也來稱賀，已知王興是楊家舊僕，不相爭執。王興已娶有老婆，在老王千戶家。老王千戶奉承檗太守、楊郡丞，疾忙差人送王興妻子到于府中完聚。檗太守和楊郡丞一齊備個文書，到普花元帥處，述其認父始末。普花元帥奏表朝廷，一門封贈。檗世德復姓歸宗，仍叫楊世德。八老在任上安享榮華，壽登耆耋而終。此乃是死生有命，富貴在天。榮枯得失，盡是八字安排，不可強求。有詩為證：</p></div><div class="modern"><h4>白话 · 37</h4><p>杨八老在日本吃了十九年的苦，哪知道先娶的李氏生的杨世道、后娶的檗氏生的檗世德，都已长大成人，同一年考中进士，又一同被选派到绍兴一府做官。今天老天安排他们相逢，他刚从枷锁里捡回一条命，转眼就认回两位夫人、两个显贵的儿子，真是古今少有！
+到了第三天，全府官员都听说这桩奇事，纷纷来道喜。老王千户也来道贺，已经知道王兴是杨家的旧仆，就不跟杨家争人。王兴已经娶了妻子，妻子还住在王千户家里。</p><p>老王千户有心讨檗太守、杨郡丞的欢心，赶紧派人把王兴的妻子送到府中，让他们夫妻团聚。
+檗太守和杨郡丞一同备下公文，报给普花元帅，讲明认父的前后经过。普花元帅上表奏知朝廷，全家都得了封赠。檗世德恢复父姓，认祖归宗，改叫杨世德。八老跟着儿子们在任所安享荣华，一直活到高龄才去世。这真是死生有命，富贵在天。荣辱兴衰、得失祸福，全由生辰八字安排，强求不来。有诗为证：</p></div></div><div class="pair" id="ysmy-18-p38"><div class="original" lang="zh-Hant"><h4>原文 · 38</h4><p>才離地獄忽登天，二子雙妻富貴全。命裏有時終自有，人生何必苦埋怨？</p></div><div class="modern"><h4>白话 · 38</h4><p>才从地狱出来，转眼就登上了天，
+两个儿子，两位妻子，富贵团圆样样俱全。
+命里该有的，终究会有，
+人活一世，何必苦苦埋怨？</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B717.html#ysmy-17">上一篇 · 单符郎全州佳偶</a> <a href="%E5%8D%B719.html#ysmy-19">下一篇 · 杨谦之客舫遇侠僧</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>

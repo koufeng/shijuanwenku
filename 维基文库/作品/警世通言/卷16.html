@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>警世通言 · 卷十六 · 拾卷文库</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #242c2a;
+  --green: #26564d;
+  --rust: #aa402c;
+  --muted: #686e68;
+  --rule: #e3e1d8;
+  --wash: #f4f0e7;
+  --serif: "Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f9f8f4; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+a { color:#285b51; text-underline-offset:.22em }
+a,input { outline-offset:3px }
+:focus-visible { outline:3px solid #4580a2 }
+header { color:var(--ink); background:#fffefa; border-bottom:1px solid var(--rule) }
+.top,main { max-width:1420px; margin:auto; padding-inline:clamp(16px,4.2vw,64px) }
+.top { min-height:70px; display:flex; flex-wrap:wrap; gap:7px 18px; align-items:center; padding-block:8px }
+.top b { font:700 23px var(--serif); margin-inline-end:auto }
+.top a { color:var(--green); font-size:14px }
+main { padding-block:24px 45px }
+h1,h2,h3,h4,p,ol { margin:0 }
+h1,h2,h3 { font-family:var(--serif); line-height:1.4 }
+h1 { margin:0 0 18px; font-size:clamp(32px,4vw,50px) }
+h2 { font-size:clamp(24px,2.4vw,32px) }
+h3 { margin:1em 0 6px; font-size:20px }
+p+p { margin-top:.65em }
+.meta,.edition,footer { color:var(--muted); font-size:14px }
+.edition { margin-top:.8em }
+.kicker { color:var(--rust); font-size:14px }
+.work-layout { display:grid; align-items:start; grid-template-columns:minmax(200px,1fr) minmax(0,3.4fr); gap:clamp(16px,3vw,46px) }
+#contents { position:sticky; top:12px; min-width:0; scroll-margin-top:12px }
+#contents h2 { padding:0 10px 7px; font-family:inherit; font-size:18px; line-height:1.5 }
+#contents ol { max-height:76vh; overflow-y:auto; overscroll-behavior:contain; list-style:none; border-block:1px solid var(--rule); padding:0 }
+#contents li+li { border-top:1px solid var(--rule) }
+#contents a { display:block; padding:6px 10px; text-decoration:none }
+#contents a:hover,#contents a[aria-current="location"] { background:#e6ede4 }
+#contents a[aria-current="location"] { box-shadow:inset 3px 0 var(--rust) }
+#contents .volume-groups { max-height:76vh; overflow-y:auto; border-block:1px solid var(--rule) }
+#contents .volume-groups ol { max-height:none; overflow:visible; border:0; padding-left:12px }
+.volume-groups details+details { border-top:1px solid var(--rule) }
+.volume-groups summary { cursor:pointer; padding:6px 10px; color:var(--green) }
+.reading { min-width:0; overflow-wrap:anywhere }
+.panel { background:#fffefa; border:1px solid var(--rule); border-radius:12px; padding:clamp(16px,2.4vw,32px) }
+.panel+.panel,.panel+.chapters { margin-top:16px }
+.panel h2 { margin-bottom:.3em }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); column-gap:26px; margin-bottom:10px }
+.summary-entry { position:relative; border-top:1px solid var(--rule); padding:10px 0; scroll-margin-top:18px }
+.summary-entry h3 { display:flex; align-items:baseline; gap:10px; margin:0; padding-right:56px; font-size:17px }
+.summary-entry h3 small { font:13px/1.5 sans-serif; color:var(--muted); white-space:nowrap }
+.summary-entry h3 a { text-decoration:none; flex:1 }
+.summary-entry:target,.summary-grid section:target { background:var(--wash) }
+.summary-entry summary { position:absolute; top:0; right:0; padding:11px 2px; color:var(--muted); font-size:13px; cursor:pointer }
+.summary-entry summary:hover,.summary-entry details[open] summary { color:var(--rust) }
+.summary-entry details[open] { padding-top:10px }
+.summary-entry p,.summary p,.panel>p:first-of-type { line-height:1.85 }
+.section-head,.chapter-jumps,.links { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline }
+.section-head,.chapter-jumps { justify-content:space-between }
+.links,.section-head>a,.chapter-jumps { font-size:14px }
+.links,.volume-intro { margin-block:.6em }
+#read-mode { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:2px 16px; margin:0; padding:10px 12px; background:#f9f8f4; border:0; border-bottom:1px solid var(--rule); font-size:14px }
+#read-mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#read-mode label { white-space:nowrap; cursor:pointer }
+#read-mode input { accent-color:var(--green) }
+.chapter,.pair,.original>div[id] { scroll-margin-top:4rem }
+.chapter:focus-visible { outline:2px solid var(--green) }
+.texts { margin-top:18px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:14px; border-top:1px solid var(--rule) }
+.pair h4 { font-size:13px; color:var(--green); margin-bottom:6px }
+.original p,.modern p { line-height:1.85; white-space:pre-line }
+.original p { font:19px/2 var(--serif) }
+body:not([data-mode="study"],[data-mode="parallelStudy"]) .pair .study,
+body:is([data-mode="study"],[data-mode="parallelStudy"]) .pair .plain,
+body[data-mode="study"] .pair .original,
+body[data-mode="original"] .pair .modern,body[data-mode="modern"] .pair .original { display:none }
+body:is([data-mode="original"],[data-mode="modern"],[data-mode="study"]) .pair { grid-template-columns:1fr }
+.chapter-jumps { padding-top:12px; margin-top:14px; border-top:1px solid var(--rule) }
+.note { padding:9px 12px; margin-block:12px; color:var(--green); background:var(--wash); font-size:14px }
+footer { border-top:1px solid var(--rule); padding:16px clamp(16px,4.2vw,64px) }
+@media(max-width:760px) {
+  .work-layout { display:block }
+  #contents { position:static; margin-bottom:16px }
+  #contents ol { max-height:30vh }
+  .pair { grid-template-columns:1fr; gap:10px }
+  .chapter,.pair,.original>div[id] { scroll-margin-top:5rem }
+}
+@media print {
+  header,#contents,#read-mode,.links,.chapter-jumps,footer { display:none }
+  main,.panel { padding:0 }
+  .work-layout { display:block }
+  .panel { border:0 }
+}
+
+.top b{letter-spacing:2px}
+.top b:before{content:"";display:inline-block;width:7px;height:22px;background:var(--rust);border-radius:3px;vertical-align:-3px;margin-right:11px}
+a:hover{color:var(--rust)}
+.modern p{font:19px/2 var(--serif)}
+body:is([data-mode="modern"],[data-mode="study"]) .pair,body[data-mode="original"] .pair{max-width:42em;margin-inline:auto}
+.pair{gap:clamp(18px,3vw,38px);padding-block:24px}
+.pair h4{font-weight:500;margin-bottom:10px}
+@media(max-width:760px){.modern p,.original p{font-size:18px}.pair{gap:16px}}
+</style>
+<style>
+/* 共用主题选单 */
+:root{color-scheme:light;--surface:#fffefa;--type:#242c2a;--weak:#666c65;--rule-color:#e3e1d8;--shade:#f0eee7;--brand:#a83c2a}
+:root[data-theme="white"]{--surface:#fff;--shade:#edf1f5;--rule-color:#dfe4e9;--weak:#586472;--type:#1d2732}
+:root[data-theme="night"]{color-scheme:dark;--surface:#212623;--type:#ebece5;--weak:#b1b9b2;--rule-color:#3a433d;--shade:#2d3530;--brand:#f3a486}
+#themePicker{position:relative;z-index:10;color:var(--type);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#themePicker summary{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;list-style:none;color:inherit;min-height:36px;white-space:nowrap}
+#themePicker summary::-webkit-details-marker{display:none}
+#themePicker summary:hover,#themePicker[open] summary{color:var(--brand)}
+#themePicker .palette{position:absolute;right:0;top:calc(100% + 9px);background:var(--surface);box-shadow:0 10px 34px #111d1930;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;width:248px;border-radius:14px;border:1px solid var(--rule-color)}
+#themePicker .palette b,#themePicker .palette small{grid-column:1/-1;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--type);margin:0}
+#themePicker .palette small{font-weight:400;font-size:13px;color:var(--weak)}
+#themePicker label{position:relative;display:grid;gap:5px;text-align:center;color:var(--type);font-size:14px;font-weight:400;cursor:pointer}
+#themePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#themePicker i{display:grid;place-items:center;height:54px;font:700 23px var(--serif);border-radius:8px;border:1px solid #8885;background:#fbf4e3;color:#513f29}
+#themePicker label:nth-of-type(2) i{background:#fff;color:#192635}
+#themePicker label:last-of-type i{background:#1c2421;color:#e2e8df}
+#themePicker input:checked+i{outline:2px solid var(--brand);outline-offset:1px}
+#themePicker input:focus-visible+i{outline:3px solid #718bbe;outline-offset:2px}
+#themePicker label:has(:checked){color:var(--brand);font-weight:600}
+@media(max-width:1120px){#themePicker summary span{display:none}}
+@media(max-width:520px){#themePicker .palette{position:fixed;right:4%;top:56px;max-width:92vw}}
+@media print{#themePicker{display:none}}
+
+:root[data-theme="night"] ::placeholder{color:#a1ada4;opacity:1}
+</style><script>// 在绘制页面前确定主题。主站、独立卷页和榜单均内嵌同一份逻辑。
+const siteTheme=(()=>{
+ const key='shijuan.theme.1',root=document.documentElement;
+ const valid=v=>['rice','white','night'].includes(v);
+ function sync(value){
+  if(!valid(value))return;
+  root.dataset.theme=value;
+  for(const radio of document.querySelectorAll('#themePicker input'))radio.checked=radio.value===value;
+  const paper=document.getElementById('paper');
+  if(paper)paper.value=value;
+  window.dispatchEvent(new CustomEvent('themechange',{detail:value}));
+ }
+ function choose(value){
+  if(!valid(value))return;
+  sync(value);
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ function loadTheme(){
+  try{
+   const v=localStorage.getItem(key) || JSON.parse(localStorage.getItem('shijuan.library.1')||'{}').prefs?.paper;
+   if(valid(v))return v;
+  }catch{}
+  return root.dataset.theme||'rice';
+ }
+ sync(loadTheme());
+ document.addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('themePicker');
+  if(!el)return;
+  sync(root.dataset.theme);
+  const trigger=el.querySelector('summary');
+  el.addEventListener('change',e=>{
+   choose(e.target.value);
+   el.open=false;
+   trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+   if(!el.contains(e.target))el.open=false;
+   else if(e.target.matches('input:checked'))el.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&el.open){el.open=false;trigger.focus({preventScroll:true})}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))el.open=false});
+ });
+ window.addEventListener('pageshow',()=>sync(loadTheme()));
+ window.addEventListener('storage',e=>{if(e.key===key)sync(e.newValue)});
+ return {choose,get current(){return root.dataset.theme}};
+})();
+</script><style>
+:root{--ink:var(--type);--rule:var(--rule-color);--line:var(--rule-color);--light:var(--weak);--muted:var(--weak);--rust:var(--brand);--paper:var(--surface)}
+header{color:var(--type);background:var(--surface);border-bottom:1px solid var(--rule-color)}
+header nav a,header .top a{color:var(--type)}header nav a:hover,header .top a:hover{color:var(--brand)}
+:root[data-theme="white"]{--wash:var(--shade)}
+[data-theme="white"] :is(body,#read-mode){background:#f4f6f9}
+[data-theme="white"] .panel{background:#fff}
+:root[data-theme="night"]{--pine:#a2d6c1;--green:var(--pine);--wash:var(--shade)}
+[data-theme="night"] body,[data-theme="night"] #read-mode{background:#151917;color:var(--type)}
+[data-theme="night"] :is(a,.up,.rank){color:var(--pine)}
+[data-theme="night"] a:hover{color:var(--brand)}
+[data-theme="night"] .panel{background:var(--surface);border-color:var(--rule-color)}
+[data-theme="night"] #contents a[aria-current],[data-theme="night"] #contents a:hover{background:#293b34}
+[data-theme="night"] :is(.picks,.entry:target,.entry .expand[open]>div,.entry .expand[open] .trial,.picks a:hover,.method[open],.rules[open]){background:var(--shade);border-color:var(--rule-color)}
+[data-theme="night"] :is(.picks small,.picks b,.advice,blockquote,.trial h3,.entry .rank,.method,.picks a){color:var(--type)}
+[data-theme="night"] :is(.rank.top-rank,.top .rank){color:var(--rust)}
+[data-theme="night"] .entry :is(.s0,.s1,.s2){background:#33473f;color:var(--pine)}
+[data-theme="night"] :is(select,button,input[type=search]){background:var(--surface);color:var(--type);border-color:var(--rule-color)}
+[data-theme="night"] button:hover,[data-theme="night"] #copyResult{background:#305244;color:white}
+[data-theme="night"] .picks a+a{border-color:var(--rule-color)}
+
+</style>
+</head><body>
+<header><nav class="top" aria-label="全库导航"><b>拾卷文库</b>
+<a href="../../index.html#chapters">篇章总目录</a><a href="../../index.html">文库首页</a><details id="themePicker">
+<summary aria-label="全站主题" title="全站主题">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+<span>主题</span></summary>
+<div class="palette" role="radiogroup" aria-label="选择全站主题">
+<b>全站主题</b>
+<label><input type="radio" name="siteTheme" value="rice"><i>文</i>米色</label>
+<label><input type="radio" name="siteTheme" value="white"><i>文</i>白纸</label>
+<label><input type="radio" name="siteTheme" value="night"><i>文</i>夜读</label>
+<small>与阅读器同步</small>
+</div></details>
+</nav></header>
+<main><div class="kicker">古典白话短篇小说集</div><h1>警世通言 · 卷十六</h1>
+<div class="work-layout"><nav id="contents" tabindex="-1" aria-label="本卷目录"><h2>本卷目录</h2><ol><li><a href="#jsty-16">小夫人金钱赠年少</a></li></ol></nav><div class="reading"><div class="volume-intro"><div class="links"><a href="index.html#volume-16">回本书目录</a><a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC16%E5%8D%B7&amp;oldid=13348976" target="_blank" rel="noopener noreferrer">核对本卷原文</a></div><p class="edition">明 · 冯梦龙编，序署豫章无碍居士 · 据中文维基文库《警世通言》总目固定修订 2335055 与序、四十卷各自的固定修订。篇名从分卷题署，另列总目异题。超长段落依句读分段，诗词、书信、状纸等按原位置收录。原文保留合字描述和疑字。已比对网页录文，未逐叶校勘刻本。</p></div><fieldset id="read-mode"><legend>阅读方式</legend><label><input type="radio" name="mode" value="both" checked> 原译对照</label><label><input type="radio" name="mode" value="original"> 只读原文</label><label><input type="radio" name="mode" value="modern"> 只读白话</label></fieldset><div class="chapters"><article class="panel chapter" id="jsty-16" tabindex="-1"><p class="kicker">警世通言 · 卷十六</p><h2>小夫人金钱赠年少</h2><p class="meta">篇章题材　<a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E8%80%81%E5%A4%AB%E5%B0%91%E5%A6%BB">老夫少妻</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E4%B8%BB%E4%BB%86%E4%B9%8B%E5%88%86">主仆之分</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%B9%BD%E9%AD%82%E5%AF%84%E5%B1%85">幽魂寄居</a> / <a href="../../index.html#chapters?book=b-f6d02df869a9c7&amp;theme=%E5%A4%B1%E7%8F%A0%E6%A1%88">失珠案</a></p><div class="links"><a href="../../index.html#read?book=b-f6d02df869a9c7&amp;chapter=jsty-16">在文库中阅读</a> <a href="https://zh.wikisource.org/w/index.php?title=%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80%2F%E7%AC%AC16%E5%8D%B7&amp;oldid=13348976" target="_blank" rel="noopener noreferrer">核对维基文库原文</a> <a href="index.html#summary-jsty-16">回本书目录</a> <a href="#contents">回本卷目录</a></div><section class="summary"><h3>篇章简介</h3><p>开封线铺主人张士廉年过六十，为求子续娶王招宣府里的小夫人。媒人瞒报年纪，小夫人婚后不满，暗送金钱衣物给主管张胜。张胜听母亲劝告辞工回家。元宵夜，他遇见自称因丈夫私炼假银而流离的旧主母，母子俩收留她，又靠她带来的念珠和银子开了铺。</p><p>清明时，张胜遇见获罪的张士廉，才知道失窃的是王招宣府里一串共一百零八颗的西珠念珠，小夫人早已上吊身亡。张士廉来访，小夫人消失。两人归还念珠，赎回卖掉的几颗，张士廉得以复业，又为亡妻设醮。张胜始终以旧主母之礼相待，免遭鬼祸。</p></section><p class="note">第5段“界身子裏”按开封府界身一带的街市译。第6段“納會”按会合译。第9段“花栲栲兒”据第14段知为胭脂绒线铺的标记，保留原称。“歇浪錢鋪”句意未详，据上下文暂按歇业花钱添烟火理解。第10段“讀到『不合』三個字”与所引字数不合，译文连同前字作“因不该”。第14段“乍睛”按乍晴译。第15段“挎問”按拷问译。</p><section class="texts"><h3>原文与逐段白话</h3><div class="pair" id="jsty-16-p1"><div class="original" lang="zh-Hant"><h4>原文 · 1</h4><p>誰言今古事難窮？大抵榮枯總是空。
+算得生前隨分過，爭如雲外指溟鴻。
+暗添雪色眉根白，旋落花光臉上紅。
+惆悵淒涼兩回首，暮林蕭索起悲風。</p></div><div class="modern"><h4>白话 · 1</h4><p>谁说古往今来的事说不尽？说到底，兴盛衰败总归一场空。
+算来活着的时候，随遇而安地过日子，哪里比得上指给你看的那只鸿雁，远远飞到了云天之外？
+眉根悄悄添上了雪一样的白，脸上花一样的红转眼就褪了。
+带着惆怅和凄凉一再回头，暮色里萧疏的树林刮起了悲风。</p></div></div><div class="pair" id="jsty-16-p2"><div class="original" lang="zh-Hant"><h4>原文 · 2</h4><p>這八句詩，乃西川成都府華陽縣王處厚，年紀將及六旬，把鏡照面，見鬚髮有幾根白的，有感而作。世上之物，少則有壯，壯則有老，古之常理，人人都免不得的。原來諸物都是先白後黑，惟有髭鬚卻是先黑後白。又有戴花劉使君，對鏡中見這頭髮斑白，曾作《醉亭樓》詞：「平生性格，隨分好些春色，沉醉戀花陌。雖然年老心未老，滿頭花壓巾帽側。鬢如霜，須似雪，自嗟惻！幾個相知勸我染，幾個相知勸我摘。染摘有何益！當初怕作短命鬼，如今已過中年客。且留些，妝晚景，儘教白。」如今說東京汴州開封府界，有個員外，年逾六旬，鬚髮皤然。只因不伏老，兀自貪色，蕩散了一個家計，幾乎做了失鄉之鬼。這員外姓甚名誰？卻做甚麼事來？</p></div><div class="modern"><h4>白话 · 2</h4><p>这八句诗，是西川成都府华阳县人王处厚写的。他年近六十，拿起镜子照了照脸，见胡须头发中间有几根白的，一时感慨，写下了这首诗。世上万物，从幼小长到壮盛，从壮盛走向衰老，自古就是这个理，谁也免不了。别的东西大都先白后黑，唯独胡子却是先黑后白。
+还有位爱在头上簪花的刘使君，对着镜子见自己头发花白，作过一首《醉亭楼》词：
+“我生来就是这副脾气，多少总爱几分春色，
+在开满花的小路上流连沉醉。</p><p>
+年纪虽然老了，心却没老，满头插的花把巾帽都压歪了。
+两鬓像霜，胡子像雪，自己看着也不免叹息！
+几个知心朋友劝我染一染，又有几个劝我拔一拔。
+染了拔了，有什么用！
+从前怕做个短命鬼，如今我也是过了中年的人啦。
+且留几根，点缀点缀晚景，尽管叫它白去。”
+如今要说的，是东京汴州开封府地界上一个员外。年过六十，胡须头发都白了，只因不服老，还贪恋女色，败光了一份家业，几乎在异乡做了孤魂野鬼。这个员外姓什么，叫什么？干出了什么事来？</p></div></div><div class="pair" id="jsty-16-p3"><div class="original" lang="zh-Hant"><h4>原文 · 3</h4><p>正是：</p></div><div class="modern"><h4>白话 · 3</h4><p>正是：</p></div></div><div class="pair" id="jsty-16-p4"><div class="original" lang="zh-Hant"><h4>原文 · 4</h4><p>塵隨車馬何年盡？事繋人心早晚休。</p></div><div class="modern"><h4>白话 · 4</h4><p>车马走到哪儿，尘土就跟到哪儿，哪一年才会散尽？
+人心牵出一桩又一桩事，几时才肯罢休？</p></div></div><div class="pair" id="jsty-16-p5"><div class="original" lang="zh-Hant"><h4>原文 · 5</h4><p>話說東京汴州開封府界身子裏，一個開線鋪的員外張士廉，年過六旬，媽媽死後，孑然一身，並無兒女。家有十萬資財，用兩個主管營運。張員外忽一日拍胸長嘆，對二人說：「我許大年紀，無兒無女，要十萬家財何用？」二人曰：「員外何不取房娘子，生得一男半女，也不絕了香火。」員外甚喜，差人隨即喚張媒李媒前來。這兩個媒人端的是開言成匹配，舉口合姻緣；醫世上鳳只鸞孤，管宇宙單眠獨宿。</p><p>傳言玉女，用機關把臂拖來；侍案金童，下說詞攔腰抱住。調唆織女害相思，引得嫦娥離月殿。員外道：「我因無子，相煩你二人說親。」張媒口中不道，心下思量道：「大伯子許多年紀，如今說親，說甚麼人是得？教我怎地應他？」則見李媒把張媒推一推，便道：「容易。」臨行，又叫住了道：「我有三句話。」只因說出這三句話來，教員外：青雲有路，番為苦楚之人；白骨無墳，化作失鄉之鬼。媒人道：「不知員外意下何如？」</p><p>張員外道：「有三件事，說與你兩人。第一件，要一個人材出眾，好模好樣的；第二件，要門戶相當；第三件，我家下有十萬貫家財，須著個有十萬貫房奩的親來對付我。」兩個媒人，肚裏暗笑，口中胡亂答應道：「這三件事都容易。」當下相辭員外自去。張媒在路上與李媒商議道：「若說得這頭親事成，也有百十貫錢撰。只是員外說的話太不著人，有那三件事的他不去嫁個年少郎君，卻肯隨你這老頭子？</p><p>偏你這幾根白鬍須是沙糖拌的？」李媒道：「我有一頭到也湊巧，人材出眾，門戶相當。」張媒道：「是誰家？」李媒云：「是王招宣府裏出來的小夫人。王招宣初娶時，十分寵幸，後來只為一句話破綻些，失了主人之心，情願白白裏把與人，只要個有門風的便肯。隨身房計少也有幾萬貫，只怕年紀忒小些。」</p></div><div class="modern"><h4>白话 · 5</h4><p>话说东京汴州开封府界身这条街里，住着个开线铺的员外，名叫张士廉，年过六十。老伴死后，剩下孤零零一个人，儿女一个也没有。家里有十万贯资产，雇了两个主管照应买卖。忽然有一天，张员外拍着胸脯长叹，跟两个人说：“我这么大年纪了，无儿无女，要这十万家财有什么用？”两人道：“员外怎么不再娶个娘子，生个一男半女，也免得断了香火。”员外一听大喜，立刻派人叫张媒婆、李媒婆过来。</p><p>
+这两个媒婆可真是：
+一开口就配成一双，一张嘴就撮合一对，
+专治世上那孤鸾单凤，专管天下独宿单眠的人。
+传话的玉女，她们使个巧计，就能扯着胳膊拖来，
+侍奉在案边的金童，她们说上几句，就能拦腰抱住。
+她们能撺掇得织女害相思，也能引逗得嫦娥离了月宫。
+员外道：“我因为没儿子，想麻烦你们两个给我说门亲事。”张媒婆嘴上没说，心里却想：“老伯伯这么大年纪了，如今才要说亲，说个什么人给他才好？</p><p>叫我怎么答应他？”只见李媒婆推了张媒婆一把，开口就说：“容易！”
+临走，员外又把她们叫住，说：“我还有三句话。”只因说出了这三句话，竟叫员外有条青云大路不走，反做了个受苦受难的人，险些白骨无坟埋葬，做了个流落异乡的鬼。媒婆道：“不知员外心里怎么打算？”张员外说：“有三件事，交代你们两个。头一件，要个相貌出众、模样标致的。第二件，要门当户对。第三件，我家有十万贯家财，得有个拿得出十万贯嫁妆的，才能配得上我。”</p><p>两个媒婆肚里暗笑，嘴上胡乱答应道：“这三件事都容易。”当下辞了员外出门。
+路上张媒婆跟李媒婆商量：“要说成这门亲事，也能挣上百来贯钱。只是员外说的话太不近人情了。有那三样条件的女人，放着年轻郎君不嫁，肯跟你这么个糟老头子？偏你这几根白胡子是拿砂糖拌过的？”李媒婆说：“我手里倒有一门亲事挺凑巧，人长得出众，门第也相当。”张媒婆问：“谁家的？”李媒婆说：“是王招宣府里要出来的那位小夫人。</p><p>王招宣起初娶她进门，十分宠爱，后来只因她一句话说得露了点破绽，就失了主人的欢心。如今王招宣情愿白把她送人，只要找个有体面、讲家风的人家就肯。她随身的嫁妆少说也有几万贯，只怕年纪太小了些。”</p></div></div><div class="pair" id="jsty-16-p6"><div class="original" lang="zh-Hant"><h4>原文 · 6</h4><p>張媒道：「不愁小的忒小，還嫌老的忒老，這頭親張員外怕不中意？只是雌兒心下必然不美。如今對雌兒說，把張家年紀瞞過了一二十年，兩邊就差不多了。」李媒道：「明日是個和合日，我同你先到張宅講定財禮，隨到王招宣府一說便成。」是晚各歸無話。次日，二媒納會了，雙雙的到張員外宅裏說：「昨日員外分付的三件事，老媳尋得一頭親，難得恁般湊巧！第一件，人材十分足色；第二件，是王招宣府裏出來，有名聲的；第三件，十萬貫房奩。</p><p>則怕員外嫌他年小。」張員外問道：「卻幾歲？」張媒應道：「小如員外三四十歲。」張員外滿臉堆笑道：「全仗作成則個！」話休絮煩，當下兩邊俱說允了。少不得行財納禮，奠雁已畢，花燭成親，次早參拜家堂。張員外穿紫羅衫，新頭巾，新靴新襪。這小夫人著乾紅銷金大袖團花霞帔，銷金蓋頭，生得：新月籠眉，春桃拂臉。意態幽花殊麗，肌膚嫩玉生光。說不盡萬種妖嬈，畫不出千般豔冶。何須楚峽雲飛過，便是蓬萊殿里人！</p><p>張員外從上至下看過，暗暗地喝采。小夫人揭起蓋頭，看見員外鬚眉皓白，暗暗地叫苦。花燭夜過了，張員外心下喜歡，小夫人心下不樂。過了月餘，只見一人相揖道：「今日是員外生辰，小道送疏在此。」原來員外但遇初一月半，本命生辰，須有道疏。那時小夫人開疏看時，撲簌簌兩行淚下，見這員外年已六十，埋怨兩個媒人將我誤了。看那張員外時，這幾日又添了四五件在身上：腰便添疼，眼便添淚，耳便添聾，鼻便添涕。</p><p>一日，員外對小夫人道：「出外薄幹，夫人耐靜。」小夫人只得應道：「員外早去早歸。」說了，員外自出去。小夫人自思量：「我恁地一個人，許多房奩，卻嫁一個白鬚老兒！」好不生惱，身邊立著從嫁道：「夫人今日何不門首看街消遣？」小夫人聽說，便同養娘到外邊來看。這張員外門首，是胭脂絨線鋪，兩壁裝著廚櫃，當中一個紫絹沿邊簾子。</p></div><div class="modern"><h4>白话 · 6</h4><p>张媒婆说：“不怕小的太小，倒怕老的太老。这门亲事，张员外还怕不中意吗？只怕那小娘子心里准不乐意。如今咱们对她说的时候，把张家的年纪少报一二十岁，两下里就差不多了。”李媒婆说：“明天是个和合的好日子，我同你先到张家讲定聘礼，随即到王招宣府上一说，保管能成。”当晚各自回家，一夜无话。
+第二天两个媒婆碰了头，双双来到张员外宅里，说：“昨天员外交代了三件事，老婆子寻到一门亲事，难得这么凑巧！</p><p>第一件，十足十的好相貌。第二件，从王招宣府里出来的，有名望的人家。第三件，十万贯的嫁妆。只怕员外嫌她年纪小。”张员外问：“到底几岁？”张媒婆答道：“比员外小三四十岁。”张员外满脸堆笑道：“全仗两位成全了！”
+闲话少说，两边当下都说妥了。少不得送聘礼、纳财物，行过献雁礼，点上花烛成了亲，第二天一早拜见家堂祖先。张员外穿着紫罗衫，戴着新头巾，脚下新靴新袜。这位小夫人穿着正红洒金的大袖礼服，披着团花霞帔，蒙着洒金盖头。</p><p>看她生得：
+眉间笼着两弯新月，脸上拂过一抹春桃。
+风姿像幽谷里格外美丽的鲜花，肌肤像温润发光的嫩玉。
+说不尽的万般妩媚，画不出的千种娇艳。
+哪里用得着巫山神女化云飞来，眼前分明就是蓬莱仙殿里的人！
+张员外从头到脚打量一遍，心里暗暗喝彩。小夫人掀起盖头，见员外胡子眉毛雪白，心里暗暗叫苦。过了花烛之夜，张员外满心欢喜，小夫人满心不快。
+一个多月过去，忽见一个人来作揖，说：“今天是员外的生日，小道把祈福的疏文送来了。”</p><p>原来张员外逢初一、十五、本命日和生日，都要请道士写道疏。小夫人这时打开疏文一看，扑簌簌落下两行泪，原来这员外竟已六十岁了，埋怨两个媒婆耽误了自己。再看那张员外，这几天身上又添了四五样毛病。腰多了些疼，眼多了些泪，耳朵越发聋，鼻子还一个劲儿淌鼻涕。
+一天，员外对小夫人说：“我要出门办点小事，夫人且耐一耐寂寞。”小夫人只得应道：“员外早去早回。”说完，员外自己出去了。</p><p>小夫人心想：“我这样一个人，带着那么多嫁妆，倒嫁了个白胡子老头儿！”心里好不气恼。身旁站着的陪嫁侍女说：“夫人今天怎么不到门口看看街景，散散心？”小夫人听了，便同这位养娘一道出来看街。张员外家临街的门面是间卖胭脂、绒线的铺子，两边靠墙安着橱柜，中间挂着一幅紫绢镶边的帘子。</p></div></div><div class="pair" id="jsty-16-p7"><div class="original" lang="zh-Hant"><h4>原文 · 7</h4><p>養娘放下簾鉤，垂下簾子，門前兩個主管，一個李慶，五十來歲；一個張勝，年紀三十來歲。二人見放下簾子，問道：「為甚麼？」養娘道：「夫人出來看街。」兩個主管躬身在簾子前參見。小夫人在簾子底下啟一點朱唇，露兩行碎玉，說不得數句言語，教張勝惹場煩惱：遠如沙漠，何殊沒底滄溟；重若丘山，難比無窮泰華。小夫人先叫李主管問道：「在員外宅裏多少年了？」李主管道：「李慶在此三十餘年。」</p><p>夫人道：「員外尋常照管你也不曾？」李主管道：「一飲一啄，皆出員外。」卻問張主管，張主管道：「張勝從先父在員外宅裏二十餘年，張勝隨著先父便趨事員外，如今也有十餘年。」小夫人問道：「員外曾管顧你麼？」張勝道：「舉家衣食，皆出員外所賜。」小夫人道：「主管少待。」小夫人折身進去不多時，遞些物與李主管，把袖包手來接，躬身謝了。小夫人卻叫張主管道：「終不成與了他不與你？</p><p>這物件雖不直錢，也有好處。」張主管也依李主管接取，躬身謝了。小夫人又看了一回，自入去。兩個主管，各自出門前支持買賣。原來李主管得的是十文銀錢，張主管得的卻是十文金錢。當時張主管也不知道李主管得的是銀錢，李主管也不知張主管得的是金錢。當日天色已晚，但見：野煙四合，宿鳥歸林，佳人秉燭歸房，路上行人投店。漁父負魚歸竹徑，牧童騎犢返孤村。當日晚算了帳目，把文簿呈張員外，今日賣幾文，買幾文，人上欠幾文，都僉押了。</p><p>原來兩個主管，各輪一日在鋪中當直，其日卻好正輪著張主管值宿，門外面一間小房，點著一盞燈。張主管閒坐半晌，安排歇宿，忽聽得有人來敲門。張主管聽得，問道：「是誰？」應道：「你快開門，卻說與你！」張主管開了房門，那人蹌將入來，閃身已在燈光背後。張主管看時，是個婦人。張主管吃了一驚，慌忙道：「小娘子，你這早晚來有甚事？」</p></div><div class="modern"><h4>白话 · 7</h4><p>养娘摘下帘钩，把帘子放下来。门前两个主管，一个叫李庆，五十来岁，一个叫张胜，三十来岁。两人见放下帘子，问道：“这是为什么？”养娘说：“夫人出来看街景。”两个主管躬身到帘前行礼。小夫人在帘子底下，轻启一点红唇，露出两行碎玉般的白牙，没说上几句话，就给张胜惹出好大一场烦恼。那烦恼绵延开来，像无边的沙漠，像深不见底的大海，压在心头，重如山丘，连高耸入云的泰山、华山也比不上。</p><p>
+小夫人先叫李主管，问道：“你在员外家里多少年了？”李主管说：“李庆在这儿三十多年了。”夫人问：“员外平日里可照顾你吗？”李主管说：“我吃的喝的，一点一滴都出自员外。”又问张主管，张主管道：“我过世的父亲在员外家做了二十多年，我张胜从跟着父亲来服侍员外起，到今天也有十多年了。”小夫人问：“员外照应过你吗？”张胜答道：“全家人吃的穿的，都是员外赏给的。”
+小夫人道：“两位主管稍等。”</p><p>转身进去没多久，就递了些东西给李主管。李主管用袖子裹着手接了，躬身道谢。小夫人又叫张主管：“总不能给了他不给你吧？这点东西虽不值钱，也有用处。”张主管也学李主管的样子接了过来，躬身道谢。小夫人又看了一阵，自己进去了。两个主管各自到门前照管生意。原来李主管得的是十枚银钱，张主管得的却是十枚金钱。那时张主管不知道李主管拿的是银钱，李主管也不知道张主管拿的是金钱。</p><p>
+天色渐晚，只见：
+野外暮霭从四面围拢，过夜的鸟儿飞回树林。
+美人举着烛火回房，路上行人投店歇脚。
+渔翁背着鱼走上竹间归路，牧童骑着小牛回到孤零零的村庄。
+当晚算清账目，把账簿呈给张员外。今天卖了几文，进货花了几文，客人还欠几文，都签字画了押。原来两个主管每天轮换着在铺里值夜，这天恰好轮到张主管过夜。门外边有间小屋，点着一盏灯。张主管闲坐了好一阵，正收拾着要睡，忽听有人敲门。</p><p>张主管问：“谁呀？”门外应道：“你快开门，我再告诉你！”
+张主管打开房门，那人抢步进来，身子一闪，已经站到灯光背后的暗处。张主管一看，是个女人。他吃了一惊，忙问：“小娘子，这么晚了，你来有什么事？”</p></div></div><div class="pair" id="jsty-16-p8"><div class="original" lang="zh-Hant"><h4>原文 · 8</h4><p>那婦人應道：「我不是私來，早間與你物事的教我來。」張主管道：「小夫人與我十文金錢，想是教你來討還？」那婦人道：「你不理會得，李主管得的是銀錢。如今小夫人又教把一件物來與你。」只見那婦人背上取下一包衣裝，打開來看道：「這幾件把與你穿的，又有幾件婦女的衣服把與你娘。」只見婦女留下衣服，作別出門，復回身道：「還有一件要緊的倒忘了。」又向衣服裏取出一錠五十兩大銀，撇了自去。</p><p>當夜張勝無故得了許多東西，不明不白，一夜不曾睡著。明日早起來，張主管開了店門，依舊做買賣。等得李主管到了，將鋪面交割與他，張勝自歸到家中，拿出衣服銀子與娘看。娘問：「這物事那裏來的？」張主管把夜來的話，一一說與娘知。婆婆聽得說道：「孩兒，小夫人他把金錢與你，又把衣服銀子與你，卻是甚麼意思？娘如今六十已上年紀，自從沒了你爺，便滿眼只看你。若是你做出事來，老身靠誰？</p><p>明日便不要去。」這張主管是個本分之人，況又是個孝順的，聽見娘說，便不往鋪裏去。張員外見他不去，使人來叫，問道：「如何主管不來？」婆婆應道：「孩兒感些風寒，這幾日身子不快，來不得。傳語員外得知，一好便來。」又過了幾日，李主管見他不來，自來叫道：「張主管如何不來？鋪中沒人相幫。」老娘只是推身子不快，這兩日反重，李主管自去。張員外三五遍使人來叫，做孃的只是說未得好。</p><p>張員外見三回五次叫他不來，猜道：「必是別有去處。」張勝自在家中。時光迅速，日月如梭，捻指之間，在家中早過了一月有餘，道不得坐吃山崩。雖然得這小夫人許多物事，那一錠大銀子，容易不敢出笏，衣裳又不好變賣。不去營運，日來月往，手內使得沒了，卻來問娘道：「不教兒子去張員外宅裏去，閒了經紀，如今在家中日逐盤費如何措置？」那婆婆聽得說，用手一指，指著屋樑上道：「孩兒你見也不見？」</p></div><div class="modern"><h4>白话 · 8</h4><p>那妇人答道：“我可不是私自来的，早上给你东西的那位叫我来。”张主管说：“小夫人给了我十枚金钱，想必叫你来讨回去？”妇人说：“你还不明白呢，李主管得的可是银钱。眼下小夫人又叫我拿些东西来给你。”只见那妇人从背上卸下一包衣裳，打开来给他看，说：“这几件给你穿，还有几件女人的衣服，是给你娘的。”妇人留下衣服，告辞出了门，又回身说道：“还有一样要紧的，倒忘了。”又从衣服里取出一大锭五十两重的银子，往下一放就走了。</p><p>
+张胜无缘无故得了这么多东西，不明不白，整夜不曾合眼。第二天一早起来，张主管开了店门，照常做买卖。等李主管到了，他把店里的事交代给李主管，自己回到家中，拿出衣裳银子给娘看。娘问：“这些东西哪儿来的？”张主管把昨晚的事一件件说给娘听。
+老婆婆听了说：“孩子，小夫人又给你金钱，又给你衣裳银子，究竟什么意思？娘今年六十多岁了，自从你爹过世，眼里就只剩你一个。你要是惹出事来，叫我老太婆靠谁？</p><p>明天起就别去了。”这张主管本是个安分守己的人，又十分孝顺，听娘这么说，就不往店里去了。
+张员外见他没来，派人来叫，问：“张主管怎么不来？”老婆婆答道：“孩子受了点风寒，这几天身子不舒服，来不得。劳烦捎句话给员外，一好就来。”又过了几天，李主管见他不来，亲自来叫：“张主管怎么还不来？铺子里没人帮忙。”老娘只推说身子不好，这两天反倒重了，李主管只好走了。张员外三番五次派人来叫，做娘的只说病还没好。</p><p>张员外屡次叫不来，猜想：“他一定是另找了去处。”
+张胜却只管待在家里。日子过得快，日月如梭，屈指一算，在家里已经一个多月了。常言说，坐吃山也要空。虽得了小夫人那么些东西，那一大锭银子却不敢轻易拿出去换钱，衣裳也不便变卖。没了营生，日子一天天过去，手头的钱花光了，便来问娘：“娘不叫儿子到张员外家去，买卖也搁下了。如今咱们在家里，一天一天的开销怎么安排？”老婆婆听了，举手往房梁上一指，说：“孩子，你瞧见了没有？”</p></div></div><div class="pair" id="jsty-16-p9"><div class="original" lang="zh-Hant"><h4>原文 · 9</h4><p>張勝看時，原來屋樑上掛著一個包，取將下來。道：「你爺養得你這等大，則是這件物事身上。」打開紙包看時，是個花栲栲兒。婆婆道：「你如今依先做這道路，習爺的生意，賣些胭指絨線。」當日時遇元宵，張勝道：「今日元宵夜端門下放燈。」便問娘道：「兒子欲去看燈則個。」娘道：「孩兒，你許多時不行這條路，如今去端門看燈，從張員外門前過，又去惹是招非。」張勝道：「是人都去看燈，說道『今年好燈』。</p><p>兒子去去便歸，不從張員外門前過便了。」娘道：「要去看燈不妨，則是你自去看不得，同一個相識做伴去才好。」張勝道：「我與王二哥同去。」娘道：「你兩個去看不妨，第一莫得吃酒！第二同去同回！」分付了，兩個來端門下看燈。正撞著當時賜御酒，撒金錢，好熱鬧。王二哥道：「這裏難看燈，一來我們身小力怯，著甚來由吃挨吃攪？不如去一處看，那裏也抓縛著一座鰲山。」張勝問道：「在那裏？」</p><p>王二哥道：「你到不知，王招宣府裏抓縛著小鰲山，今夜也放燈。」兩個便復身回來，卻到王招宣府前。原來人又熱鬧似端門下，就府門前不見了王二哥。張勝只叫得聲苦：「卻是怎地歸去？臨出門時，我娘分付道：『你兩個同去同回。』如何不見了王二哥！只我先到屋裏，我娘便不焦躁。若是王二哥先回，我娘定道我那裏去。」當夜看不得那燈，獨自一個行來行去，猛省道：「前面是我那舊主人張員外宅裏，每年到元宵夜，歇浪錢鋪，添許多煙火，今日想他也未收燈。」</p><p>迤邐信步行到張員外門前，張勝吃驚，只見張員外家門便開著，十字兩條竹竿，縛著皮革底釘住一碗泡燈，照著門上一張手榜貼在。張勝看了，唬得目睜口呆，罔知所措。</p></div><div class="modern"><h4>白话 · 9</h4><p>张胜抬头一看，原来房梁上挂着个包，便取了下来。母亲说：“你爹把你养到这么大，全靠这件东西。”打开纸包一看，是个卖胭脂绒线用的招牌，叫花栲栲儿。老婆婆道：“你如今还走原来的路，学你爹做生意，卖些胭脂绒线。”
+那时正逢元宵，张胜说：“今天元宵夜，端门下要放花灯。”就问娘：“儿子想去看看灯。”娘说：“孩子，你好些日子没走这条路了。如今去端门看灯，打张员外家门前经过，又要惹是生非。”</p><p>张胜说：“人人都去看灯，都说‘今年的灯好’。儿子去去就回，不打张员外家门前过就是了。”娘说：“想去看灯也行，只是你一个人去不得，找个熟人作伴才好。”张胜道：“我和王二哥一块儿去。”娘说：“你两个去看不妨。第一，不许喝酒！第二，一起去，一起回来！”
+嘱咐过了，两人来到端门下看灯，正碰上赏赐御酒，抛撒金钱，好不热闹。王二哥说：“在这儿难看见灯。咱们两个身量小、力气弱，无缘无故在这儿受人推挤做什么？</p><p>还不如上另一个地方看，那儿也扎了一座鳌山灯棚。”张胜问：“在哪儿？”王二哥道：“你竟不知道？王招宣府里扎了座小鳌山，今夜也放灯。”两人便转身往回走，来到王招宣府前。谁知这里的人比端门下还挤得热闹，才到府门口，王二哥就不见了。
+张胜暗叫一声苦：“这可怎么回去？出门的时候，我娘嘱咐过，‘你两个一起去，一起回来。’怎么把王二哥弄丢了！要是我先到家，我娘倒不会着急。</p><p>要是王二哥先回去，我娘准得问我上哪儿去了。”这晚他没心情看灯，一个人来来回回地走，猛然想起：“前头就是我原来的东家张员外的宅子。每到元宵夜，店里就歇了买卖，花钱添上好多烟火。今天想来还没收灯。”
+信步走着，渐渐来到张员外门前。张胜吃了一惊，只见张员外家大门敞着，两根竹竿交叉成十字，拿皮条捆着，钉住一盏泡灯，灯光照着门上贴的一张官府告示。张胜一见，吓得目瞪口呆，不知怎么办才好。</p></div></div><div class="pair" id="jsty-16-p10"><div class="original" lang="zh-Hant"><h4>原文 · 10</h4><p>張勝去這燈光之下，看這手榜上寫著道：「開封府左軍巡院，勘到百姓張士廉，為不合……」方才讀到「不合」三個字，兀自不知道因甚罪，則見燈籠底下一人喝聲道：「你好大膽，來這裏看甚的？」張主管吃了一驚，拽開腳步便走。那喝的人大踏步趕將來，叫道：「是甚麼人？直恁大膽！夜晚間，看這榜做甚麼？」唬得張勝便走。漸次間，行到巷口，待要轉彎歸去，相次二更，見一輪明月，正照著當空。正行之間，一個人從後面趕將來，叫道：「張主管，有人請你。」張勝回頭看時，是一個酒博士。張勝道：「想是王二哥在巷口等我，買些酒吃歸去，恰也好。」同這酒博士到店內，隨上樓梯，到一個閤兒前面。量酒道：「在這裏。」掀開簾兒，張主管看見一婦女，身上衣服不堪齊整，頭上蓬鬆，正是：</p></div><div class="modern"><h4>白话 · 10</h4><p>张胜凑到灯光底下一看，告示上写着：“开封府左军巡院，经查百姓张士廉，因不该……”才读到“因不该”三个字，还不知道犯了什么罪，只听灯笼底下一个人大喝道：“你好大的胆子，跑到这儿看什么？”张主管吓了一跳，撒腿就走。喝问的那人大步追来，喊道：“什么人？这么大胆！大晚上的，看这张告示干什么？”吓得张胜只管快走。
+渐渐走到巷口，正要拐弯回家，这时候将近二更，一轮明月正照在半空。走着走着，一个人从后面赶上来，叫道：“张主管，有人请你。”张胜回头看，是个酒店的伙计。张胜道：“想必是王二哥在巷口等我，买些酒喝了回去，倒也好。”便跟着伙计进店，沿楼梯上去，来到一个小隔间门前。伙计说：“就在这里。”掀开帘子，张主管见里面坐着一个妇人，身上的衣裳乱糟糟的，头发也蓬蓬松松。正是：</p></div></div><div class="pair" id="jsty-16-p11"><div class="original" lang="zh-Hant"><h4>原文 · 11</h4><p>烏雲不整，唯思昔日豪華；
+粉淚頻飄，為憶當年富貴。
+秋夜月蒙雲籠罩，牡丹花被土沉埋。</p></div><div class="modern"><h4>白话 · 11</h4><p>云一样的黑发也懒得梳理，只顾想着从前的豪华，
+眼泪冲着脂粉不停地掉，只因记起当年的富贵。
+好比秋夜的明月叫乌云罩住，
+又像一朵牡丹花给泥土埋没。</p></div></div><div class="pair" id="jsty-16-p12"><div class="original" lang="zh-Hant"><h4>原文 · 12</h4><p>這婦女叫：「張主管，是我請你。」張主管看了一看，雖有些面熟，卻想不起。這婦女道：「張主管如何不認得我？我便是小夫人。」張主管道：「小夫人如何在這裏？」小夫人道：「一言難盡！」張勝問：「夫人如何恁地？」小夫人道：「不合信媒人口，嫁了張員外，原來張員外因燒煅假銀事犯，把張員外縛去左軍巡院裏去，至今不知下落。家計並許多房產，都封估了。我如今一身無所歸著，特地投奔你。</p><p>你看我平昔之面，留我家中住幾時則個。」張勝道：「使不得！第一家中母親嚴謹，第二道不得『瓜田不納履，李下不整冠』。要來張勝家中，斷然使不得。」小夫人聽得道：「你將為常言俗語道：『呼蛇容易遣蛇難』，怕日久歲深，盤費重大。我教你看……」用手去懷裏提出件物來：聞鍾始覺山藏寺，傍岸方知水隔村，小夫人將一串一百單八顆西珠數珠，顆顆大如雞豆子，明光燦爛。張勝見了喝采道：「有眼不曾見這寶物！」</p><p>小夫人道：「許多房奩，盡被官府籍沒了，則藏得這物。你若肯留在家中，慢慢把這件寶物逐顆去賣，儘可過日。」張主管聽得說，正是：</p></div><div class="modern"><h4>白话 · 12</h4><p>那妇人叫道：“张主管，是我请你来的。”张主管仔细一看，虽有点眼熟，却想不起是谁。这妇人说：“张主管怎么不认得我了？我就是小夫人。”张主管道：“小夫人怎么在这里？”小夫人说：“一言难尽！”张胜问：“夫人怎么落到这般地步？”
+小夫人说：“我不该听信媒人的话，嫁给张员外。原来张员外私自熔炼假银子的事犯了，官府把他绑到左军巡院去，至今不知下落。家里的财物和那么多房产，都给查封估价了。</p><p>如今我孤身一人，没个落脚处，特意来投奔你。你看在往日的情面上，让我在你家暂住些时候吧。”
+张胜说：“使不得！第一，我家母亲管得严。第二，常言说得好，‘瓜田里别弯腰穿鞋，李树下别举手整帽。’总得避嫌哪。要住到我张胜家里，万万使不得。”小夫人听了说：“你是想着俗话说的‘招蛇容易赶蛇难’，怕日子久了，花费太大。我给你看……”伸手从怀里提了一样东西出来。
+听到钟声，才发觉山里藏着座寺庙，
+船靠了岸，才知道隔着水有个村庄。</p><p>
+小夫人提出来的是一串用一百零八颗西珠穿成的念珠，颗颗有鸡豆子那么大，晶莹明亮，光彩夺目。张胜见了喝彩道：“我长了眼睛，还没见过这样的宝贝！”小夫人道：“那么多嫁妆，全叫官府抄没了，我只藏下这一件东西。你要肯留我在家里，慢慢把这宝贝一颗一颗拿去卖，足够咱们过日子。”张主管听了这话，正是：</p></div></div><div class="pair" id="jsty-16-p13"><div class="original" lang="zh-Hant"><h4>原文 · 13</h4><p>歸去只愁紅日晚，思量猶恐馬行遲。
+橫財紅粉歌樓酒，誰為三般事不迷？</p></div><div class="modern"><h4>白话 · 13</h4><p>想要回去，只愁太阳已经偏西，
+盘算来盘算去，又怕马儿走得太慢。
+意外之财，红粉佳人，歌楼美酒，
+世上有几个人不为这三样着迷？</p></div></div><div class="pair" id="jsty-16-p14"><div class="original" lang="zh-Hant"><h4>原文 · 14</h4><p>當日張勝道：「小夫人要來張勝家中，也得我娘肯時方可。」小夫人道：「和你同去問婆婆，我只在對門人家等回報。」張勝回到家中，將前後事情逐一對娘說了一遍。婆婆是個老人家，心慈，聽說如此落難，連聲叫道：「苦惱，苦惱！小夫人在那裏？」張勝道：「見在對門等。」婆婆道：「請相見！」相見禮畢，小夫人把適來說的話，從頭細說一遍：「如今都無親戚投奔，特來見婆婆，望乞容留！」婆婆聽得說道：「夫人暫住數日不妨，只怕家寒怠慢，思量別的親戚再去投奔。」</p><p>小夫人便從懷裏取出數珠遞與婆婆。燈光下婆婆看見，就留小夫人在家住。小夫人道：「來日剪顆來貨賣，開起胭脂絨線鋪，門前掛著花栲栲兒為記。」張勝道：「有這件寶物，胡亂賣動，便是若干錢。況且五十兩一錠大銀未動，正好收買貨物。」張勝自從開店，接了張員外一路買賣，其時人喚張勝做小張員外。小夫人屢次來纏張勝，張勝心堅似鐵，只以主母相待，並不及亂。當時清明節候，怎見得？清明何處不生煙？</p><p>郊外微風掛紙錢。人笑人歌芳草地，乍睛乍雨杏花天。海棠枝上綿蠻語，楊柳堤邊醉客眠。紅粉佳人爭畫板，彩絲搖曳學飛仙。滿城人都出去金明池遊玩，小張員外也出去遊玩。到晚回來，卻待入萬勝門，則聽得後面一人叫「張主管」。當時張勝自思道：「如今人都叫我做小張員外，甚人叫我主管？」回頭看時，卻是舊主人張員外。張勝看張員外面上刺著四字金印，蓬頭垢面，衣服不整齊，即時邀入酒店裏一個穩便閤兒坐下。張勝問道：「主人緣何如此狼狽？」</p></div><div class="modern"><h4>白话 · 14</h4><p>当时张胜说：“小夫人想到我家来，也得我娘点了头才行。”小夫人说：“我跟你一道去问婆婆，我就在你家对门那户人家等回话。”张胜回到家中，把前前后后的事一五一十告诉了娘。老婆婆上了年纪，心慈，听说小夫人落难到了这个地步，连声叫道：“可怜，可怜！小夫人在哪儿？”张胜道：“正在对门等着呢。”老婆婆道：“快请来见见！”
+见面行过礼，小夫人把刚才的话从头细说了一遍，又说：“如今一个亲戚也没得投奔，特意来见婆婆，求您收留！”</p><p>婆婆听了说：“夫人暂住几天倒不妨，只怕我家贫寒，招待不周。再想想还有什么别的亲戚可以投奔吧。”小夫人便从怀里取出那串念珠递给婆婆。婆婆在灯光下一见，便留小夫人住在家里。
+小夫人说：“明天剪下一颗拿去卖了，开间胭脂绒线铺，门前挂个花栲栲儿做招牌。”张胜说：“有这样的宝贝，随便卖上一颗，就值不少钱。何况那一大锭五十两的银子还没动，正好拿来进货。”张胜自打开了店，接过了张员外这一路的买卖，当时人都管张胜叫小张员外。</p><p>小夫人屡次来纠缠张胜，张胜却铁了心，只拿她当原来的女主人看待，始终没跟她乱来。
+这时已是清明节前后。怎么见得？
+清明时节，哪一处不升起轻烟？郊外微风里飘挂着纸钱。
+芳草地上有人笑，有人唱，杏花开时天一阵晴一阵雨。
+海棠枝上黄莺婉转啼鸣，杨柳堤边醉客酣睡。
+红妆美人争着踏上彩绘的秋千板，
+彩丝绳来回摇曳，仿佛学那神仙飞上天。
+满城的人都出去游金明池，小张员外也出门游玩。</p><p>傍晚回来，正要进万胜门，忽听背后有人叫“张主管”。张胜心想：“如今人人都叫我小张员外，谁还叫我主管？”回头一看，却是老东家张员外。只见张员外脸上刺着四个字的囚犯印记，头发蓬乱，满脸污垢，衣裳不整。张胜赶忙请他进酒店，找个僻静妥当的小隔间坐下，问道：“东家，您怎么弄得这么狼狈？”</p></div></div><div class="pair" id="jsty-16-p15"><div class="original" lang="zh-Hant"><h4>原文 · 15</h4><p>張員外道：「不合成了這頭親事！小夫人原是王招宣府裏出來的。今年正月初一日，小夫人自在簾兒裏看街，只見一個安童託著盒兒打從面前過去。小夫人叫住問道：『府中近日有甚事說？』安童道：『府裏別無甚事，則是前日王招宣尋一串一百單八顆西珠數珠不見，帶累得一府的人，沒一個不吃罪責。』小夫人聽得說，臉上或青或紅，小安童自去。不多時二三十人來家，把他房奩和我的傢俬，都搬將去，便捉我下左軍巡院挎問，要這一百單八顆數珠。</p><p>我從不曾見，回說『沒有』。將我打一頓毒棒，拘禁在監。到虧當日小夫人入去房裏自吊身死，官司沒決撒，把我斷了。則是一事，至今日那一串一百單八顆數珠，不知下落。」張勝聞言，心下自思道：「小夫人也在我家裏，數珠也在我家裏，早剪動幾顆了。」甚是惶惑。勸了張員外些酒食，相別了。張勝沿路思量道：「好是惑人！」回到家中，見小夫人，張勝一步退一步道：「告夫人，饒了張勝性命！」</p><p>小夫人問道：「怎恁地說？」張勝把適來大張員外說的話說了一遍。小夫人聽得道：「卻不作怪，你看我身上衣裳有縫，一聲高似一聲，你豈不理會得？他道我在你這裏，故意說這話教你不留我。」張勝道：「你也說得是。」又過了數日，只聽得外面道：「有人尋小員外！」張勝出來迎接，便是大張員外。張勝心中道：「家裏小夫人使出來相見，是人是鬼，便明白了。」教養娘請小夫人出來。養娘入去，只沒尋討處，不見了小夫人。</p><p>當時小員外既知小夫人真個是鬼，只得將前面事，一一告與大張員外。問道：「這串數珠卻在那裏？」張勝去房中取出，大張員外叫張勝同來王招宣府中說，將數珠交納，其餘剪去數顆，將錢取贖訖。王招宣贖免張士廉罪犯，將傢俬給還，仍舊開胭脂絨線鋪。大張員外仍請天慶觀道士做醮，追薦小夫人。只因小夫人生前甚有張勝的心，死後猶然相從，虧殺張勝立心至誠，到底不曾有染，所以不受其禍，超然無累。如今財色迷人者紛紛皆是，如張勝者萬中無一。有詩讚云：</p></div><div class="modern"><h4>白话 · 15</h4><p>张员外说：“都怪我不该结这门亲！小夫人原是王招宣府里出来的。今年正月初一，小夫人正在帘子后头看街景，见一个府里的小厮托着盒子从面前经过。小夫人叫住他问，‘府里最近有什么事吗？’小厮说，‘府里别的事倒没有，只有前些日子王招宣找一串西珠念珠，一共一百零八颗，怎么也找不见。连累得满府上下，没有一个不挨罚的。’小夫人一听，脸上一阵青一阵红。那小厮就走了。”
+张员外又说：“没多久，家里来了二三十个人，把她的嫁妆和我的家产全搬走了，又抓我到左军巡院拷问，追讨那一百零八颗念珠。</p><p>我从来没见过，就回说‘没有’。结果挨了一顿毒打，关进牢里。倒亏得当天小夫人进了房间，上吊死了，官府没法再追个水落石出，才把我的案子判了。只有一件事，直到今天，那一百零八颗念珠还不知道下落。”
+张胜听了，心想：“小夫人就在我家里，念珠也在我家里，都已经剪下来几颗了。”心里又惊又疑。劝张员外喝了些酒，吃了些东西，两人告了别。张胜一路寻思：“好叫人糊涂！”回到家见了小夫人，张胜进一步退一步，说：“求夫人饶了我张胜一条性命！”</p><p>小夫人问：“怎么说这样的话？”张胜把刚才大张员外说的话讲了一遍。
+小夫人听了道：“这还不奇怪！你看看我身上穿的衣服有缝，听听我说话一声高过一声，难道还不明白？他猜到我住在你这里，故意说这样的话，叫你别再留我。”张胜道：“你说得也有道理。”
+又过几天，只听外头说：“有人找小员外！”张胜出去迎接，正是大张员外。张胜心想：“家里现有个小夫人，叫她出来见一见，是人是鬼就明白了。”</p><p>便叫养娘去请小夫人出来。养娘进去，四处都找过了，小夫人竟不见了。
+这下小张员外知道小夫人真是个鬼，只好把先前的事一件件告诉大张员外。大张员外问：“那串念珠在哪儿？”张胜到房里取了出来。大张员外便叫张胜一道去王招宣府上说明原委，把念珠交还。已经剪去的几颗，也拿钱一一赎回。王招宣出面替张士廉赎免了罪名，把家产还给了他，他又开起胭脂绒线铺来。大张员外还请了天庆观的道士设坛做法事，超度小夫人。</p><p>
+只因小夫人生前心里一直惦记着张胜，死后还要跟着他。多亏张胜心地至诚，从头到尾不曾跟她有过私情，这才没遭她的祸害，安然脱身，毫无牵累。如今世上叫钱财美色迷住的人到处都是，像张胜这样的，一万人里也找不出一个来。有首诗赞他道：</p></div></div><div class="pair" id="jsty-16-p16"><div class="original" lang="zh-Hant"><h4>原文 · 16</h4><p>誰不貪財不愛淫？始終難染正人心。
+少年得似張主管，鬼禍人非兩不侵。</p></div><div class="modern"><h4>白话 · 16</h4><p>谁不贪钱财，谁不爱美色？可从头到尾，也难玷污正人君子的一颗心。
+年轻人要能像张主管一样，鬼魂的祸害、世人的非议，哪一样也沾不上身。</p></div></div></section><nav class="chapter-jumps" aria-label="相邻篇章"><a href="%E5%8D%B715.html#jsty-15">上一篇 · 金令史美婢酬秀童</a> <a href="%E5%8D%B717.html#jsty-17">下一篇 · 钝秀才一朝交泰</a></nav></article></div></div></div></main>
+<footer>古籍原文据中文维基文库。简介和译读由本项目整理。
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">维基文库所列站点文字许可</a></footer>
+<script>
+'use strict';
+
+const mode = document.getElementById('read-mode');
+if (mode) {
+  const applyMode = () => {
+    document.body.dataset.mode = mode.querySelector('input:checked').value;
+  };
+  mode.addEventListener('change', applyMode);
+  window.addEventListener('pageshow', applyMode);
+  applyMode();
+}
+
+function markLocation() {
+  const hash = location.hash.slice(1);
+  let id;
+  try { id = decodeURIComponent(hash) } catch { return }
+  const target = document.getElementById(id);
+  const anchor = target?.closest('.chapter, section[id^="volume-"]') || target;
+  for (const item of document.querySelectorAll('#contents a')) {
+    const matches = anchor && item.hash.slice(1) === encodeURIComponent(anchor.id);
+    if (matches) {
+      item.setAttribute('aria-current', 'location');
+      const group = item.closest('details');
+      if (group) group.open = true;
+    } else item.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', markLocation);
+markLocation();
+</script></body></html>
